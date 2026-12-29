@@ -77,7 +77,7 @@ prepare() {   # <old>
     aur=()
     [ "$PM" = apt ] || mapfile -t aur < <(added "$old" "$LATEST" aur)
 
-    ! touches '^system/(usr/local/bin/prisme-rename-user|etc/systemd/)' || parts+=(rename)
+    ! touches '^(system/(usr/local/bin/prisme-rename-user|etc/systemd/)|install\.sh$|bin/qs-zram$|bin/qs-channels$)' || parts+=(rename)
     ! touches '^system/etc/udev/' || parts+=(rules)
     ! touches '^system/(usr/share|etc)/plymouth/' || parts+=(boot)
     ! touches '^system/boot/' || parts+=(grub)

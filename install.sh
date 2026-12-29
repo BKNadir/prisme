@@ -209,6 +209,32 @@ migrate_old_name() {
         info "moved: $old -> $new"
     done
     rm -f "$HOME/.config/plasma-workspace/env/simple-arch-dconf.sh" "$HOME/.config/plasma-workspace/shutdown/simple-arch-dconf.sh"
+    # Runtime files of the old name; the old channels are stopped by qs-channels itself
+    local runtime="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    rm -f "$runtime/simple-arch-awake" "$runtime/simple-arch-weather.json"
+    rm -rf "$runtime/simple-arch-channels"
+    # Default applications, WirePlumber routes and launcher usage still naming the old desktop entries
+    local cfg="${XDG_CONFIG_HOME:-$HOME/.config}" state="${XDG_STATE_HOME:-$HOME/.local/state}" f
+    for f in "$cfg/mimeapps.list" "$cfg/kde-mimeapps.list"; do
+        [ -f "$f" ] && sed -i 's/simple-arch-/prisme-/g' "$f"
+    done
+    [ -f "$state/wireplumber/stream-properties" ] &&
+        sed -i 's/simple-arch\./prisme./g' "$state/wireplumber/stream-properties"
+    for f in "$state"/quickshell/by-shell/*/launches.json "$cfg/hypr/qs-window-state.json"; do
+        [ -f "$f" ] && sed -i -e 's/simple-arch-/prisme-/g' -e 's/simple-arch —/prisme —/g' \
+            -e 's/"org\.quickshell:simple-arch/"org.quickshell:prisme/g' "$f"
+    done
+    # Default wallpapers copied before the rename, and their thumbnails
+    local wall cache
+    wall="$("$DOT/bin/wallpaper-thumbs" --dir 2>/dev/null || true)"
+    for base in "$wall" "${XDG_CACHE_HOME:-$HOME/.cache}/prisme/wallpaper-thumbs"; do
+        [ -n "$base" ] && [ -d "$base" ] || continue
+        for f in "$base"/simple-arch-*; do
+            [ -e "$f" ] || continue
+            name="prisme-${f##*/simple-arch-}"
+            [ -e "$base/$name" ] && rm -f "$f" || mv "$f" "$base/$name"
+        done
+    done
     find "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/dbus-1/services" \
         "$HOME/.config/wireplumber/wireplumber.conf.d" -maxdepth 1 -xtype l -lname "$DOT/*" -delete 2>/dev/null || true
 }
@@ -695,8 +721,22 @@ rename_files() {
     sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-rename-user" /usr/local/bin/prisme-rename-user
     sudo install -Dm644 "$DOT/system/etc/systemd/system/prisme-rename-user.service" /etc/systemd/system/prisme-rename-user.service
     # The old name
-    sudo rm -f /usr/local/bin/simple-arch-rename-user /etc/systemd/system/simple-arch-rename-user.service
+    sudo rm -f /usr/local/bin/simple-arch-* /etc/systemd/system/simple-arch-*.service
+    sudo rm -rf /usr/local/lib/simple-arch /usr/share/simple-arch-greeter
     [ ! -e /var/lib/simple-arch-rename-user ] || [ -e /var/lib/prisme-rename-user ] || sudo mv /var/lib/simple-arch-rename-user /var/lib/prisme-rename-user
+    # zram settings written under the old name: keep them under the new one, then remove the old files
+    local pair old new
+    for pair in \
+        "/etc/systemd/zram-generator.conf.d/90-simple-arch.conf:/etc/systemd/zram-generator.conf.d/90-prisme.conf" \
+        "/etc/sysctl.d/99-simple-arch-zram.conf:/etc/sysctl.d/99-prisme-zram.conf" \
+        "/etc/tmpfiles.d/simple-arch-zram.conf:/etc/tmpfiles.d/prisme-zram.conf"; do
+        old="${pair%%:*}"; new="${pair#*:}"
+        [ -e "$old" ] || continue
+        if [ ! -e "$new" ]; then
+            sudo sed 's/simple-arch/prisme/g' "$old" | sudo tee "$new" >/dev/null
+        fi
+        sudo rm -f "$old"
+    done
     sudo systemctl daemon-reload
 }
 
