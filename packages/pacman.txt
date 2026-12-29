@@ -14,6 +14,7 @@ kitty
 pipewire
 pipewire-alsa
 pipewire-pulse
+libpulse
 pipewire-jack
 wireplumber
 sof-firmware
@@ -30,6 +31,7 @@ polkit
 gnome-keyring
 xdg-user-dirs
 xdg-utils
+glib2
 brightnessctl
 playerctl
 cliphist

@@ -94,10 +94,9 @@ def main():
         if "Corked: yes" in block:
             continue
         m = re.search(r'application\.process\.id\s*=\s*"?(\d+)"?', block)
-        if m:
-            if int(m.group(1)) in pids:
-                return 0
-            continue
+        if m and int(m.group(1)) in pids:
+            return 0
+        # Flatpak and some wrappers report another pid: the stream's names still identify the app
         name = re.search(r'application\.name\s*=\s*"([^"]*)"', block)
         binary = re.search(r'application\.process\.binary\s*=\s*"([^"]*)"', block)
         if name_matches([name.group(1) if name else "", binary.group(1) if binary else ""], classes):
