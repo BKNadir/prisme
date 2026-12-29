@@ -140,11 +140,12 @@ in
       };
     };
     users.users.greeter.extraGroups = lib.mkIf cfg.greeter [ "video" "render" "input" ];
-    systemd.tmpfiles.rules = lib.optionals cfg.greeter [
+    systemd.tmpfiles.rules = lib.optionals cfg.greeter ([
       "d /var/lib/prisme-greeter 0755 ${mainUser} ${mainGroup} -"
       "d /var/lib/prisme-greeter/i18n 0755 ${mainUser} ${mainGroup} -"
       "d /var/cache/prisme-greeter 0700 greeter greeter -"
-    ];
+    ] ++ lib.optional (cfg.user != null)
+      "f /var/lib/prisme-greeter/last-user 0644 ${mainUser} ${mainGroup} - ${cfg.user}");
 
     # Face unlock on the login screen (same helper as on Arch)
     security.pam.services.greetd.rules.auth.prisme-face = lib.mkIf cfg.greeter {
