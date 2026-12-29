@@ -100,29 +100,61 @@ def player(apps):
     return chosen if chosen in apps else current_default(CATEGORIES["music"][0])
 
 
+def app_names(app):
+    """Window classes and ids under which the player's window may appear."""
+    base = app["id"].removesuffix(".desktop").lower()
+    parts = [x for x in base.split(".") if x]
+    names = {base, app["class"].lower(), app["name"].lower()} | set(parts) | {parts[-1]} if parts else {base, app["class"].lower(), app["name"].lower()}
+    return {n for n in names if n and n not in ("client", "app", "desktop", "io", "com", "org", "github", "net")}
+
+
+def hypr_json(*args):
+    try:
+        return json.loads(subprocess.run(["hyprctl", *args, "-j"], capture_output=True, text=True, timeout=3).stdout or "null")
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return None
+
+
+def dispatch(expr):
+    subprocess.run(["hyprctl", "dispatch", expr], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def play(apps):
+    """Super + M: show the player, launch it if needed, or send it back to the background if it is in front."""
     app = apps.get(player(apps))
     if not app:
         text = subprocess.run(["qs", "ipc", "call", "i18n", "text", "MUSIC_PLAYER_NONE"], capture_output=True, text=True).stdout.strip()
         subprocess.run(["notify-send", "-i", "audio-x-generic", text or "No music player"])
         subprocess.run(["qs", "ipc", "call", "control", "open", "applications"])
         return
-    names = {app["id"].removesuffix(".desktop").lower(), app["class"].lower()} - {""}
-    try:
-        windows = json.loads(subprocess.run(["hyprctl", "clients", "-j"], capture_output=True, text=True).stdout)
-    except ValueError:
-        windows = []
-    there = [w for w in windows if {w["class"].lower(), w["initialClass"].lower()} & names]
+    names = app_names(app)
+    windows = hypr_json("clients") or []
+    there = [w for w in windows if {w.get("class", "").lower(), w.get("initialClass", "").lower()} & names]
+    background = [w for w in there if (w.get("workspace") or {}).get("name") == "special:musique"]
+    monitors = hypr_json("monitors") or []
+    special_visible = any(((m.get("specialWorkspace") or {}).get("name") == "special:musique") for m in monitors)
+    if background:
+        # Shown: back to the background. Hidden: shown again.
+        dispatch('hl.dsp.workspace.toggle_special("musique")')
+        if not special_visible:
+            window = min(background, key=lambda w: w.get("focusHistoryID", 9999))
+            dispatch(f'hl.dsp.focus({{ window = "address:{window["address"]}" }})')
+        return
     if not there:
         subprocess.Popen(["gio", "launch", app["path"]], start_new_session=True,
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return
-    window = min(there, key=lambda w: w["focusHistoryID"])
+    window = min(there, key=lambda w: w.get("focusHistoryID", 9999))
+    active = hypr_json("activewindow") or {}
     at = f'window = "address:{window["address"]}"'
-    if window["workspace"]["name"] == "special:minimized":
-        here = json.loads(subprocess.run(["hyprctl", "activeworkspace", "-j"], capture_output=True, text=True).stdout)["id"]
-        subprocess.run(["hyprctl", "dispatch", f'hl.dsp.window.move({{ workspace = "{here}", {at}, follow = true }})'], stdout=subprocess.DEVNULL)
-    subprocess.run(["hyprctl", "dispatch", f"hl.dsp.focus({{ {at} }})"], stdout=subprocess.DEVNULL)
+    if active.get("address") == window["address"]:
+        # Already in front: back to the background, still playing
+        dispatch(f'hl.dsp.window.move({{ workspace = "special:musique", {at}, follow = false }})')
+        return
+    if (window.get("workspace") or {}).get("name") == "special:minimized":
+        here = (hypr_json("activeworkspace") or {}).get("id", 1)
+        dispatch(f'hl.dsp.window.move({{ workspace = "{here}", {at}, follow = true }})')
+    dispatch(f"hl.dsp.focus({{ {at} }})")
 
 
 STARTUP = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "autostart")

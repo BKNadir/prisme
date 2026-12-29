@@ -569,12 +569,13 @@ bind("capture.output",     mod .. " + PRINT",     hl.dsp.exec_cmd("grimblast --n
 -- Super + Q : un lecteur en cours de lecture (Tidal, Spotify…) n'est pas fermé mais rangé dans
 -- l'espace caché « musique » : la lecture continue. Super + M l'affiche / le masque.
 local playing_check = os.getenv("HOME") .. "/.local/bin/media-playing-pid"
+local function shq(s) return "'" .. tostring(s or ""):gsub("'", "'\\''") .. "'" end
 function qs_close_or_background()
     local w = hl.get_active_window()
     if not w then return end
     -- io.popen + sortie texte : Hyprland récupère lui-même ses processus enfants, donc le code
     -- de retour d'os.execute n'est pas fiable ici
-    local f = io.popen("timeout 0.5 " .. playing_check .. " " .. tostring(w.pid) .. " && echo yes")
+    local f = io.popen("timeout 1.5 " .. playing_check .. " " .. tostring(w.pid) .. " " .. shq(w.class) .. " " .. shq(w.initialClass) .. " && echo yes")
     local playing = f and f:read("*l") == "yes"
     if f then f:close() end
     if playing then
@@ -602,9 +603,7 @@ hl.on("window.minimize", function(w)
 end)
 -- Super + M: shows / hides the players put in the background, or else opens the default one (Settings > Applications)
 function qs_music()
-    local hidden = hl.get_workspace("special:musique")
-    if hidden and hidden.windows > 0 then hl.dispatch(hl.dsp.workspace.toggle_special("musique"))
-    else hl.exec_cmd("~/.local/bin/qs-defaults play") end
+    hl.exec_cmd("~/.local/bin/qs-defaults play")
 end
 bind("win.music",    mod .. " + M", qs_music, "CAT_WIN|BIND_WIN_MUSIC")
 bind("win.kill",       mod .. " + SHIFT + Q", hl.dsp.window.kill(),                      "CAT_WIN|BIND_WIN_KILL")

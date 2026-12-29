@@ -1,12 +1,109 @@
-#!/bin/sh
-# media-playing-pid <pid> : réussit (code 0) si un lecteur MPRIS appartenant à ce processus
-# est en cours de lecture. Utilisé par Super + Q dans hyprland.lua : un lecteur qui joue
-# (Tidal, Spotify, un onglet de musique…) passe en arrière-plan au lieu d'être fermé.
-pid="$1"
-[ -n "$pid" ] || exit 1
-for name in $(busctl --user list --no-legend 2>/dev/null |
-              awk -v p="$pid" '$1 ~ /^org\.mpris\.MediaPlayer2\./ && $2 == p {print $1}'); do
-    busctl --user get-property "$name" /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player PlaybackStatus 2>/dev/null |
-        grep -q '"Playing"' && exit 0
-done
-exit 1
+#!/usr/bin/env python3
+"""media-playing-pid <pid> [class...]: 0 when this application is playing music (MPRIS) or making sound."""
+import json
+import os
+import re
+import subprocess
+import sys
+
+
+def children_map():
+    kids = {}
+    try:
+        for name in os.listdir("/proc"):
+            if not name.isdigit():
+                continue
+            try:
+                with open(f"/proc/{name}/stat", encoding="utf-8", errors="replace") as f:
+                    ppid = int(f.read().rsplit(")", 1)[1].split()[1])
+                kids.setdefault(ppid, []).append(int(name))
+            except (OSError, ValueError, IndexError):
+                continue
+    except OSError:
+        pass
+    return kids
+
+
+def family(pid):
+    kids = children_map()
+    found, stack = set(), [pid]
+    while stack:
+        p = stack.pop()
+        if p in found or p <= 1:
+            continue
+        found.add(p)
+        stack.extend(kids.get(p, []))
+    return found
+
+
+GENERIC = {"client", "app", "desktop", "io", "com", "org", "github", "net", "media", "player"}
+
+
+def name_matches(parts, classes):
+    """An application id and a window class: the same app, allowing for reverse-DNS names."""
+    for suffix in parts:
+        s = suffix.lower().removesuffix(".desktop")
+        if not s:
+            continue
+        s_parts = {x for x in s.split(".") if x and x not in GENERIC}
+        for cls in classes:
+            c = cls.lower().removesuffix(".desktop")
+            if not c:
+                continue
+            if s == c or s.endswith("." + c) or c.endswith("." + s):
+                return True
+            c_parts = {x for x in c.split(".") if x and x not in GENERIC}
+            if s_parts & c_parts:
+                return True
+    return False
+
+
+def main():
+    if len(sys.argv) < 2 or not sys.argv[1].isdigit():
+        return 1
+    pid = int(sys.argv[1])
+    classes = [c for c in sys.argv[2:] if c]
+    pids = family(pid)
+    try:
+        buses = json.loads(subprocess.run(["busctl", "--user", "list", "--json=short"], capture_output=True,
+                                          text=True, timeout=2).stdout or "[]")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        buses = []
+    for b in buses:
+        name = b.get("name", "")
+        if not name.startswith("org.mpris.MediaPlayer2."):
+            continue
+        suffix = name.split("MediaPlayer2.", 1)[-1]
+        owner = b.get("pid")
+        if owner not in pids and not name_matches([suffix, b.get("process") or ""], classes):
+            continue
+        try:
+            status = subprocess.run(["busctl", "--user", "get-property", name, "/org/mpris/MediaPlayer2",
+                                     "org.mpris.MediaPlayer2.Player", "PlaybackStatus"],
+                                    capture_output=True, text=True, timeout=2).stdout
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if '"Playing"' in status:
+            return 0
+    # No MPRIS (Audacity, a player that says nothing): an active audio stream of this process counts
+    try:
+        sinks = subprocess.run(["pactl", "list", "sink-inputs"], capture_output=True, text=True, timeout=2).stdout
+    except (OSError, subprocess.SubprocessError):
+        sinks = ""
+    for block in sinks.split("\n\n"):
+        if "Corked: yes" in block:
+            continue
+        m = re.search(r'application\.process\.id\s*=\s*"?(\d+)"?', block)
+        if m:
+            if int(m.group(1)) in pids:
+                return 0
+            continue
+        name = re.search(r'application\.name\s*=\s*"([^"]*)"', block)
+        binary = re.search(r'application\.process\.binary\s*=\s*"([^"]*)"', block)
+        if name_matches([name.group(1) if name else "", binary.group(1) if binary else ""], classes):
+            return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
