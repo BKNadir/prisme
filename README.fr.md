@@ -86,7 +86,7 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 - Lanceur : les applications les plus utilisées, toutes les autres, et une recherche qui trouve aussi les fenêtres ouvertes, les réglages et, au choix, les fichiers. Un clic droit désinstalle une application.
 - Historique du presse-papiers, captures d'écran, notifications, verrouillage.
 - Notifications en huit apparences (verre, néon, terminal, BD, ticket, post-it, aurore, ligne) et huit mouvements, au choix dans Réglages → Notifications.
-- Clair, sombre ou **OLED** (noir pur, écran par écran, avec une protection contre le marquage).
+- Clair, sombre ou **OLED** (noir pur, écran par écran, avec une protection contre le marquage ; sur ces écrans, accents et bordures de fenêtres passent en nuances de gris).
 - Sélecteur de fonds d'écran animé, avec un fond pour chacune des six couleurs du thème. Les couleurs d'accent suivent automatiquement le fond d'écran, et passent en gris sur un écran en mode OLED.
 - **Icônes à droite de la barre** : chacune peut être masquée, et glissée à une autre place. Dans *Réglages → Barre*.
 - **Démarrage automatique** : les applications qui gèrent leur propre autostart (Steam, Discord…) y figurent aussi, et une fenêtre réduite dans la barre y est encore à la connexion suivante.

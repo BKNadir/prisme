@@ -84,7 +84,7 @@ The script was tested in a virtual machine on a plain Arch and on KDE, GNOME, Xf
 - Launcher: the applications used most, all the others, and a search that also finds open windows, settings and, if wanted, files. A right click uninstalls an application.
 - Clipboard history, screenshots, notifications, screen lock.
 - Notifications in eight looks (glass, neon, terminal, comic, ticket, sticky note, aurora, line) and eight movements, to choose in Settings → Notifications.
-- Light, dark or **OLED** (pure black, set per screen, with burn-in protection).
+- Light, dark or **OLED** (pure black, set per screen, with burn-in protection; on those screens, accents and window borders turn to shades of grey).
 - Animated wallpaper picker, with a wallpaper for each of the six theme colors. The accent colors follow the wallpaper automatically, and turn grey on a screen in OLED mode.
 - **Icons on the right of the bar**: each one can be hidden, and dragged into another place. In *Settings → Bar*.
 - **Startup applications**: those that set their own autostart (Steam, Discord…) are listed too, and a window minimized to the bar is still there at the next login.
