@@ -53,6 +53,10 @@ Item {
         midX = midY = 0;
         redraw();
     }
+    function shortNum(v, unit) {      // no more digits than the screen can tell
+        const d = Math.max(0, Math.min(12, 2 - Math.floor(Math.log10(unit * 10))));
+        return Engine.format(Number(v.toFixed(d)), 10);
+    }
     onEnvChanged: if (wasDeg !== env.deg) { wasDeg = env.deg; home(); }
     property bool wasDeg: false
 
@@ -80,10 +84,6 @@ Item {
         }
     }
     onVisibleChanged: if (visible) redraw()
-    function short(v: real, unit: real): string {      // no more digits than the screen can tell
-        const d = Math.max(0, Math.min(12, 2 - Math.floor(Math.log10(unit * 10))));
-        return Engine.format(Number(v.toFixed(d)), 10);
-    }
 
     // ---- The list
     Column {
@@ -165,7 +165,7 @@ Item {
             Rectangle { anchors.fill: parent; radius: 8; color: point.containsMouse ? Theme.surfaceHi : "transparent" }
             Rectangle { x: 10; anchors.verticalCenter: parent.verticalCenter; width: 8; height: 8; radius: 4; color: root.ink(point.modelData.i) }
             Text { x: 28; width: 110; elide: Text.ElideRight; anchors.verticalCenter: parent.verticalCenter; text: I18n.t(point.modelData.kind); color: Theme.fgDim; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
-            Text { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter; text: root.short(point.modelData.x, root.unitX) + " ;  " + root.short(point.modelData.y, root.unitY); color: Theme.fg; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
+            Text { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter; text: root.shortNum(point.modelData.x, root.unitX) + " ;  " + root.shortNum(point.modelData.y, root.unitY); color: Theme.fg; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
         }
     }
 
@@ -302,7 +302,7 @@ Item {
             Text {
                 id: told
                 anchors.centerIn: parent
-                text: sheet.read ? (sheet.read.kind ? I18n.t(sheet.read.kind) + "\n" : "") + "x = " + root.short(sheet.read.x, root.unitX) + "\ny = " + root.short(sheet.read.y, root.unitY) : ""
+                text: sheet.read ? (sheet.read.kind ? I18n.t(sheet.read.kind) + "\n" : "") + "x = " + root.shortNum(sheet.read.x, root.unitX) + "\ny = " + root.shortNum(sheet.read.y, root.unitY) : ""
                 color: Theme.fg
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 1

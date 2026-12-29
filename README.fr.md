@@ -191,37 +191,31 @@ Tout se règle dans une seule fenêtre : réseau et VPN, Bluetooth, imprimantes,
 <details>
 <summary><b>Les pages de réglages</b></summary>
 
-| ![Réseau et internet](docs/screenshots/settings-network.webp) | ![Bluetooth](docs/screenshots/settings-bluetooth.webp) |
+| ![Réseau et Internet](docs/screenshots/settings-network.webp) | ![Bluetooth](docs/screenshots/settings-bluetooth.webp) |
 |:---:|:---:|
-| *Réseau et internet* | *Bluetooth* |
-| ![My Phone](docs/screenshots/settings-phone.webp) | ![Imprimantes](docs/screenshots/settings-printers.webp) |
-| *My Phone* | *Imprimantes* |
-| ![Apparence](docs/screenshots/settings-appearance.webp) | ![Fond d'écran](docs/screenshots/settings-wallpaper.webp) |
-| *Apparence* | *Fond d'écran* |
-| ![Animations](docs/screenshots/settings-animations.webp) | ![Fenêtres](docs/screenshots/settings-windows.webp) |
-| *Animations* | *Fenêtres* |
-| ![Barre et météo](docs/screenshots/settings-bar.webp) | ![Notifications](docs/screenshots/settings-notifications.webp) |
-| *Barre et météo* | *Notifications* |
-| ![Son](docs/screenshots/settings-sound.webp) | ![Écrans](docs/screenshots/settings-screens.webp) |
-| *Son* | *Écrans* |
-| ![Énergie](docs/screenshots/settings-power.webp) | ![Clavier](docs/screenshots/settings-keyboard.webp) |
-| *Énergie* | *Clavier* |
-| ![Souris et pavé tactile](docs/screenshots/settings-mouse.webp) | ![Tablette](docs/screenshots/settings-tablet.webp) |
-| *Souris et pavé tactile* | *Tablette* |
-| ![Applications](docs/screenshots/settings-applications.webp) | ![Langue et région](docs/screenshots/settings-language.webp) |
-| *Applications* | *Langue et région* |
-| ![Date et heure](docs/screenshots/settings-date.webp) | ![Comptes](docs/screenshots/settings-accounts.webp) |
-| *Date et heure* | *Comptes* |
-| ![Confidentialité et sécurité](docs/screenshots/settings-security.webp) | ![Stockage](docs/screenshots/settings-storage.webp) |
-| *Confidentialité et sécurité* | *Stockage* |
-| ![Mises à jour](docs/screenshots/settings-updates.webp) | ![Accessibilité](docs/screenshots/settings-accessibility.webp) |
-| *Mises à jour* | *Accessibilité* |
-| ![Raccourcis](docs/screenshots/settings-shortcuts.webp) | ![Custom](docs/screenshots/settings-custom.webp) |
-| *Raccourcis* | *Custom* |
-| ![Système](docs/screenshots/settings-system.webp) | ![Visage et empreinte](docs/screenshots/settings-identity.webp) |
-| *Système* | *Visage et empreinte* |
-| ![Accès à distance](docs/screenshots/settings-remote.webp) | ![Icônes de la barre](docs/screenshots/settings-bar-icons.webp) |
-| *Accès à distance* | *Icônes de la barre* |
+| *Réseau et Internet* | *Bluetooth* |
+| ![My Phone](docs/screenshots/settings-phone.webp) | ![Accès à distance](docs/screenshots/settings-remote.webp) |
+| *My Phone* | *Accès à distance* |
+| ![Imprimantes](docs/screenshots/settings-printers.webp) | ![Apparence](docs/screenshots/settings-appearance.webp) |
+| *Imprimantes* | *Apparence* |
+| ![Fonds d'écran](docs/screenshots/settings-wallpaper.webp) | ![Notifications](docs/screenshots/settings-notifications.webp) |
+| *Fonds d'écran* | *Notifications* |
+| ![Barre](docs/screenshots/settings-bar.webp) | ![Son](docs/screenshots/settings-sound.webp) |
+| *Barre* | *Son* |
+| ![Écran](docs/screenshots/settings-screens.webp) | ![Énergie et batterie](docs/screenshots/settings-power.webp) |
+| *Écran* | *Énergie et batterie* |
+| ![Clavier](docs/screenshots/settings-keyboard.webp) | ![Souris et pavé tactile](docs/screenshots/settings-mouse.webp) |
+| *Clavier* | *Souris et pavé tactile* |
+| ![Tablette et tactile](docs/screenshots/settings-tablet.webp) | ![Applications](docs/screenshots/settings-applications.webp) |
+| *Tablette et tactile* | *Applications* |
+| ![Langue, heure et région](docs/screenshots/settings-language.webp) | ![Comptes et sécurité](docs/screenshots/settings-accounts.webp) |
+| *Langue, heure et région* | *Comptes et sécurité* |
+| ![Stockage](docs/screenshots/settings-storage.webp) | ![Système et mises à jour](docs/screenshots/settings-system.webp) |
+| *Stockage* | *Système et mises à jour* |
+| ![Accessibilité](docs/screenshots/settings-accessibility.webp) | ![Raccourcis](docs/screenshots/settings-shortcuts.webp) |
+| *Accessibilité* | *Raccourcis* |
+| ![Custom (Lua)](docs/screenshots/settings-custom.webp) | |
+| *Custom (Lua)* | |
 
 </details>
 

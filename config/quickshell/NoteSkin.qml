@@ -39,17 +39,20 @@ Item {
     Skin {
         of: "neon"
         sourceComponent: Item {
-            RectangularShadow {
+            // Glow around the tube (plain Rectangle: RectangularShadow needs Qt 6.9+, the Debian VM has 6.8)
+            Rectangle {
                 anchors.fill: parent
-                radius: root.corner
-                blur: 14
-                spread: 1
-                color: root.hue
+                anchors.margins: -3
+                radius: root.corner + 3
+                color: "transparent"
+                border.width: 4
+                border.color: root.hue
+                opacity: 0.5
                 SequentialAnimation on opacity {
                     loops: Animation.Infinite
                     running: Theme.tk > 0
-                    NumberAnimation { from: 0.35; to: 0.85; duration: 1300; easing.type: Easing.InOutSine }
-                    NumberAnimation { from: 0.85; to: 0.35; duration: 1300; easing.type: Easing.InOutSine }
+                    NumberAnimation { from: 0.25; to: 0.75; duration: 1300; easing.type: Easing.InOutSine }
+                    NumberAnimation { from: 0.75; to: 0.25; duration: 1300; easing.type: Easing.InOutSine }
                 }
             }
             Rectangle { anchors.fill: parent; radius: root.corner; color: "#08090f"; border.width: 2; border.color: root.hue }
@@ -139,7 +142,7 @@ Item {
     Skin {
         of: "postit"
         sourceComponent: Item {
-            RectangularShadow { anchors.fill: parent; offset.y: 5; blur: 14; color: Qt.rgba(0, 0, 0, 0.5) }
+            Rectangle { anchors.fill: parent; anchors.topMargin: 5; radius: root.corner; color: Qt.rgba(0, 0, 0, 0.35) }
             Rectangle {
                 anchors.fill: parent
                 radius: root.corner

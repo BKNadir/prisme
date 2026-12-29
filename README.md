@@ -192,34 +192,28 @@ Everything is set in a single window: network and VPN, Bluetooth, printers, scre
 | ![Network and Internet](docs/screenshots/settings-network.webp) | ![Bluetooth](docs/screenshots/settings-bluetooth.webp) |
 |:---:|:---:|
 | *Network and Internet* | *Bluetooth* |
-| ![My Phone](docs/screenshots/settings-phone.webp) | ![Printers](docs/screenshots/settings-printers.webp) |
-| *My Phone* | *Printers* |
-| ![Appearance](docs/screenshots/settings-appearance.webp) | ![Wallpaper](docs/screenshots/settings-wallpaper.webp) |
-| *Appearance* | *Wallpaper* |
-| ![Animations](docs/screenshots/settings-animations.webp) | ![Windows](docs/screenshots/settings-windows.webp) |
-| *Animations* | *Windows* |
-| ![Bar and weather](docs/screenshots/settings-bar.webp) | ![Notifications](docs/screenshots/settings-notifications.webp) |
-| *Bar and weather* | *Notifications* |
-| ![Sound](docs/screenshots/settings-sound.webp) | ![Screens](docs/screenshots/settings-screens.webp) |
-| *Sound* | *Screens* |
-| ![Power](docs/screenshots/settings-power.webp) | ![Keyboard](docs/screenshots/settings-keyboard.webp) |
-| *Power* | *Keyboard* |
-| ![Mouse and touchpad](docs/screenshots/settings-mouse.webp) | ![Tablet](docs/screenshots/settings-tablet.webp) |
-| *Mouse and touchpad* | *Tablet* |
-| ![Applications](docs/screenshots/settings-applications.webp) | ![Language and region](docs/screenshots/settings-language.webp) |
-| *Applications* | *Language and region* |
-| ![Date and time](docs/screenshots/settings-date.webp) | ![Accounts](docs/screenshots/settings-accounts.webp) |
-| *Date and time* | *Accounts* |
-| ![Privacy and security](docs/screenshots/settings-security.webp) | ![Storage](docs/screenshots/settings-storage.webp) |
-| *Privacy and security* | *Storage* |
-| ![Updates](docs/screenshots/settings-updates.webp) | ![Accessibility](docs/screenshots/settings-accessibility.webp) |
-| *Updates* | *Accessibility* |
-| ![Shortcuts](docs/screenshots/settings-shortcuts.webp) | ![Custom](docs/screenshots/settings-custom.webp) |
-| *Shortcuts* | *Custom* |
-| ![System](docs/screenshots/settings-system.webp) | ![Face and fingerprint](docs/screenshots/settings-identity.webp) |
-| *System* | *Face and fingerprint* |
-| ![Remote access](docs/screenshots/settings-remote.webp) | ![Icons of the bar](docs/screenshots/settings-bar-icons.webp) |
-| *Remote access* | *Icons of the bar* |
+| ![My Phone](docs/screenshots/settings-phone.webp) | ![Remote access](docs/screenshots/settings-remote.webp) |
+| *My Phone* | *Remote access* |
+| ![Printers](docs/screenshots/settings-printers.webp) | ![Appearance](docs/screenshots/settings-appearance.webp) |
+| *Printers* | *Appearance* |
+| ![Wallpapers](docs/screenshots/settings-wallpaper.webp) | ![Notifications](docs/screenshots/settings-notifications.webp) |
+| *Wallpapers* | *Notifications* |
+| ![Bar](docs/screenshots/settings-bar.webp) | ![Sound](docs/screenshots/settings-sound.webp) |
+| *Bar* | *Sound* |
+| ![Screen](docs/screenshots/settings-screens.webp) | ![Power and battery](docs/screenshots/settings-power.webp) |
+| *Screen* | *Power and battery* |
+| ![Keyboard](docs/screenshots/settings-keyboard.webp) | ![Mouse and touchpad](docs/screenshots/settings-mouse.webp) |
+| *Keyboard* | *Mouse and touchpad* |
+| ![Tablet and touch](docs/screenshots/settings-tablet.webp) | ![Applications](docs/screenshots/settings-applications.webp) |
+| *Tablet and touch* | *Applications* |
+| ![Language, time and region](docs/screenshots/settings-language.webp) | ![Accounts and security](docs/screenshots/settings-accounts.webp) |
+| *Language, time and region* | *Accounts and security* |
+| ![Storage](docs/screenshots/settings-storage.webp) | ![System and updates](docs/screenshots/settings-system.webp) |
+| *Storage* | *System and updates* |
+| ![Accessibility](docs/screenshots/settings-accessibility.webp) | ![Shortcuts](docs/screenshots/settings-shortcuts.webp) |
+| *Accessibility* | *Shortcuts* |
+| ![Custom (Lua)](docs/screenshots/settings-custom.webp) | |
+| *Custom (Lua)* | |
 
 </details>
 
