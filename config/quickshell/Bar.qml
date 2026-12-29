@@ -411,14 +411,11 @@ PanelWindow {
                         anchors.fill: parent
                         radius: 5
                         color: Theme.surface
-                        Image {
+                        AlbumArt {
                             id: artImage
                             anchors.fill: parent
-                            source: Media.isVideo ? "" : Media.artUrl
+                            artSource: Media.isVideo ? "" : Media.artUrl
                             fillMode: Image.PreserveAspectCrop
-                            asynchronous: true
-                            smooth: true
-                            mipmap: true   // much larger than its place
                         }
                     }
 

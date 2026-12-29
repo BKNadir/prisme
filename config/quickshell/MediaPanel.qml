@@ -42,12 +42,11 @@ Column {
             radius: Theme.radius
             color: Theme.surface
 
-            Image {
+            AlbumArt {
                 id: cover
                 anchors.fill: parent
-                source: Media.artUrl
+                artSource: Media.artUrl
                 fillMode: Image.PreserveAspectCrop
-                asynchronous: true
                 visible: status === Image.Ready
                 opacity: visible ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: Theme.slow } }

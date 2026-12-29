@@ -156,10 +156,17 @@ Singleton {
     readonly property string artUrl: phone ? (phone.image ? "file://" + phone.image : "") : player?.trackArtUrl ?? ""
     readonly property string source: phone ? (Phone.phone?.name ?? I18n.t("PHONE")) + (phone.app ? " · " + phone.app : "") : player ? (player.identity ?? "") : fallbackApp
 
-    // Détection simplifiée des vidéos (lecteurs vidéo, ou navigateur sans métadonnées musicales)
+    // Détection simplifiée des vidéos (lecteurs vidéo, ou navigateur sans métadonnées musicales).
+    // Une pochette ou un fichier audio joué par VLC/mpv reste de la musique : la note ou l'image, pas l'icône du lecteur.
     readonly property bool isVideo: {
         const p = player;
         if (!p) return false;
+        if (artUrl !== "") return false;
+        const meta = p.metadata ?? {};
+        let url = String(meta["xesam:url"] ?? meta["mpris:url"] ?? "").toLowerCase();
+        try { url = decodeURIComponent(url); } catch (e) {}
+        if (/\.(mp4|m4v|mkv|webm|avi|mov|wmv|flv|mpg|mpeg|ts|ogv|3gp)([?#]|$)/.test(url)) return true;
+        if (/\.(mp3|flac|ogg|oga|opus|wav|m4a|aac|wma|aiff|aif|alac|ape|mid|midi)([?#]|$)/.test(url)) return false;
         const id = ((p.desktopEntry ?? "") + " " + (p.identity ?? "")).toLowerCase();
         if (/(vlc|mpv|celluloid|haruna|totem|kodi|smplayer|mpc|parole|dragonplayer|clapper|showtime|video)/.test(id))
             return true;
