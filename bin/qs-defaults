@@ -270,8 +270,8 @@ def main():
             subprocess.run(["xdg-settings", "set", "default-web-browser", app], check=False)
     elif cmd == "play":
         play(apps)
-    elif cmd == "open" and len(sys.argv) == 4:
-        sys.exit(open_app(apps, sys.argv[3]))
+    elif cmd == "open" and len(sys.argv) == 3:
+        sys.exit(open_app(apps, sys.argv[2]))
     elif cmd == "startup":
         startup(sys.argv[2:], apps)
     else:
