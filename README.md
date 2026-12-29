@@ -186,7 +186,7 @@ Everything is set in a single window: network and VPN, Bluetooth, printers, scre
 ![Settings](docs/screenshots/settings-appearance.webp)
 
 <details>
-<summary><b>All 29 settings pages</b></summary>
+<summary><b>All settings pages</b></summary>
 
 | ![Network and Internet](docs/screenshots/settings-network.webp) | ![Bluetooth](docs/screenshots/settings-bluetooth.webp) |
 |:---:|:---:|

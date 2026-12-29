@@ -30,7 +30,8 @@ Singleton {
         { group: "SYSTEM", id: "stockage", icon: "󰋊", label: "STORAGE", file: "CcStorage", kw: "KW_STORAGE" },
         { group: "SYSTEM", id: "systeme", icon: "󰋼", label: "SYSTEM_UPDATES", file: "CcAbout", kws: ["KW_SYSTEM", "KW_UPDATES"] },
         { group: "SYSTEM", id: "accessibilite", icon: "󰖽", label: "ACCESSIBILITY", file: "CcAccessibility", kw: "KW_ACCESSIBILITY" },
-        { group: "SYSTEM", id: "raccourcis", icon: "󰌓", label: "SHORTCUTS_CUSTOM", file: "CcShortcuts", kws: ["KW_SHORTCUTS", "KW_CUSTOM"] }
+        { group: "SYSTEM", id: "raccourcis", icon: "󰌓", label: "SHORTCUTS", file: "CcShortcuts", kw: "KW_SHORTCUTS" },
+        { group: "SYSTEM", id: "custom", icon: "󰢱", label: "CUSTOM_LUA", file: "CcCustom", kw: "KW_CUSTOM" }
     ]
     readonly property var pages: all.filter(p => (!p.needsTablet || Tablet.supported) && (!p.needsIdentity || Biometrics.supported))
 }

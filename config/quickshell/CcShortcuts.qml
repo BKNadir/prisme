@@ -386,5 +386,4 @@ Column {
         }
     }
 
-    CcCustom { width: root.w }
 }

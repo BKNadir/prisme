@@ -188,7 +188,7 @@ Tout se règle dans une seule fenêtre : réseau et VPN, Bluetooth, imprimantes,
 ![Réglages](docs/screenshots/settings-appearance.webp)
 
 <details>
-<summary><b>Les 29 pages de réglages</b></summary>
+<summary><b>Les pages de réglages</b></summary>
 
 | ![Réseau et internet](docs/screenshots/settings-network.webp) | ![Bluetooth](docs/screenshots/settings-bluetooth.webp) |
 |:---:|:---:|
