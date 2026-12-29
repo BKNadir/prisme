@@ -4,6 +4,18 @@
 # entries limited to other desktops (OnlyShowIn / NotShowIn) and those whose TryExec is missing.
 # User entries override system entries with the same file name.
 set -u
+# Apps that create a tray icon (Discord, Electron…) register it at startup with the shell's
+# StatusNotifierWatcher: wait for it, or the icon never appears for the whole session.
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -S "$XDG_RUNTIME_DIR/bus" ]; then
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+fi
+if command -v gdbus >/dev/null 2>&1; then
+    for _ in {1..50}; do
+        gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+            --method org.freedesktop.DBus.NameHasOwner org.kde.StatusNotifierWatcher 2>/dev/null | grep -q true && break
+        sleep 0.1
+    done
+fi
 declare -A seen=()
 for dir in "${XDG_CONFIG_HOME:-$HOME/.config}/autostart" /etc/xdg/autostart; do
     [ -d "$dir" ] || continue
