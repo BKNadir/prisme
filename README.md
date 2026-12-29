@@ -88,9 +88,10 @@ Then:
 sudo nixos-rebuild switch
 git clone https://github.com/BKNadir/prisme.git ~/dotfiles
 ~/dotfiles/install.sh --links
+mkdir -p ~/Pictures/wallpaper && cp ~/dotfiles/wallpapers/*.jpg ~/Pictures/wallpaper/
 ```
 
-Restart: the Prisme login screen appears. Packages come from NixOS; to update, change `nixpkgs` or `git pull` in `~/dotfiles`. `prisme update` stays for pacman-based distributions.
+Restart: the Prisme login screen appears (tested on NixOS unstable, nixpkgs of December 28, 2026). Packages come from NixOS; to update, change `nixpkgs` or `git pull` in `~/dotfiles`. `prisme update` stays for pacman-based distributions.
 
 ### On an Arch that already has a desktop
 
