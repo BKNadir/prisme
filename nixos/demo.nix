@@ -16,7 +16,6 @@
   boot.kernelParams = [ "console=tty1" ];
 
   networking.hostName = "prisme-vm";
-  networking.useDHCP = true;
 
   users.users.demo = {
     isNormalUser = true;
