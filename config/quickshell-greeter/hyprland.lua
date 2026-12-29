@@ -7,7 +7,8 @@
 --  Validate with:  Hyprland --verify-config -c <this file>
 -- =====================================================================
 
-local state = "/var/lib/prisme-greeter"
+local state = os.getenv("PRISME_STATE_DIR") or "/var/lib/prisme-greeter"
+local gdir = os.getenv("PRISME_GREETER_DIR") or "/usr/share/prisme-greeter"
 
 local function read_theme(key, default)
     local f = io.open(state .. "/theme.json", "r")
@@ -55,7 +56,7 @@ if kblayout == "" then kblayout = "us" end
 
 -- Display: the screens as arranged in the DE (synced by prisme-greeter-sync), else fitted to each screen
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
-pcall(function() dofile("/usr/share/prisme-greeter/screens.lua").apply(state .. "/screens.tsv", { scale = read_num(state .. "/display-scale", nil) }) end)
+pcall(function() dofile(gdir .. "/screens.lua").apply(state .. "/screens.tsv", { scale = read_num(state .. "/display-scale", nil) }) end)
 
 hl.env("XCURSOR_THEME", ctheme)
 hl.env("XCURSOR_SIZE", tostring(math.floor(csize)))
@@ -97,7 +98,7 @@ hl.config({
 hl.on("hyprland.start", function()
     -- Quickshell quits once the session is handed to greetd; nothing is left to show then.
     -- Hyprland lingers when asked to leave, on a black screen: it has nothing to save, so it is not asked.
-    hl.exec_cmd([[qs -p /usr/share/prisme-greeter/shell.qml && touch "$HOME/signed-in"
+    hl.exec_cmd([qs -p ]] .. gdir .. [[/shell.qml && touch "$HOME/signed-in"
         kill -9 "$(cat "$HOME/hyprland.pid")"]])
     hl.exec_cmd("sleep 8; hyprctl eval 'hl.config({cursor={invisible=false}})'")   -- in any case
 end)

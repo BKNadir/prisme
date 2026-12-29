@@ -67,6 +67,31 @@ prisme update
 
 Installed before December 25, 2026? Do it by hand one last time: `cd ~/dotfiles && git pull && ./install.sh --links`.
 
+### On NixOS
+
+Prisme installs as a NixOS module (requires **nixpkgs-unstable**: Hyprland 0.57+ with the Lua configuration, Quickshell 0.3).
+
+In `configuration.nix`:
+
+```nix
+imports = [ /path/to/dotfiles/nixos/prisme.nix ];
+prisme.enable = true;
+prisme.user = "yourname";
+# prisme.face = true;   # adds OpenCV for face unlock
+```
+
+Or with flakes: `inputs.prisme.url = "github:BKNadir/prisme";` and `imports = [ inputs.prisme.nixosModules.default ];`.
+
+Then:
+
+```sh
+sudo nixos-rebuild switch
+git clone https://github.com/BKNadir/prisme.git ~/dotfiles
+~/dotfiles/install.sh --links
+```
+
+Restart: the Prisme login screen appears. Packages come from NixOS; to update, change `nixpkgs` or `git pull` in `~/dotfiles`. `prisme update` stays for pacman-based distributions.
+
 ### On an Arch that already has a desktop
 
 The script was tested in a virtual machine on a plain Arch and on KDE, GNOME, Xfce and Hyprland installations. The previous desktop stays installed and can be chosen when you log in. Good to know:
@@ -310,7 +335,7 @@ Several keyboards can be set up in *Settings → Keyboard*, from the list or by 
 
 ## Known limits
 
-- Arch Linux and Arch-based distributions (pacman) only for now.
+- Arch Linux, Arch-based distributions (pacman) and NixOS (nixpkgs-unstable) for now.
 - Tested on little hardware: NVIDIA cards and other convertible PCs have not been tried yet.
 - Face unlocking has been tried on one PC only, and fingerprints only with a simulated reader.
 

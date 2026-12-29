@@ -2,6 +2,8 @@
 # Greetd PAM helper: unlocks the login screen with the face of the user who asked it.
 # Run by pam_exec as root; succeeds only when the user's own face is recognised.
 # Only runs when the greeter left its marker in /tmp/prisme-face-<user>, so a typed password never waits for the camera.
+PATH="/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin:${PATH:-}"
+export PATH
 user="${PAM_USER:-}"
 case "$user" in ''|*[!A-Za-z0-9_.-]*) exit 1 ;; esac
 marker="/tmp/prisme-face-$user"
@@ -11,6 +13,8 @@ rm -f "$marker"
 home="$(getent passwd "$user" | cut -d: -f6)"
 [ -n "$home" ] && [ -r "$home/.local/share/prisme/faces.json" ] || exit 1
 grep -q '"faceUnlock"[[:space:]]*:[[:space:]]*false' "$home/.config/quickshell/settings.json" 2>/dev/null && exit 1
+PATH="$home/.nix-profile/bin:/etc/profiles/per-user/$user/bin:$PATH"
+export PATH
 bin="$home/.local/bin/qs-face"
 [ -x "$bin" ] || exit 1
 # As root the camera is always reachable (no seat ACL needed before login)

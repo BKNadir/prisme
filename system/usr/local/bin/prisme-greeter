@@ -4,9 +4,9 @@
 # session (no window, no decorations, Hyprland handles HiDPI scaling). If the graphical
 # greeter cannot start, falls back to tuigreet so the machine always stays usable.
 
-GREETER_DIR=/usr/share/prisme-greeter
-STATE_DIR=/var/lib/prisme-greeter
-CACHE_DIR=/var/cache/prisme-greeter
+GREETER_DIR=${PRISME_GREETER_DIR:-/usr/share/prisme-greeter}
+STATE_DIR=${PRISME_STATE_DIR:-/var/lib/prisme-greeter}
+CACHE_DIR=${PRISME_CACHE_DIR:-/var/cache/prisme-greeter}
 FALLBACK="tuigreet --time --remember --asterisks --cmd start-hyprland"
 
 rt=""

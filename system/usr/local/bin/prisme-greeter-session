@@ -11,7 +11,7 @@
 import os
 import sys
 
-FAST_START = "/usr/local/lib/prisme/fast-start"    # see the lspci in there
+FAST_START = os.environ.get("PRISME_FAST_START", "/usr/local/lib/prisme/fast-start")    # see the lspci in there
 
 
 def clear_console():

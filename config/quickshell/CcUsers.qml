@@ -10,7 +10,7 @@ Column {
     readonly property real w: Math.min(width, 760)
     readonly property string home: Quickshell.env("HOME")
     readonly property string keyringBin: home + "/.local/bin/prisme-keyring"
-    readonly property string renameBin: "/usr/local/bin/prisme-rename-user"
+    readonly property string renameBin: Quickshell.env("PRISME_RENAME_USER") || "/usr/local/bin/prisme-rename-user"
 
     property var me: ({})
     property var users: []

@@ -69,6 +69,31 @@ Installé avant le 25 décembre 2026 ? Fais-le à la main une dernière fois : `
 
 Passé de simple-arch à Prisme le 29 décembre 2026 ? Une dernière fois à la main : `cd ~/dotfiles && git pull && ./install.sh --links && sudo ./install.sh --refresh-system greeter rename`.
 
+### Sur NixOS
+
+Prisme s'installe comme module NixOS (nécessite **nixpkgs-unstable** : Hyprland 0.57+ avec la configuration en Lua, Quickshell 0.3).
+
+Dans `configuration.nix` :
+
+```nix
+imports = [ /chemin/vers/dotfiles/nixos/prisme.nix ];
+prisme.enable = true;
+prisme.user = "toncompte";
+# prisme.face = true;   # ajoute OpenCV pour le déverrouillage par le visage
+```
+
+Ou avec les flakes : `inputs.prisme.url = "github:BKNadir/prisme";` et `imports = [ inputs.prisme.nixosModules.default ];`.
+
+Puis :
+
+```sh
+sudo nixos-rebuild switch
+git clone https://github.com/BKNadir/prisme.git ~/dotfiles
+~/dotfiles/install.sh --links
+```
+
+Redémarre : l'écran de connexion Prisme s'affiche. Les paquets viennent de NixOS ; pour mettre à jour, change `nixpkgs` ou `git pull` dans `~/dotfiles`. Le script `prisme update` reste réservé aux distributions basées sur pacman.
+
 ### Sur un Arch qui a déjà un bureau
 
 Le script a été testé en machine virtuelle sur un Arch vierge et sur des installations de KDE, GNOME, Xfce et Hyprland. L'ancien bureau reste installé et se choisit à la connexion. À savoir :
@@ -312,7 +337,7 @@ On peut configurer plusieurs claviers dans *Réglages → Clavier*, depuis la li
 
 ## Limites connues
 
-- Arch Linux et les distributions basées dessus (pacman) uniquement pour le moment.
+- Arch Linux, les distributions basées dessus (pacman) et NixOS (nixpkgs-unstable) pour le moment.
 - Testé sur peu de matériel : les cartes NVIDIA et les autres PC convertibles n'ont pas encore été essayés.
 - Le déverrouillage avec le visage n'a été essayé que sur un seul PC, et l'empreinte seulement avec un lecteur simulé.
 

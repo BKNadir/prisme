@@ -12,6 +12,20 @@
 # Existing files are moved to ~/.dotfiles-backup-<date> before they are replaced.
 set -euo pipefail
 
+# User links only need the user account; the system setup needs pacman (Arch-based). NixOS uses nixos/prisme.nix.
+case "${1:-}" in
+    --links|--refresh-links|--wallpapers) ;;
+    *)
+        if ! command -v pacman >/dev/null; then
+            if [ -f /etc/NIXOS ]; then
+                echo "NixOS: add ./nixos/prisme.nix to configuration.nix (see README), rebuild, then run ./install.sh --links as your user." >&2
+            else
+                echo "install.sh: this installer supports Arch Linux and distributions based on it (pacman) for now." >&2
+            fi
+            exit 1
+        fi ;;
+esac
+
 # prisme update runs the files of the system as root, with the name and the home of the user
 if [ "${1:-}" = "--refresh-system" ]; then
     sudo() { "$@"; }
@@ -21,8 +35,6 @@ if [ "${1:-}" = "--refresh-system" ]; then
     fi
 else [ "$(id -u)" -ne 0 ] || { echo "Run install.sh with your user account, not as root." >&2; exit 1; }
 fi
-
-command -v pacman >/dev/null || { echo "install.sh: this installer supports Arch Linux and distributions based on it (pacman) for now." >&2; exit 1; }
 
 DOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
