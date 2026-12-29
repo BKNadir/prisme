@@ -46,6 +46,8 @@ Column {
             current, v => root.s[key] = v);
     }
 
+    CcWallpaper { width: root.w }
+
     SettingsPanel { width: root.w; fixedTab: "apparence" }
 
     CcCard {
@@ -110,5 +112,4 @@ Column {
         }
     }
 
-    CcWallpaper { width: root.w }
 }
