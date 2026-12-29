@@ -12,6 +12,7 @@ let
     version = "1.0";
     src = repo;
     dontBuild = true;
+    nativeBuildInputs = [ pkgs.python3 ];
     installPhase = ''
       runHook preInstall
       mkdir -p $out/share/prisme-greeter $out/bin

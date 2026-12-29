@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 # Session wrapper for Hyprland started from the prisme greeter.
 #
 # greetd starts the session on the login VT as soon as the greeter exits, and the VT
