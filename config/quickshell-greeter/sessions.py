@@ -14,8 +14,12 @@ import shlex
 import shutil
 import sys
 
+# XDG data roots of the system (NixOS keeps its sessions in /run/current-system/sw/share)
+DATA_DIRS = [d for d in os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(":") if d]
+
 WAYLAND_DIRS = [
     os.path.join(os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share")), "wayland-sessions"),
+] + [os.path.join(d, "wayland-sessions") for d in DATA_DIRS] + [
     "/usr/local/share/wayland-sessions",
     "/usr/share/wayland-sessions",
     "/etc/wayland-sessions",
@@ -24,6 +28,7 @@ WAYLAND_DIRS = [
 ]
 X11_DIRS = [
     os.path.join(os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share")), "xsessions"),
+] + [os.path.join(d, "xsessions") for d in DATA_DIRS] + [
     "/usr/local/share/xsessions",
     "/usr/share/xsessions",
     "/etc/xsessions",
