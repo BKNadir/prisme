@@ -5,6 +5,7 @@ hyprland
 hyprland-guiutils
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
+xdg-desktop-portal
 quickshell
 greetd
 plymouth
@@ -42,6 +43,7 @@ hyprsunset
 wtype
 jq
 python
+python-dbus
 libnotify
 imagemagick
 ffmpeg

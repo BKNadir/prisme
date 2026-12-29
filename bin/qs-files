@@ -10,6 +10,7 @@ Sortie JSON sur stdout. Commandes :
 """
 import json
 import os
+import signal
 import sys
 
 import gi
@@ -31,6 +32,75 @@ PHONE = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/run"), "my-phone", "")
 
 def on_phone(f):
     return (f.get_path() or "").startswith(PHONE)
+
+
+CANCELLED = False
+
+
+def _stop(_signum, _frame):
+    global CANCELLED
+    CANCELLED = True
+
+
+signal.signal(signal.SIGTERM, _stop)
+signal.signal(signal.SIGINT, _stop)
+
+
+class Cancelled(Exception):
+    pass
+
+
+def check_cancel():
+    if CANCELLED:
+        raise Cancelled()
+
+
+def emit_progress(done, total, unit="bytes", label=""):
+    print(json.dumps({"progress": {"done": int(done), "total": int(total), "unit": unit, "label": label}}, ensure_ascii=False), flush=True)
+
+
+class Progress:
+    def __init__(self, total, unit, label):
+        self.total = max(1, int(total))
+        self.done = 0
+        self.unit = unit
+        self.label = label
+        emit_progress(0, self.total, unit, label)
+
+    def add(self, amount):
+        self.done = min(self.total, self.done + max(0, int(amount)))
+        emit_progress(self.done, self.total, self.unit, self.label)
+
+    def finish(self):
+        self.done = self.total
+        emit_progress(self.done, self.total, self.unit, self.label)
+
+
+def scan_path(f):
+    """Return (bytes, entries) of a file or a folder tree; also stops on cancellation."""
+    check_cancel()
+    info = f.query_info("standard::type,standard::size", FLAGS, None)
+    if info.get_file_type() == Gio.FileType.DIRECTORY:
+        total, count = 0, 1
+        en = f.enumerate_children("standard::name", FLAGS, None)
+        names = []
+        try:
+            while True:
+                ci = en.next_file(None)
+                if ci is None:
+                    break
+                names.append(ci.get_name())
+        finally:
+            try:
+                en.close(None)
+            except Exception:
+                pass
+        for name in names:
+            b, c = scan_path(f.resolve_relative_path(name))
+            total += b
+            count += c
+        return total, count
+    return max(0, info.get_size()), 1
 
 
 def out(obj):
@@ -269,10 +339,37 @@ def cmd_unmount(uri):
     return out(result)
 
 
-def delete_tree(f):
+def force_delete(f):
+    """Removes a half-copied tree when an operation is cancelled."""
+    try:
+        info = f.query_info("standard::type", FLAGS, None)
+        if info.get_file_type() == Gio.FileType.DIRECTORY:
+            en = f.enumerate_children("standard::name", FLAGS, None)
+            children = []
+            try:
+                while True:
+                    ci = en.next_file(None)
+                    if ci is None:
+                        break
+                    children.append(f.resolve_relative_path(ci.get_name()))
+            finally:
+                try:
+                    en.close(None)
+                except Exception:
+                    pass
+            for c in children:
+                force_delete(c)
+        f.delete(None)
+    except Exception:
+        pass
+
+
+def delete_tree(f, prog=None, ignore_cancel=False):
+    if not ignore_cancel:
+        check_cancel()
     info = f.query_info("standard::type", FLAGS, None)
     if info.get_file_type() == Gio.FileType.DIRECTORY:
-        en = f.enumerate_children("standard::name,standard::type", FLAGS, None)
+        en = f.enumerate_children("standard::name", FLAGS, None)
         children = []
         try:
             while True:
@@ -286,17 +383,80 @@ def delete_tree(f):
             except Exception:
                 pass
         for c in children:
-            delete_tree(c)
-    f.delete(None)
+            delete_tree(c, prog, ignore_cancel)
+        if not ignore_cancel:
+            check_cancel()
+        f.delete(None)
+    else:
+        if not ignore_cancel:
+            check_cancel()
+        f.delete(None)
+    if prog is not None:
+        prog.add(1)
 
 
-def copy_tree(src, dst, overwrite=False):
+def copy_file(src, dst, overwrite, prog):
+    check_cancel()
+    if dst.query_exists(None) and not overwrite:
+        raise GLib.Error("ERR_EXISTS")
+    inp = out = None
+    flags = Gio.FileCreateFlags.REPLACE_DESTINATION if overwrite else Gio.FileCreateFlags.NONE
+    try:
+        inp = src.read(None)
+        out = dst.replace(None, False, flags, None)
+        while True:
+            check_cancel()
+            chunk = inp.read_bytes(1 << 20, None)
+            if chunk.get_size() == 0:
+                break
+            data = chunk.get_data()
+            out.write_all(data, None)
+            if prog.unit == "bytes":
+                prog.add(len(data))
+        out.close(None)
+        out = None
+        inp.close(None)
+        inp = None
+    except Exception:
+        for stream in (out, inp):
+            if stream is not None:
+                try:
+                    stream.close(None)
+                except Exception:
+                    pass
+        if not overwrite:
+            try:
+                dst.delete(None)
+            except Exception:
+                pass
+        raise
+    try:
+        src.copy_attributes(dst, Gio.FileCopyFlags.ALL_METADATA, None, None)
+    except Exception:
+        try:
+            info = src.query_info("time::modified,time::modified-usec,unix::mode", FLAGS, None)
+            mt = info.get_attribute_uint64("time::modified")
+            usec = info.get_attribute_uint32("time::modified-usec")
+            if mt:
+                dst.set_attribute_uint64("time::modified", mt, None)
+                dst.set_attribute_uint32("time::modified-usec", usec, None)
+            mode = info.get_attribute_uint32("unix::mode")
+            if mode:
+                dst.set_attribute_uint32("unix::mode", mode, None)
+        except Exception:
+            pass
+
+
+def copy_tree(src, dst, overwrite, prog):
+    check_cancel()
     info = src.query_info("standard::type", FLAGS, None)
     if info.get_file_type() == Gio.FileType.DIRECTORY:
         if dst.query_exists(None):
             raise GLib.Error("ERR_FOLDER_EXISTS")
         dst.make_directory(None)
-        en = src.enumerate_children("standard::name,standard::type", FLAGS, None)
+        if prog.unit == "items":
+            prog.add(1)
+        en = src.enumerate_children("standard::name", FLAGS, None)
         names = []
         try:
             while True:
@@ -310,49 +470,86 @@ def copy_tree(src, dst, overwrite=False):
             except Exception:
                 pass
         for name in names:
-            copy_tree(src.resolve_relative_path(name), dst.resolve_relative_path(name), overwrite)
+            copy_tree(src.resolve_relative_path(name), dst.resolve_relative_path(name), overwrite, prog)
+        try:
+            src.copy_attributes(dst, Gio.FileCopyFlags.ALL_METADATA, None, None)
+        except Exception:
+            pass
     else:
-        flags = Gio.FileCopyFlags.ALL_METADATA
-        if overwrite:
-            flags |= Gio.FileCopyFlags.OVERWRITE
-        src.copy(dst, flags, None, None)
+        copy_file(src, dst, overwrite, prog)
+        if prog.unit == "items":
+            prog.add(1)
         # The original may be deleted next: the phone must really have the copy.
         if on_phone(dst) and dst.query_info("standard::size", FLAGS, None).get_size() != src.query_info("standard::size", FLAGS, None).get_size():
             raise GLib.Error("ERR_PHONE_FAILED")
 
 
 def transfer(dest_dir, sources, move):
+    label = "move" if move else "copy"
     dest = to_file(dest_dir)
     try:
         if dest.query_info("standard::type", FLAGS, None).get_file_type() != Gio.FileType.DIRECTORY:
             return out({"ok": False, "error": "ERR_DEST_NOT_A_FOLDER"})
+    except Cancelled:
+        return out({"ok": False, "cancelled": True})
     except GLib.Error as e:
         return out({"ok": False, "error": e.message})
-    errors = []
-    done = 0
+    errors, plans = [], []
+    emit_progress(0, 0, "bytes", label)
     for s in sources:
+        check_cancel()
         src = to_file(s)
+        name = src.get_basename()
         try:
-            name = src.get_basename()
             dst = dest.resolve_relative_path(name)
             if src.get_uri() == dst.get_uri():
                 continue
             if dest.equal(src) or dest.has_prefix(src):
                 errors.append("ERR_INTO_ITSELF")
                 continue
+            size, count = scan_path(src)
+            plans.append((src, dst, name, size, count))
+        except Cancelled:
+            raise
+        except GLib.Error as e:
+            errors.append(f"{name}: {e.message}")
+        except Exception as e:
+            errors.append(f"{name}: {e}")
+    total_bytes = sum(p[3] for p in plans)
+    total_items = sum(p[4] for p in plans)
+    unit = "bytes" if total_bytes > 0 else "items"
+    prog = Progress(total_bytes if unit == "bytes" else total_items, unit, label)
+    done = 0
+    for src, dst, name, size, count in plans:
+        existed = False
+        try:
+            existed = dst.query_exists(None)
             if move:
-                try:
+                same = False
+                sp, dp = src.get_path(), dst.get_path()
+                if sp and dp:
+                    try:
+                        same = os.stat(sp).st_dev == os.stat(os.path.dirname(dp) or dp).st_dev
+                    except OSError:
+                        same = False
+                if same:
                     src.move(dst, Gio.FileCopyFlags.NONE, None, None)
-                except GLib.Error:
-                    copy_tree(src, dst)
-                    delete_tree(src)
+                    prog.add(size if unit == "bytes" else count)
+                else:
+                    copy_tree(src, dst, False, prog)
+                    delete_tree(src, None, True)
             else:
-                copy_tree(src, dst)
+                copy_tree(src, dst, False, prog)
             done += 1
+        except Cancelled:
+            if not existed and dst.query_exists(None):
+                force_delete(dst)
+            raise
         except GLib.Error as e:
             errors.append(f"{name}: {e.message}")
         except Exception as e:
             errors.append(f"{src.get_basename()}: {e}")
+    prog.finish()
     res = {"ok": len(errors) == 0, "done": done}
     if errors:
         res["error"] = "; ".join(dict.fromkeys(errors))
@@ -399,7 +596,21 @@ def main():
         if cmd in ("trash", "remove"):
             errors = []
             done = 0
+            total = 0
+            if cmd == "remove":
+                for s in args:
+                    try:
+                        _, count = scan_path(to_file(s))
+                        total += count
+                    except Cancelled:
+                        raise
+                    except Exception:
+                        pass
+                prog = Progress(total, "items", "delete")
+            else:
+                prog = Progress(len(args), "items", "trash")
             for s in args:
+                check_cancel()
                 try:
                     f = to_file(s)
                     try:
@@ -407,15 +618,20 @@ def main():
                         if cmd == "trash" and not on_phone(f):
                             f.trash(None)
                         else:
-                            delete_tree(f)
+                            delete_tree(f, prog if cmd == "remove" else None)
                         done += 1
                     except GLib.Error as e:
                         if cmd == "trash" and e.code == Gio.IOErrorEnum.NOT_SUPPORTED:
                             errors.append("ERR_NO_TRASH_HERE")
                         else:
                             errors.append(e.message)
+                except Cancelled:
+                    raise
                 except Exception as e:
                     errors.append(str(e))
+                if cmd == "trash":
+                    prog.add(1)
+            prog.finish()
             res = {"ok": len(errors) == 0, "done": done}
             if errors:
                 res["error"] = "; ".join(dict.fromkeys(errors))
@@ -423,6 +639,8 @@ def main():
         if cmd in ("copy", "move"):
             return transfer(args[0], args[1:], cmd == "move")
         return out({"ok": False, "error": f"unknown command: {cmd}"})
+    except Cancelled:
+        return out({"ok": False, "cancelled": True})
     except GLib.Error as e:
         return out({"ok": False, "error": e.message})
     except Exception as e:

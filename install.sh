@@ -182,6 +182,27 @@ link_files() {
     for f in "$DOT"/wireplumber/*.conf; do     # beside those of the user; read when the session starts
         link "$f" "$HOME/.config/wireplumber/wireplumber.conf.d/$(basename "$f")"
     done
+    # File dialogs of the apps (Save As / Open): the Prisme chooser first, then the system backends
+    local portalCfg="${XDG_CONFIG_HOME:-$HOME/.config}/xdg-desktop-portal"
+    mkdir -p "$portalCfg"
+    printf '[preferred]\ndefault=hyprland;gtk\norg.freedesktop.impl.portal.FileChooser=prisme;gtk\n' > "$portalCfg/hyprland-portals.conf"
+    if [ "$(id -u)" -ne 0 ] && command -v systemctl >/dev/null; then
+        systemctl --user daemon-reload 2>/dev/null || true
+        systemctl --user restart xdg-desktop-portal.service 2>/dev/null || true
+    fi
+}
+
+portal_files() {
+    info "File dialogs (Save As / Open)"
+    sudo install -Dm755 "$DOT/bin/qs-portal" /usr/local/bin/qs-portal
+    sudo install -Dm644 "$DOT/system/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.prisme.service" \
+        /usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.prisme.service
+    sudo install -Dm644 "$DOT/system/usr/share/xdg-desktop-portal/portals/prisme.portal" \
+        /usr/share/xdg-desktop-portal/portals/prisme.portal
+    if [ "$(id -u)" -ne 0 ] && command -v systemctl >/dev/null; then
+        systemctl --user daemon-reload 2>/dev/null || true
+        systemctl --user restart xdg-desktop-portal.service 2>/dev/null || true
+    fi
 }
 
 # Archives open in the DE's file manager, unless something else was chosen for them
@@ -758,6 +779,7 @@ rule_files() {
 install_system() {
     # Scheduled user rename (applied before the login screen on next boot, from the settings)
     rename_files
+    portal_files
 
     # The desktop and the login screen take the keyboard of the console. systemd knows the matching layout.
     local keymap; keymap="$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf 2>/dev/null | tr -d "\"'" | tail -1 || true)"
@@ -903,6 +925,7 @@ refresh_system() {
     for part; do
         case "$part" in
             rename) rename_files ;;
+            portal) portal_files ;;
             rules) rule_files ;;
             greeter) greeter_files ;;
             boot)

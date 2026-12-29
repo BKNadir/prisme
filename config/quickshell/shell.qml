@@ -20,7 +20,7 @@ ShellRoot {
     property bool shown: false
     readonly property var surfaces: [
         "Launcher", "PowerMenu", "Idle", "Notifications", "PolkitDialog", "Osd", "KeyboardOsd",
-        "Panels", "Help", "WallpaperPicker", "FileManager", "TaskManager", "Calculator", "FilePicker", "Osk",
+        "Panels", "Help", "WallpaperPicker", "FileManager", "TaskManager", "Calculator", "FilePicker", "PortalChooser", "Osk",
         "OskHandle", "PhoneCare", "PluggedScreen", "LidPrompt", "ScreenIdentify", "ControlCenter", "NightLight", "Calibration"
     ]
     Timer { interval: 1; running: true; onTriggered: root.shown = true }
@@ -93,5 +93,9 @@ ShellRoot {
     IpcHandler {
         target: "lock"
         function lock(): void { ShellState.lock(); }
+    }
+    IpcHandler {
+        target: "portal"
+        function open(id: string): string { ShellState.portalPick = { id: id }; return "ok"; }
     }
 }

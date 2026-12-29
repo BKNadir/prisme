@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""xdg-desktop-portal FileChooser backend for Prisme.
+
+Apps asking to open or save a file through the portal get the Quickshell chooser derived from the file
+manager instead of the GTK dialog. The portal service writes a request, asks the running interface to show
+it (qs ipc call portal open <id>), waits for its reply file, and returns the chosen URI to the portal.
+
+  qs-portal request <id>                 print the request JSON (used by the interface)
+  qs-portal reply <id> <response> <uri>… write the reply (0 picked, 1 cancelled)
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import uuid
+from pathlib import Path
+
+import dbus
+import dbus.mainloop.glib
+import dbus.service
+from gi.repository import GLib
+
+BUS_NAME = "org.freedesktop.impl.portal.desktop.prisme"
+OBJECT_PATH = "/org/freedesktop/portal/desktop"
+IFACE = "org.freedesktop.impl.portal.FileChooser"
+REQUEST_IFACE = "org.freedesktop.impl.portal.Request"
+RUNTIME = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}", "prisme-portal")
+
+
+def runtime_dir():
+    os.makedirs(RUNTIME, mode=0o700, exist_ok=True)
+    return RUNTIME
+
+
+def request_dir(req_id):
+    return os.path.join(runtime_dir(), req_id)
+
+
+def clean_id(req_id):
+    return bool(re.fullmatch(r"[a-z0-9-]+", req_id or ""))
+
+
+def write_json(path, value):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(value, f, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def decode_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, (bytes, bytearray, dbus.ByteArray)):
+        raw = bytes(value)
+        return raw.split(b"\0", 1)[0].decode("utf-8", "surrogateescape")
+    if type(value).__name__ == "Array" or isinstance(value, (list, tuple)):
+        try:
+            raw = bytes(int(x) for x in value)
+            return raw.split(b"\0", 1)[0].decode("utf-8", "surrogateescape")
+        except Exception:
+            pass
+    return str(value).split("\0", 1)[0]
+
+
+def as_uri(value):
+    """current_folder / current_file from the portal: bytes, URI or path."""
+    text = decode_text(value).strip()
+    if not text:
+        return ""
+    if "://" in text:
+        return text
+    try:
+        return Path(text).as_uri()
+    except Exception:
+        return ""
+
+
+def options_dict(options):
+    out = {}
+    try:
+        for key, val in dict(options or {}).items():
+            out[str(key)] = val
+    except Exception:
+        pass
+    return out
+
+
+def request_payload(mode, app_id, title, options):
+    opts = options_dict(options)
+    folder = as_uri(opts.get("current_folder"))
+    current_file = as_uri(opts.get("current_file"))
+    name = decode_text(opts.get("current_name")) or ""
+    if current_file.startswith("file://"):
+        if not folder:
+            folder = current_file.rsplit("/", 1)[0]
+        if not name:
+            name = Path(current_file[len("file://"):]).name
+    return {
+        "id": uuid.uuid4().hex[:16],
+        "mode": mode,
+        "app_id": str(app_id or ""),
+        "title": str(title or ""),
+        "accept": decode_text(opts.get("accept_label")) or "",
+        "current_name": name,
+        "current_folder": folder,
+        "multiple": bool(opts.get("multiple")),
+        "directory": bool(opts.get("directory")),
+    }
+
+
+def wayland_env(env):
+    if "WAYLAND_DISPLAY" not in env:
+        runtime = env.get("XDG_RUNTIME_DIR") or os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+        try:
+            for name in sorted(os.listdir(runtime)):
+                if name.startswith("wayland-") and not name.endswith(".lock"):
+                    env["WAYLAND_DISPLAY"] = name
+                    break
+        except OSError:
+            pass
+    env.setdefault("XDG_RUNTIME_DIR", os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
+    return env
+
+
+def ask_interface(req_id):
+    qs = shutil.which("qs") or "/usr/bin/qs"
+    env = wayland_env(dict(os.environ))
+    done = subprocess.run([qs, "ipc", "call", "portal", "open", req_id], env=env,
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=8)
+    if done.returncode != 0:
+        raise RuntimeError((done.stderr or done.stdout or "quickshell did not answer").strip())
+
+
+class PortalRequest(dbus.service.Object):
+    def __init__(self, bus, path, on_close):
+        super().__init__(bus, path)
+        self._on_close = on_close
+        self.closed = threading.Event()
+
+    @dbus.service.method(REQUEST_IFACE, in_signature="", out_signature="")
+    def Close(self):
+        self.closed.set()
+        try:
+            self._on_close()
+        except Exception:
+            pass
+
+    def finish(self):
+        try:
+            self.remove_from_connection()
+        except Exception:
+            pass
+
+
+class FileChooser(dbus.service.Object):
+    def __init__(self, bus):
+        super().__init__(bus, OBJECT_PATH)
+        self.bus = bus
+
+    def start(self, mode, handle, app_id, title, options, reply_handler, error_handler):
+        request = request_payload(mode, app_id, title, options)
+        req_id = request["id"]
+        folder = request_dir(req_id)
+        os.makedirs(folder, mode=0o700, exist_ok=True)
+        write_json(os.path.join(folder, "request.json"), request)
+
+        request_object = {}
+
+        def close_from_portal():
+            path = os.path.join(folder, "closed")
+            try:
+                Path(path).write_text("1")
+            except OSError:
+                pass
+            request_object.get("value") and request_object["value"].closed.set()
+
+        obj = PortalRequest(self.bus, str(handle), close_from_portal) if handle else None
+        if obj:
+            request_object["value"] = obj
+
+        def finish(response, results):
+            def deliver():
+                try:
+                    if obj:
+                        obj.remove_from_connection()
+                except Exception:
+                    pass
+                reply_handler(dbus.UInt32(response), dbus.Dictionary(results, signature="sv"))
+            GLib.idle_add(deliver)
+
+        def runner():
+            cancelled = threading.Event()
+            try:
+                ask_interface(req_id)
+            except Exception as e:
+                finish(2, {})
+                shutil.rmtree(folder, ignore_errors=True)
+                return
+            reply_path = os.path.join(folder, "reply.json")
+            closed_path = os.path.join(folder, "closed")
+            deadline = time.monotonic() + 600
+            while time.monotonic() < deadline:
+                if obj and obj.closed.is_set() or os.path.exists(closed_path):
+                    finish(1, {})
+                    shutil.rmtree(folder, ignore_errors=True)
+                    return
+                if os.path.exists(reply_path):
+                    try:
+                        with open(reply_path, encoding="utf-8") as f:
+                            answer = json.load(f)
+                    except Exception:
+                        time.sleep(0.05)
+                        continue
+                    response = int(answer.get("response", 1))
+                    uris = [str(u) for u in answer.get("uris", []) if str(u).startswith("file://")]
+                    if response == 0 and not uris:
+                        response = 1
+                    results = {"uris": dbus.Array(uris, signature="s")} if response == 0 else {}
+                    finish(response, results)
+                    shutil.rmtree(folder, ignore_errors=True)
+                    return
+                time.sleep(0.05)
+            finish(1, {})
+            shutil.rmtree(folder, ignore_errors=True)
+
+        threading.Thread(target=runner, daemon=True).start()
+
+    @dbus.service.method(IFACE, in_signature="osssa{sv}", out_signature="ua{sv}",
+                         async_callbacks=("reply_handler", "error_handler"))
+    def OpenFile(self, handle, app_id, parent_window, title, options, reply_handler, error_handler):
+        self.start("open", handle, app_id, title, options, reply_handler, error_handler)
+
+    @dbus.service.method(IFACE, in_signature="osssa{sv}", out_signature="ua{sv}",
+                         async_callbacks=("reply_handler", "error_handler"))
+    def SaveFile(self, handle, app_id, parent_window, title, options, reply_handler, error_handler):
+        self.start("save", handle, app_id, title, options, reply_handler, error_handler)
+
+    @dbus.service.method(IFACE, in_signature="osssa{sv}", out_signature="ua{sv}",
+                         async_callbacks=("reply_handler", "error_handler"))
+    def SaveFiles(self, handle, app_id, parent_window, title, options, reply_handler, error_handler):
+        self.start("save", handle, app_id, title, options, reply_handler, error_handler)
+
+
+def serve():
+    dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+    bus = dbus.SessionBus()
+    name = dbus.service.BusName(BUS_NAME, bus)
+    FileChooser(bus)
+    GLib.MainLoop().run()
+
+
+def cli():
+    args = sys.argv[1:]
+    if not args:
+        serve()
+        return 0
+    if args[0] == "request" and len(args) == 2 and clean_id(args[1]):
+        with open(os.path.join(request_dir(args[1]), "request.json"), encoding="utf-8") as f:
+            sys.stdout.write(f.read())
+        return 0
+    if args[0] == "reply" and len(args) >= 3 and clean_id(args[1]):
+        response = int(args[2])
+        uris = [u for u in args[3:] if u.startswith("file://")]
+        write_json(os.path.join(request_dir(args[1]), "reply.json"), {"response": response, "uris": uris})
+        return 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(cli())
+    except KeyboardInterrupt:
+        sys.exit(0)

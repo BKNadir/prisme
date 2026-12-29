@@ -31,6 +31,14 @@ FloatingWindow {
     property var mounts: []
     property bool busy: false
     property string opLabel: ""
+    property string opKind: ""
+    property real opDone: 0
+    property real opTotal: 0
+    property string opUnit: "bytes"
+    property bool opHasProgress: false
+    property bool opCancelling: false
+    property string opInput: ""
+    property var opResult: null
     property var opAfter: null
     property string toast: ""
     property bool toastBad: false
@@ -252,22 +260,69 @@ FloatingWindow {
     property string archiveKind: ".zip"
 
     // ---- Opérations ---------------------------------------------------------
-    Cmd {
-        id: opCmd
-        onDone: (out, code) => {
-            win.busy = false;
-            let res = {};
-            try { res = JSON.parse(out.trim()); } catch (e) { res = { ok: false, error: out || I18n.t("ERR_UNKNOWN") }; }
-            if (res.error === "PWD_NEEDED") {}      // it is asked for
-            else if (!res.ok) win.showToast(I18n.t(res.error || "") || I18n.t("ERR_OPERATION"), true);
-            else if (win.opLabel !== "") win.showToast(win.opLabel, false);
-            const after = win.opAfter;
-            win.opAfter = null;
-            win.opLabel = "";
-            if (after) after(res);
-            ShellState.filesVersion++;
-            placesCmd.run([win.helper, "places"]);
+    Process {
+        id: opProc
+        stdinEnabled: win.opInput !== ""
+        stdout: SplitParser { onRead: line => win.onOpLine(line) }
+        stderr: SplitParser { onRead: line => console.warn("files:", line) }
+        onStarted: if (win.opInput !== "") write(win.opInput)
+        onExited: (code, status) => win.onOpExit(code)
+    }
+    function onOpLine(line) {
+        let o;
+        try { o = JSON.parse(line); } catch (e) { return; }
+        if (o.progress) {
+            win.opHasProgress = true;
+            win.opDone = o.progress.done ?? 0;
+            win.opTotal = o.progress.total ?? 0;
+            win.opUnit = o.progress.unit ?? "bytes";
+            if (o.progress.label) win.opKind = o.progress.label;
+        } else if (Object.prototype.hasOwnProperty.call(o, "ok")) {
+            win.opResult = o;
         }
+    }
+    function onOpExit(code) {
+        win.busy = false;
+        const res = win.opResult ?? { ok: false, error: I18n.t("ERR_UNKNOWN") };
+        if (res.cancelled) win.showToast(I18n.t("OPERATION_CANCELLED"), false);
+        else if (res.error === "PWD_NEEDED") {}      // it is asked for
+        else if (!res.ok) win.showToast(I18n.t(res.error || "") || I18n.t("ERR_OPERATION"), true);
+        else if (win.opLabel !== "") win.showToast(win.opLabel, false);
+        const after = win.opAfter;
+        win.opAfter = null;
+        win.opLabel = "";
+        win.opKind = "";
+        win.opCancelling = false;
+        win.opHasProgress = false;
+        win.opDone = 0;
+        win.opTotal = 0;
+        win.opInput = "";
+        win.opResult = null;
+        if (after) after(res);
+        ShellState.filesVersion++;
+        placesCmd.run([win.helper, "places"]);
+    }
+    function opProgressText(): string {
+        return ({ copy: I18n.t("COPY"), move: I18n.t("MOVE"), trash: I18n.t("TRASH"), remove: I18n.t("DELETE") })[win.opKind] ?? I18n.t("OPERATION_RUNNING");
+    }
+    function opProgressValue(): string {
+        if (win.opTotal <= 0) return "";
+        const done = Math.min(win.opDone, win.opTotal);
+        return win.opUnit === "items" ? done + "/" + win.opTotal : FileInfo.humanSize(done) + " / " + FileInfo.humanSize(win.opTotal);
+    }
+    function requestCancel(): void {
+        if (!win.busy || win.opCancelling) return;
+        win.confirmReq = {
+            title: I18n.t("CANCEL_OPERATION"),
+            text: I18n.t("OPERATION_RUNNING"),
+            button: I18n.t("CANCEL"), safe: false,
+            action: () => win.cancelOp()
+        };
+    }
+    function cancelOp(): void {
+        if (!win.busy) return;
+        win.opCancelling = true;
+        opProc.signal(15);
     }
     Connections {
         target: ShellState
@@ -282,7 +337,16 @@ FloatingWindow {
         win.busy = true;
         win.opLabel = okMsg ?? "";
         win.opAfter = after ?? null;
-        opCmd.run(args, stdinData ?? "");
+        win.opResult = null;
+        win.opHasProgress = false;
+        win.opDone = 0;
+        win.opTotal = 0;
+        win.opUnit = "bytes";
+        win.opKind = args[1] ?? "";
+        win.opCancelling = false;
+        win.opInput = stdinData ?? "";
+        opProc.command = args;
+        opProc.running = true;
     }
     function selectedUris(): var {
         return win.activePane ? win.activePane.selectedUris.slice() : [];
@@ -992,10 +1056,69 @@ FloatingWindow {
             }
         }
 
+        // ---- Progression des copies, déplacements et suppressions
+        Item {
+            id: opStrip
+            anchors.top: header.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 16
+            anchors.rightMargin: 16
+            height: visible ? 36 : 0
+            visible: win.busy && win.opHasProgress
+            clip: true
+            Rectangle { anchors.fill: parent; radius: 9; color: Theme.surface; border.width: 1; border.color: Theme.border }
+            Row {
+                anchors.fill: parent
+                anchors.leftMargin: 12
+                anchors.rightMargin: 4
+                spacing: 10
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 150
+                    elide: Text.ElideRight
+                    text: win.opProgressText()
+                    color: Theme.fg
+                    font.family: Theme.font
+                    font.pixelSize: Theme.fontSize - 2
+                    font.weight: Font.DemiBold
+                }
+                Item {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.max(80, opStrip.width - 12 - 4 - 150 - 86 - 32 - 30)
+                    height: 8
+                    Rectangle { anchors.fill: parent; radius: 4; color: Theme.border }
+                    Rectangle {
+                        height: parent.height
+                        radius: 4
+                        width: win.opTotal > 0 ? Math.max(0, Math.min(1, win.opDone / win.opTotal)) * parent.width : 0
+                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
+                        Behavior on width { NumberAnimation { duration: Theme.fast } }
+                    }
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 86
+                    horizontalAlignment: Text.AlignRight
+                    text: win.opProgressValue()
+                    color: Theme.fgDim
+                    font.family: Theme.font
+                    font.pixelSize: Theme.fontSize - 2
+                }
+                ToolButton {
+                    width: 32
+                    icon: "󰅖"
+                    label: ""
+                    enabled: !win.opCancelling
+                    onClicked: win.requestCancel()
+                }
+            }
+        }
+
         // ---- Onglets
         Item {
             id: tabBar
-            anchors.top: header.bottom
+            anchors.top: opStrip.bottom
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: 16

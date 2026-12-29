@@ -254,6 +254,8 @@ Their windows have buttons to minimize to the bar (`Super + X`) and for full scr
 - **Files**: tabs, two panes, drag and drop, network shares (SMB, NFS, SFTP, FTP, WebDAV) and the phone's storage.
   - **Preview**: one click on a file shows what it holds beside the list: pictures, videos, music, PDF, text and code, Word, Excel, PowerPoint, OpenDocument, e-books, fonts, archives. Drag its edge to change its width; `F3` hides or shows it.
   - **Archives**: opens zip, 7z, rar, tar.* and others, creates zip, 7z and tar.gz, with a password if wanted.
+  - **Copy, move and delete**: a progress bar appears at the top of the window, with a cancel button after confirmation.
+  - **Save As / Open**: applications going through the desktop portal use the chooser derived from Files instead of the GTK one.
 - **Calculator** with functions, variables and graphs.
 - **Task manager**.
 - **Updates** from the bar: Prisme itself, pacman, AUR, Flatpak and Snap, with the reason when a package fails.

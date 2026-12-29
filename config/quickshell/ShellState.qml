@@ -85,6 +85,8 @@ Singleton {
 
     // Quick file picker: { title, button, onPick(paths) }
     property var filePick: null
+    // xdg-desktop-portal file chooser (Save As / Open): { id } while bin/qs-portal waits for a reply
+    property var portalPick: null
     function askFiles(title: string, button: string, onPick: var): void {
         closeAll();
         filePick = { title: title, button: button, onPick: onPick };
