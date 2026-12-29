@@ -23,11 +23,11 @@ Rectangle {
     color: {
         if (black) return "#000000";
         switch (style) {
-            case "solid":   return Qt.rgba(0.055, 0.060, 0.095, Math.min(0.97, baseAlpha + 0.34));
-            case "neon":    return Qt.rgba(0.030, 0.032, 0.065, Math.min(0.92, baseAlpha + 0.25));
-            case "retro":   return Qt.rgba(0.070, 0.075, 0.100, Math.min(0.98, baseAlpha + 0.36));
-            case "minimal": return Qt.rgba(0.050, 0.050, 0.080, Math.max(0.30, baseAlpha - 0.12));
-            case "aurora":  return Qt.rgba(0.050, 0.050, 0.090, Math.min(0.90, baseAlpha + 0.08));
+            case "solid":   return Theme.tinted(Math.min(0.97, baseAlpha + 0.34));
+            case "neon":    return Theme.tinted(Math.min(0.92, baseAlpha + 0.25));
+            case "retro":   return Theme.tinted(Math.min(0.98, baseAlpha + 0.36));
+            case "minimal": return Theme.tinted(Math.max(0.30, baseAlpha - 0.12));
+            case "aurora":  return Theme.tinted(Math.min(0.90, baseAlpha + 0.08));
             default:        return Theme.glassOn(black, strong);
         }
     }

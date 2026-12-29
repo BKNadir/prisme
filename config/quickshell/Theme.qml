@@ -26,13 +26,21 @@ Singleton {
         return Qt.rgba(c.r, c.g, c.b, 0.40);
     }
 
-    // Surfaces : verre translucide, ou noir pur opaque en mode OLED
-    readonly property color glass:       oled ? "#000000" : Qt.rgba(0.07, 0.07, 0.11, s.transparency)
-    readonly property color glassStrong: oled ? "#000000" : Qt.rgba(0.06, 0.06, 0.10, Math.min(0.95, s.transparency + 0.22))
+    // Surface color: dark glass tinted with the theme's accent colors (or black on OLED screens)
+    function tinted(alpha: real): color {
+        const c1 = Qt.color(pair[0]), c2 = Qt.color(pair[1]);
+        const r = 0.035 + 0.14 * c1.r + 0.08 * c2.r;
+        const g = 0.038 + 0.14 * c1.g + 0.08 * c2.g;
+        const b = 0.060 + 0.14 * c1.b + 0.08 * c2.b;
+        return Qt.rgba(Math.min(1, r), Math.min(1, g), Math.min(1, b), alpha);
+    }
+    // Surfaces : verre teinté par le thème, ou noir pur opaque en mode OLED
+    readonly property color glass:       oled ? "#000000" : tinted(s.transparency)
+    readonly property color glassStrong: oled ? "#000000" : tinted(Math.min(0.95, s.transparency + 0.22))
     readonly property color bg:          glassStrong
     // For a surface that knows its screen: black there or glass
     function glassOn(black: bool, strong: bool): color {
-        return black ? "#000000" : strong ? Qt.rgba(0.06, 0.06, 0.10, Math.min(0.95, s.transparency + 0.22)) : Qt.rgba(0.07, 0.07, 0.11, s.transparency);
+        return black ? "#000000" : strong ? tinted(Math.min(0.95, s.transparency + 0.22)) : tinted(s.transparency);
     }
     readonly property color surface:     Qt.rgba(1, 1, 1, oled ? 0.07 : 0.055)
     readonly property color surfaceHi:   Qt.rgba(1, 1, 1, oled ? 0.13 : 0.12)
