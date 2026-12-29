@@ -85,7 +85,10 @@ PanelWindow {
         height: Theme.barHeight
         width: leftRow.implicitWidth + 14
         radius: height / 2
-        Behavior on width { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) } }
+        Behavior on width {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+        }
 
         Row {
             id: leftRow
@@ -210,7 +213,10 @@ PanelWindow {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: MinimizedState.restore(minWin.modelData)
                         scale: pressed ? 0.88 : containsMouse ? 1.1 : 1
-                        Behavior on scale { SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+                        Behavior on scale {
+                            enabled: Theme.animOn
+                            SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                        }
 
                         Rectangle {
                             anchors.fill: parent
@@ -286,7 +292,10 @@ PanelWindow {
         height: Theme.barHeight
         width: centerRow.implicitWidth + 32
         radius: height / 2
-        Behavior on width { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) } }
+        Behavior on width {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+        }
 
         highlighted: ShellState.panel === "media"
 
@@ -367,7 +376,10 @@ PanelWindow {
                 width: bar.showMedia ? implicitWidth : 0
                 visible: width > 1
                 Behavior on opacity { NumberAnimation { duration: Theme.med } }
-                Behavior on width { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) } }
+                Behavior on width {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+                }
 
                 Rectangle { width: 1; height: 14; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
 
@@ -457,7 +469,10 @@ PanelWindow {
         height: Theme.barHeight
         width: rightRow.implicitWidth + 12
         radius: height / 2
-        Behavior on width { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) } }
+        Behavior on width {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+        }
 
         RightIslandContent {
             id: rightRow

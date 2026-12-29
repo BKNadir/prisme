@@ -213,9 +213,12 @@ Row {
             source: ti.modelData.icon
             scale: ti.dragging ? 1.3 : ti.containsMouse ? 1.15 : 1
             opacity: ti.dragging ? 0.85 : 1
-            Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+            }
             Behavior on anchors.horizontalCenterOffset {
-                enabled: !ti.dragging
+                enabled: !ti.dragging && Theme.animOn
                 SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
             }
         }
@@ -237,7 +240,10 @@ Row {
         readonly property real fullWidth: hint.room + root.rowWidth(true)
         width: root.expanded ? fullWidth : 0
         clip: !root.dragActive
-        Behavior on width { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk); epsilon: 0.5 } }
+        Behavior on width {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk); epsilon: 0.5 }
+        }
 
         HoverHandler {
             id: drawerHover
@@ -329,7 +335,10 @@ Row {
             scale: toggle.containsMouse ? 1.08 : 1
             Behavior on color { ColorAnimation { duration: Theme.fast } }
             Behavior on width { NumberAnimation { duration: Theme.fast } }
-            Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            }
 
             Text {
                 id: countText

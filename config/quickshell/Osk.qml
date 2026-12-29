@@ -67,7 +67,7 @@ PanelWindow {
             id: slide
             y: win.open ? win.closeDrag : (panel.height + 12) * (1 - ShellState.oskDrag)
             Behavior on y {
-                enabled: !ShellState.oskDragging && !grab.pressed
+                enabled: !ShellState.oskDragging && !grab.pressed && Theme.animOn
                 SpringAnimation { spring: 3.6 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk); epsilon: 0.5 }
             }
         }
@@ -97,7 +97,10 @@ PanelWindow {
                 radius: 3
                 color: grab.pressed ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                 opacity: grab.pressed ? 1 : 0.45
-                Behavior on width { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+                Behavior on width {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                }
             }
         }
 

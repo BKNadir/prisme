@@ -38,7 +38,10 @@ Item {
                     : 0.2
 
                 property real h: target
-                Behavior on h { SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.35 * Theme.dk) } }
+                Behavior on h {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.35 * Theme.dk) }
+                }
 
                 anchors.verticalCenter: parent.verticalCenter
                 width: root.barWidth

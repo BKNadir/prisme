@@ -603,7 +603,10 @@ FloatingWindow {
             border.color: tb.primary ? "transparent" : (tb.active ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border)
             scale: tb.pressed ? 0.95 : 1
             Behavior on color { ColorAnimation { duration: Theme.fast } }
-            Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            }
         }
         Row {
             id: row

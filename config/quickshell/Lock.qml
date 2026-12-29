@@ -409,7 +409,10 @@ Scope {
                         radius: height / 2
                         opacity: root.busy ? 0.82 : 1
                         scale: loginArea.pressed ? 0.97 : loginArea.containsMouse ? 1.02 : 1
-                        Behavior on scale { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+                        Behavior on scale {
+                            enabled: Theme.animOn
+                            SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                        }
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
                             GradientStop { position: 0; color: Theme.accent }

@@ -70,13 +70,12 @@ def placed(at, size, screens, current):
 
 def window_key(c):
     cls = (c.get("class") or c.get("initialClass") or "").strip()
+    if not cls:
+        return None      # XWayland/Electron: the class arrives a moment after the window is mapped
     if cls == "org.quickshell":
         ident = (c.get("initialTitle") or c.get("title") or "").strip()
         return cls + ":" + ident
-    if cls:
-        return cls
-    t = (c.get("title") or c.get("initialTitle") or "").strip()
-    return t or "unknown"
+    return cls
 
 
 def is_minimized(c):
@@ -179,6 +178,7 @@ def main():
     state = load_state()
     seen = {}        # address -> key
     guard = {}       # address -> time until which we don't overwrite saved state
+    min_try = {}     # address -> tries left to put the window back in the minimized workspace
     dirty = False
     last_poll = 0.0
 
@@ -225,7 +225,8 @@ def main():
                         for c in clients():
                             if c.get("address", "").lstrip("0x") == parts[0].lstrip("0x"):
                                 key = window_key(c)
-                                seen[c.get("address")] = key
+                                if key is not None:
+                                    seen[c.get("address")] = key
                                 break
                     if key is not None:
                         prev = state.get(key)
@@ -248,18 +249,31 @@ def main():
                 continue
             present.add(addr)
             key = window_key(c)
+            if key is None:
+                continue
             if addr not in seen:
                 seen[addr] = key
                 desired = state.get(key)
                 if desired:
                     if restore(c, desired):
-                        guard[addr] = now + 1.2
+                        guard[addr] = now + 1.5
+                    if desired.get("minimized"):
+                        min_try[addr] = 4
                 else:
                     st = observe(c)
                     state[key] = st
                     dirty = True
                 continue
             if guard.get(addr, 0) > now:
+                continue
+            desired = state.get(key)
+            if is_minimized(c):
+                min_try.pop(addr, None)
+            elif desired and desired.get("minimized") and min_try.get(addr, 0) > 0:
+                # At login the window may not be ready for the move yet: try again shortly
+                min_try[addr] -= 1
+                if restore(c, desired):
+                    guard[addr] = now + 1.5
                 continue
             prev = state.get(key)
             st = observe(c, prev)
@@ -270,6 +284,7 @@ def main():
             if addr not in present:
                 seen.pop(addr, None)
                 guard.pop(addr, None)
+                min_try.pop(addr, None)
 
     stop = False
     try:

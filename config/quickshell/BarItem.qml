@@ -24,7 +24,10 @@ MouseArea {
         opacity: root.containsMouse || root.active ? 1 : 0
         scale: root.containsMouse || root.active ? 1 : 0.7
         Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
-        Behavior on scale { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+        Behavior on scale {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+        }
         Behavior on color { ColorAnimation { duration: Theme.med } }
     }
 
@@ -51,7 +54,10 @@ MouseArea {
             font.family: Theme.iconFont
             font.pixelSize: Theme.fontSize + 3
             scale: root.pressed ? 0.85 : root.containsMouse ? 1.12 : 1
-            Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+            }
             Behavior on color { ColorAnimation { duration: Theme.med } }
         }
 

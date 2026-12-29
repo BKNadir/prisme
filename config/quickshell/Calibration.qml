@@ -308,7 +308,10 @@ PanelWindow {
             border.color: Theme.border
             gradient: btn.primary ? grad : null
             scale: btn.pressed ? 0.94 : 1
-            Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+            }
             Gradient {
                 id: grad
                 orientation: Gradient.Horizontal
@@ -386,7 +389,10 @@ PanelWindow {
                 border.width: 2
                 border.color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 rotation: win.steps[Math.min(win.step, 3)].turn
-                Behavior on rotation { SpringAnimation { spring: 2.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+                Behavior on rotation {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 2.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                }
                 Rectangle { width: 8; height: 8; radius: 4; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); anchors.horizontalCenter: parent.horizontalCenter; y: 5 }
                 Text {
                     anchors.centerIn: parent
@@ -431,7 +437,10 @@ PanelWindow {
         width: Math.min(parent.width - 48, 660 * Theme.ts)
         height: body.implicitHeight + 56
         originY: height / 2
-        Behavior on height { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
+        Behavior on height {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
 
         Column {
             id: body
@@ -545,8 +554,14 @@ PanelWindow {
                         color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                         x: 60 - 9 + Math.max(-1, Math.min(1, Tablet.gx / win.g)) * 48
                         y: 60 - 9 - Math.max(-1, Math.min(1, Tablet.gy / win.g)) * 48
-                        Behavior on x { SpringAnimation { spring: 4; damping: 0.4 } }
-                        Behavior on y { SpringAnimation { spring: 4; damping: 0.4 } }
+                        Behavior on x {
+                            enabled: Theme.animOn
+                            SpringAnimation { spring: 4; damping: 0.4 }
+                        }
+                        Behavior on y {
+                            enabled: Theme.animOn
+                            SpringAnimation { spring: 4; damping: 0.4 }
+                        }
                     }
                 }
 

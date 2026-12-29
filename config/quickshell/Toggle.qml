@@ -24,7 +24,10 @@ MouseArea {
         Rectangle {
             id: knob
             property real pos: root.checked ? 1 : 0
-            Behavior on pos { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) } }
+            Behavior on pos {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+            }
             // s'étire au milieu de la course
             readonly property real stretch: 1 - Math.abs(pos - 0.5) * 2
 

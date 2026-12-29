@@ -58,7 +58,10 @@ Item {
             radius: 16
             color: more.containsMouse ? Theme.surfaceHi : "transparent"
             scale: more.pressed ? 0.9 : 1
-            Behavior on scale { SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            }
         }
         Text {
             anchors.centerIn: parent

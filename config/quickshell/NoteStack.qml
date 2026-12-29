@@ -63,7 +63,7 @@ Item {
         onActiveChanged: {
             if (active) { motion.stop(); back.stop(); gone = 0; }
             else if (gone > 90) root.closeAll();
-            else { root.dragged = 1; back.start(); }
+            else { root.dragged = 1; if (Theme.animOn) back.start(); else motion.push = 0; }
         }
     }
 

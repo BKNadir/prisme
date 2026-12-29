@@ -129,10 +129,22 @@ PanelWindow {
         radius: open ? Theme.radiusLg : islandH / 2
         clip: true
 
-        Behavior on x { SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
-        Behavior on y { SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
-        Behavior on width { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
-        Behavior on height { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
+        Behavior on x {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
+        Behavior on y {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
+        Behavior on width {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
+        Behavior on height {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
         Behavior on radius { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
         Behavior on cardProgress {
             NumberAnimation {

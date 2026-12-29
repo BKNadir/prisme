@@ -91,7 +91,10 @@ PanelWindow {
                     highlighted: btn.containsMouse
                     radius: Theme.radiusLg
                     scale: btn.pressed ? 0.94 : btn.containsMouse ? 1.06 : 1
-                    Behavior on scale { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) } }
+                    Behavior on scale {
+                        enabled: Theme.animOn
+                        SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+                    }
                 }
 
                 Column {

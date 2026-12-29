@@ -47,7 +47,10 @@ Item {
         opacity: root.req ? 1 : 0
         scale: root.req ? 1 : 0.92
         Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
-        Behavior on scale { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.005 } }
+        Behavior on scale {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.005 }
+        }
         MouseArea { anchors.fill: parent }
 
         Column {

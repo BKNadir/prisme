@@ -17,7 +17,10 @@ Item {
     Behavior on opacity { NumberAnimation { duration: Terminal.open ? Theme.med : Theme.fast; easing.type: Easing.OutCubic } }
     transform: Translate {
         y: Terminal.open ? 0 : root.height + 20
-        Behavior on y { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
+        Behavior on y {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
     }
 
     Rectangle {

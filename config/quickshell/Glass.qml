@@ -1,7 +1,8 @@
 import QtQuick
 import Quickshell
 
-// Surface en verre : fond translucide, liseré lumineux et reflet en haut.
+// Surface de l'interface : verre translucide par défaut, ou l'un des styles choisis
+// dans Réglages → Apparence (mat, néon, rétro, minimal, aurore).
 Rectangle {
     id: root
 
@@ -9,23 +10,79 @@ Rectangle {
     property bool highlighted: false
     // Fills a window of the compositor, which already draws its outline and rounds its corners.
     property bool framed: false
+    property string styleOverride: ""     // preview cards in the settings
 
     readonly property string screenName: QsWindow.window?.screen?.name ?? ""
     readonly property bool black: screenName === "" ? Theme.oled : Settings.oledOn(screenName)
+    readonly property string style: styleOverride !== "" ? styleOverride : (Settings.data.windowStyle ?? "glass")
+    readonly property color accent: Theme.accentOn(screenName)
+    readonly property color accent2: Theme.accent2On(screenName)
+    readonly property real baseAlpha: (Settings.data.transparency ?? 0.58) + (strong ? 0.22 : 0)
 
-    radius: framed ? 0 : Theme.radiusLg
-    color: Theme.glassOn(black, strong)
-    border.width: framed ? 0 : 1
-    border.color: highlighted ? Theme.borderHi : Theme.border
+    radius: framed ? 0 : (style === "retro" ? Math.min(6, Theme.radiusLg) : Theme.radiusLg)
+    color: {
+        if (black) return "#000000";
+        switch (style) {
+            case "solid":   return Qt.rgba(0.055, 0.060, 0.095, Math.min(0.97, baseAlpha + 0.34));
+            case "neon":    return Qt.rgba(0.030, 0.032, 0.065, Math.min(0.92, baseAlpha + 0.25));
+            case "retro":   return Qt.rgba(0.070, 0.075, 0.100, Math.min(0.98, baseAlpha + 0.36));
+            case "minimal": return Qt.rgba(0.050, 0.050, 0.080, Math.max(0.30, baseAlpha - 0.12));
+            case "aurora":  return Qt.rgba(0.050, 0.050, 0.090, Math.min(0.90, baseAlpha + 0.08));
+            default:        return Theme.glassOn(black, strong);
+        }
+    }
+    border.width: framed ? 0 : (style === "retro" ? 2 : style === "neon" ? 1.5 : 1)
+    border.color: {
+        if (highlighted) return Theme.borderHi;
+        switch (style) {
+            case "neon":    return Qt.rgba(accent.r, accent.g, accent.b, 0.85);
+            case "retro":   return Qt.rgba(accent.r, accent.g, accent.b, 0.88);
+            case "minimal": return Qt.rgba(accent.r, accent.g, accent.b, 0.45);
+            case "aurora":  return Qt.rgba(accent.r, accent.g, accent.b, 0.42);
+            default:        return Theme.border;
+        }
+    }
     Behavior on border.color { ColorAnimation { duration: Theme.med } }
 
-    // Reflet : dégradé blanc très léger sur le haut de la surface
+    // Aurore : voile dégradé aux deux couleurs d'accent
+    Rectangle {
+        anchors.fill: parent
+        radius: root.radius
+        visible: root.style === "aurora" && !root.black
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0.0; color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.22) }
+            GradientStop { position: 1.0; color: Qt.rgba(root.accent2.r, root.accent2.g, root.accent2.b, 0.16) }
+        }
+    }
+
+    // Néon et rétro : second filet intérieur
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: root.style === "retro" ? 4 : 3
+        radius: Math.max(0, root.radius - (root.style === "retro" ? 4 : 3))
+        color: "transparent"
+        visible: root.style === "neon" || root.style === "retro"
+        border.width: 1
+        border.color: root.style === "retro"
+            ? Qt.rgba(root.accent2.r, root.accent2.g, root.accent2.b, 0.55)
+            : Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.28)
+    }
+
+    // Reflet : dégradé très léger sur le haut de la surface (verre, néon, aurore)
     Rectangle {
         anchors.fill: parent
         anchors.margins: root.border.width
         radius: Math.max(0, root.radius - 1)
+        visible: root.style !== "solid" && root.style !== "retro" && root.style !== "minimal"
         gradient: Gradient {
-            GradientStop { position: 0.0; color: root.black ? "transparent" : Qt.rgba(1, 1, 1, 0.07) }
+            GradientStop {
+                position: 0.0
+                color: root.black ? "transparent"
+                    : root.style === "neon" ? Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.14)
+                    : root.style === "aurora" ? Qt.rgba(1, 1, 1, 0.10)
+                    : Qt.rgba(1, 1, 1, 0.07)
+            }
             GradientStop { position: 0.35; color: "transparent" }
         }
     }

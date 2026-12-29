@@ -122,8 +122,14 @@ PanelWindow {
         y: islandH + Theme.gap
         radius: Theme.radiusLg
 
-        Behavior on width { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
-        Behavior on height { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
+        Behavior on width {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
+        Behavior on height {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
 
         function sideComponentFor(key: string): Component {
             switch (key) {
@@ -335,8 +341,14 @@ PanelWindow {
         y: 0
         radius: active ? Theme.radiusLg : islandH / 2
 
-        Behavior on width { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
-        Behavior on height { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
+        Behavior on width {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
+        Behavior on height {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
         Behavior on radius { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
 
         // Ancien contenu de l'îlot : glisse vers le haut à l'intérieur de la carte.

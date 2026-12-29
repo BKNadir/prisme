@@ -17,7 +17,10 @@ Item {
     function quantize(v: real): real { return step > 0 ? Math.round(v / step) * step : v; }
 
     property real shown: clamp(value)
-    Behavior on shown { enabled: !area.pressed; SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.4 * Theme.dk); epsilon: 0.001 } }
+    Behavior on shown {
+        enabled: !area.pressed && Theme.animOn
+        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.4 * Theme.dk); epsilon: 0.001 }
+    }
 
     Rectangle {
         id: track
@@ -26,7 +29,10 @@ Item {
         height: area.containsMouse || area.pressed ? 10 : 6
         radius: height / 2
         color: Theme.surfaceHi
-        Behavior on height { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+        Behavior on height {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+        }
 
         Rectangle {
             width: Math.max(track.height, track.width * root.shown)
@@ -62,7 +68,10 @@ Item {
         x: track.width * root.shown - width / 2
         color: Theme.fg
         scale: area.pressed ? 1.25 : area.containsMouse ? 1 : 0
-        Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+        Behavior on scale {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+        }
     }
 
     MouseArea {

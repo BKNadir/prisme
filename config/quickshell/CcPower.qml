@@ -205,8 +205,14 @@ Column {
                 border.width: 1
                 border.color: Theme.border
                 scale: area.pressed ? 1.25 : area.containsMouse ? 1.1 : 1
-                Behavior on x { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.35 * Theme.dk); epsilon: 0.001 } }
-                Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+                Behavior on x {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.35 * Theme.dk); epsilon: 0.001 }
+                }
+                Behavior on scale {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                }
             }
 
             // Graduations alignées sous les marqueurs

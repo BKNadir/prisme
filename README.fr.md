@@ -126,9 +126,10 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 - Historique du presse-papiers, captures d'écran, notifications, verrouillage.
 - Notifications en huit apparences (verre, néon, terminal, BD, ticket, post-it, aurore, ligne) et huit mouvements, au choix dans Réglages → Notifications.
 - Clair, sombre ou **OLED** (noir pur, écran par écran, avec une protection contre le marquage ; sur ces écrans, accents et bordures de fenêtres passent en nuances de gris).
-- Sélecteur de fonds d'écran animé, avec un fond pour chacune des six couleurs du thème. Les couleurs d'accent suivent automatiquement le fond d'écran, et passent en gris sur un écran en mode OLED.
+- Sélecteur de fonds d'écran animé, avec un fond pour chacune des six couleurs du thème. Couleur d'accent au choix : les couleurs du fond d'écran ou une palette fixe ; grisées sur un écran en mode OLED.
+- Six styles d'interface : verre, mat, néon, rétro, minimal et aurore, dans *Réglages → Apparence*.
 - **Icônes à droite de la barre** : chacune peut être masquée, et glissée à une autre place. Dans *Réglages → Barre*.
-- **Démarrage automatique** : les applications qui gèrent leur propre autostart (Steam, Discord…) y figurent aussi, et une fenêtre réduite dans la barre y est encore à la connexion suivante.
+- **Démarrage automatique** : les applications qui gèrent leur propre autostart (Steam, Discord…) y figurent aussi, et une fenêtre réduite dans la barre y est encore à la connexion suivante. Steam et Discord démarrent en arrière-plan, icône dans la barre.
 - **Mémoire compressée** (zram), de 0 à la mémoire du PC : les applications ne sont plus fermées quand elle vient à manquer. Dans *Réglages → Stockage*.
 - Interface traduite en **27 langues**.
 - Polices du système au choix (interface, icônes, terminal), et aperçus dans les listes de thèmes d'icônes et de curseurs.

@@ -65,7 +65,10 @@ Column {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: WallpaperState.set(modelData)
                 scale: pressed ? 0.96 : containsMouse ? 1.03 : 1
-                Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+                Behavior on scale {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                }
 
                 Rectangle {
                     anchors.fill: parent

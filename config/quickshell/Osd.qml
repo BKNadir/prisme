@@ -49,9 +49,15 @@ Scope {
             y: root.shown ? parent.height - height - 60 : parent.height
             opacity: root.shown ? 1 : 0
             scale: root.shown ? 1 : 0.8
-            Behavior on y { SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+            Behavior on y {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+            }
             Behavior on opacity { NumberAnimation { duration: Theme.med } }
-            Behavior on scale { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            }
 
             Rectangle {
                 id: bubble

@@ -54,7 +54,10 @@ Item {
             color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             border.width: 1
             border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
-            Behavior on y { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 } }
+            Behavior on y {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 }
+            }
             Behavior on height { NumberAnimation { duration: Theme.fast } }
         }
 
@@ -104,7 +107,10 @@ Item {
                     width: row.best ? 48 : 28
                     height: width
                     scale: row.current ? 1.08 : 1
-                    Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+                    Behavior on scale {
+                        enabled: Theme.animOn
+                        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                    }
                     IconImage {
                         visible: (row.modelData.icon ?? "") !== ""
                         anchors.fill: parent

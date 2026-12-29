@@ -22,7 +22,38 @@ for dir in "${XDG_CONFIG_HOME:-$HOME/.config}/autostart" /etc/xdg/autostart; do
         if [ -n "$try" ] && ! command -v "$try" >/dev/null; then continue; fi
         wait=$(get X-GNOME-Autostart-Delay)     # some ask for a few seconds, to find the bar ready
         [[ "$wait" =~ ^[0-9]{1,3}$ ]] || wait=0
-        { sleep "$wait"; exec gio launch "$f"; } >/dev/null 2>&1 &
+        # Applications that stay in the background: Steam and Discord start with their window hidden
+        # (tray icon in the bar), like their own "start minimized / open in background" setting asks.
+        exec_line=$(get Exec)
+        read -r exe _ <<< "$exec_line"
+        exe=${exe#\"}; exe=${exe%\"}
+        flag=""
+        case "${exe##*/}" in
+            [Ss]team) flag="-silent" ;;
+            [Dd]iscord|[Dd]iscord-[Cc]anary|[Dd]iscord-[Pp]tb) flag="--start-minimized" ;;
+        esac
+        target="$f"
+        if [ -n "$flag" ] && [[ " $exec_line " != *" $flag "* ]]; then
+            tmpdir="${XDG_RUNTIME_DIR:-/tmp}/prisme-autostart"
+            mkdir -p "$tmpdir" 2>/dev/null || tmpdir=/tmp
+            target="$tmpdir/$name"
+            if awk -v flag="$flag" '
+                /^\[Desktop Entry\]/ { main = 1; print; next }
+                /^\[/ { main = 0 }
+                main && !done && /^Exec=/ {
+                    rest = substr($0, 6)
+                    if (match(rest, /^[ \t]*("[^"]*"|[^ \t]+)/)) {
+                        tok = substr(rest, RSTART, RLENGTH)
+                        tail = substr(rest, RLENGTH + 1)
+                        print "Exec=" tok " " flag tail
+                        done = 1
+                        next
+                    }
+                }
+                { print }
+            ' "$f" > "$target" 2>/dev/null; then :; else target="$f"; fi
+        fi
+        { sleep "$wait"; exec gio launch "$target"; } >/dev/null 2>&1 &
     done
 done
 exit 0

@@ -49,7 +49,10 @@ Item {
         opacity: root.req ? 1 : 0
         scale: root.req ? 1 : 0.9
         Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
-        Behavior on scale { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.005 } }
+        Behavior on scale {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.005 }
+        }
         Keys.onReturnPressed: root.accept()
         Keys.onEnterPressed: root.accept()
         Keys.onEscapePressed: root.cancel()
@@ -123,7 +126,10 @@ Item {
                             color: btn.modelData.danger ? Theme.bad : (btn.containsMouse ? Theme.surfaceHi : Theme.surface)
                             opacity: btn.modelData.danger && !btn.containsMouse ? 0.88 : 1
                             scale: btn.pressed ? 0.95 : 1
-                            Behavior on scale { SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+                            Behavior on scale {
+                                enabled: Theme.animOn
+                                SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                            }
                         }
                         Text {
                             id: lbl

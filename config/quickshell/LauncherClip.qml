@@ -24,7 +24,10 @@ ListView {
         color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
         border.width: 1
         border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
-        Behavior on y { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 } }
+        Behavior on y {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 }
+        }
     }
 
     // Apparition des éléments en cascade

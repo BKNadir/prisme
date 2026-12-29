@@ -82,7 +82,10 @@ Item {
                 asynchronous: true
                 source: Quickshell.iconPath(tile.modelData.icon, "application-x-executable")
                 scale: tile.pressed ? 0.92 : tile.current ? 1.1 : 1
-                Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+                Behavior on scale {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                }
             }
             Text {
                 width: parent.width

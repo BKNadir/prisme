@@ -153,7 +153,10 @@ PanelWindow {
         height: Math.min(win.height - 120, 48 + 40 + 18 + contentH)
         anchors.centerIn: parent
         originY: height / 2
-        Behavior on height { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 } }
+        Behavior on height {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+        }
 
         // Absorbe les clics pour ne pas fermer la fenêtre en cliquant dans la carte
         MouseArea { anchors.fill: parent }

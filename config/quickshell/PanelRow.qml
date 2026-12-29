@@ -29,7 +29,10 @@ MouseArea {
         opacity: root.active || root.containsMouse ? 1 : 0
         scale: root.pressed ? 0.97 : 1
         Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
-        Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+        Behavior on scale {
+            enabled: Theme.animOn
+            SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+        }
     }
 
     // Icône dans une pastille
@@ -127,7 +130,10 @@ MouseArea {
             color: trash.containsMouse || trash.pressed ? Qt.rgba(1, 0.56, 0.64, 0.18) : "transparent"
             scale: trash.pressed ? 0.88 : 1
             Behavior on color { ColorAnimation { duration: Theme.fast } }
-            Behavior on scale { SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            }
         }
         Text {
             anchors.centerIn: parent

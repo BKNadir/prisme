@@ -299,8 +299,14 @@ FloatingWindow {
                             pageWrap.opacity = 0;
                             pageWrap.slide = 10;
                             pageWrap.flipAngle = -90;
-                            appear.restart();
-                            flipAnim.restart();
+                            if (Theme.animOn) {
+                                appear.restart();
+                                flipAnim.restart();
+                            } else {
+                                pageWrap.opacity = 1;
+                                pageWrap.slide = 0;
+                                pageWrap.flipAngle = 0;
+                            }
                         }
                     }
                 }

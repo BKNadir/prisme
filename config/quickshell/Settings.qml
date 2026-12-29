@@ -16,9 +16,20 @@ Singleton {
         "rose":   ["#ff9ec7", "#ffb38a"],
         "vert":   ["#8fe3b0", "#7fd6e8"],
         "orange": ["#ffb86b", "#ff8f8f"],
-        "cyan":   ["#7fdcf0", "#8ab4ff"]
+        "cyan":   ["#7fdcf0", "#8ab4ff"],
+        "or":     ["#ffd479", "#ffb86b"],
+        "rouge":  ["#ff8a8a", "#ff9ec7"],
+        "menthe": ["#8ff0d0", "#a6e3a1"],
+        "indigo": ["#9f9cff", "#7fdcf0"]
     })
-    readonly property var accentNames: ["bleu", "violet", "rose", "vert", "orange", "cyan"]
+    readonly property var accentNames: ["bleu", "violet", "rose", "vert", "orange", "cyan", "or", "rouge", "menthe", "indigo"]
+
+    // The colors the wallpaper gives, when they could be read
+    function wallpaperPair(): var {
+        const a = adapter.wallpaperColor1, b = adapter.wallpaperColor2;
+        const ok = /^#[0-9a-fA-F]{6}$/.test(a) && /^#[0-9a-fA-F]{6}$/.test(b);
+        return ok ? [a, b] : null;
+    }
 
     readonly property alias data: adapter
 
@@ -31,9 +42,9 @@ Singleton {
         return "#" + f(c.r) + f(c.g) + f(c.b);
     }
     readonly property var accentPair: {
-        const a = adapter.wallpaperColor1, b = adapter.wallpaperColor2;
-        const ok = /^#[0-9a-fA-F]{6}$/.test(a) && /^#[0-9a-fA-F]{6}$/.test(b);
-        return ok ? [a, b] : (root.accents[adapter.accent] ?? root.accents["bleu"]);
+        if (adapter.accentSource !== "wallpaper")
+            return root.accents[adapter.accentSource] ?? root.accents[root.accents[adapter.accent] ? adapter.accent : "bleu"];
+        return root.wallpaperPair() ?? (root.accents[adapter.accent] ?? root.accents["bleu"]);
     }
 
     // OLED mode, screen by screen: an LCD beside an OLED keeps its colors.
@@ -107,6 +118,8 @@ Singleton {
 
             // Apparence
             property string accent: "bleu"       // fallback when no wallpaper color is known
+            property string accentSource: "wallpaper"  // wallpaper | a palette name (see Settings.accents)
+            property string windowStyle: "glass" // glass | solid | neon | retro | minimal | aurora
             property string wallpaperColor1: ""  // computed from the wallpaper (bin/qs-wallpaper-color)
             property string wallpaperColor2: ""
             property real transparency: 0.58     // opacité des surfaces en verre (0.3 – 0.95)
@@ -241,7 +254,7 @@ Singleton {
                 + "    glass = " + (adapter.glassBlur && !root.allBlack) + ",\n"
                 + "    wobble = " + adapter.wobble + ",\n"
                 + "    gaps = " + adapter.gaps + ",\n"
-                + "    rounding = " + Math.max(0, adapter.radius - 8) + ",\n"
+                + "    rounding = " + (adapter.windowStyle === "retro" ? 0 : Math.max(0, adapter.radius - 8)) + ",\n"
                 + "    animations = \"" + adapter.animations + "\",\n"
                 + "    oled = " + root.allBlack + ",\n"
                 + "    " + root.blackLua + ",\n"
@@ -339,6 +352,8 @@ Singleton {
 
     function reset(): void {
         adapter.accent = "bleu";
+        adapter.accentSource = "wallpaper";
+        adapter.windowStyle = "glass";
         adapter.wallpaperColor1 = "";
         adapter.wallpaperColor2 = "";
         adapter.transparency = 0.58;

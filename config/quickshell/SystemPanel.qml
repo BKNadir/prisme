@@ -170,7 +170,10 @@ Column {
                     border.color: b.on ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : b.containsMouse ? Theme.borderHi : Theme.border
                     scale: b.pressed ? 0.94 : 1
                     Behavior on color { ColorAnimation { duration: Theme.med } }
-                    Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+                    Behavior on scale {
+                        enabled: Theme.animOn
+                        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                    }
                 }
                 Column {
                     anchors.centerIn: parent

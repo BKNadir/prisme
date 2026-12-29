@@ -62,7 +62,10 @@ Column {
 
             // Pulsation douce de la pochette pendant la lecture
             scale: Media.playing ? 1 : 0.94
-            Behavior on scale { SpringAnimation { spring: 3 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 3 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+            }
         }
 
         Column {
@@ -223,7 +226,10 @@ Column {
                 color: c.big ? "transparent" : (c.containsMouse ? Theme.surfaceHi : "transparent")
                 gradient: c.big ? grad : null
                 scale: c.pressed ? 0.88 : c.containsMouse ? 1.08 : 1
-                Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) } }
+                Behavior on scale {
+                    enabled: Theme.animOn
+                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+                }
                 Gradient {
                     id: grad
                     orientation: Gradient.Horizontal

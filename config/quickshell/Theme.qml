@@ -68,9 +68,10 @@ Singleton {
 
     // Animations : multiplicateurs appliqués à toutes les durées (tk) et à tous les ressorts (sk, dk)
     readonly property string animMode: s.animations
+    readonly property bool animOn: animMode !== "aucune"      // no motion at all: behaviors are disabled
     readonly property real tk: animMode === "aucune" ? 0 : animMode === "rapide" ? 0.6 : 1
-    readonly property real sk: animMode === "aucune" ? 40 : animMode === "rapide" ? 2 : 1
-    readonly property real dk: animMode === "aucune" ? 10 : animMode === "rapide" ? 2 : 1
+    readonly property real sk: animMode === "rapide" ? 2 : 1
+    readonly property real dk: animMode === "rapide" ? 2 : 1
 
     readonly property int fast: Math.round(140 * tk)
     readonly property int med: Math.round(260 * tk)

@@ -142,6 +142,115 @@ Column {
         }
     }
 
+    readonly property var accentChoices: [
+        { id: "wallpaper", label: I18n.t("ACCENT_AUTO"), pair: Settings.wallpaperPair() ?? (Settings.accents[root.s.accent] ?? Settings.accents.bleu) },
+        { id: "bleu",   label: I18n.t("ACCENT_BLUE"),   pair: Settings.accents.bleu },
+        { id: "violet", label: I18n.t("ACCENT_PURPLE"), pair: Settings.accents.violet },
+        { id: "rose",   label: I18n.t("ACCENT_PINK"),   pair: Settings.accents.rose },
+        { id: "vert",   label: I18n.t("ACCENT_GREEN"),  pair: Settings.accents.vert },
+        { id: "orange", label: I18n.t("ACCENT_ORANGE"), pair: Settings.accents.orange },
+        { id: "cyan",   label: I18n.t("ACCENT_CYAN"),   pair: Settings.accents.cyan },
+        { id: "or",     label: I18n.t("ACCENT_GOLD"),   pair: Settings.accents.or },
+        { id: "rouge",  label: I18n.t("ACCENT_RED"),    pair: Settings.accents.rouge },
+        { id: "menthe", label: I18n.t("ACCENT_MINT"),   pair: Settings.accents.menthe },
+        { id: "indigo", label: I18n.t("ACCENT_INDIGO"), pair: Settings.accents.indigo }
+    ]
+    readonly property var styleChoices: [
+        { id: "glass",   label: I18n.t("STYLE_GLASS") },
+        { id: "solid",   label: I18n.t("STYLE_SOLID") },
+        { id: "neon",    label: I18n.t("STYLE_NEON") },
+        { id: "retro",   label: I18n.t("STYLE_RETRO") },
+        { id: "minimal", label: I18n.t("STYLE_MINIMAL") },
+        { id: "aurora",  label: I18n.t("STYLE_AURORA") }
+    ]
+
+    component Swatch: Item {
+        id: sw
+        property string colorId: ""
+        property string label: ""
+        property var pair: ["#8ab4ff", "#c4a7ff"]
+        property bool selected: false
+        signal picked()
+        width: 62
+        height: 62
+
+        Rectangle {
+            anchors.top: parent.top
+            anchors.topMargin: 1
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 38; height: 38; radius: 19
+            color: "transparent"
+            border.width: sw.selected ? 2 : 0
+            border.color: Theme.fg
+            Rectangle {
+                anchors.centerIn: parent
+                width: 30; height: 30; radius: 15
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0; color: sw.pair[0] }
+                    GradientStop { position: 1; color: sw.pair[1] }
+                }
+            }
+        }
+        Text {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
+            text: sw.label
+            color: sw.selected ? Theme.fg : Theme.fgDim
+            font.family: Theme.font
+            font.pixelSize: Theme.fontSize - 3
+            font.weight: sw.selected ? Font.DemiBold : Font.Normal
+        }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: sw.picked()
+        }
+    }
+
+    component WindowStyleCard: Item {
+        id: card
+        property string styleId: ""
+        property string label: ""
+        property bool selected: false
+        signal picked()
+        width: (root.width - 16) / 3
+        height: 86
+
+        Rectangle {
+            anchors.fill: parent
+            radius: Theme.radius
+            color: card.selected ? Theme.accentSoft : Theme.surface
+            border.width: card.selected ? 2 : 1
+            border.color: card.selected ? Theme.accentOn(root.screenName) : Theme.border
+        }
+        Glass {
+            anchors.top: parent.top
+            anchors.topMargin: 9
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 72; height: 42
+            radius: 10
+            styleOverride: card.styleId
+        }
+        Text {
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 9
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: card.label
+            color: card.selected ? Theme.fg : Theme.fgDim
+            font.family: Theme.font
+            font.pixelSize: Theme.fontSize - 2
+            font.weight: card.selected ? Font.DemiBold : Font.Normal
+        }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: card.picked()
+        }
+    }
+
     // --- En-tête -----------------------------------------------------------
     PanelHeader { visible: root.fixedTab === ""; icon: "󰒓"; title: I18n.t("SETTINGS") }
 
@@ -185,9 +294,14 @@ Column {
                 // In the control center the page already has the common animation
                 if (root.fixedTab !== "") return;
                 const dir = root.tabIndex >= root.previousIndex ? 1 : -1;
-                item.opacity = 0;
-                item.x = dir * 36;
-                slideIn.restart();
+                if (Theme.animOn) {
+                    item.opacity = 0;
+                    item.x = dir * 36;
+                    slideIn.restart();
+                } else {
+                    item.opacity = 1;
+                    item.x = 0;
+                }
             }
         }
 
@@ -204,18 +318,17 @@ Column {
             width: root.width
             spacing: 10
             PageHint { text: I18n.t("APPEARANCE_HINT") }
-            // Les couleurs suivent le fond d'écran (grisées sur un écran OLED)
-            PageHint {
-                text: I18n.t("ACCENT_WALLPAPER_HINT")
-            }
+
+            Section { text: I18n.t("ACCENT_COLOR") }
+            // Couleur choisie dans la palette, ou tirée du fond d'écran (grisée sur un écran OLED)
             Row {
                 width: root.width
-                height: 44
+                height: 32
                 spacing: 12
                 leftPadding: 6
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 26; height: 26; radius: 13
+                    width: 24; height: 24; radius: 12
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
                         GradientStop { position: 0; color: Theme.accentOn(root.screenName) }
@@ -230,6 +343,43 @@ Column {
                     font.pixelSize: Theme.fontSize - 1
                 }
             }
+            Flow {
+                width: root.width
+                spacing: 8
+                Repeater {
+                    model: root.accentChoices
+                    delegate: Swatch {
+                        required property var modelData
+                        required property int index
+                        colorId: modelData.id
+                        label: modelData.label
+                        pair: modelData.pair
+                        selected: root.s.accentSource === modelData.id
+                        onPicked: root.s.accentSource = modelData.id
+                    }
+                }
+            }
+            PageHint {
+                text: root.s.accentSource === "wallpaper" ? I18n.t("ACCENT_WALLPAPER_HINT") : I18n.t("ACCENT_PALETTE_HINT")
+            }
+
+            Section { text: I18n.t("WINDOW_STYLE") }
+            Flow {
+                width: root.width
+                spacing: 8
+                Repeater {
+                    model: root.styleChoices
+                    delegate: WindowStyleCard {
+                        required property var modelData
+                        required property int index
+                        styleId: modelData.id
+                        label: modelData.label
+                        selected: root.s.windowStyle === modelData.id
+                        onPicked: root.s.windowStyle = modelData.id
+                    }
+                }
+            }
+            PageHint { text: I18n.t("STYLE_HINT") }
 
             SliderRow {
                 icon: "󰂵"
@@ -507,7 +657,10 @@ Column {
                     border.color: calibBtn.containsMouse ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                     scale: calibBtn.pressed ? 0.97 : 1
                     Behavior on color { ColorAnimation { duration: Theme.med } }
-                    Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+                    Behavior on scale {
+                        enabled: Theme.animOn
+                        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                    }
                 }
                 Row {
                     anchors.left: parent.left
@@ -584,7 +737,10 @@ Column {
             border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             opacity: allSettings.containsMouse ? 1 : 0.85
             scale: allSettings.pressed ? 0.96 : 1
-            Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+            Behavior on scale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+            }
         }
         Text {
             anchors.centerIn: parent
@@ -624,7 +780,10 @@ Column {
                     border.color: act.containsMouse ? Theme.borderHi : Theme.border
                     scale: act.pressed ? 0.95 : 1
                     Behavior on color { ColorAnimation { duration: Theme.med } }
-                    Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
+                    Behavior on scale {
+                        enabled: Theme.animOn
+                        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                    }
                 }
                 Text {
                     anchors.centerIn: parent

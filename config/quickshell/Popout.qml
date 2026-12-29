@@ -25,12 +25,21 @@ Item {
             origin.y: root.originY
             xScale: root.open ? 1 : 0.86
             yScale: root.open ? 1 : 0.55
-            Behavior on xScale { SpringAnimation { spring: Theme.spring; damping: Theme.damping; mass: Theme.mass; epsilon: 0.002 } }
-            Behavior on yScale { SpringAnimation { spring: Theme.spring * 0.85; damping: Theme.damping; mass: Theme.mass; epsilon: 0.002 } }
+            Behavior on xScale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: Theme.spring; damping: Theme.damping; mass: Theme.mass; epsilon: 0.002 }
+            }
+            Behavior on yScale {
+                enabled: Theme.animOn
+                SpringAnimation { spring: Theme.spring * 0.85; damping: Theme.damping; mass: Theme.mass; epsilon: 0.002 }
+            }
         },
         Translate {
             y: root.open ? 0 : -10
-            Behavior on y { SpringAnimation { spring: Theme.spring; damping: Math.min(1, 0.35 * Theme.dk) } }
+            Behavior on y {
+                enabled: Theme.animOn
+                SpringAnimation { spring: Theme.spring; damping: Math.min(1, 0.35 * Theme.dk) }
+            }
         }
     ]
 
