@@ -37,7 +37,7 @@ let
       pkgs.hyprland pkgs.quickshell pkgs.python3 pkgs.coreutils pkgs.gnugrep pkgs.gnused
       pkgs.gawk pkgs.util-linux pkgs.procps pkgs.kbd pkgs.bash pkgs.findutils
     ]}:$PATH
-    export XDG_DATA_DIRS=/run/current-system/sw/share:''${XDG_DATA_DIRS:-}
+    export XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share:/run/current-system/sw/share:''${XDG_DATA_DIRS:-}
     exec ${greeterFiles}/bin/greeter-run "$@"
   '';
 
