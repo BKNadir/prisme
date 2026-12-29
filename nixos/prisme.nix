@@ -102,7 +102,7 @@ in
 
     fonts.packages = with pkgs; [
       fira-sans fira-code nerd-fonts.fira-code nerd-fonts.jetbrains-mono
-      font-awesome noto-fonts noto-fonts-cjk noto-fonts-emoji
+      font-awesome noto-fonts noto-fonts-cjk-sans noto-fonts-emoji
     ];
 
     environment.systemPackages = with pkgs; [
