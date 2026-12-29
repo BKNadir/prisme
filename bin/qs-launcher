@@ -113,7 +113,7 @@ def of_the_desktop():
 
 def about(app):
     """kind: package, flatpak, snap, entry (only a file of the user) or desktop (part of this one)."""
-    if app.startswith("simple-arch-"):
+    if app.startswith("prisme-"):
         return {"kind": "desktop"}
     module = tags()
     mine = os.path.join(module.USER_APPS, app)

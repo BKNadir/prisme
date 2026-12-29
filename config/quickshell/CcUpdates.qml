@@ -103,7 +103,7 @@ Column {
         }
     }
 
-    UpdList { title: "Simple-Arch"; items: Updates.desk }
+    UpdList { title: "Prisme"; items: Updates.desk }
     UpdList { title: I18n.t("PKGS_OFFICIAL_X", [root.repo.length]); items: root.repo }
     UpdList { title: I18n.t("AUR_X", [root.aur.length]); items: root.aur }
     UpdList { title: I18n.t("FLATPAK_X", [root.flat.length]); items: root.flat }

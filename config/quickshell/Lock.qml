@@ -189,7 +189,7 @@ Scope {
                     radius: 24
                     color: Qt.rgba(0.08, 0.08, 0.12, 0.8)
                     border.width: 2
-                    border.color: root.status !== "" ? Theme.bad : (field.activeFocus ? Theme.accent : Theme.border)
+                    border.color: root.status !== "" ? Theme.bad : (field.activeFocus ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border)
 
                     TextInput {
                         id: field
@@ -249,7 +249,7 @@ Scope {
                         visible: Biometrics.faceReady
                         anchors.verticalCenter: parent.verticalCenter
                         text: "󰄀"
-                        color: root.looking ? Theme.accent : Theme.fgDim
+                        color: root.looking ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                         font.family: Theme.iconFont
                         font.pixelSize: 20
                         SequentialAnimation on opacity {

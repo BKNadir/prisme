@@ -8,7 +8,23 @@ import Quickshell
 Singleton {
     readonly property var s: Settings.data
     readonly property bool oled: s.oled
-    readonly property var pair: Settings.accents[s.accent] ?? Settings.accents["bleu"]
+    readonly property var pair: Settings.accentPair
+    // On an OLED screen the accent loses its color: grey, as on a black surface.
+    function accentOn(screenName: string): color { return pairOn(screenName)[0] }
+    function accent2On(screenName: string): color { return pairOn(screenName)[1] }
+    function pairOn(screenName: string): var {
+        const p = pair;
+        return screenName !== "" && Settings.oledOn(screenName)
+            ? [Settings.greyHex(p[0], 0.06), Settings.greyHex(p[1], 0.06)] : p;
+    }
+    function accentSoftOn(screenName: string): color {
+        const c = accentOn(screenName);
+        return Qt.rgba(c.r, c.g, c.b, 0.18);
+    }
+    function accentLineOn(screenName: string): color {
+        const c = accentOn(screenName);
+        return Qt.rgba(c.r, c.g, c.b, 0.40);
+    }
 
     // Surfaces : verre translucide, ou noir pur opaque en mode OLED
     readonly property color glass:       oled ? "#000000" : Qt.rgba(0.07, 0.07, 0.11, s.transparency)
@@ -36,8 +52,8 @@ Singleton {
     readonly property color warn:     "#f9d88b"
     readonly property color bad:      "#ff8fa3"
 
-    readonly property string font:     "Fira Sans"
-    readonly property string iconFont: "FiraCode Nerd Font"
+    readonly property string font:     (s.uiFont && s.uiFont !== "") ? s.uiFont : "Fira Sans"
+    readonly property string iconFont: (s.iconFont && s.iconFont !== "") ? s.iconFont : "FiraCode Nerd Font"
     // Mode tablette : interface agrandie pour le doigt (ts = facteur d'échelle tactile)
     readonly property bool touch: Tablet.active && s.tabletUi
     readonly property real ts: touch ? 1.3 : 1

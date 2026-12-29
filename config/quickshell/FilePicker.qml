@@ -176,16 +176,16 @@ PanelWindow {
                     Rectangle {
                         anchors.fill: parent
                         radius: height / 2
-                        color: chip.current ? Theme.accentSoft : chip.containsMouse ? Theme.surfaceHi : Theme.surface
+                        color: chip.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : chip.containsMouse ? Theme.surfaceHi : Theme.surface
                         border.width: 1
-                        border.color: chip.current ? Theme.accentLine : Theme.border
+                        border.color: chip.current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                         Behavior on color { ColorAnimation { duration: Theme.fast } }
                     }
                     Text {
                         id: chipText
                         anchors.centerIn: parent
                         text: I18n.t(chip.modelData.label)
-                        color: chip.current ? Theme.accent : Theme.fg
+                        color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 2
                     }
@@ -214,7 +214,7 @@ PanelWindow {
                 horizontalAlignment: Text.AlignLeft
                 elide: Text.ElideMiddle
                 text: "󰁞  " + (win.uri.startsWith("file://") ? decodeURIComponent(win.uri.slice(7)) : win.uri)
-                color: up.containsMouse ? Theme.accent : Theme.fgDim
+                color: up.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                 font.family: Theme.iconFont
                 font.pixelSize: Theme.fontSize - 2
             }
@@ -235,9 +235,9 @@ PanelWindow {
             selectable: e => !e.isDir
             rowHeight: Theme.touch ? 54 : 46
             touch: Theme.touch
-            selectedColor: Theme.accentSoft
+            selectedColor: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             hoverColor: Theme.surfaceHi
-            lineColor: Theme.accentLine
+            lineColor: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             onTouched: filter.input.forceActiveFocus()
             onOpened: e => e.isDir ? win.go(e.uri) : win.finish([...win.selected.filter(s => s.uri !== e.uri), e])
             row: Item {
@@ -298,7 +298,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     text: modelData.isDir ? (I18n.rtl ? "󰅁" : "󰅂") : chosen ? "󰗠" : ""
-                    color: chosen ? Theme.accent : Theme.fgDim
+                    color: chosen ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                     font.family: Theme.iconFont
                     font.pixelSize: 18
                 }

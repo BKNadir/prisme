@@ -54,7 +54,7 @@ ShellRoot {
         function toggle(name: string): void { ShellState.togglePanel(name); }
     }
 
-    // At the end of an update (bin/simple-arch)
+    // At the end of an update (bin/prisme)
     IpcHandler {
         target: "shell"
         function reload(): string { again.start(); return "reloading"; }

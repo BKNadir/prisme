@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Ligne cliquable d'un menu : icône, titre, sous-titre, texte à droite.
 MouseArea {
@@ -22,9 +23,9 @@ MouseArea {
     Rectangle {
         anchors.fill: parent
         radius: Theme.radius
-        color: root.active ? Theme.accentSoft : Theme.surfaceHi
+        color: root.active ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
         border.width: root.active ? 1 : 0
-        border.color: Theme.accentLine
+        border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
         opacity: root.active || root.containsMouse ? 1 : 0
         scale: root.pressed ? 0.97 : 1
         Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
@@ -40,7 +41,7 @@ MouseArea {
         width: 30
         height: 30
         radius: 15
-        color: root.active ? Theme.accent : Theme.surface
+        color: root.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.surface
         Behavior on color { ColorAnimation { duration: Theme.med } }
 
         // Centred on what is drawn: the font leaves uneven room around its icons.
@@ -68,7 +69,7 @@ MouseArea {
             radius: width / 2
             color: "transparent"
             border.width: 2
-            border.color: Theme.accent
+            border.color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             visible: root.busy
             SequentialAnimation on opacity {
                 running: root.busy
@@ -144,7 +145,7 @@ MouseArea {
         anchors.rightMargin: 12
         anchors.verticalCenter: parent.verticalCenter
         text: root.trailing
-        color: root.active ? Theme.accent : Theme.fgDim
+        color: root.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
         font.family: Theme.iconFont
         font.pixelSize: Theme.fontSize
     }

@@ -16,7 +16,7 @@ Singleton {
     property string dir: ""          // "wallpaper" in the pictures folder, given by the script
     property bool scanWanted: false
     readonly property string thumbDir: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache"))
-        + "/simple-arch/wallpaper-thumbs"
+        + "/prisme/wallpaper-thumbs"
     readonly property string thumbScript: Quickshell.env("HOME") + "/.local/bin/wallpaper-thumbs"
 
     function thumb(p: string): string {
@@ -40,7 +40,7 @@ Singleton {
         if (action === "random") pickRandom();
         // Never chosen yet: the one of the theme's own color
         else if (action === "first") {
-            const own = root.files.find(f => f.endsWith("/simple-arch-blue.jpg"));
+            const own = root.files.find(f => f.endsWith("/prisme-blue.jpg"));
             if (own) root.set(own); else pickRandom();
         }
         else if (action === "next") step(1);

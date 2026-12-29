@@ -47,7 +47,7 @@ Scope {
                         width: name.implicitWidth + 32
                         height: 36
                         radius: 18
-                        color: on ? Theme.accent : "transparent"
+                        color: on ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "transparent"
                         Behavior on color { ColorAnimation { duration: Theme.med } }
                         Text {
                             id: name

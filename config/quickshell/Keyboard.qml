@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Clavier tactile en verre. N'envoie rien lui-même : il émet `textKey` (caractère) ou
 // `specialKey` (nom de touche XKB : BackSpace, Return, Left…), avec les modificateurs actifs.
@@ -274,11 +275,11 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: Math.min(12, height / 4)
-            color: key.pressed ? Theme.accentSoft
-                 : key.toggled ? Theme.accentLine
+            color: key.pressed ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
+                 : key.toggled ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                  : key.isText ? Theme.surfaceHi : Theme.surface
             border.width: 1
-            border.color: key.pressed || key.toggled ? Theme.accentLine : Theme.border
+            border.color: key.pressed || key.toggled ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
             scale: key.pressed ? 0.9 : 1
             Behavior on scale { SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
             Behavior on color { ColorAnimation { duration: Theme.fast } }
@@ -287,15 +288,15 @@ Item {
             Gradient {
                 id: accentGradient
                 orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Theme.accent }
-                GradientStop { position: 1; color: Theme.accent2 }
+                GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
             }
         }
 
         Text {
             anchors.centerIn: parent
             text: key.label
-            color: key.accent ? Theme.accentInk : key.toggled ? Theme.accent : Theme.fg
+            color: key.accent ? Theme.accentInk : key.toggled ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
             font.family: key.label.length === 1 && key.label.charCodeAt(0) > 0xE000 ? Theme.iconFont : Theme.font
             font.pixelSize: key.isText ? Math.round(root.keyH * 0.4) : Math.round(root.keyH * 0.3)
             font.weight: key.isText ? Font.Normal : Font.DemiBold
@@ -310,7 +311,7 @@ Item {
             anchors.leftMargin: 5
             anchors.topMargin: 2
             text: key.shiftLegend
-            color: root.shift > 0 ? Theme.accent : Theme.fgDim
+            color: root.shift > 0 ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
             font.family: Theme.font
             font.pixelSize: Math.max(8, Math.round(root.keyH * 0.2))
             font.weight: Font.DemiBold
@@ -323,7 +324,7 @@ Item {
             anchors.rightMargin: 5
             anchors.bottomMargin: 2
             text: key.altgrLegend
-            color: root.altgr ? Theme.accent : Theme.fgDim
+            color: root.altgr ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
             font.family: Theme.font
             font.pixelSize: Math.max(8, Math.round(root.keyH * 0.2))
             font.weight: Font.DemiBold

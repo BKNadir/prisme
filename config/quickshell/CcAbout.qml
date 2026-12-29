@@ -59,8 +59,8 @@ Column {
             width: 72; height: 72; radius: 20
             gradient: Gradient {
                 orientation: Gradient.Vertical
-                GradientStop { position: 0; color: Theme.accent }
-                GradientStop { position: 1; color: Theme.accent2 }
+                GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
             }
             Text { anchors.centerIn: parent; text: "󰣇"; color: Theme.accentInk; font.family: Theme.iconFont; font.pixelSize: 38 }
         }
@@ -116,6 +116,8 @@ Column {
     Row {
         spacing: 8
         CcButton { icon: "󰆏"; text: I18n.t("COPY_INFO"); onClicked: Quickshell.execDetached(["wl-copy", root.summary]) }
-        CcButton { icon: "󰊤"; text: "simple-arch"; onClicked: Quickshell.execDetached(["xdg-open", "https://github.com/BKNadir/simple-arch"]) }
+        CcButton { icon: "󰊤"; text: "prisme"; onClicked: Quickshell.execDetached(["xdg-open", "https://github.com/BKNadir/prisme"]) }
     }
+
+    CcUpdates { width: root.w }
 }

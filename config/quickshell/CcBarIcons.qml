@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Bar page: the icons of the right island, dragged up or down to change their order, each with its switch.
 CcCard {
@@ -41,7 +42,7 @@ CcCard {
                     radius: Theme.radius - 6
                     color: Theme.surfaceHi
                     border.width: line.held ? 1 : 0
-                    border.color: Theme.accentLine
+                    border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                     opacity: line.held || grip.containsMouse ? 1 : 0
                     Behavior on opacity { NumberAnimation { duration: Theme.fast } }
                 }
@@ -61,7 +62,7 @@ CcCard {
                         width: 22
                         horizontalAlignment: Text.AlignHCenter
                         text: line.about.icon
-                        color: Theme.accent
+                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                         font.family: Theme.iconFont
                         font.pixelSize: 17
                     }

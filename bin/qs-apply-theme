@@ -4,6 +4,7 @@
 # GTK (gsettings + settings.ini), Qt (qt6ct), curseur de Hyprland. Ne réécrit que ce qui change.
 set -u
 icons="${1:-Papirus}" cursor="${2:-Bibata-Modern-Ice}" size="${3:-24}" scheme="${4:-dark}"
+uifont="${9:-Fira Sans}" termfont="${11:-JetBrainsMono Nerd Font}"
 dark=$([ "$scheme" = dark ] && echo true || echo false)
 
 if command -v gsettings >/dev/null; then
@@ -12,6 +13,8 @@ if command -v gsettings >/dev/null; then
     g cursor-theme "'$cursor'"
     g cursor-size "$size"
     g color-scheme "$([ "$dark" = true ] && echo "'prefer-dark'" || echo "'default'")"
+    g font-name "'$uifont 11'"
+    g monospace-font-name "'$termfont 11'"
 fi
 
 ini() {   # ini <fichier> <clé> <valeur>
@@ -29,6 +32,7 @@ for v in 3.0 4.0; do
     ini "$f" gtk-cursor-theme-name "$cursor"
     ini "$f" gtk-cursor-theme-size "$size"
     ini "$f" gtk-application-prefer-dark-theme "$dark"
+    ini "$f" gtk-font-name "$uifont 11"
 done
 
 q="$HOME/.config/qt6ct/qt6ct.conf"
@@ -38,6 +42,6 @@ command -v hyprctl >/dev/null && hyprctl setcursor "$cursor" "$size" >/dev/null 
 
 # Thème kitty aux couleurs du DE (accent, transparence, OLED)
 if [ -x "$HOME/.local/bin/qs-kitty-theme" ]; then
-    "$HOME/.local/bin/qs-kitty-theme" "${5:-#8ab4ff}" "${6:-#c4a7ff}" "${7:-0.58}" "${8:-0}" || true
+    "$HOME/.local/bin/qs-kitty-theme" "${5:-#8ab4ff}" "${6:-#c4a7ff}" "${7:-0.58}" "${8:-0}" "$termfont" || true
 fi
 exit 0

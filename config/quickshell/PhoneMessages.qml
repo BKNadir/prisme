@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The phone's messages: the conversations, then the opened one with its answer field.
 Item {
@@ -79,7 +80,7 @@ Item {
                     width: Math.min(message.width * 0.8, Math.max(body.implicitWidth, pictures.visible ? 200 : 0) + 24)
                     height: content.height + 16
                     radius: Theme.radius
-                    color: message.modelData.mine ? Theme.accentSoft : Theme.surface
+                    color: message.modelData.mine ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surface
 
                     Column {
                         id: content
@@ -113,7 +114,7 @@ Item {
                             wrapMode: TextEdit.Wrap
                             text: message.modelData.text
                             color: Theme.fg
-                            selectionColor: Theme.accent
+                            selectionColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize
                         }

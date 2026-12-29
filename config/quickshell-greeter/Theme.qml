@@ -7,7 +7,7 @@ import Quickshell
 Singleton {
     readonly property var s: Settings.data
     readonly property bool oled: s.oled
-    readonly property var pair: Settings.accents[s.accent] ?? Settings.accents["bleu"]
+    readonly property var pair: Settings.accentPair
 
     // Surfaces: translucent glass, or pure opaque black in OLED mode
     readonly property color glass:       oled ? "#000000" : Qt.rgba(0.07, 0.07, 0.11, s.transparency)
@@ -31,8 +31,8 @@ Singleton {
     readonly property color warn:     "#f9d88b"
     readonly property color bad:      "#ff8fa3"
 
-    readonly property string font:     "Fira Sans"
-    readonly property string iconFont: "FiraCode Nerd Font"
+    readonly property string font:     (s.uiFont && s.uiFont !== "") ? s.uiFont : "Fira Sans"
+    readonly property string iconFont: (s.iconFont && s.iconFont !== "") ? s.iconFont : "FiraCode Nerd Font"
     // Touch mode: enlarged UI for fingers (ts = touch scale factor)
     readonly property bool touch: Quickshell.env("QS_GREETER_TOUCH") === "1"
     readonly property real ts: touch ? 1.3 : 1

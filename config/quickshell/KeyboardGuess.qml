@@ -68,9 +68,9 @@ FocusScope {
         anchors.fill: parent
         anchors.margins: 6
         radius: Theme.radius
-        color: Theme.accentSoft
+        color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
         border.width: 1
-        border.color: Theme.accentLine
+        border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
         MouseArea { anchors.fill: parent; onClicked: catcher.forceActiveFocus() }
     }
 
@@ -99,7 +99,7 @@ FocusScope {
             width: 76; height: 76; radius: 14
             color: Theme.surfaceHi
             border.width: 2
-            border.color: Theme.accent
+            border.color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             Text {
                 anchors.centerIn: parent
                 text: root.sign === "" ? "…" : root.sign === "ß" ? root.sign : root.sign.toUpperCase()

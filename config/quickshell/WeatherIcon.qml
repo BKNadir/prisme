@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The weather, drawn: the sun turns, the clouds drift, the rain and the snow fall, the lightning strikes.
 // The same on every screen: in color, moving or not, or in shades of the theme's colors, still (settings).
@@ -12,15 +13,15 @@ Canvas {
     readonly property bool moving: visible && !still && Theme.tk > 0 && !ShellState.locked
     property real t: 1.7               // seconds; also the pose when nothing moves
 
-    readonly property color sun: !colorful ? Theme.accent : "#ffc84a"
-    readonly property color sunEdge: !colorful ? Theme.accent2 : "#ff9d3c"
-    readonly property color moon: !colorful ? Theme.accent : "#dfe5ff"
-    readonly property color moonEdge: !colorful ? Theme.accent2 : "#a9b6f5"
-    readonly property color cloud: !colorful ? Qt.tint("#a4abc4", Theme.accentLine) : "#f1f4ff"
-    readonly property color cloudEdge: !colorful ? Qt.darker(Theme.accent2, 1.7) : "#a9b4d0"
-    readonly property color water: !colorful ? Theme.accent : "#62b6ff"
+    readonly property color sun: !colorful ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "#ffc84a"
+    readonly property color sunEdge: !colorful ? Theme.accent2On(QsWindow.window?.screen?.name ?? "") : "#ff9d3c"
+    readonly property color moon: !colorful ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "#dfe5ff"
+    readonly property color moonEdge: !colorful ? Theme.accent2On(QsWindow.window?.screen?.name ?? "") : "#a9b6f5"
+    readonly property color cloud: !colorful ? Qt.tint("#a4abc4", Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")) : "#f1f4ff"
+    readonly property color cloudEdge: !colorful ? Qt.darker(Theme.accent2On(QsWindow.window?.screen?.name ?? ""), 1.7) : "#a9b4d0"
+    readonly property color water: !colorful ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "#62b6ff"
     readonly property color flake: !colorful ? Theme.fg : "#ffffff"
-    readonly property color bolt: !colorful ? Theme.accent2 : "#ffd54a"
+    readonly property color bolt: !colorful ? Theme.accent2On(QsWindow.window?.screen?.name ?? "") : "#ffd54a"
 
     implicitWidth: 24
     implicitHeight: 24

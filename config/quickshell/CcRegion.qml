@@ -123,4 +123,6 @@ Column {
                     + "sudo locale-gen"))
         }
     }
+
+    CcDateTime { width: root.w }
 }

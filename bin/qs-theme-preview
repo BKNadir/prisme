@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""What the icon and cursor themes look like, for the lists of the settings (CcAppearance.qml).
+
+  qs-theme-preview     {"icons": {theme: [pictures]}, "cursors": {theme: [pictures]}}
+The pointers are copied as PNG in the cache: nothing else reads their format."""
+import configparser
+import json
+import os
+import struct
+import sys
+import zlib
+
+HOME = os.path.expanduser("~")
+ROOTS = [HOME + "/.icons", HOME + "/.local/share/icons", "/usr/share/icons"]
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or HOME + "/.cache", "prisme", "cursors")
+ICONS = [["folder", "inode-directory"], ["firefox", "web-browser", "internet-web-browser", "org.gnome.Epiphany"],
+         ["utilities-terminal", "terminal", "org.gnome.Terminal", "org.kde.konsole"],
+         ["preferences-system", "systemsettings", "org.gnome.Settings"], ["text-x-generic", "text-plain"], ["user-trash"]]
+CURSORS = [["left_ptr", "default"], ["hand2", "pointer", "pointing_hand"], ["xterm", "text"], ["watch", "wait", "left_ptr_watch"],
+           ["fleur", "move", "all-scroll"]]
+SIZE = 48
+
+
+def index_of(theme):
+    for root in ROOTS:
+        path = os.path.join(root, theme, "index.theme")
+        if os.path.isfile(path):
+            ini = configparser.RawConfigParser(strict=False)
+            try:
+                ini.read(path, encoding="utf-8")
+            except (configparser.Error, UnicodeDecodeError):
+                return None
+            return ini
+    return None
+
+
+def folders(theme):
+    """The folders of a theme, the best size first"""
+    ini = index_of(theme)
+    if not ini:
+        return []
+    found = []
+    for name in ini.get("Icon Theme", "Directories", fallback="").split(","):
+        name = name.strip()
+        if not name or "symbolic" in name or not ini.has_section(name) or ini.get(name, "Scale", fallback="1") != "1":
+            continue
+        try:
+            size = int(ini.get(name, "Size", fallback="0"))
+        except ValueError:
+            continue
+        scalable = ini.get(name, "Type", fallback="").lower() == "scalable"
+        found.append((0 if scalable and size >= 32 else abs(size - SIZE) + (20 if size < SIZE else 1), name))
+    return [os.path.join(root, theme, name) for _, name in sorted(found) for root in ROOTS
+            if os.path.isdir(os.path.join(root, theme, name))]
+
+
+def icons(theme):
+    ini = index_of(theme)
+    parents = [p.strip() for p in ini.get("Icon Theme", "Inherits", fallback="").split(",")] if ini else []
+    places = [folders(t) for t in [theme] + [p for p in parents if p and p != "hicolor"]]
+    listed = {}
+
+    def look(names):
+        for of in places:
+            for name in names:
+                for d in of:
+                    if d not in listed:
+                        try:
+                            listed[d] = set(os.listdir(d))
+                        except OSError:
+                            listed[d] = set()
+                    for ext in (".svg", ".png"):
+                        if name + ext in listed[d]:
+                            return os.path.join(d, name + ext)
+        return None
+    return [p for p in map(look, ICONS) if p]
+
+
+def png(width, height, rows):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(b"".join(b"\0" + r for r in rows))) + chunk(b"IEND", b""))
+
+
+def pointer(path):
+    """The first picture of an Xcursor file, near the size wanted"""
+    with open(path, "rb") as f:
+        data = f.read()
+    if data[:4] != b"Xcur":
+        return None
+    header, _, count = struct.unpack_from("<III", data, 4)
+    images = [(size, at) for kind, size, at in (struct.unpack_from("<III", data, header + 12 * i) for i in range(min(count, 4096)))
+              if kind == 0xFFFD0002]
+    if not images:
+        return None
+    _, at = min(images, key=lambda x: (abs(x[0] - SIZE), x[1]))
+    width, height = struct.unpack_from("<II", data, at + 16)
+    if not 0 < width <= 512 or not 0 < height <= 512:
+        return None
+    pixels = data[at + 36:at + 36 + 4 * width * height]
+    if len(pixels) < 4 * width * height:
+        return None
+    rows = []
+    for y in range(height):
+        row = bytearray()
+        for x in range(width):
+            b, g, r, a = pixels[4 * (y * width + x):4 * (y * width + x) + 4]
+            row += bytes(min(255, c * 255 // a) for c in (r, g, b)) + bytes([a]) if a else b"\0\0\0\0"
+        rows.append(bytes(row))
+    return png(width, height, rows)
+
+
+def cursors(theme):
+    out = []
+    for root in ROOTS:
+        d = os.path.join(root, theme, "cursors")
+        if not os.path.isdir(d):
+            continue
+        for names in CURSORS:
+            source = next((os.path.join(d, n) for n in names if os.path.isfile(os.path.join(d, n))), None)
+            if not source:
+                continue
+            target = os.path.join(CACHE, theme, names[0] + ".png")
+            try:
+                if not os.path.exists(target) or os.path.getmtime(target) < os.path.getmtime(source):
+                    picture = pointer(source)
+                    if not picture:
+                        continue
+                    os.makedirs(os.path.dirname(target), exist_ok=True)
+                    with open(target, "wb") as f:
+                        f.write(picture)
+                out.append(target)
+            except (OSError, struct.error):
+                continue
+        break
+    return out
+
+
+def main():
+    themes = sorted({t for root in ROOTS if os.path.isdir(root) for t in os.listdir(root)})
+    json.dump({"icons": {t: p for t in themes if t not in ("default", "hicolor", "locolor") for p in [icons(t)] if p},
+               "cursors": {t: p for t in themes for p in [cursors(t)] if p}}, sys.stdout)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // One media player of the phone: cover, song and buttons.
 Rectangle {
@@ -26,7 +27,7 @@ Rectangle {
             elide: Text.ElideRight
             textFormat: Text.PlainText
             text: root.player.app ?? ""
-            color: root.player.playing ? Theme.accent : Theme.fgDim
+            color: root.player.playing ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
             font.family: Theme.font
             font.pixelSize: Theme.fontSize - 3
         }

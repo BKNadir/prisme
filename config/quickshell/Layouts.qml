@@ -86,7 +86,7 @@ Singleton {
     onSeveralChanged: if (several) again.restart()      // the settings may be read after this
     FileView {
         id: inUse
-        path: Quickshell.env("XDG_RUNTIME_DIR") + "/simple-arch-layout"
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/prisme-layout"
         blockLoading: true
         printErrors: false
         function read(): int {

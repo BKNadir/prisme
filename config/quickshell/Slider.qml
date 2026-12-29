@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Curseur 0..1 : remplissage dégradé qui suit la valeur avec un ressort, poignée qui grossit au survol.
 Item {
@@ -34,8 +35,8 @@ Item {
             opacity: root.dimmed ? 0.35 : 1
             gradient: Gradient {
                 orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Theme.accent }
-                GradientStop { position: 1; color: Theme.accent2 }
+                GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
             }
             Behavior on opacity { NumberAnimation { duration: Theme.med } }
         }
@@ -48,7 +49,7 @@ Item {
             width: 2; height: 5; radius: 1
             x: track.width * index / root.notches - 1
             y: root.height / 2 + 7
-            color: index / root.notches <= root.shown + 0.001 ? Theme.accent : Theme.fgDim
+            color: index / root.notches <= root.shown + 0.001 ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
             opacity: 0.6
         }
     }

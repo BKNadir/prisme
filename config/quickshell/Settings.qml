@@ -22,6 +22,20 @@ Singleton {
 
     readonly property alias data: adapter
 
+    // The accent colors follow the wallpaper: computed from it when it changes, else the chosen palette.
+    // On an OLED screen they lose their color: grey, as on a black surface.
+    function greyHex(hex: string, mix: real): string {
+        const c = Qt.color(hex);
+        const v = 0.299 * c.r + 0.587 * c.g + 0.114 * c.b;
+        const f = x => Math.round(Math.max(0, Math.min(1, v + (x - v) * mix)) * 255).toString(16).padStart(2, "0");
+        return "#" + f(c.r) + f(c.g) + f(c.b);
+    }
+    readonly property var accentPair: {
+        const a = adapter.wallpaperColor1, b = adapter.wallpaperColor2;
+        const ok = /^#[0-9a-fA-F]{6}$/.test(a) && /^#[0-9a-fA-F]{6}$/.test(b);
+        return ok ? [a, b] : (root.accents[adapter.accent] ?? root.accents["bleu"]);
+    }
+
     // OLED mode, screen by screen: an LCD beside an OLED keeps its colors.
     function oledOn(name: string): bool {
         if (!adapter.oled) return false;
@@ -90,7 +104,9 @@ Singleton {
             id: adapter
 
             // Apparence
-            property string accent: "bleu"
+            property string accent: "bleu"       // fallback when no wallpaper color is known
+            property string wallpaperColor1: ""  // computed from the wallpaper (bin/qs-wallpaper-color)
+            property string wallpaperColor2: ""
             property real transparency: 0.58     // opacité des surfaces en verre (0.3 – 0.95)
             property int radius: 22              // arrondis des cartes
             property real textScale: 1.0         // 0.85 – 1.25
@@ -200,6 +216,9 @@ Singleton {
 
             // Accessibilité et thèmes des applications
             property int cursorSize: 24
+            property string uiFont: "Fira Sans"
+            property string iconFont: "FiraCode Nerd Font"
+            property string terminalFont: "JetBrainsMono Nerd Font"
             property string iconTheme: "Papirus"
             property string cursorTheme: "Bibata-Modern-Ice"
             property bool appsDark: true           // applications GTK / Qt en sombre (compatibilité)
@@ -212,7 +231,7 @@ Singleton {
         id: hyprExport
         interval: 450
         onTriggered: {
-            const a = root.accents[adapter.accent] ?? root.accents["bleu"];
+            const a = root.accentPair;
             const lua = "-- Généré par Quickshell (panneau Réglages). Ne pas modifier à la main.\n"
                 + "return {\n"
                 + "    accent = \"" + a[0].slice(1) + "\",\n"
@@ -253,7 +272,8 @@ Singleton {
                                   adapter.cursorTheme, String(adapter.cursorSize), appDark ? "dark" : "light",
                                   a[0], a[1], String(adapter.transparency),
                                   // 2: some screens only; the compositor makes the terminal opaque there
-                                  root.allBlack || appMode === "oled" ? "1" : adapter.oled ? "2" : "0"];
+                                  root.allBlack || appMode === "oled" ? "1" : adapter.oled ? "2" : "0",
+                                  adapter.uiFont, adapter.iconFont, adapter.terminalFont];
             applyTheme.running = true;
         }
     }
@@ -277,7 +297,7 @@ Singleton {
         target: "settings"
         // Ouvre les réglages sur une catégorie : apparence | animations | fenetres | barre | oled
         function open(tab: string): void {
-            if (tab !== "") ShellState.settingsTab = tab;
+            if (tab !== "") ShellState.settingsTab = ({ animations: "apparence", fenetres: "apparence" })[tab] ?? tab;
             if (ShellState.panel !== "settings") ShellState.togglePanel("settings");
         }
         function set(key: string, value: string): void {
@@ -292,10 +312,33 @@ Singleton {
         function get(key: string): string { return JSON.stringify(adapter[key]); }
     }
 
-    Component.onCompleted: GreeterSync.schedule()
+    // The colors of the wallpaper, looked for again when it changes
+    Process {
+        id: colorOf
+        command: ["sh", "-c", "[ -n \"$1\" ] || exit 1; \"$HOME/.local/bin/qs-wallpaper-color\" \"$1\"", "sh", WallpaperState.path]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const p = text.trim().split(/\s+/);
+                const a = /^#[0-9a-fA-F]{6}$/.test(p[0] ?? "") ? p[0] : "";
+                const b = /^#[0-9a-fA-F]{6}$/.test(p[1] ?? "") ? p[1] : "";
+                if (adapter.wallpaperColor1 !== a) adapter.wallpaperColor1 = a;
+                if (adapter.wallpaperColor2 !== b) adapter.wallpaperColor2 = b;
+                hyprExport.restart();
+            }
+        }
+    }
+    Connections {
+        target: WallpaperState
+        function onPathChanged() { if (colorOf.running) colorOf.running = false; colorOf.running = true; }
+    }
+    Timer { interval: 600; running: true; onTriggered: if (WallpaperState.path !== "") colorOf.running = true }
+
+    Component.onCompleted: { hyprExport.restart(); GreeterSync.schedule(); }
 
     function reset(): void {
         adapter.accent = "bleu";
+        adapter.wallpaperColor1 = "";
+        adapter.wallpaperColor2 = "";
         adapter.transparency = 0.58;
         adapter.radius = 22;
         adapter.textScale = 1.0;
@@ -325,6 +368,9 @@ Singleton {
         adapter.clock24h = true;
         adapter.batteryChargeLimit = 100;
         adapter.cursorSize = 24;
+        adapter.uiFont = "Fira Sans";
+        adapter.iconFont = "FiraCode Nerd Font";
+        adapter.terminalFont = "JetBrainsMono Nerd Font";
         // rotationCalib est conservé : l'étalonnage dépend du matériel, pas des goûts
     }
 }

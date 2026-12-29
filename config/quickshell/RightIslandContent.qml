@@ -67,9 +67,9 @@ Row {
                 width: Math.max(28, chipText.implicitWidth + 12)
                 height: 20
                 radius: 6
-                color: layoutChip.containsMouse ? Theme.accentSoft : Theme.surfaceHi
+                color: layoutChip.containsMouse ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
                 border.width: 1
-                border.color: layoutChip.containsMouse ? Theme.accentLine : Theme.borderHi
+                border.color: layoutChip.containsMouse ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.borderHi
                 Behavior on color { ColorAnimation { duration: Theme.med } }
                 Text {
                     id: chipText
@@ -94,7 +94,7 @@ Row {
                 id: available
                 visible: Updates.total > 0 || Updates.running
                 icon: Updates.running ? "󰑓" : "󰚰"
-                iconColor: Theme.accent
+                iconColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 label: Updates.running ? (Updates.last.total > 0 ? Math.min(Updates.last.done, Updates.last.total) + "/" + Updates.last.total : "") : Updates.total
                 onClicked: mouse => mouse.button === Qt.RightButton ? ShellState.openControl("majs") : Updates.ask()
                 SequentialAnimation on opacity {
@@ -223,7 +223,7 @@ Row {
         BarItem {
             readonly property bool shown: Notes.all.length > 0 || ShellState.dnd || active
             icon: ShellState.dnd ? "󰂛" : Notes.missed > 0 ? "󱅫" : "󰂚"
-            iconColor: Notes.missed > 0 && !ShellState.dnd ? Theme.accent : Theme.fg
+            iconColor: Notes.missed > 0 && !ShellState.dnd ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
             label: Notes.missed > 0 ? Notes.missed : ""
             active: ShellState.panel === "notes"
             onClicked: mouse => mouse.button === Qt.RightButton ? ShellState.openControl("notifications")
@@ -237,7 +237,7 @@ Row {
         BarItem {
             readonly property bool shown: true
             icon: ShellState.stayAwake ? "󰅶" : "󰒲"
-            iconColor: ShellState.stayAwake ? Theme.accent : Theme.fg
+            iconColor: ShellState.stayAwake ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
             onClicked: mouse => mouse.button === Qt.RightButton ? ShellState.openControl("energie") : ShellState.stayAwake = !ShellState.stayAwake
         }
     }

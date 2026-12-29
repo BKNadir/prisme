@@ -54,7 +54,7 @@ FloatingWindow {
     }
     onDegChanged: define(defs)
 
-    readonly property string file: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/simple-arch/calculator.json"
+    readonly property string file: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/prisme/calculator.json"
     FileView {
         id: store
         path: win.file
@@ -156,13 +156,13 @@ FloatingWindow {
         height: 34
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        Rectangle { anchors.fill: parent; radius: 17; color: tab.current ? Theme.accentSoft : tab.containsMouse ? Theme.surfaceHi : "transparent" }
+        Rectangle { anchors.fill: parent; radius: 17; color: tab.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : tab.containsMouse ? Theme.surfaceHi : "transparent" }
         Row {
             id: tabRow
             anchors.centerIn: parent
             spacing: 8
-            Text { visible: tab.icon !== ""; anchors.verticalCenter: parent.verticalCenter; text: tab.icon; color: tab.current ? Theme.accent : Theme.fgDim; font.family: Theme.iconFont; font.pixelSize: 16 }
-            Text { anchors.verticalCenter: parent.verticalCenter; text: tab.label; color: tab.current ? Theme.accent : Theme.fg; font.family: Theme.font; font.pixelSize: Theme.fontSize; font.weight: Font.DemiBold }
+            Text { visible: tab.icon !== ""; anchors.verticalCenter: parent.verticalCenter; text: tab.icon; color: tab.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim; font.family: Theme.iconFont; font.pixelSize: 16 }
+            Text { anchors.verticalCenter: parent.verticalCenter; text: tab.label; color: tab.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg; font.family: Theme.font; font.pixelSize: Theme.fontSize; font.weight: Font.DemiBold }
         }
     }
 
@@ -255,14 +255,14 @@ FloatingWindow {
                 radius: Theme.radius
                 color: Theme.surface
                 border.width: 1
-                border.color: entry.activeFocus ? Theme.accentLine : Theme.border
+                border.color: entry.activeFocus ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                 TextInput {
                     id: entry
                     anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14; topMargin: 10 }
                     height: 36
                     clip: true
                     color: Theme.fg
-                    selectionColor: Theme.accentSoft
+                    selectionColor: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
                     selectedTextColor: Theme.fg
                     font.family: Theme.font
                     font.pixelSize: 26
@@ -294,7 +294,7 @@ FloatingWindow {
                     onClicked: { Quickshell.clipboardText = win.preview.text; copied.restart(); }
                     Timer { id: copied; interval: 1200 }
                     Rectangle { anchors.fill: parent; radius: 8; color: answer.containsMouse ? Theme.surfaceHi : "transparent" }
-                    Text { id: answerText; anchors.centerIn: parent; text: (copied.running ? "󰄬 " : "= ") + win.preview.text; color: Theme.accent; font.family: copied.running ? Theme.iconFont : Theme.font; font.pixelSize: 20 }
+                    Text { id: answerText; anchors.centerIn: parent; text: (copied.running ? "󰄬 " : "= ") + win.preview.text; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: copied.running ? Theme.iconFont : Theme.font; font.pixelSize: 20 }
                 }
             }
 
@@ -320,13 +320,13 @@ FloatingWindow {
                         Rectangle {
                             anchors.fill: parent
                             radius: Math.min(height / 2, Theme.radius)
-                            color: key.modelData.main ? Theme.accent : key.containsMouse ? Theme.surfaceHi : key.modelData.n ? Qt.rgba(1, 1, 1, 0.09) : key.modelData.o ? Theme.accentSoft : Theme.surface
+                            color: key.modelData.main ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : key.containsMouse ? Theme.surfaceHi : key.modelData.n ? Qt.rgba(1, 1, 1, 0.09) : key.modelData.o ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surface
                             opacity: key.modelData.main && key.containsMouse ? 0.85 : 1
                         }
                         Text {
                             anchors.centerIn: parent
                             text: key.modelData.t
-                            color: key.modelData.main ? Theme.accentInk : key.modelData.o ? Theme.accent : Theme.fg
+                            color: key.modelData.main ? Theme.accentInk : key.modelData.o ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                             font.family: key.modelData.icon ? Theme.iconFont : Theme.font
                             font.pixelSize: key.modelData.n || key.modelData.o || key.modelData.main ? 19 : 15
                         }

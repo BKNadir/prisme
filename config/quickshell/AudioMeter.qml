@@ -66,7 +66,7 @@ Item {
             width: 22
             horizontalAlignment: Text.AlignHCenter
             text: root.icon
-            color: root.muted ? Theme.fgDim : (root.active ? Theme.accent : Theme.fg)
+            color: root.muted ? Theme.fgDim : (root.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg)
             font.family: Theme.iconFont
             font.pixelSize: 17
             Behavior on color { ColorAnimation { duration: Theme.med } }
@@ -135,8 +135,8 @@ Item {
                         visible: bar.level > 0.005
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0; color: Theme.accent }
-                            GradientStop { position: 1; color: Theme.accent2 }
+                            GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                            GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                         }
                     }
 

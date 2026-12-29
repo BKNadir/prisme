@@ -103,7 +103,7 @@ PanelWindow {
                         width: 56
                         height: 56
                         radius: 28
-                        color: btn.containsMouse ? Theme.accent : Theme.surface
+                        color: btn.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.surface
                         Behavior on color { ColorAnimation { duration: Theme.med } }
 
                         Text {

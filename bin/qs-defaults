@@ -31,7 +31,7 @@ CATEGORIES = {
                 "application/gzip", "application/x-bzip2", "application/x-xz", "application/zstd"],
 }
 # A player of online music opens no audio file: chosen for Super + M, it is remembered here
-PLAYER = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "simple-arch", "music-player")
+PLAYER = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "prisme", "music-player")
 
 
 def app_dirs():
@@ -66,7 +66,7 @@ def load_apps(own=False):
                     continue
                 if e.get("Type") != "Application" or e.get("Hidden") == "true":
                     continue
-                if e.get("NoDisplay") == "true" and not (own and f.startswith("simple-arch-")):
+                if e.get("NoDisplay") == "true" and not (own and f.startswith("prisme-")):
                     continue
                 name = e.get(f"Name[{lang}]") or e.get(f"Name[{lang.split('_')[0]}]") or e.get("Name", desktop_id)
                 apps[desktop_id] = {
@@ -183,9 +183,9 @@ def main():
     apps = load_apps(own=cmd in ("list", "set"))
     if cmd == "list":
         out = {}
-        files = apps.get("simple-arch-files.desktop")
+        files = apps.get("prisme-files.desktop")
         for a in apps.values():
-            if files and a["id"] in ("simple-arch-folder.desktop", "simple-arch-archives.desktop"):
+            if files and a["id"] in ("prisme-folder.desktop", "prisme-archives.desktop"):
                 a["name"] = files["name"]
         for cat, mimes in CATEGORIES.items():
             cands = [a for a in apps.values() if any(m in a["mimes"] for m in mimes) or cat == "music" and a["music"]]

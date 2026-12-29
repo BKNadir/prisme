@@ -179,8 +179,8 @@ PanelWindow {
                         radius: 20
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0; color: Theme.accent }
-                            GradientStop { position: 1; color: Theme.accent2 }
+                            GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                            GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                         }
                         Text {
                             anchors.centerIn: parent
@@ -217,7 +217,7 @@ PanelWindow {
                     radius: Theme.radius
                     color: Theme.surface
                     border.width: 1
-                    border.color: search.activeFocus ? Theme.accentLine : Theme.border
+                    border.color: search.activeFocus ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                     Behavior on border.color { ColorAnimation { duration: Theme.med } }
 
                     Text {
@@ -238,7 +238,7 @@ PanelWindow {
                         anchors.rightMargin: 12
                         anchors.verticalCenter: parent.verticalCenter
                         color: Theme.fg
-                        selectionColor: Theme.accentSoft
+                        selectionColor: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize
                         clip: true
@@ -321,7 +321,7 @@ PanelWindow {
                                             Text {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: group.modelData.icon
-                                                color: Theme.accent
+                                                color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                                                 font.family: Theme.iconFont
                                                 font.pixelSize: 16
                                             }
@@ -382,9 +382,9 @@ PanelWindow {
                                                                     width: Math.max(24, capText.implicitWidth + 14)
                                                                     height: 24
                                                                     radius: 7
-                                                                    color: isMod ? Theme.accentSoft : Theme.surfaceHi
+                                                                    color: isMod ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
                                                                     border.width: 1
-                                                                    border.color: isMod ? Theme.accentLine : Theme.borderHi
+                                                                    border.color: isMod ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.borderHi
                                                                     // Ombre basse façon touche de clavier
                                                                     Rectangle {
                                                                         anchors.left: parent.left
@@ -400,7 +400,7 @@ PanelWindow {
                                                                         anchors.centerIn: parent
                                                                         anchors.verticalCenterOffset: -1
                                                                         text: cap.modelData
-                                                                        color: cap.isMod ? Theme.accent : Theme.fg
+                                                                        color: cap.isMod ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                                                                         font.family: Theme.font
                                                                         font.pixelSize: Theme.fontSize - 2
                                                                         font.weight: Font.DemiBold

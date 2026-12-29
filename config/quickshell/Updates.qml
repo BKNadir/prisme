@@ -4,12 +4,12 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 
-// Updates of the desktop itself (bin/simple-arch) and of the packages (pacman, AUR, Flatpak, Snap): how many there are, and the run that installs them.
+// Updates of the desktop itself (bin/prisme) and of the packages (pacman, AUR, Flatpak, Snap): how many there are, and the run that installs them.
 // bin/qs-updates does the work on its own: it goes on if the interface restarts.
 Singleton {
     id: root
 
-    property var desk: []               // the desktop itself: "simple-arch old -> new"
+    property var desk: []               // the desktop itself: "prisme old -> new"
     property var repo: []               // "name old -> new"
     property var aur: []
     property var flat: []               // names

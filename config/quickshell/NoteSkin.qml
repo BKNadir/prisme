@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import QtQuick.Effects
 import QtQuick.Shapes
 
@@ -9,7 +10,7 @@ Item {
     property bool critical: false
     property bool hovered: false
 
-    readonly property color hue: critical ? Theme.bad : Theme.accent
+    readonly property color hue: critical ? Theme.bad : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
     readonly property bool light: ["comic", "ticket", "postit"].includes(kind)
     readonly property color ink: light ? "#15161f" : kind === "terminal" ? hue : Theme.fg
     readonly property color dim: light ? Qt.rgba(0.08, 0.09, 0.12, 0.65) : kind === "terminal" ? Qt.rgba(hue.r, hue.g, hue.b, 0.65) : Theme.fgDim
@@ -165,7 +166,7 @@ Item {
                     orientation: Gradient.Horizontal
                     GradientStop { position: 0; color: root.hue }
                     GradientStop { position: lights.t; color: Qt.rgba(0.04, 0.05, 0.1, 1) }
-                    GradientStop { position: 1; color: root.critical ? Theme.bad : Theme.accent2 }
+                    GradientStop { position: 1; color: root.critical ? Theme.bad : Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                 }
                 SequentialAnimation on t {
                     loops: Animation.Infinite
@@ -182,7 +183,7 @@ Item {
         of: "line"
         sourceComponent: Item {
             Rectangle { anchors.fill: parent; radius: root.corner; color: Qt.rgba(0.04, 0.04, 0.07, 0.9) }
-            Rectangle { width: 4; height: parent.height; radius: 2; gradient: Gradient { GradientStop { position: 0; color: root.hue } GradientStop { position: 1; color: root.critical ? Theme.bad : Theme.accent2 } } }
+            Rectangle { width: 4; height: parent.height; radius: 2; gradient: Gradient { GradientStop { position: 0; color: root.hue } GradientStop { position: 1; color: root.critical ? Theme.bad : Theme.accent2On(QsWindow.window?.screen?.name ?? "") } } }
         }
     }
 }

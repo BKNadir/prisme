@@ -146,7 +146,7 @@ Column {
                 model: chargeSlider.marks
                 Item {
                     required property int modelData
-                    readonly property color tickColor: modelData === chargeSlider.current ? Theme.accent : Theme.borderHi
+                    readonly property color tickColor: modelData === chargeSlider.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.borderHi
                     x: chargeSlider.pad + chargeSlider.trackW * chargeSlider.stopPos(modelData) - width / 2
                     y: chargeSlider.trackY - 9
                     width: 12
@@ -188,8 +188,8 @@ Column {
                 radius: 4
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: Theme.accent }
-                    GradientStop { position: 1; color: Theme.accent2 }
+                    GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                    GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                 }
                 Behavior on width { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
             }
@@ -219,7 +219,7 @@ Column {
                     width: 34
                     horizontalAlignment: Text.AlignHCenter
                     text: modelData + "%"
-                    color: modelData === chargeSlider.current ? Theme.accent : Theme.fgDim
+                    color: modelData === chargeSlider.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 3
                     font.weight: modelData === chargeSlider.current ? Font.DemiBold : Font.Normal

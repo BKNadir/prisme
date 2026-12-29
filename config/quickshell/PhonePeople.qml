@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The recent calls and the contacts; a click opens the person's messages. A number can be typed and called.
 Item {
@@ -93,7 +94,7 @@ Item {
                 anchors { right: parent.right; rightMargin: root.searching ? 8 : 52; verticalCenter: parent.verticalCenter }
                 visible: Phone.canCall && (parent.containsMouse || containsMouse) && !!parent.modelData.number
                 icon: "󰏲"
-                iconColor: Theme.accent
+                iconColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 active: true
                 onClicked: ShellState.confirm = {
                     title: I18n.t("CALL_X_ASK", [parent.modelData.name || parent.modelData.number]),

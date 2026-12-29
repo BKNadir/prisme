@@ -96,7 +96,7 @@ FocusScope {
         // Hyprland: go through the session wrapper, which clears the console to black
         // while the compositor starts (no terminal output flash).
         if (root.isHyprland(s))
-            argv = ["/usr/local/bin/simple-arch-greeter-session"].concat(argv);
+            argv = ["/usr/local/bin/prisme-greeter-session"].concat(argv);
         return argv;
     }
 
@@ -117,7 +117,6 @@ FocusScope {
     function launch(): void {
         root.leaving = true;
         root.password = "";
-        root.showPointer(false);
         Greetd.launch(root.launchArgv(root.session), root.launchEnv(root.session), true);
     }
 

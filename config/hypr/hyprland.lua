@@ -214,9 +214,9 @@ if fromGreeter then
 end
 
 hl.on("hyprland.start", function()
-    -- Only there to start Hyprland faster (see simple-arch-greeter-session)
+    -- Only there to start Hyprland faster (see prisme-greeter-session)
     local path = os.getenv("PATH") or ""
-    local fast = "/usr/local/lib/simple-arch/fast-start:"
+    local fast = "/usr/local/lib/prisme/fast-start:"
     if path:sub(1, #fast) == fast then hl.env("PATH", path:sub(#fast + 1)) end
 
     hl.exec_cmd("qs")       -- the desktop goes first
@@ -228,7 +228,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
     hl.exec_cmd("pgrep -f '^python3 .*/bt-agent$' >/dev/null || ~/.local/bin/bt-agent")   -- Bluetooth pairing agent
     hl.exec_cmd("~/.local/bin/qs-autostart")   -- XDG autostart entries (~/.config/autostart)
-    hl.exec_cmd("~/.local/bin/simple-arch-keyring auto")   -- unlock the keyring with the saved key (if any)
+    hl.exec_cmd("~/.local/bin/prisme-keyring auto")   -- unlock the keyring with the saved key (if any)
     hl.exec_cmd("~/.local/bin/qs-vpn auto")              -- VPNs that connect automatically
     hl.exec_cmd("~/.local/bin/qs-remote auto")           -- remote desktop, when it is turned on
     hl.exec_cmd("~/.local/bin/qs-battery-limit")         -- applique la limite de charge de la batterie

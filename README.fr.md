@@ -1,4 +1,4 @@
-# simple-arch
+# Prisme
 
 [Read in English](README.md)
 
@@ -12,7 +12,7 @@ Un petit environnement de bureau pour **Arch Linux** : la navigation de **Hyprla
 
 La navigation de Hyprland est très agréable, mais il faut souvent tout assembler soi-même pour obtenir un bureau complet. C'est encore plus vrai sur un PC convertible : clavier tactile, rotation de l'écran et mode tablette manquent sur la plupart des bureaux Linux.
 
-simple-arch réunit tout cela dans un seul environnement, avec trois objectifs :
+Prisme réunit tout cela dans un seul environnement, avec trois objectifs :
 
 - **facile à installer et à maintenir** : un seul script, et les mises à jour depuis la barre ;
 - **fonctionnel avant d'être décoratif** : ce qui peut être automatisé l'est ;
@@ -25,19 +25,19 @@ Le code a été écrit en grande partie avec l'aide de l'IA. Le développement e
 Il faut un Arch Linux déjà installé, une connexion internet et un compte qui peut utiliser `sudo`.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/BKNadir/simple-arch/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/BKNadir/prisme/main/bootstrap.sh | bash
 ```
 
 Ou depuis le dépôt :
 
 ```sh
-git clone https://github.com/BKNadir/simple-arch.git ~/dotfiles
+git clone https://github.com/BKNadir/prisme.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
 Le script s'occupe du reste. Ses questions viennent en premier ; une fois tes choix faits, il demande le mot de passe et continue seul jusqu'à la fin :
 
-1. il demande si tu veux l'**écran de connexion de simple-arch** ou garder le tien ;
+1. il demande si tu veux l'**écran de connexion de Prisme** ou garder le tien ;
 2. il demande quels logiciels ajouter (navigateur, bureautique, discussion, jeux, VPN…) ; rien n'est ajouté sans être choisi, et ce qui est déjà installé est indiqué ;
 3. il installe le pilote de la carte graphique détectée ;
 4. il met en place le bureau et l'animation de démarrage ;
@@ -54,18 +54,20 @@ Pour changer d'avis sur l'écran de connexion, relance `install.sh` : il repose 
 
 ### Mettre à jour
 
-L'icône des mises à jour, dans la barre, met aussi à jour simple-arch lui-même, directement depuis ce dépôt. Dans un terminal :
+L'icône des mises à jour, dans la barre, met aussi à jour Prisme lui-même, directement depuis ce dépôt. Dans un terminal :
 
 ```sh
-simple-arch update
+prisme update
 ```
 
 - Tes réglages sont gardés, et les fichiers que tu as modifiés aussi : si toi et la nouvelle version avez changé les mêmes lignes, rien n'est mis à jour et le fichier est indiqué.
 - Les nouveaux paquets et les fichiers du système sont gérés aussi. Le mot de passe n'est demandé que s'il y en a, avant tout changement.
 - Seul ce qui a changé est téléchargé, et ce qui a servi à compiler un programme est supprimé une fois qu'il est installé.
-- `simple-arch check` dit s'il y a une nouvelle version, `simple-arch version` donne la tienne.
+- `prisme check` dit s'il y a une nouvelle version, `prisme version` donne la tienne.
 
 Installé avant le 25 décembre 2026 ? Fais-le à la main une dernière fois : `cd ~/dotfiles && git pull && ./install.sh --links`.
+
+Passé de simple-arch à Prisme le 29 décembre 2026 ? Une dernière fois à la main : `cd ~/dotfiles && git pull && ./install.sh --links && sudo ./install.sh --refresh-system greeter rename`.
 
 ### Sur un Arch qui a déjà un bureau
 
@@ -85,10 +87,12 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 - Historique du presse-papiers, captures d'écran, notifications, verrouillage.
 - Notifications en huit apparences (verre, néon, terminal, BD, ticket, post-it, aurore, ligne) et huit mouvements, au choix dans Réglages → Notifications.
 - Clair, sombre ou **OLED** (noir pur, écran par écran, avec une protection contre le marquage).
-- Sélecteur de fonds d'écran animé, avec un fond pour chacune des six couleurs du thème.
+- Sélecteur de fonds d'écran animé, avec un fond pour chacune des six couleurs du thème. Les couleurs d'accent suivent automatiquement le fond d'écran, et passent en gris sur un écran en mode OLED.
 - **Icônes à droite de la barre** : chacune peut être masquée, et glissée à une autre place. Dans *Réglages → Barre*.
+- **Démarrage automatique** : les applications qui gèrent leur propre autostart (Steam, Discord…) y figurent aussi, et une fenêtre réduite dans la barre y est encore à la connexion suivante.
 - **Mémoire compressée** (zram), de 0 à la mémoire du PC : les applications ne sont plus fermées quand elle vient à manquer. Dans *Réglages → Stockage*.
 - Interface traduite en **27 langues**.
+- Polices du système au choix (interface, icônes, terminal), et aperçus dans les listes de thèmes d'icônes et de curseurs.
 - **Météo** dans l'îlot central, avec une icône animée qui suit le temps qu'il fait dehors, et les cinq prochains jours dans son menu. Ville, unité, couleur ou monochrome, animée ou non : au choix.
 - Le **bouton d'alimentation** ouvre un menu au lieu d'éteindre le PC d'un coup.
 - **Déverrouillage avec le visage** sur les PC qui ont une caméra infrarouge, ou **avec le doigt**, qui peut aussi remplacer le mot de passe de `sudo`. Facultatif ; le mot de passe marche toujours.
@@ -214,7 +218,7 @@ Leurs fenêtres ont des boutons pour réduire dans la barre (`Super + X`) et pas
   - **Archives** : ouvre zip, 7z, rar, tar.* et d'autres, crée des zip, 7z et tar.gz, avec un mot de passe si tu veux.
 - **Calculatrice** avec fonctions, variables et courbes.
 - **Gestionnaire des tâches**.
-- **Mises à jour** depuis la barre : simple-arch lui-même, pacman, AUR, Flatpak et Snap, avec la raison si un paquet échoue.
+- **Mises à jour** depuis la barre : Prisme lui-même, pacman, AUR, Flatpak et Snap, avec la raison si un paquet échoue.
 
 ![Fichiers](docs/screenshots/files.webp)
 
@@ -310,11 +314,10 @@ On peut configurer plusieurs claviers dans *Réglages → Clavier*, depuis la li
 - Arch Linux uniquement.
 - Testé sur peu de matériel : les cartes NVIDIA et les autres PC convertibles n'ont pas encore été essayés.
 - Le déverrouillage avec le visage n'a été essayé que sur un seul PC, et l'empreinte seulement avec un lecteur simulé.
-- Un logiciel Snap déjà installé n'est pas reconnu par le script d'installation.
 
 ## Contribuer
 
-Toute aide est la bienvenue, avec ou sans IA : signaler un problème, le corriger, traduire, proposer une idée. Ouvre une [issue](https://github.com/BKNadir/simple-arch/issues) ou une pull request.
+Toute aide est la bienvenue, avec ou sans IA : signaler un problème, le corriger, traduire, proposer une idée. Ouvre une [issue](https://github.com/BKNadir/prisme/issues) ou une pull request.
 
 Dis simplement quel PC tu as et comment tu as testé ton changement.
 

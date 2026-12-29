@@ -23,7 +23,7 @@ Singleton {
     Component.onCompleted: stayAwake = awakeFile.text() === "1"
     FileView {
         id: awakeFile
-        path: Quickshell.env("XDG_RUNTIME_DIR") + "/simple-arch-awake"
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/prisme-awake"
         blockLoading: true
         printErrors: false
     }

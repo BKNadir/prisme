@@ -22,7 +22,8 @@ Singleton {
     // What they look like (NoteSkin.qml) and how they come and go (NoteMotion.qml)
     readonly property var styles: ["glass", "neon", "terminal", "comic", "ticket", "postit", "aurora", "line"]
     readonly property string style: styles.includes(Settings.data.notifyStyle) ? Settings.data.notifyStyle : "glass"
-    readonly property var motions: ["slide", "bounce", "drop", "zoom", "flip", "unroll", "glitch", "fade"]
+    readonly property var motions: ["slide", "bounce", "drop", "zoom", "flip", "unroll", "fold", "swing", "roll", "jelly", "spiral", "dash", "tv", "glitch",
+        "burn", "pixels", "sand", "liquid", "mosaic", "laser", "fade", "random"]
     readonly property string motion: motions.includes(Settings.data.notifyMotion) ? Settings.data.notifyMotion : "slide"
     readonly property int side: place.endsWith("left") ? -1 : 1
 

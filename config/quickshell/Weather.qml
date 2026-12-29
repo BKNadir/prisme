@@ -97,7 +97,7 @@ Singleton {
     // The last answer, shown at once when the interface starts again
     FileView {
         id: file
-        path: Quickshell.env("XDG_RUNTIME_DIR") + "/simple-arch-weather.json"
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/prisme-weather.json"
         blockLoading: true
         printErrors: false
     }

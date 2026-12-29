@@ -70,7 +70,7 @@ Scope {
         anchors { top: true; left: true }
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Background
-        WlrLayershell.namespace: "simple-arch-awake"
+        WlrLayershell.namespace: "prisme-awake"
         mask: Region {}
     }
     IdleInhibitor { window: holder; enabled: watching }
@@ -103,7 +103,7 @@ Scope {
             anchors { top: true; bottom: true; left: true; right: true }
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.namespace: "simple-arch-veil"
+            WlrLayershell.namespace: "prisme-veil"
             mask: Region {}      // clicks go through
             Rectangle {
                 id: shade

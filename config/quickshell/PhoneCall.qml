@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The phone's calls under way: who it is, and the buttons to answer and hang up.
 Column {
@@ -30,9 +31,9 @@ Column {
             width: root.width
             height: 62
             radius: Theme.radius
-            color: Theme.accentSoft
+            color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             border.width: 1
-            border.color: Theme.accentLine
+            border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
 
             Column {
                 anchors { left: parent.left; right: buttons.left; leftMargin: 14; rightMargin: 8; verticalCenter: parent.verticalCenter }
@@ -64,7 +65,7 @@ Column {
                 BarItem {
                     visible: card.modelData.state === "incoming"
                     icon: "󰏲"
-                    iconColor: Theme.accent
+                    iconColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     onClicked: Phone.run("call.answer", card.modelData.id)
                 }
                 BarItem {

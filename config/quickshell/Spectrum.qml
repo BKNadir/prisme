@@ -75,7 +75,7 @@ Item {
                 width: root.barWidth
                 height: Math.max(root.barWidth, root.height * Math.min(1, h))
                 radius: width / 2
-                color: Qt.tint(Theme.accent, Qt.alpha(Theme.accent2, place))
+                color: Qt.tint(Theme.accentOn(QsWindow.window?.screen?.name ?? ""), Qt.alpha(Theme.accent2On(QsWindow.window?.screen?.name ?? ""), place))
             }
         }
     }

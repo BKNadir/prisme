@@ -21,9 +21,9 @@ Singleton {
     function filterMic(on: bool): void { save({ micFilter: on, micFilterName: I18n.t("MIC_NOISE") }); }
 
     // The nodes the channels are made of: never shown among the outputs, microphones and apps
-    function own(n: var): bool { return (n?.name ?? "").startsWith("simple-arch."); }
+    function own(n: var): bool { return (n?.name ?? "").startsWith("prisme."); }
     readonly property var nodes: Pipewire.nodes.values.filter(n => own(n) && n.audio !== null)
-    function node(name: string): var { return nodes.find(n => n.name === "simple-arch." + name) ?? null; }
+    function node(name: string): var { return nodes.find(n => n.name === "prisme." + name) ?? null; }
     PwObjectTracker { objects: root.on ? root.nodes.concat(root.streams) : [] }
 
     // ---- Apps: those installed, and those that play without being in the menu
@@ -70,7 +70,7 @@ Singleton {
         const mic = Pipewire.defaultAudioSource;
         return mic && !own(mic) ? mic.name : "";
     }
-    readonly property bool mixRecorded: Pipewire.linkGroups.values.some(l => l.source?.name === "simple-arch.mix.source")
+    readonly property bool mixRecorded: Pipewire.linkGroups.values.some(l => l.source?.name === "prisme.mix.source")
     onUsualMicChanged: if (on) route.restart()
     readonly property string unplugged: Outputs.unavailable.join()
     onUnpluggedChanged: if (on) route.restart()
@@ -150,7 +150,7 @@ Singleton {
 
     FileView {
         id: file
-        path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/simple-arch/channels.json"
+        path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/prisme/channels.json"
         printErrors: false
         onLoaded: {
             try { root.conf = JSON.parse(text()); } catch (e) { return; }

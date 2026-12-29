@@ -58,7 +58,7 @@ PanelWindow {
         width: 110 + ShellState.oskDrag * 60 + (area.pressed ? 10 : 0)
         height: 6
         radius: 3
-        color: area.pressed ? Theme.accent : Theme.fg
+        color: area.pressed ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
         opacity: win.shown ? (area.pressed ? 1 : 0.55) : 0
         Behavior on opacity { NumberAnimation { duration: Theme.med } }
         Behavior on width { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }

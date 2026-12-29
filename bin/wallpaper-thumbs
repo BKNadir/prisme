@@ -17,7 +17,7 @@ wallpapers() {
 if [ "${1:-}" = --dir ]; then wallpapers; exit; fi
 
 dir="${1:-$(wallpapers)}"
-cache="${2:-${XDG_CACHE_HOME:-$HOME/.cache}/simple-arch/wallpaper-thumbs}"
+cache="${2:-${XDG_CACHE_HOME:-$HOME/.cache}/prisme/wallpaper-thumbs}"
 mkdir -p "$cache" || exit 1
 
 export dir cache

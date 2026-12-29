@@ -9,8 +9,8 @@ Column {
     spacing: 16
     readonly property real w: Math.min(width, 760)
     readonly property string home: Quickshell.env("HOME")
-    readonly property string keyringBin: home + "/.local/bin/simple-arch-keyring"
-    readonly property string renameBin: "/usr/local/bin/simple-arch-rename-user"
+    readonly property string keyringBin: home + "/.local/bin/prisme-keyring"
+    readonly property string renameBin: "/usr/local/bin/prisme-rename-user"
 
     property var me: ({})
     property var users: []
@@ -125,7 +125,7 @@ Column {
         root.secMsg = "";
         ShellState.askConfirm(I18n.t("RENAME_ACCOUNT_ASK"),
             I18n.t("RENAME_X_TO_Y_HINT", [root.me.user, u]),
-            I18n.t("RENAME"), () => root.term(I18n.t("RENAME"), "sudo simple-arch-rename-user schedule " + u));
+            I18n.t("RENAME"), () => root.term(I18n.t("RENAME"), "sudo prisme-rename-user schedule " + u));
     }
 
     Component.onCompleted: { refresh(); faceCheck.run(["test", "-f", root.home + "/.face"]); refreshSecurity(); }
@@ -147,15 +147,15 @@ Column {
             Rectangle {
                 anchors.fill: parent
                 radius: 42
-                color: Theme.accentSoft
+                color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
                 border.width: 2
-                border.color: face.containsMouse ? Theme.accent : Theme.accentLine
+                border.color: face.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                 clip: true
                 Text {
                     anchors.centerIn: parent
                     visible: img.status !== Image.Ready
                     text: (root.me.name || root.me.user || "?").charAt(0).toUpperCase()
-                    color: Theme.accent
+                    color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     font.family: Theme.font
                     font.pixelSize: 36
                     font.weight: Font.DemiBold
@@ -172,7 +172,7 @@ Column {
             Rectangle {
                 anchors.right: parent.right; anchors.bottom: parent.bottom
                 width: 28; height: 28; radius: 14
-                color: Theme.accent
+                color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 Text { anchors.centerIn: parent; text: "󰏫"; color: Theme.accentInk; font.family: Theme.iconFont; font.pixelSize: 14 }
             }
         }
@@ -249,7 +249,7 @@ Column {
                     visible: root.pendingRename !== ""
                     anchors.verticalCenter: parent.verticalCenter
                     text: I18n.t("CANCEL")
-                    onClicked: root.term(I18n.t("RENAME"), "sudo simple-arch-rename-user cancel")
+                    onClicked: root.term(I18n.t("RENAME"), "sudo prisme-rename-user cancel")
                 }
             }
         }
@@ -366,4 +366,7 @@ Column {
             onClicked: root.term(I18n.t("ADD_USER"), "read -p 'Identifiant du nouvel utilisateur : ' u && sudo useradd -m -G users \"$u\" && sudo passwd \"$u\"")
         }
     }
+
+    CcIdentity { width: root.w; visible: Biometrics.supported }
+    CcPrivacy { width: root.w }
 }

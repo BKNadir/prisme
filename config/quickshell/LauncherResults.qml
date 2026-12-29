@@ -51,9 +51,9 @@ Item {
             height: row?.best ? root.bestH : root.rowH
             y: (list.currentItem?.y ?? 0) + (row?.head ? root.headH : 0)
             radius: Theme.radius
-            color: Theme.accentSoft
+            color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             border.width: 1
-            border.color: Theme.accentLine
+            border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             Behavior on y { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 } }
             Behavior on height { NumberAnimation { duration: Theme.fast } }
         }
@@ -118,7 +118,7 @@ Item {
                         Text {
                             anchors.centerIn: parent
                             text: row.modelData.glyph ?? ""
-                            color: Theme.accent
+                            color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                             font.family: Theme.iconFont
                             font.pixelSize: row.best ? 24 : 15
                         }

@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Bouton du centre de contrôle. `primary` = accent, `danger` = rouge.
 MouseArea {
@@ -18,7 +19,7 @@ MouseArea {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: root.danger ? Theme.bad : root.primary ? Theme.accent : (root.containsMouse ? Theme.surfaceHi : Theme.surface)
+        color: root.danger ? Theme.bad : root.primary ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : (root.containsMouse ? Theme.surfaceHi : Theme.surface)
         border.width: root.primary || root.danger ? 0 : 1
         border.color: Theme.border
         opacity: (root.primary || root.danger) && !root.containsMouse ? 0.9 : 1

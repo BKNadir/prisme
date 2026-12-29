@@ -29,7 +29,7 @@ Item {
     Component.onCompleted: if (!flat) motion.come()
     Timer {
         id: closing
-        interval: Theme.med
+        interval: motion.leaving
         onTriggered: {
             const then = root.after;
             root.after = null;
@@ -41,6 +41,9 @@ Item {
     Timer { id: again; interval: 1; onTriggered: if (root.count > 0) root.flat ? motion.stop() : motion.come() }
     NoteMotion { id: motion; card: root; side: root.side }
     transform: motion.parts
+    layer.enabled: motion.shaded
+    layer.sourceRect: motion.around
+    layer.effect: NoteShader { by: motion }
     property real dragged: 1
     opacity: motion.shown * dragged
     SpringAnimation { id: back; target: motion; property: "push"; to: 0; spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk) }
@@ -139,14 +142,17 @@ Item {
                 NumberAnimation { id: appear; target: card; property: "faint"; from: 0.3; to: 1; duration: Theme.med }
                 NoteMotion { id: own; card: card; side: root.side }
                 transform: own.parts
+                layer.enabled: own.shaded
+                layer.sourceRect: own.around
+                layer.effect: NoteShader { by: own }
                 opacity: own.shown * faint
                 onUnfold: root.open = true
                 onCloseAsked: {
                     if (!root.open || root.count < 2) root.closeAll();
-                    else if (!gone.running) { gone.start(); own.go(); }
+                    else if (!gone.running) { own.go(); gone.start(); }
                 }
                 // One of several: it leaves alone, then the others move up
-                Timer { id: gone; interval: Theme.med; onTriggered: Notes.close([card.note]) }
+                Timer { id: gone; interval: own.leaving; onTriggered: Notes.close([card.note]) }
             }
         }
     }

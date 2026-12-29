@@ -38,8 +38,8 @@ Singleton {
     }
     function colorFor(e): color {
         if (!e) return Theme.fgDim;
-        if (e.isDir) return Theme.accent;
-        if (e.isSymlink) return Theme.accent2;
+        if (e.isDir) return Theme.accentOn(QsWindow.window?.screen?.name ?? "");
+        if (e.isSymlink) return Theme.accent2On(QsWindow.window?.screen?.name ?? "");
         const m = e.mime ?? "", n = (e.name ?? "").toLowerCase();
         if (m.startsWith("image/")) return "#7fdcf0";
         if (m.startsWith("video/")) return "#c4a7ff";

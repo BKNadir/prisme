@@ -356,10 +356,10 @@ Column {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: root.capturing?.id === actRow.modelData.id ? Theme.accentSoft
+                            color: root.capturing?.id === actRow.modelData.id ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
                                  : keyChip.containsMouse ? Theme.surfaceHi : Theme.surface
                             border.width: 1
-                            border.color: root.capturing?.id === actRow.modelData.id ? Theme.accentLine : Theme.border
+                            border.color: root.capturing?.id === actRow.modelData.id ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                         }
                         Text {
                             id: chipText
@@ -385,4 +385,6 @@ Column {
             separator: false
         }
     }
+
+    CcCustom { width: root.w }
 }

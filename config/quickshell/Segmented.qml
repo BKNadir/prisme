@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Sélecteur à segments ; la pastille active glisse d'un segment à l'autre en s'étirant (effet goutte).
 Rectangle {
@@ -34,8 +35,8 @@ Rectangle {
         radius: Theme.radius - 4
         gradient: Gradient {
             orientation: Gradient.Horizontal
-            GradientStop { position: 0; color: Theme.accent }
-            GradientStop { position: 1; color: Theme.accent2 }
+            GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+            GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
         }
     }
 

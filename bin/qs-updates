@@ -16,9 +16,11 @@ import os
 import pty
 import re
 import shutil
+import shlex
 import struct
 import subprocess
 import sys
+import tempfile
 import termios
 import time
 
@@ -294,19 +296,19 @@ def update_snap(root):
 
 
 # ---- The desktop itself, from its repository
-DESKTOP = os.path.join(os.path.dirname(os.path.realpath(__file__)), "simple-arch")
+DESKTOP = os.path.join(os.path.dirname(os.path.realpath(__file__)), "prisme")
 
 
 def update_desktop():
     code, out = run([DESKTOP, "update"])
     if code:
-        m = re.search(r"^simple-arch: ([A-Z]+) ?(.*)$", out, re.M)
+        m = re.search(r"^prisme: ([A-Z]+) ?(.*)$", out, re.M)
         why, detail = (m[1], m[2].strip()) if m else general(out)
         if why in ("SYSTEM", "OTHER"):      # pacman or the password window knows better
             why, detail = general(out)[0], detail
-        fail("simple-arch", why, detail)
+        fail("prisme", why, detail)
     else:
-        state["updated"].append("simple-arch")
+        state["updated"].append("prisme")
     state["done"] += 1
     save()
 
@@ -377,6 +379,42 @@ def check():
     return lists
 
 
+ASKPASS = ""
+
+
+def sudo_works():
+    return subprocess.run(["sudo", "-n", "true"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+
+
+def prime_sudo():
+    """One password prompt for the whole run (none when sudo asks for none), then kept alive."""
+    global ASKPASS
+    if sudo_works():
+        return True
+    dialog = None
+    if shutil.which("zenity"):
+        dialog = ["zenity", "--password", "--title", "Prisme — password"]
+    elif shutil.which("kdialog"):
+        dialog = ["kdialog", "--password", "Prisme — password"]
+    if dialog is None:
+        return False
+    try:
+        fd, ASKPASS = tempfile.mkstemp(prefix="prisme-askpass-")
+        with os.fdopen(fd, "w") as f:
+            f.write("#!/bin/sh\nexec " + " ".join(shlex.quote(x) for x in dialog) + "\n")
+        os.chmod(ASKPASS, 0o700)
+        env = {**os.environ, "SUDO_ASKPASS": ASKPASS}
+        if subprocess.run(["sudo", "-A", "-v"], env=env, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
+            os.unlink(ASKPASS)
+            ASKPASS = ""
+            return False
+        os.environ["SUDO_ASKPASS"] = ASKPASS
+        return sudo_works()
+    except OSError:
+        return False
+
+
 def locked():
     f = open(LOCK, "w")
     try:
@@ -412,7 +450,7 @@ def main():
         os.makedirs(os.path.dirname(LOG), exist_ok=True)
         with open(LOG, "w") as log:
             log.write(time.strftime("%F %T") + "\n")
-        awake = subprocess.Popen(["systemd-inhibit", "--what=shutdown:sleep", "--who=simple-arch", "--why=Updates", "sleep", "infinity"],
+        awake = subprocess.Popen(["systemd-inhibit", "--what=shutdown:sleep", "--who=prisme", "--why=Updates", "sleep", "infinity"],
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             if TEST:
@@ -422,17 +460,32 @@ def main():
                 lists = check()
                 state["total"] = sum(len(lists[k]) for k in ("desk", "repo", "aur", "flat", "snap"))
                 save()
-                root = "sudo" if subprocess.run(["sudo", "-n", "true"], capture_output=True).returncode == 0 else "pkexec"
-                if lists["repo"] or lists["offline"]:
-                    update_pacman([root, *(["-n"] if root == "sudo" else []), "pacman"])
-                if lists["aur"]:
-                    update_aur(root)
-                if lists["flat"]:
-                    update_flatpak()
-                if lists["snap"]:
-                    update_snap(root)
-                if lists["desk"]:      # last: it may need packages, and reloads the interface
-                    update_desktop()
+                primed = prime_sudo()
+                root = "sudo" if primed else "pkexec"
+                keep = None
+                if primed:
+                    # Refresh the sudo timestamp while the update runs, so no second prompt comes
+                    keep = subprocess.Popen(["sh", "-c", "while sleep 45; do sudo -n -v >/dev/null 2>&1 || exit; done"],
+                                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                try:
+                    if lists["repo"] or lists["offline"]:
+                        update_pacman([root, *(["-n"] if root == "sudo" else []), "pacman"])
+                    if lists["aur"]:
+                        update_aur(root)
+                    if lists["flat"]:
+                        update_flatpak()
+                    if lists["snap"]:
+                        update_snap(root)
+                    if lists["desk"]:      # last: it may need packages, and reloads the interface
+                        update_desktop()
+                finally:
+                    if keep is not None:
+                        keep.terminate()
+                    if ASKPASS:
+                        try:
+                            os.unlink(ASKPASS)
+                        except OSError:
+                            pass
         except Exception as e:      # whatever happens, the user is told
             fail("qs-updates", "OTHER", str(e))
         finally:

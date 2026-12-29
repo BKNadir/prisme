@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The screen in small, with a button at each place notifications can come out of.
 Item {
@@ -22,9 +23,9 @@ Item {
         Rectangle {
             readonly property bool toLeft: root.place.endsWith("left")
             width: 66; height: 26; radius: 7
-            color: Theme.accentSoft
+            color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             border.width: 1
-            border.color: Theme.accentLine
+            border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             x: toLeft ? 18 : parent.width - width - 18
             y: root.place.startsWith("top") ? 20 : root.place.startsWith("bottom") ? parent.height - height - 12 : (parent.height - height) / 2
             Behavior on x { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk) } }
@@ -48,9 +49,9 @@ Item {
                 width: point.chosen ? 20 : 16
                 height: width
                 radius: width / 2
-                color: point.chosen ? Theme.accent : point.containsMouse ? Theme.accentLine : Theme.glassOn(true, true)
+                color: point.chosen ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : point.containsMouse ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.glassOn(true, true)
                 border.width: 2
-                border.color: point.chosen || point.containsMouse ? Theme.accent : Theme.fgDim
+                border.color: point.chosen || point.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                 Behavior on width { SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
             }
         }

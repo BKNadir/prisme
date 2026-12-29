@@ -128,7 +128,7 @@ Column {
         Text {
             anchors.centerIn: parent
             text: "󰑐  " + I18n.t(root.adapter?.discovering ? "BT_SEARCHING_CLICK_TO_STOP" : "BT_SEARCH_DEVICES")
-            color: root.adapter?.discovering ? Theme.accent : Theme.fg
+            color: root.adapter?.discovering ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
             font.family: Theme.font
             font.pixelSize: Theme.fontSize
         }

@@ -70,7 +70,7 @@ Column {
                 Text {
                     visible: modelData.name === root.defaultPrinter
                     text: I18n.t("DEFAULT")
-                    color: Theme.accent
+                    color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 1
                 }

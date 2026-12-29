@@ -103,7 +103,7 @@ Column {
                         width: parent.width * f
                         height: parent.height
                         radius: 5
-                        color: f > 0.9 ? Theme.bad : f > 0.75 ? Theme.warn : Theme.accent
+                        color: f > 0.9 ? Theme.bad : f > 0.75 ? Theme.warn : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     }
                 }
             }

@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Liste de choix avec recherche, par-dessus le centre de contrôle (ShellState.pick).
 // Entrée = premier résultat, Échap = fermer, flèches pour se déplacer.
@@ -104,13 +105,40 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     radius: Theme.radius - 6
-                    color: d.current ? Theme.accentSoft : Theme.surfaceHi
+                    color: d.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
                     opacity: d.current || d.containsMouse || list.currentIndex === d.index ? 1 : 0
+                }
+                Item {
+                    id: shots
+                    anchors.right: check.left
+                    anchors.rightMargin: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    readonly property var pics: d.modelData.pictures ?? []
+                    width: pics.length > 0 ? Math.min(180, pics.length * 34) : 0
+                    height: 32
+                    visible: pics.length > 0
+                    Row {
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 4
+                        Repeater {
+                            model: shots.pics
+                            Image {
+                                required property string modelData
+                                width: 30; height: 30
+                                source: modelData !== "" ? "file://" + modelData : ""
+                                fillMode: Image.PreserveAspectFit
+                                sourceSize.width: 64; sourceSize.height: 64
+                                asynchronous: true
+                            }
+                        }
+                    }
                 }
                 Column {
                     anchors.left: parent.left
                     anchors.leftMargin: 12
-                    anchors.right: check.left
+                    anchors.right: shots.left
+                    anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     Text {
                         width: parent.width
@@ -138,7 +166,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: d.current
                     text: "󰄬"
-                    color: Theme.accent
+                    color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     font.family: Theme.iconFont
                     font.pixelSize: Theme.fontSize + 2
                 }

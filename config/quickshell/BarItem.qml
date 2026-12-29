@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Élément cliquable de la barre : icône (Nerd Font) + libellé optionnel.
 // Au survol : pastille qui apparaît en fondu et icône qui grossit avec un ressort.
@@ -19,7 +20,7 @@ MouseArea {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: root.active ? Theme.accentSoft : Theme.surfaceHi
+        color: root.active ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
         opacity: root.containsMouse || root.active ? 1 : 0
         scale: root.containsMouse || root.active ? 1 : 0.7
         Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
@@ -46,7 +47,7 @@ MouseArea {
                 y: glyph.height / 2 - glyph.baselineOffset - ink.tightBoundingRect.y - ink.tightBoundingRect.height / 2
             }
             text: root.icon
-            color: root.active ? Theme.accent : root.iconColor
+            color: root.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : root.iconColor
             font.family: Theme.iconFont
             font.pixelSize: Theme.fontSize + 3
             scale: root.pressed ? 0.85 : root.containsMouse ? 1.12 : 1

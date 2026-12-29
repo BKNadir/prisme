@@ -30,10 +30,10 @@ import re
 import subprocess
 import sys
 
-CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "simple-arch", "channels.json")
-RUN = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}", "simple-arch-channels")
-UNIT = os.environ.get("QS_CHANNELS_UNIT", "simple-arch-channel")      # another name for the tests
-NODE = "simple-arch."
+CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "prisme", "channels.json")
+RUN = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}", "prisme-channels")
+UNIT = os.environ.get("QS_CHANNELS_UNIT", "prisme-channel")      # another name for the tests
+NODE = "prisme."
 VOICE = "voice"      # the filtered microphone
 
 
@@ -225,7 +225,7 @@ def place_of(p, apps, catalog):
 
 
 # ---- Links
-TAG = "simple-arch.link"      # on the links made here; the others are WirePlumber's
+TAG = "prisme.link"      # on the links made here; the others are WirePlumber's
 
 
 class Graph:

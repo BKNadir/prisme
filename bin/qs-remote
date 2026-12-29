@@ -20,9 +20,9 @@ outside cannot lock the account. It is shown in the settings, and kept in a file
 import json, os, re, secrets, shutil, subprocess, sys, time
 
 HOME = os.path.expanduser("~")
-DIR = os.path.join(os.environ.get("XDG_DATA_HOME") or HOME + "/.local/share", "simple-arch", "remote")
+DIR = os.path.join(os.environ.get("XDG_DATA_HOME") or HOME + "/.local/share", "prisme", "remote")
 ENABLED, PASSWORD, CONFIG = (os.path.join(DIR, x) for x in ("enabled", "password", "config.toml"))
-UNIT, AWAKE = "simple-arch-remote-desktop", "simple-arch-remote-awake"
+UNIT, AWAKE = "prisme-remote-desktop", "prisme-remote-awake"
 RDP = 3389
 FONT_SAFE = "abcdefghijkmnpqrstuvwxyz23456789"      # nothing that looks like something else
 ME = os.path.realpath(__file__)
@@ -89,7 +89,7 @@ def door(port, name, is_open):
     """Lets a port through the firewall that is running, if there is one."""
     if shutil.which("ufw") and "Status: active" in out("env", "LC_ALL=C", "ufw", "status"):
         rule = ["allow", f"{port}/tcp"]
-        ok("ufw", *rule, "comment", "simple-arch: " + name) if is_open else ok("ufw", "delete", *rule)
+        ok("ufw", *rule, "comment", "prisme: " + name) if is_open else ok("ufw", "delete", *rule)
     if ok("systemctl", "is-active", "-q", "firewalld"):
         for extra in ([], ["--permanent"]):
             ok("firewall-cmd", *extra, f"--{'add' if is_open else 'remove'}-port={port}/tcp")
@@ -165,7 +165,7 @@ def serve():
 def came():
     ok("hyprctl", "dispatch", 'hl.dsp.dpms({ action = "on" })')
     # The PC does not fall asleep under the hands of the other one
-    unit(AWAKE, "systemd-inhibit", "--what=sleep:idle", "--who=simple-arch", "--why=Remote desktop", "sleep", "infinity")
+    unit(AWAKE, "systemd-inhibit", "--what=sleep:idle", "--who=prisme", "--why=Remote desktop", "sleep", "infinity")
     ok("qs", "ipc", "call", "remote", "came")
 
 

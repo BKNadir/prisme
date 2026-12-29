@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // En-tête d'un menu : icône + titre, interrupteur optionnel à droite.
 Item {
@@ -24,7 +25,7 @@ Item {
         anchors.leftMargin: 4
         anchors.verticalCenter: parent.verticalCenter
         text: root.icon
-        color: Theme.accent
+        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
         font.family: Theme.iconFont
         font.pixelSize: 20
     }
@@ -62,7 +63,7 @@ Item {
         Text {
             anchors.centerIn: parent
             text: "󰒓"
-            color: more.containsMouse ? Theme.accent : Theme.fgDim
+            color: more.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
             font.family: Theme.iconFont
             font.pixelSize: 16
         }

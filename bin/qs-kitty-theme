@@ -33,6 +33,7 @@ def main():
     if len(args) >= 4:
         accent, accent2, transparency, oled = args[0], args[1], args[2], args[3] == "1"
         black = args[3] in ("1", "2")   # 2: OLED on some screens only, black but see-through
+        font = args[4] if len(args) > 4 and args[4] else "JetBrainsMono Nerd Font"
     else:
         cfg = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")),
                            "quickshell", "settings.json")
@@ -45,6 +46,7 @@ def main():
         accent, accent2 = ACCENTS.get(data.get("accent", "bleu"), ACCENTS["bleu"])
         transparency = str(data.get("transparency", 0.58))
         oled = black = bool(data.get("oled", False))
+        font = data.get("terminalFont") or "JetBrainsMono Nerd Font"
     try:
         opacity = float(transparency)
     except ValueError:
@@ -61,6 +63,7 @@ def main():
     fg = "#eceffa"
     lines = [
         "# Généré par Quickshell (Réglages : accent, transparence, OLED). Ne pas modifier à la main.",
+        f"font_family            {font}",
         f"background             {bg}",
         f"foreground             {fg}",
         f"cursor                 {accent}",

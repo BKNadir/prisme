@@ -148,15 +148,15 @@ Column {
     // --- Catégories ----------------------------------------------------------
     // La catégorie Tablette n'apparaît que si le PC a un accéléromètre ou un écran repliable / clavier détachable
     readonly property var allTabs: [
-        { id: "apparence",  icon: "󰏘", label: I18n.t("THEME"),      page: pageTheme },
-        { id: "animations", icon: "󰖌", label: I18n.t("ANIMATIONS"), page: pageAnim },
-        { id: "fenetres",   icon: "󰖯", label: I18n.t("WIN"),   page: pageWindows },
-        { id: "barre",      icon: "󰍜", label: I18n.t("BAR"),      page: pageBar },
-        { id: "oled",       icon: "󰹑", label: "OLED",       page: pageOled },
-        { id: "tablette",   icon: "󰓶", label: I18n.t("TABLET"),   page: pageTablet }
+        { id: "apparence",  icon: "󰏘", label: I18n.t("APPEARANCE"), page: pageTheme },
+        { id: "barre",      icon: "󰍜", label: I18n.t("BAR"),       page: pageBar },
+        { id: "oled",       icon: "󰹑", label: "OLED",              page: pageOled },
+        { id: "tablette",   icon: "󰓶", label: I18n.t("TABLET"),    page: pageTablet }
     ]
     readonly property var tabs: Tablet.supported ? allTabs : allTabs.filter(t => t.id !== "tablette")
-    readonly property int tabIndex: Math.max(0, tabs.findIndex(t => t.id === (fixedTab !== "" ? fixedTab : ShellState.settingsTab)))
+    // The old categories now live inside the appearance page
+    readonly property string tabId: ({ animations: "apparence", fenetres: "apparence" })[fixedTab !== "" ? fixedTab : ShellState.settingsTab] ?? (fixedTab !== "" ? fixedTab : ShellState.settingsTab)
+    readonly property int tabIndex: Math.max(0, tabs.findIndex(t => t.id === tabId))
     property int previousIndex: tabIndex
 
     Segmented {
@@ -204,55 +204,30 @@ Column {
             width: root.width
             spacing: 10
             PageHint { text: I18n.t("APPEARANCE_HINT") }
-            // Couleur d'accent : pastilles ; la sélection est entourée d'un anneau qui glisse
-            Item {
+            // Les couleurs suivent le fond d'écran (grisées sur un écran OLED)
+            PageHint {
+                text: I18n.t("ACCENT_WALLPAPER_HINT")
+            }
+            Row {
                 width: root.width
                 height: 44
-
-                readonly property real cell: width / Settings.accentNames.length
-                readonly property int idx: Math.max(0, Settings.accentNames.indexOf(root.s.accent))
-
+                spacing: 12
+                leftPadding: 6
                 Rectangle {
-                    id: ring
-                    width: 36
-                    height: 36
-                    radius: 18
-                    y: 4
-                    x: parent.cell * parent.idx + (parent.cell - width) / 2
-                    color: "transparent"
-                    border.width: 2
-                    border.color: Theme.fg
-                    Behavior on x { SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
-                }
-
-                Row {
-                    anchors.fill: parent
-                    Repeater {
-                        model: Settings.accentNames
-                        delegate: MouseArea {
-                            id: dot
-                            required property string modelData
-                            width: parent.parent.cell
-                            height: 44
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.s.accent = modelData
-
-                            Rectangle {
-                                anchors.centerIn: parent
-                                width: 26
-                                height: 26
-                                radius: 13
-                                scale: dot.containsMouse ? 1.15 : 1
-                                Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) } }
-                                gradient: Gradient {
-                                    orientation: Gradient.Horizontal
-                                    GradientStop { position: 0; color: Settings.accents[dot.modelData][0] }
-                                    GradientStop { position: 1; color: Settings.accents[dot.modelData][1] }
-                                }
-                            }
-                        }
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 26; height: 26; radius: 13
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0; color: Theme.accentOn(root.screenName) }
+                        GradientStop { position: 1; color: Theme.accent2On(root.screenName) }
                     }
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Theme.accentOn(root.screenName) + "  ·  " + Theme.accent2On(root.screenName)
+                    color: Theme.fgDim
+                    font.family: Theme.font
+                    font.pixelSize: Theme.fontSize - 1
                 }
             }
 
@@ -295,6 +270,8 @@ Column {
                 currentIndex: Math.max(0, modes.indexOf(root.s.appThemeMode))
                 onSelected: i => root.s.appThemeMode = modes[i]
             }
+            Loader { width: parent.width; sourceComponent: pageAnim }
+            Loader { width: parent.width; sourceComponent: pageWindows }
         }
     }
 
@@ -525,9 +502,9 @@ Column {
                 Rectangle {
                     anchors.fill: parent
                     radius: Theme.radius
-                    color: calibBtn.containsMouse ? Theme.accentSoft : Theme.surface
+                    color: calibBtn.containsMouse ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surface
                     border.width: 1
-                    border.color: calibBtn.containsMouse ? Theme.accentLine : Theme.border
+                    border.color: calibBtn.containsMouse ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                     scale: calibBtn.pressed ? 0.97 : 1
                     Behavior on color { ColorAnimation { duration: Theme.med } }
                     Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
@@ -540,7 +517,7 @@ Column {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "󰑓"
-                        color: Theme.accent
+                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                         font.family: Theme.iconFont
                         font.pixelSize: 18
                     }
@@ -597,14 +574,14 @@ Column {
         height: 42
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: ShellState.openControl(({ apparence: "apparence", animations: "animations", fenetres: "fenetres",
+        onClicked: ShellState.openControl(({ apparence: "apparence",
                                             barre: "barre", oled: "ecran", tablette: "tablette" })[root.tabs[root.tabIndex].id] ?? "apparence")
         Rectangle {
             anchors.fill: parent
             radius: Theme.radius
-            color: Theme.accentSoft
+            color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             border.width: 1
-            border.color: Theme.accentLine
+            border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             opacity: allSettings.containsMouse ? 1 : 0.85
             scale: allSettings.pressed ? 0.96 : 1
             Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }

@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import QtQuick.Controls
 
 // The keys of a phone. Typing goes to `typed`; a long press on 0 gives +, as on a phone.
@@ -60,7 +61,7 @@ Column {
         Key {
             glyph: "󰏲"
             ink: Theme.accentInk
-            fill: Theme.accent
+            fill: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             enabled: root.ready
             Accessible.name: I18n.t("CALL")
             onClicked: root.called()

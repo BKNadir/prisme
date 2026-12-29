@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""The two accent colors that go with a wallpaper, from its dominant vivid colors.
+
+  qs-wallpaper-color <image>    prints "#rrggbb #rrggbb"
+
+The first is the main accent, the second the gradient's: a turn of the same hue.
+Nothing is printed when the picture cannot be read: the interface then keeps its own colors.
+"""
+import colorsys
+import math
+import os
+import sys
+
+try:
+    from PIL import Image
+except Exception:
+    sys.exit(1)
+
+
+def hexcolor(r, g, b):
+    return "#%02x%02x%02x" % (max(0, min(255, round(r * 255))), max(0, min(255, round(g * 255))),
+                              max(0, min(255, round(b * 255))))
+
+
+def main():
+    if len(sys.argv) != 2 or not os.path.isfile(sys.argv[1]):
+        sys.exit(1)
+    try:
+        img = Image.open(sys.argv[1])
+        img.draft("RGB", (96, 96))
+        img = img.convert("RGB")
+        img.thumbnail((96, 96))
+        pixels = list(img.get_flattened_data()) if hasattr(img, "get_flattened_data") else list(img.getdata())
+    except Exception:
+        sys.exit(1)
+    # Hue buckets, weighted by how vivid and bright the pixel is
+    buckets = [0.0] * 12
+    samples = [[] for _ in range(12)]
+    for r, g, b in pixels:
+        h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        if v < 0.16 or s < 0.18:
+            continue
+        weight = (s ** 1.4) * (0.35 + v)
+        i = int(h * 12) % 12
+        buckets[i] += weight
+        samples[i].append((h, s, v, weight))
+    if max(buckets, default=0) <= 0:
+        sys.exit(1)
+    best = max(range(12), key=lambda i: buckets[i])
+    # Neighboring buckets smooth the average hue
+    chosen = samples[best] + samples[(best + 1) % 12] + samples[(best - 1) % 12]
+    total = sum(x[3] for x in chosen) or 1.0
+    # Average direction on the hue circle, then average the rest
+    sx = sum(math.cos(2 * math.pi * x[0]) * x[3] for x in chosen)
+    sy = sum(math.sin(2 * math.pi * x[0]) * x[3] for x in chosen)
+    h = (math.atan2(sy, sx) / (2 * math.pi)) % 1.0
+    s = sum(x[1] * x[3] for x in chosen) / total
+    v = sum(x[2] * x[3] for x in chosen) / total
+
+    def tone(hue, sat, val):
+        # Keep it readable on the dark glass, and close to the wallpaper's own color
+        sat = max(0.38, min(0.66, sat * 0.75 + 0.08))
+        val = max(0.84, min(0.98, val * 0.55 + 0.48))
+        return colorsys.hsv_to_rgb(hue % 1.0, sat, val)
+
+    second_h = (h + 0.085) % 1.0 if h < 0.92 else (h - 0.085) % 1.0
+    a = tone(h, s, v)
+    b = tone(second_h, max(0.34, s * 0.85), min(1.0, v + 0.05))
+    print(hexcolor(*a) + " " + hexcolor(*b))
+
+
+if __name__ == "__main__":
+    main()

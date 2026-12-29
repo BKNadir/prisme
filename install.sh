@@ -12,7 +12,7 @@
 # Existing files are moved to ~/.dotfiles-backup-<date> before they are replaced.
 set -euo pipefail
 
-# simple-arch update runs the files of the system as root, with the name and the home of the user
+# prisme update runs the files of the system as root, with the name and the home of the user
 if [ "${1:-}" = "--refresh-system" ]; then sudo() { "$@"; }
 else [ "$(id -u)" -ne 0 ] || { echo "Run install.sh with your user account, not as root." >&2; exit 1; }
 fi
@@ -94,13 +94,35 @@ archives_default() {
     local list="$HOME/.config/mimeapps.list"
     ! grep -qs '^application/zip=' "$list" || return 0
     # shellcheck disable=SC2046
-    xdg-mime default simple-arch-archives.desktop $(sed -n 's/^MimeType=//p' "$DOT/applications/simple-arch-archives.desktop" | tr ';' ' ') || true
+    xdg-mime default prisme-archives.desktop $(sed -n 's/^MimeType=//p' "$DOT/applications/prisme-archives.desktop" | tr ';' ' ') || true
+}
+
+# The old name of the desktop: carry the user's settings and links over once
+migrate_old_name() {
+    local base old new item name
+    for base in "${XDG_CONFIG_HOME:-$HOME/.config}" "${XDG_DATA_HOME:-$HOME/.local/share}" \
+                "${XDG_CACHE_HOME:-$HOME/.cache}" "${XDG_STATE_HOME:-$HOME/.local/state}"; do
+        old="$base/simple-arch"; new="$base/prisme"
+        [ -d "$old" ] || continue
+        mkdir -p "$new"
+        for item in "$old"/* "$old"/.[!.]*; do
+            [ -e "$item" ] || [ -L "$item" ] || continue
+            name="${item##*/}"
+            [ -e "$new/$name" ] || [ -L "$new/$name" ] || mv "$item" "$new/"
+        done
+        rmdir "$old" 2>/dev/null || true
+        info "moved: $old -> $new"
+    done
+    rm -f "$HOME/.config/plasma-workspace/env/simple-arch-dconf.sh" "$HOME/.config/plasma-workspace/shutdown/simple-arch-dconf.sh"
+    find "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/dbus-1/services" \
+        "$HOME/.config/wireplumber/wireplumber.conf.d" -maxdepth 1 -xtype l -lname "$DOT/*" -delete 2>/dev/null || true
 }
 
 install_links() {
+    migrate_old_name
     link_files
     # Folders open in the DE's file manager
-    xdg-mime default simple-arch-folder.desktop inode/directory || true
+    xdg-mime default prisme-folder.desktop inode/directory || true
     archives_default
     # KDE, if it is installed too: its own file manager there, and it leaves the GTK theme of the DE alone
     [ -e "$HOME/.config/kde-mimeapps.list" ] ||
@@ -108,13 +130,13 @@ install_links() {
     grep -qs '^\[Module-gtkconfig\]' "$HOME/.config/kded5rc" ||      # KDE 6 still reads this name
         printf '[Module-gtkconfig]\nautoload=false\n' >> "$HOME/.config/kded5rc"
     # KDE writes its icons, cursor and buttons in the GNOME settings: give it its own database
-    mkdir -p "$HOME/.config/simple-arch" "$HOME/.config/plasma-workspace/env" "$HOME/.config/plasma-workspace/shutdown"
-    printf 'user-db:kde\nuser-db:user\n' > "$HOME/.config/simple-arch/dconf-kde.profile"
-    printf 'export DCONF_PROFILE="$HOME/.config/simple-arch/dconf-kde.profile"\n' \
-        > "$HOME/.config/plasma-workspace/env/simple-arch-dconf.sh"
+    mkdir -p "$HOME/.config/prisme" "$HOME/.config/plasma-workspace/env" "$HOME/.config/plasma-workspace/shutdown"
+    printf 'user-db:kde\nuser-db:user\n' > "$HOME/.config/prisme/dconf-kde.profile"
+    printf 'export DCONF_PROFILE="$HOME/.config/prisme/dconf-kde.profile"\n' \
+        > "$HOME/.config/plasma-workspace/env/prisme-dconf.sh"
     printf '#!/bin/sh\n# Keep the KDE database out of a session opened right after\nsystemctl --user unset-environment DCONF_PROFILE\n' \
-        > "$HOME/.config/plasma-workspace/shutdown/simple-arch-dconf.sh"
-    chmod +x "$HOME/.config/plasma-workspace/shutdown/simple-arch-dconf.sh"
+        > "$HOME/.config/plasma-workspace/shutdown/prisme-dconf.sh"
+    chmod +x "$HOME/.config/plasma-workspace/shutdown/prisme-dconf.sh"
 }
 
 # ---- Programs offered (packages/apps.txt): everything is asked first, then installed in one go
@@ -140,6 +162,7 @@ language_pack() {   # <prefix>
 choose_category() {   # <category> <lines of apps.txt>…
     local title="$1" line source pkgs name text n=0 answer a ok; shift
     [ -n "$FLATPAKS" ] || FLATPAKS="$(printf '\n'; flatpak list --app --columns=name 2>/dev/null; printf '\n.')"
+    [ -n "${SNAPS:-}" ] || SNAPS="$(printf '\n'; snap list 2>/dev/null | awk 'NR>1{print $1}'; printf '\n.')"
     local -a choice=() found=()
     printf '\n\033[1m%s\033[0m\n' "$title"
     for line; do
@@ -149,6 +172,8 @@ choose_category() {   # <category> <lines of apps.txt>…
             printf '   \033[1;32m✓\033[0m %s — already installed\n' "$name"
         elif [[ "${FLATPAKS,,}" == *$'\n'"${name,,}"$'\n'* ]]; then
             printf '   \033[1;32m✓\033[0m %s — already installed (Flatpak)\n' "$name"
+        elif [ -n "$(command -v snap)" ] && [[ "${SNAPS,,}" == *$'\n'"${name,,}"$'\n'* || "${SNAPS,,}" == *$'\n'"${pkgs,,}"$'\n'* || "${SNAPS,,}" == *$'\n'"${pkgs%% *}"$'\n'* ]]; then
+            printf '   \033[1;32m✓\033[0m %s — already installed (Snap)\n' "$name"
         elif [ "$source" = aur ] && [ -z "$WANT_YAY" ]; then
             found+=("$name")
         else
@@ -424,10 +449,10 @@ install_packages() {
 }
 
 # ---- Login screen: ours, or the one this computer already has
-REPLACED="$HOME/.config/simple-arch/replaced-login-screen"
+REPLACED="$HOME/.config/prisme/replaced-login-screen"
 WANT_GREETER=1
 login_screen() { basename "$(readlink /etc/systemd/system/display-manager.service || true)"; }     # empty: none
-our_greeter() { grep -qs '/usr/local/bin/simple-arch-greeter' /etc/greetd/config.toml; }
+our_greeter() { grep -qs '/usr/local/bin/prisme-greeter' /etc/greetd/config.toml; }
 
 choose_greeter() {
     local dm a hint="Y/n"; dm="$(login_screen)"
@@ -440,7 +465,7 @@ choose_greeter() {
         if [ -n "$dm" ]; then echo "   No: ${dm%.service} stays, choose Hyprland there."
         elif [ -s "$REPLACED" ]; then echo "   No: $(sed 's/\.service$//' "$REPLACED") comes back."
         else echo "   No: you log in on the text console, then type start-hyprland."; fi
-        read -rp "Install the login screen of simple-arch? It matches the desktop and also opens the other desktops. [$hint] " a || a=""
+        read -rp "Install the login screen of prisme? It matches the desktop and also opens the other desktops. [$hint] " a || a=""
         case "$a" in [yY]*) WANT_GREETER=1 ;; [nN]*) WANT_GREETER="" ;; esac
     fi
 }
@@ -451,8 +476,8 @@ without_greeter() {
     if [ "$dm" = greetd.service ] && our_greeter; then
         sudo systemctl disable greetd
         dm="$(cat "$REPLACED" 2>/dev/null || true)"
-        if [ -f /etc/greetd/config.toml.before-simple-arch ]; then
-            sudo mv /etc/greetd/config.toml.before-simple-arch /etc/greetd/config.toml
+        if [ -f /etc/greetd/config.toml.before-prisme ]; then
+            sudo mv /etc/greetd/config.toml.before-prisme /etc/greetd/config.toml
             dm=greetd.service
         fi
         if [ -n "$dm" ]; then sudo systemctl enable "$dm" || { warn "$dm could not be put back"; dm=""; }; fi
@@ -466,28 +491,35 @@ greeter_files() {
     sudo install -Dm644 "$DOT/system/etc/greetd/config.toml" /etc/greetd/config.toml
     # Unlock the GNOME keyring (login keyring) with the login password at session start
     sudo install -Dm644 "$DOT/system/etc/pam.d/greetd" /etc/pam.d/greetd
-    sudo install -Dm755 "$DOT/system/usr/local/bin/simple-arch-greeter" /usr/local/bin/simple-arch-greeter
-    sudo install -Dm755 "$DOT/system/usr/local/bin/simple-arch-greeter-session" /usr/local/bin/simple-arch-greeter-session
-    sudo install -Dm755 "$DOT/system/usr/local/lib/simple-arch/fast-start/lspci" /usr/local/lib/simple-arch/fast-start/lspci
+    # The old name: carry the shared state over and remove what it left
+    [ ! -d /var/lib/simple-arch-greeter ] || [ -e /var/lib/prisme-greeter ] || sudo mv /var/lib/simple-arch-greeter /var/lib/prisme-greeter
+    [ ! -d /var/cache/simple-arch-greeter ] || [ -e /var/cache/prisme-greeter ] || sudo mv /var/cache/simple-arch-greeter /var/cache/prisme-greeter
+    [ ! -f /etc/greetd/config.toml.before-simple-arch ] || [ -e /etc/greetd/config.toml.before-prisme ] ||
+        sudo mv /etc/greetd/config.toml.before-simple-arch /etc/greetd/config.toml.before-prisme
+    sudo rm -f /usr/local/bin/simple-arch-greeter /usr/local/bin/simple-arch-greeter-session
+    sudo rm -rf /usr/local/lib/simple-arch /usr/share/simple-arch-greeter
+    sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-greeter" /usr/local/bin/prisme-greeter
+    sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-greeter-session" /usr/local/bin/prisme-greeter-session
+    sudo install -Dm755 "$DOT/system/usr/local/lib/prisme/fast-start/lspci" /usr/local/lib/prisme/fast-start/lspci
     # Greeter files, outside $HOME so the `greeter` user can read them
-    sudo rm -rf /usr/share/simple-arch-greeter
-    sudo install -d -m755 /usr/share/simple-arch-greeter
-    sudo cp -r "$DOT/config/quickshell-greeter/." /usr/share/simple-arch-greeter/
-    sudo cp "$DOT/config/hypr/screens.lua" /usr/share/simple-arch-greeter/      # the same screens as the desktop
-    sudo chown -R root:root /usr/share/simple-arch-greeter
-    sudo chmod -R u=rwX,go=rX /usr/share/simple-arch-greeter
+    sudo rm -rf /usr/share/prisme-greeter
+    sudo install -d -m755 /usr/share/prisme-greeter
+    sudo cp -r "$DOT/config/quickshell-greeter/." /usr/share/prisme-greeter/
+    sudo cp "$DOT/config/hypr/screens.lua" /usr/share/prisme-greeter/      # the same screens as the desktop
+    sudo chown -R root:root /usr/share/prisme-greeter
+    sudo chmod -R u=rwX,go=rX /usr/share/prisme-greeter
     # Appearance shared with the greeter: written by the DE (this user), read by `greeter`
-    sudo install -d -m755 -o "$USER" -g "$(id -gn "$USER")" /var/lib/simple-arch-greeter
-    sudo install -d -m755 -o "$USER" -g "$(id -gn "$USER")" /var/lib/simple-arch-greeter/i18n
+    sudo install -d -m755 -o "$USER" -g "$(id -gn "$USER")" /var/lib/prisme-greeter
+    sudo install -d -m755 -o "$USER" -g "$(id -gn "$USER")" /var/lib/prisme-greeter/i18n
     # Its cache, kept between two starts (greetd's package creates the `greeter` user)
-    sudo install -d -m700 -o greeter -g greeter /var/cache/simple-arch-greeter
+    sudo install -d -m700 -o greeter -g greeter /var/cache/prisme-greeter
 }
 
 install_greeter() {
     info "Login screen (greetd and the Quickshell greeter)"
     if [ -f /etc/greetd/config.toml ] && ! our_greeter && ! grep -qs 'agreety' /etc/greetd/config.toml; then
-        sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.before-simple-arch
-        warn "saved: /etc/greetd/config.toml -> /etc/greetd/config.toml.before-simple-arch"
+        sudo cp /etc/greetd/config.toml /etc/greetd/config.toml.before-prisme
+        warn "saved: /etc/greetd/config.toml -> /etc/greetd/config.toml.before-prisme"
     fi
     greeter_files
 
@@ -502,13 +534,16 @@ install_greeter() {
     sudo systemctl enable greetd
 
     info "Theme, wallpaper and translations of the login screen"
-    "$DOT/bin/simple-arch-greeter-sync" || true
-    printf '%s\n' "$USER" > /var/lib/simple-arch-greeter/last-user 2>/dev/null || true
+    "$DOT/bin/prisme-greeter-sync" || true
+    printf '%s\n' "$USER" > /var/lib/prisme-greeter/last-user 2>/dev/null || true
 }
 
 rename_files() {
-    sudo install -Dm755 "$DOT/system/usr/local/bin/simple-arch-rename-user" /usr/local/bin/simple-arch-rename-user
-    sudo install -Dm644 "$DOT/system/etc/systemd/system/simple-arch-rename-user.service" /etc/systemd/system/simple-arch-rename-user.service
+    sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-rename-user" /usr/local/bin/prisme-rename-user
+    sudo install -Dm644 "$DOT/system/etc/systemd/system/prisme-rename-user.service" /etc/systemd/system/prisme-rename-user.service
+    # The old name
+    sudo rm -f /usr/local/bin/simple-arch-rename-user /etc/systemd/system/simple-arch-rename-user.service
+    [ ! -e /var/lib/simple-arch-rename-user ] || [ -e /var/lib/prisme-rename-user ] || sudo mv /var/lib/simple-arch-rename-user /var/lib/prisme-rename-user
     sudo systemctl daemon-reload
 }
 
@@ -585,7 +620,7 @@ install_my_phone() {
     # rustup kept in place of the rust package, with no version of Rust chosen yet
     if command -v rustup >/dev/null && ! cargo --version >/dev/null 2>&1; then rustup default stable || return; fi
     # Built aside, and removed once installed: about 550 MB. After a failure it stays, for the next try to go on
-    local build="${XDG_CACHE_HOME:-$HOME/.cache}/simple-arch/my-phone" old="$DOT/my-phone/target"
+    local build="${XDG_CACHE_HOME:-$HOME/.cache}/prisme/my-phone" old="$DOT/my-phone/target"
     (cd "$DOT/my-phone" && CARGO_TARGET_DIR="$build" cargo build --release --locked) || return
     install -Dm755 "$build/release/my-phone" "$HOME/.local/bin/my-phone" || return
     rm -rf "$build"
@@ -621,11 +656,11 @@ install_user() {
 
     if [ -n "$WANT_GREETER" ]; then
         info "Sharing the theme with the login screen"
-        "$DOT/bin/simple-arch-greeter-sync" || true
+        "$DOT/bin/prisme-greeter-sync" || true
     fi
 }
 
-# What an update changed outside the repository (bin/simple-arch), and nothing the user may have set otherwise
+# What an update changed outside the repository (bin/prisme), and nothing the user may have set otherwise
 refresh_system() {
     local part; local -a pkgs=()
     for part; do [[ "$part" != package:* ]] || pkgs+=("${part#package:}"); done
@@ -653,6 +688,7 @@ finished() {
 if [ "${1:-}" = "--links" ]; then
     install_links
 elif [ "${1:-}" = "--refresh-links" ]; then
+    migrate_old_name
     link_files
     archives_default
 elif [ "${1:-}" = "--refresh-system" ]; then
@@ -684,7 +720,7 @@ else
     if [ -n "$WANT_GREETER" ]; then info "Done. Restart: the login screen appears, then Hyprland starts with the Quickshell interface."
     elif [ -n "$(login_screen)" ]; then info "Done. Restart, then choose Hyprland on your login screen."
     else info "Done. Restart, log in on the text console, then type start-hyprland."; fi
-    info "Updates: an icon appears in the bar when there are some (simple-arch, pacman$(! has_aur || printf ', AUR')$(! command -v flatpak >/dev/null || printf ', Flatpak')$(! command -v snap >/dev/null || printf ', Snap'))."
+    info "Updates: an icon appears in the bar when there are some (prisme, pacman$(! has_aur || printf ', AUR')$(! command -v flatpak >/dev/null || printf ', Flatpak')$(! command -v snap >/dev/null || printf ', Snap'))."
     finished
     info "Shortcuts: Super + H. Settings: click the settings icon in the bar."
 fi

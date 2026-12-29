@@ -182,7 +182,7 @@ PanelWindow {
                     anchors.fill: parent
                     color: "transparent"
                     antialiasing: true
-                    border { width: 2; color: card.opened > 0.5 ? Theme.accent : Theme.borderHi }
+                    border { width: 2; color: card.opened > 0.5 ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.borderHi }
                 }
                 MouseArea {
                     anchors.fill: parent

@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The phone's apps; a click opens one in a window of this computer.
 Item {
@@ -37,7 +38,7 @@ Item {
                 anchors.fill: parent
                 anchors.margins: 2
                 radius: Theme.radius
-                color: app.open ? Theme.accentSoft : Theme.surfaceHi
+                color: app.open ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
                 opacity: app.containsMouse || app.open ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: Theme.fast } }
             }

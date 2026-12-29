@@ -1,11 +1,11 @@
 [Unit]
-Description=simple-arch: rename the user account queued from the settings
+Description=prisme: rename the user account queued from the settings
 After=local-fs.target
 Before=systemd-user-sessions.service display-manager.service greetd.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/simple-arch-rename-user apply
+ExecStart=/usr/local/bin/prisme-rename-user apply
 
 [Install]
 WantedBy=multi-user.target

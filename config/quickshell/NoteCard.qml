@@ -82,7 +82,7 @@ MouseArea {
                 anchors.centerIn: parent
                 visible: !picture.shown && picture.icon === ""
                 text: root.critical ? "󰀦" : "󰂚"
-                color: skin.light ? skin.ink : root.critical ? Theme.bad : Theme.accent
+                color: skin.light ? skin.ink : root.critical ? Theme.bad : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 font.family: Theme.iconFont
                 font.pixelSize: 24
             }
@@ -120,7 +120,7 @@ MouseArea {
                 visible: root.count > 1
                 anchors { left: appName.right; leftMargin: 7; verticalCenter: parent.verticalCenter }
                 width: Math.max(18, number.implicitWidth + 10); height: 18; radius: 9
-                color: skin.light ? skin.ink : Theme.accent
+                color: skin.light ? skin.ink : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 Text {
                     id: number
                     anchors.centerIn: parent

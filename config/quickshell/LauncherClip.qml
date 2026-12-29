@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The clipboard history of the launcher: the lines of `cliphist list`.
 ListView {
@@ -20,9 +21,9 @@ ListView {
         height: list.currentItem?.height ?? 0
         y: list.currentItem?.y ?? 0
         radius: Theme.radius
-        color: Theme.accentSoft
+        color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
         border.width: 1
-        border.color: Theme.accentLine
+        border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
         Behavior on y { SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 } }
     }
 

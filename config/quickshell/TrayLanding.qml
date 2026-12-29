@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The place where the dragged tray icon would land (Tray.qml)
 Rectangle {
@@ -10,8 +11,8 @@ Rectangle {
     width: tray.cell
     height: tray.cell
     radius: height / 2
-    color: Theme.accentSoft
+    color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
     border.width: 1
-    border.color: Theme.accentLine
+    border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
     Behavior on x { enabled: tray.dragActive; NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
 }

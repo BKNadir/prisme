@@ -56,7 +56,7 @@ Column {
                 anchors.centerIn: parent
                 visible: cover.status !== Image.Ready
                 text: "󰝚"
-                color: Theme.accent
+                color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 font.family: Theme.iconFont
                 font.pixelSize: 44
             }
@@ -77,7 +77,7 @@ Column {
                 width: parent.width
                 visible: text !== ""
                 text: Media.source
-                color: Theme.accent
+                color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 3
                 font.capitalization: Font.AllUppercase
@@ -176,8 +176,8 @@ Column {
                 radius: 3
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: Theme.accent }
-                    GradientStop { position: 1; color: Theme.accent2 }
+                    GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                    GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                 }
             }
         }
@@ -228,8 +228,8 @@ Column {
                 Gradient {
                     id: grad
                     orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: Theme.accent }
-                    GradientStop { position: 1; color: Theme.accent2 }
+                    GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                    GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                 }
             }
             Text {
@@ -306,9 +306,9 @@ Column {
                 Rectangle {
                     anchors.fill: parent
                     radius: 14
-                    color: chip.current ? Theme.accentSoft : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
+                    color: chip.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
                     border.width: 1
-                    border.color: chip.current ? Theme.accentLine : Theme.border
+                    border.color: chip.current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                     Behavior on color { ColorAnimation { duration: Theme.med } }
                 }
                 Text {
@@ -316,7 +316,7 @@ Column {
                     anchors.centerIn: parent
                     text: chip.remote ? (chip.modelData.playing ? "󰐊 " : "") + "󰄜 " + (chip.modelData.app ?? "")
                                       : (chip.modelData.isPlaying ? "󰐊 " : "") + (chip.modelData.identity || I18n.t("PLAYER"))
-                    color: chip.current ? Theme.accent : Theme.fg
+                    color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                     font.family: Theme.iconFont
                     font.pixelSize: Theme.fontSize - 2
                 }

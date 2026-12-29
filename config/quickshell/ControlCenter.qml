@@ -21,7 +21,7 @@ FloatingWindow {
     readonly property var results: {
         const q = query.trim().toLowerCase();
         if (q === "") return pages;
-        return pages.filter(p => (I18n.t(p.label) + " " + p.label + " " + p.kw + " " + I18n.t(p.kw) + (p.more ? " " + I18n.t(p.more) : "")).toLowerCase().includes(q));
+        return pages.filter(p => (I18n.t(p.label) + " " + p.label + " " + (p.kws ?? [p.kw]).map(k => k + " " + I18n.t(k)).join(" ") + (p.more ? " " + I18n.t(p.more) : "")).toLowerCase().includes(q));
     }
 
     visible: open || card.opacity > 0.01
@@ -93,8 +93,8 @@ FloatingWindow {
                     width: 34; height: 34; radius: 17
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
-                        GradientStop { position: 0; color: Theme.accent }
-                        GradientStop { position: 1; color: Theme.accent2 }
+                        GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                        GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                     }
                     Text { anchors.centerIn: parent; text: "󰒓"; color: Theme.accentInk; font.family: Theme.iconFont; font.pixelSize: 17 }
                 }
@@ -161,9 +161,9 @@ FloatingWindow {
                     Rectangle {
                         anchors.fill: parent
                         radius: height / 2
-                        color: item.current ? Theme.accentSoft : Theme.surfaceHi
+                        color: item.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
                         border.width: item.current ? 1 : 0
-                        border.color: Theme.accentLine
+                        border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                         opacity: item.current || item.containsMouse ? 1 : 0
                         Behavior on opacity { NumberAnimation { duration: Theme.fast } }
                     }
@@ -173,7 +173,7 @@ FloatingWindow {
                         anchors.leftMargin: 14
                         anchors.verticalCenter: parent.verticalCenter
                         text: item.modelData.icon
-                        color: item.current ? Theme.accent : Theme.fg
+                        color: item.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                         font.family: Theme.iconFont
                         font.pixelSize: 16
                     }
@@ -223,7 +223,7 @@ FloatingWindow {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: win.page.icon
-                    color: Theme.accent
+                    color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     font.family: Theme.iconFont
                     font.pixelSize: 24
                 }

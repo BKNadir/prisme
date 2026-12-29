@@ -391,7 +391,7 @@ Column {
         radius: Theme.radius
         color: Theme.surface
         border.width: 1
-        border.color: root.error !== "" ? Theme.bad : (psk.activeFocus ? Theme.accent : Theme.border)
+        border.color: root.error !== "" ? Theme.bad : (psk.activeFocus ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border)
 
         TextInput {
             id: psk
@@ -425,7 +425,7 @@ Column {
         color: Theme.surface
         border.width: 1
         border.color: root.error !== "" ? Theme.bad
-            : (entId.input.activeFocus || entPass.input.activeFocus ? Theme.accent : Theme.border)
+            : (entId.input.activeFocus || entPass.input.activeFocus ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border)
 
         Column {
             id: entBox
@@ -512,7 +512,7 @@ Column {
                 width: parent.width
                 height: 32
                 radius: height / 2
-                color: Theme.accent
+                color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 opacity: root.entBusy ? 0.6 : 1
 
                 Text {
@@ -578,16 +578,16 @@ Column {
         Rectangle {
             anchors.fill: parent
             radius: height / 2
-            color: chip.selected ? Theme.accentSoft : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
+            color: chip.selected ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
             border.width: 1
-            border.color: chip.selected ? Theme.accentLine : Theme.border
+            border.color: chip.selected ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
             Behavior on color { ColorAnimation { duration: Theme.fast } }
         }
         Text {
             id: lbl
             anchors.centerIn: parent
             text: chip.label
-            color: chip.selected ? Theme.accent : Theme.fg
+            color: chip.selected ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
             font.family: Theme.font
             font.pixelSize: Theme.fontSize - 3
         }

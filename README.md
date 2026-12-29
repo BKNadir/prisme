@@ -1,4 +1,4 @@
-# simple-arch
+# Prisme
 
 [Lire en français](README.fr.md)
 
@@ -12,7 +12,7 @@ A small desktop environment for **Arch Linux**: the navigation of **Hyprland**, 
 
 Hyprland is a pleasure to navigate, but getting a complete desktop out of it often means putting everything together yourself. This is even more true on a convertible PC: an on-screen keyboard, screen rotation and a tablet mode are missing from most Linux desktops.
 
-simple-arch brings all of this together in a single environment, with three goals:
+Prisme brings all of this together in a single environment, with three goals:
 
 - **easy to install and maintain**: a single script, and updates from the bar;
 - **functional before decorative**: what can be automated is;
@@ -25,19 +25,19 @@ Most of the code was written with the help of AI. Development and testing are do
 You need Arch Linux already installed, an internet connection and an account that can use `sudo`.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/BKNadir/simple-arch/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/BKNadir/prisme/main/bootstrap.sh | bash
 ```
 
 Or from the repository:
 
 ```sh
-git clone https://github.com/BKNadir/simple-arch.git ~/dotfiles
+git clone https://github.com/BKNadir/prisme.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
 The script takes care of the rest. Its questions come first; once you have chosen, it asks for the password and goes on by itself until the end:
 
-1. it asks whether you want the **simple-arch login screen** or would rather keep yours;
+1. it asks whether you want the **Prisme login screen** or would rather keep yours;
 2. it asks which programs to add (browser, office, chat, games, VPN…); nothing is added unless you choose it, and what is already installed is shown;
 3. it installs the driver for the graphics card it detects;
 4. it sets up the desktop and the boot animation;
@@ -54,16 +54,16 @@ To change your mind about the login screen, run `install.sh` again: it asks the 
 
 ### Updating
 
-The updates icon in the bar also updates simple-arch itself, straight from this repository. In a terminal:
+The updates icon in the bar also updates Prisme itself, straight from this repository. In a terminal:
 
 ```sh
-simple-arch update
+prisme update
 ```
 
 - Your settings are kept, and so are the files you changed: if you and the new version changed the same lines, nothing is updated and the file is named.
 - New packages and system files are handled too. The password is only asked when they are needed, before anything changes.
 - Only what changed is downloaded, and what was used to build a program is removed once it is installed.
-- `simple-arch check` says if there is a new version, `simple-arch version` gives yours.
+- `prisme check` says if there is a new version, `prisme version` gives yours.
 
 Installed before December 25, 2026? Do it by hand one last time: `cd ~/dotfiles && git pull && ./install.sh --links`.
 
@@ -85,10 +85,12 @@ The script was tested in a virtual machine on a plain Arch and on KDE, GNOME, Xf
 - Clipboard history, screenshots, notifications, screen lock.
 - Notifications in eight looks (glass, neon, terminal, comic, ticket, sticky note, aurora, line) and eight movements, to choose in Settings → Notifications.
 - Light, dark or **OLED** (pure black, set per screen, with burn-in protection).
-- Animated wallpaper picker, with a wallpaper for each of the six theme colors.
+- Animated wallpaper picker, with a wallpaper for each of the six theme colors. The accent colors follow the wallpaper automatically, and turn grey on a screen in OLED mode.
 - **Icons on the right of the bar**: each one can be hidden, and dragged into another place. In *Settings → Bar*.
+- **Startup applications**: those that set their own autostart (Steam, Discord…) are listed too, and a window minimized to the bar is still there at the next login.
 - **Compressed memory** (zram), from 0 to the memory of the PC: apps are not closed when it runs short. In *Settings → Storage*.
 - Interface translated into **27 languages**.
+- System fonts can be chosen (interface, icons, terminal), and the icon and cursor theme lists show previews.
 - **Weather** in the central island, with an animated icon that follows the sky outside, and the next five days in its menu. City, unit, color or monochrome, animated or not: your choice.
 - The **power button** opens a menu instead of switching the PC off at once.
 - **Unlocking with the face** on PCs with an infrared camera, or **with a finger**, which can also replace the password of `sudo`. Optional; the password always keeps working.
@@ -214,7 +216,7 @@ Their windows have buttons to minimize to the bar (`Super + X`) and for full scr
   - **Archives**: opens zip, 7z, rar, tar.* and others, creates zip, 7z and tar.gz, with a password if wanted.
 - **Calculator** with functions, variables and graphs.
 - **Task manager**.
-- **Updates** from the bar: simple-arch itself, pacman, AUR, Flatpak and Snap, with the reason when a package fails.
+- **Updates** from the bar: Prisme itself, pacman, AUR, Flatpak and Snap, with the reason when a package fails.
 
 ![Files](docs/screenshots/files.webp)
 
@@ -310,11 +312,10 @@ Several keyboards can be set up in *Settings → Keyboard*, from the list or by 
 - Arch Linux only.
 - Tested on little hardware: NVIDIA cards and other convertible PCs have not been tried yet.
 - Face unlocking has been tried on one PC only, and fingerprints only with a simulated reader.
-- The installer does not recognize a Snap program that is already installed.
 
 ## Contributing
 
-All help is welcome, with or without AI: bug reports, fixes, translations, ideas. Open an [issue](https://github.com/BKNadir/simple-arch/issues) or a pull request.
+All help is welcome, with or without AI: bug reports, fixes, translations, ideas. Open an [issue](https://github.com/BKNadir/prisme/issues) or a pull request.
 
 Just say which PC you have and how you tested your change.
 

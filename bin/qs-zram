@@ -15,9 +15,9 @@ import sys
 
 ME = os.path.realpath(__file__)
 GB = 1024 ** 3
-OURS = "/etc/systemd/zram-generator.conf.d/90-simple-arch.conf"
-SYSCTL = "/etc/sysctl.d/99-simple-arch-zram.conf"
-TMPFILES = "/etc/tmpfiles.d/simple-arch-zram.conf"
+OURS = "/etc/systemd/zram-generator.conf.d/90-prisme.conf"
+SYSCTL = "/etc/sysctl.d/99-prisme-zram.conf"
+TMPFILES = "/etc/tmpfiles.d/prisme-zram.conf"
 ZSWAP = "/sys/module/zswap/parameters/enabled"
 GENERATOR = "/usr/lib/systemd/system-generators/zram-generator"
 DEVICE = "/sys/block/zram0"
@@ -93,8 +93,8 @@ def others():
 def tune(on):
     """Swapping is cheap here, so sooner and page by page; zswap would compress the same things a first time."""
     if on:
-        write(SYSCTL, "# Written by the settings of simple-arch (memory)\nvm.swappiness = 180\nvm.page-cluster = 0\n")
-        write(TMPFILES, "# Written by the settings of simple-arch (memory)\nw- " + ZSWAP + " - - - - N\n")
+        write(SYSCTL, "# Written by the settings of prisme (memory)\nvm.swappiness = 180\nvm.page-cluster = 0\n")
+        write(TMPFILES, "# Written by the settings of prisme (memory)\nw- " + ZSWAP + " - - - - N\n")
     else:
         for path in (SYSCTL, TMPFILES):
             if os.path.exists(path):
@@ -117,11 +117,18 @@ def fits():
     return meminfo("MemAvailable") + (int(stat[2]) if len(stat) > 2 else 0) > used + GB // 2
 
 
+OLD_FILES = ("/etc/systemd/zram-generator.conf.d/90-simple-arch.conf", "/etc/sysctl.d/99-simple-arch-zram.conf",
+             "/etc/tmpfiles.d/simple-arch-zram.conf")
+
+
 def root_set(gb):
+    for path in OLD_FILES:                      # left by the old name of the desktop
+        if os.path.exists(path):
+            os.remove(path)
     if gb and not os.path.exists(GENERATOR):
         subprocess.run(["pacman", "-S", "--needed", "--noconfirm", "--noprogressbar", "zram-generator"], check=True, stdout=sys.stderr)
     if gb or others():
-        write(OURS, "# Written by the settings of simple-arch (memory)\n[zram0]\n"
+        write(OURS, "# Written by the settings of prisme (memory)\n[zram0]\n"
               f"zram-size = {gb * 1024}\ncompression-algorithm = zstd\nswap-priority = 100\n")
     elif os.path.exists(OURS):
         os.remove(OURS)

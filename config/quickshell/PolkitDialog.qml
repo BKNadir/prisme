@@ -45,8 +45,8 @@ Scope {
 
                 Row {
                     spacing: 10
-                    Text { text: "󰒃"; color: Theme.accent; font.family: Theme.iconFont; font.pixelSize: Theme.fontSize + 4; font.bold: true }
-                    Text { text: I18n.t("AUTH_REQUIRED"); color: Theme.accent; font.family: Theme.font; font.pixelSize: Theme.fontSize + 4; font.bold: true }
+                    Text { text: "󰒃"; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: Theme.fontSize + 4; font.bold: true }
+                    Text { text: I18n.t("AUTH_REQUIRED"); color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.font; font.pixelSize: Theme.fontSize + 4; font.bold: true }
                 }
 
                 Text {
@@ -74,7 +74,7 @@ Scope {
                     radius: Theme.radius
                     color: Theme.surface
                     border.width: 1
-                    border.color: input.activeFocus ? Theme.accent : Theme.border
+                    border.color: input.activeFocus ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border
 
                     TextInput {
                         id: input
@@ -129,7 +129,7 @@ Scope {
                             Rectangle {
                                 anchors.fill: parent
                                 radius: Theme.radius
-                                color: b.modelData.primary ? Theme.accent : (b.containsMouse ? Theme.surfaceHi : Theme.surface)
+                                color: b.modelData.primary ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : (b.containsMouse ? Theme.surfaceHi : Theme.surface)
                                 opacity: b.containsMouse ? 0.9 : 1
                             }
                             Text {

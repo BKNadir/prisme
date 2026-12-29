@@ -66,9 +66,9 @@ Item {
             anchors.fill: parent
             anchors.margins: 3
             radius: Theme.radius
-            color: Theme.accentSoft
+            color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             border.width: 1
-            border.color: Theme.accentLine
+            border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             opacity: tile.current ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: Theme.fast } }
         }
@@ -102,7 +102,7 @@ Item {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 6
             width: 14; height: 3; radius: 1.5
-            color: Theme.accent
+            color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
         }
     }
 

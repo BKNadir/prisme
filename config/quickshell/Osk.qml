@@ -95,7 +95,7 @@ PanelWindow {
                 width: grab.pressed ? 130 : 110
                 height: 6
                 radius: 3
-                color: grab.pressed ? Theme.accent : Theme.fg
+                color: grab.pressed ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                 opacity: grab.pressed ? 1 : 0.45
                 Behavior on width { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
             }

@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Interrupteur on/off : la pastille glisse avec un ressort et s'étire pendant le mouvement.
 MouseArea {
@@ -15,7 +16,7 @@ MouseArea {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: root.checked ? Theme.accent : Theme.surfaceHi
+        color: root.checked ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
         border.width: 1
         border.color: root.checked ? "transparent" : Theme.border
         Behavior on color { ColorAnimation { duration: Theme.med } }

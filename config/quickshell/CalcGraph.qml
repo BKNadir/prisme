@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import "CalcEngine.js" as Engine
 
 // The curves of the calculator: a list of y = f(x) on the left, the plane on the right.
@@ -11,7 +12,7 @@ Item {
     signal changed(var list)
     signal leave()
 
-    readonly property var inks: [Theme.accent, "#f9a86b", "#c4a7f7", "#ff8fa3", "#f9d88b", "#7fd6c2", "#8fb8ff", "#e6a0d8"]
+    readonly property var inks: [Theme.accentOn(QsWindow.window?.screen?.name ?? ""), "#f9a86b", "#c4a7f7", "#ff8fa3", "#f9d88b", "#7fd6c2", "#8fb8ff", "#e6a0d8"]
     function ink(i: int): color { return inks[i % inks.length]; }
     readonly property var made: curves.map((c, i) => {
         if (c.t.trim() === "") return { f: null };
@@ -100,7 +101,7 @@ Item {
                 radius: Theme.radius
                 color: Theme.surface
                 border.width: 1
-                border.color: root.made[index]?.bad && !field.activeFocus ? Theme.bad : field.activeFocus ? Theme.accentLine : Theme.border
+                border.color: root.made[index]?.bad && !field.activeFocus ? Theme.bad : field.activeFocus ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                 MouseArea {
                     width: 40
                     height: parent.height
@@ -117,7 +118,7 @@ Item {
                     clip: true
                     text: row.c.t
                     color: Theme.fg
-                    selectionColor: Theme.accentSoft
+                    selectionColor: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 2
                     onTextEdited: { const at = cursorPosition; root.set(row.index, { t: text }); cursorPosition = at; }
@@ -144,7 +145,7 @@ Item {
             cursorShape: Qt.PointingHandCursor
             onClicked: root.changed(root.curves.concat([{ t: "", on: true }]))
             Rectangle { anchors.fill: parent; radius: Theme.radius; color: more.containsMouse ? Theme.surfaceHi : Theme.surface }
-            Text { anchors.centerIn: parent; text: "󰐕"; color: Theme.accent; font.family: Theme.iconFont; font.pixelSize: 17 }
+            Text { anchors.centerIn: parent; text: "󰐕"; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 17 }
         }
     }
     // The points, in writing
@@ -319,7 +320,7 @@ Item {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: modelData.k > 0 ? root.zoom(modelData.k, plane.width / 2, plane.height / 2) : root.home()
-                    Rectangle { anchors.fill: parent; radius: 17; color: tool.containsMouse ? Theme.accentSoft : Theme.surfaceHi }
+                    Rectangle { anchors.fill: parent; radius: 17; color: tool.containsMouse ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi }
                     Text { anchors.centerIn: parent; text: tool.modelData.i; color: Theme.fg; font.family: Theme.iconFont; font.pixelSize: 16 }
                 }
             }

@@ -90,7 +90,7 @@ Column {
                     radius: Theme.radius - 4
                     color: "transparent"
                     border.width: tile.current ? 3 : 1
-                    border.color: tile.current ? Theme.accent : Theme.border
+                    border.color: tile.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                 }
                 Rectangle {
                     visible: tile.current
@@ -98,7 +98,7 @@ Column {
                     anchors.top: parent.top
                     anchors.margins: 8
                     width: 26; height: 26; radius: 13
-                    color: Theme.accent
+                    color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     Text { anchors.centerIn: parent; text: "󰄬"; color: Theme.accentInk; font.family: Theme.iconFont; font.pixelSize: 15 }
                 }
             }

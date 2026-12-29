@@ -312,8 +312,8 @@ PanelWindow {
             Gradient {
                 id: grad
                 orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Theme.accent }
-                GradientStop { position: 1; color: Theme.accent2 }
+                GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
             }
         }
         Text {
@@ -351,7 +351,7 @@ PanelWindow {
             }
             Rectangle {      // écran qui pivote autour de la charnière
                 width: 96; height: 6; radius: 3
-                color: Theme.accent
+                color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 x: base.x
                 y: base.y - height
                 transformOrigin: Item.Right
@@ -384,10 +384,10 @@ PanelWindow {
                 width: 96; height: 64; radius: 10
                 color: Theme.surface
                 border.width: 2
-                border.color: Theme.accent
+                border.color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 rotation: win.steps[Math.min(win.step, 3)].turn
                 Behavior on rotation { SpringAnimation { spring: 2.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
-                Rectangle { width: 8; height: 8; radius: 4; color: Theme.accent; anchors.horizontalCenter: parent.horizontalCenter; y: 5 }
+                Rectangle { width: 8; height: 8; radius: 4; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); anchors.horizontalCenter: parent.horizontalCenter; y: 5 }
                 Text {
                     anchors.centerIn: parent
                     text: "↑"
@@ -401,7 +401,7 @@ PanelWindow {
                 anchors.top: parent.top
                 anchors.left: parent.left
                 text: "↺"
-                color: Theme.accent2
+                color: Theme.accent2On(QsWindow.window?.screen?.name ?? "")
                 font.pixelSize: 28
                 SequentialAnimation on rotation {
                     running: win.open && win.phase === "rotate"
@@ -417,7 +417,7 @@ PanelWindow {
             anchors.centerIn: parent
             visible: win.phase === "intro" || win.phase === "test" || win.phase === "done"
             text: win.phase === "done" ? "󰄬" : win.phase === "test" ? "󰑵" : "󰓶"
-            color: win.phase === "done" ? Theme.good : Theme.accent
+            color: win.phase === "done" ? Theme.good : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             font.family: Theme.iconFont
             font.pixelSize: 64
         }
@@ -448,8 +448,8 @@ PanelWindow {
                     width: 42; height: 42; radius: 21
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
-                        GradientStop { position: 0; color: Theme.accent }
-                        GradientStop { position: 1; color: Theme.accent2 }
+                        GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                        GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                     }
                     Text {
                         anchors.centerIn: parent
@@ -500,15 +500,15 @@ PanelWindow {
                         width: pillText.implicitWidth + 28
                         height: 30
                         radius: 15
-                        color: passed ? Theme.accentSoft : current ? Theme.surfaceHi : Theme.surface
+                        color: passed ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : current ? Theme.surfaceHi : Theme.surface
                         border.width: 1
-                        border.color: current ? Theme.accentLine : Theme.border
+                        border.color: current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                         Text {
                             id: pillText
                             anchors.centerIn: parent
                             text: (pill.passed ? "󰄬 " : "") + pill.modelData.label
                                   + (pill.modelData.id === "rotate" && pill.current ? " " + Math.min(win.captured.length + 1, 4) + "/4" : "")
-                            color: pill.passed ? Theme.accent : Theme.fg
+                            color: pill.passed ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 1
                         }
@@ -534,7 +534,7 @@ PanelWindow {
                         width: 120 * win.stableCount / win.stableNeeded
                         height: width
                         radius: width / 2
-                        color: Theme.accentSoft
+                        color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
                         visible: win.phase === "rotate"
                         Behavior on width { NumberAnimation { duration: 100 } }
                     }
@@ -542,7 +542,7 @@ PanelWindow {
                     Rectangle { anchors.centerIn: parent; height: 1; width: 100; color: Theme.border }
                     Rectangle {
                         width: 18; height: 18; radius: 9
-                        color: Theme.accent
+                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                         x: 60 - 9 + Math.max(-1, Math.min(1, Tablet.gx / win.g)) * 48
                         y: 60 - 9 - Math.max(-1, Math.min(1, Tablet.gy / win.g)) * 48
                         Behavior on x { SpringAnimation { spring: 4; damping: 0.4 } }
@@ -597,7 +597,7 @@ PanelWindow {
                         visible: win.message !== ""
                         width: parent.width
                         wrapMode: Text.WordWrap
-                        color: win.messageIsError ? Theme.bad : Theme.accent
+                        color: win.messageIsError ? Theme.bad : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 1
                         font.weight: Font.Medium

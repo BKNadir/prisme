@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Ligne de réglage : icône, libellé, explication, contrôle à droite (enfants de la ligne).
 // `clickable` : toute la ligne réagit (flèche ›) et émet clicked().
@@ -41,7 +42,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: visible ? 30 : 0
         text: root.icon
-        color: Theme.accent
+        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
         font.family: Theme.iconFont
         font.pixelSize: 17
     }

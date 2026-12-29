@@ -165,9 +165,9 @@ Column {
                 Rectangle {
                     anchors.fill: parent
                     radius: Theme.radius
-                    color: b.on ? Theme.accentSoft : b.containsMouse ? Theme.surfaceHi : Theme.surface
+                    color: b.on ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : b.containsMouse ? Theme.surfaceHi : Theme.surface
                     border.width: 1
-                    border.color: b.on ? Theme.accentLine : b.containsMouse ? Theme.borderHi : Theme.border
+                    border.color: b.on ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : b.containsMouse ? Theme.borderHi : Theme.border
                     scale: b.pressed ? 0.94 : 1
                     Behavior on color { ColorAnimation { duration: Theme.med } }
                     Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) } }
@@ -177,7 +177,7 @@ Column {
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: !b.awake ? b.modelData.icon : b.on ? "󰅶" : "󰒲"
-                        color: b.on ? Theme.accent : Theme.fg
+                        color: b.on ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                         font.family: Theme.iconFont
                         font.pixelSize: 16
                     }

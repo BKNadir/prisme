@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Champ texte en verre. `accepted(text)` sur Entrée. Ouvre le clavier tactile en mode tablette.
 // `revealable: true` ajoute un œil : survoler affiche le mot de passe, cliquer le laisse visible.
@@ -19,7 +20,7 @@ Rectangle {
     radius: height / 2
     color: Theme.surface
     border.width: 1
-    border.color: input.activeFocus ? Theme.accent : Theme.border
+    border.color: input.activeFocus ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border
     Behavior on border.color { ColorAnimation { duration: Theme.fast } }
 
     TextInput {
@@ -29,7 +30,7 @@ Rectangle {
         anchors.rightMargin: root.revealable ? 40 : 16
         verticalAlignment: TextInput.AlignVCenter
         color: Theme.fg
-        selectionColor: Theme.accentSoft
+        selectionColor: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
         font.family: Theme.font
         font.pixelSize: Theme.fontSize
         echoMode: root.password && !root.revealed ? TextInput.Password : TextInput.Normal

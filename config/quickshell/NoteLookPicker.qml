@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The looks or the movements of the notifications, each one in small. A movement plays under the mouse.
 Grid {
@@ -27,9 +28,9 @@ Grid {
             Rectangle {
                 anchors.fill: parent
                 radius: Theme.radius
-                color: tile.chosen ? Theme.accentSoft : tile.containsMouse ? Theme.surfaceHi : Theme.surface
+                color: tile.chosen ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : tile.containsMouse ? Theme.surfaceHi : Theme.surface
                 border.width: 1
-                border.color: tile.chosen ? Theme.accent : Theme.border
+                border.color: tile.chosen ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border
             }
             Item {
                 id: stage
@@ -42,6 +43,9 @@ Grid {
                     anchors.centerIn: parent
                     width: Math.min(120, parent.width - 24); height: 38
                     transform: motion.parts
+                    layer.enabled: motion.shaded
+                    layer.sourceRect: motion.around
+                    layer.effect: NoteShader { by: motion }
                     opacity: motion.shown
                     NoteMotion { id: motion; card: card; side: Notes.side; kind: root.moving ? tile.modelData : "slide" }
                     NoteSkin {
@@ -63,7 +67,7 @@ Grid {
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
                 text: root.nameOf(tile.modelData)
-                color: tile.chosen ? Theme.accent : Theme.fg
+                color: tile.chosen ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 1
                 font.weight: tile.chosen ? Font.DemiBold : Font.Normal

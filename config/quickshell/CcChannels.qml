@@ -53,8 +53,8 @@ Column {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         opacity: enabled ? 1 : 0.35
-        Rectangle { anchors.fill: parent; radius: 13; color: round.containsMouse ? Theme.accentSoft : Theme.surfaceHi }
-        Text { anchors.centerIn: parent; text: round.icon; color: round.containsMouse ? Theme.accent : Theme.fg; font.family: Theme.iconFont; font.pixelSize: 15 }
+        Rectangle { anchors.fill: parent; radius: 13; color: round.containsMouse ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi }
+        Text { anchors.centerIn: parent; text: round.icon; color: round.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg; font.family: Theme.iconFont; font.pixelSize: 15 }
     }
 
     // A list with a minus on each and a plus at the end
@@ -69,7 +69,7 @@ Column {
         signal take(string key)
         width: parent.width
         height: Math.max(36, flow.height + 8)
-        Text { y: 9; text: picks.icon; color: Theme.accent; font.family: Theme.iconFont; font.pixelSize: 17 }
+        Text { y: 9; text: picks.icon; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 17 }
         Text { x: 40; y: 10; width: 146; text: picks.label; color: Theme.fgDim; elide: Text.ElideRight; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
         Flow {
             id: flow
@@ -135,7 +135,7 @@ Column {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: line.muted ? "󰝟" : line.icon
-                color: line.muted ? Theme.fgDim : Theme.accent
+                color: line.muted ? Theme.fgDim : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 font.family: Theme.iconFont
                 font.pixelSize: 17
             }
@@ -208,7 +208,7 @@ Column {
                 Item {
                     width: parent.width
                     height: 44
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: channel.ch.icon ?? "󰕾"; color: Theme.accent; font.family: Theme.iconFont; font.pixelSize: 19 }
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: channel.ch.icon ?? "󰕾"; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 19 }
                     // A click on the name changes it
                     Text {
                         id: nameText
@@ -257,13 +257,13 @@ Column {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: root.switchAuto(channel.ch)
-                        Rectangle { anchors.fill: parent; radius: 13; color: autoChip.kind !== "" ? Theme.accentSoft : Theme.surfaceHi; opacity: autoChip.containsMouse ? 0.8 : 1 }
+                        Rectangle { anchors.fill: parent; radius: 13; color: autoChip.kind !== "" ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi; opacity: autoChip.containsMouse ? 0.8 : 1 }
                         Text {
                             id: autoText
                             anchors.centerIn: parent
                             readonly property string kindName: autoChip.kind !== "" ? I18n.t(Channels.kinds[autoChip.kind].name) : ""
                             text: kindName !== "" && kindName !== channel.ch.name ? I18n.t("AUTO_X", [kindName]) : I18n.t("AUTO")
-                            color: autoChip.kind !== "" ? Theme.accent : Theme.fgDim
+                            color: autoChip.kind !== "" ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 1
                         }
@@ -287,7 +287,7 @@ Column {
                         height: parent.height
                         width: parent.width * Math.min(1, peak.peak ?? 0)
                         radius: 2
-                        color: Theme.accent
+                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                         Behavior on width { NumberAnimation { duration: 80 } }
                     }
                 }

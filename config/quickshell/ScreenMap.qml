@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // The screens as they stand on the desk: drag one to move it, click one to choose it.
 Rectangle {
@@ -40,9 +41,9 @@ Rectangle {
             height: rect.h * root.ratio - 4
             radius: 8
             opacity: off ? 0.4 : area.drag ? 0.85 : 1
-            color: picked ? Theme.accentSoft : Theme.surfaceHi
+            color: picked ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
             border.width: picked ? 2 : 1
-            border.color: picked ? Theme.accent : Theme.borderHi
+            border.color: picked ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.borderHi
 
             Column {
                 anchors.centerIn: parent
@@ -51,7 +52,7 @@ Rectangle {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     text: Displays.layout.use === "mirror" ? Displays.live.map(m => m.number).join(" | ") : box.modelData.number
-                    color: box.picked ? Theme.accent : Theme.fg
+                    color: box.picked ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                     font.family: Theme.font
                     font.pixelSize: Math.max(14, Math.min(34, box.height * 0.34))
                     font.weight: Font.DemiBold

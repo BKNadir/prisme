@@ -534,9 +534,9 @@ FloatingWindow {
         Rectangle {
             anchors.fill: parent
             radius: 8
-            color: tb.primary ? Theme.accent : (tb.active ? Theme.accentSoft : tb.containsMouse && tb.enabled ? Theme.surfaceHi : Theme.surface)
+            color: tb.primary ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : (tb.active ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : tb.containsMouse && tb.enabled ? Theme.surfaceHi : Theme.surface)
             border.width: 1
-            border.color: tb.primary ? "transparent" : (tb.active ? Theme.accentLine : Theme.border)
+            border.color: tb.primary ? "transparent" : (tb.active ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border)
             scale: tb.pressed ? 0.95 : 1
             Behavior on color { ColorAnimation { duration: Theme.fast } }
             Behavior on scale { SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) } }
@@ -548,7 +548,7 @@ FloatingWindow {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: tb.icon
-                color: tb.primary ? Theme.accentInk : (tb.active ? Theme.accent : Theme.fg)
+                color: tb.primary ? Theme.accentInk : (tb.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg)
                 font.family: Theme.iconFont
                 font.pixelSize: 15
             }
@@ -600,7 +600,7 @@ FloatingWindow {
         radius: Theme.radius
         color: active ? Theme.surfaceHi : Theme.surface
         border.width: 1
-        border.color: active ? Theme.accentLine : Theme.border
+        border.color: active ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
         clip: true
 
         function snapshot(): var {
@@ -800,9 +800,9 @@ FloatingWindow {
             items: pane.shown
             iconWidth: 34
             touch: Theme.touch
-            selectedColor: Theme.accentSoft
+            selectedColor: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             hoverColor: Theme.surfaceHi
-            lineColor: Theme.accentLine
+            lineColor: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             showCursor: pane.active
             carries: true
             dropOn: e => e.isDir
@@ -876,7 +876,7 @@ FloatingWindow {
             anchors.centerIn: parent
             visible: pane.loading
             text: "󰑓"
-            color: Theme.accent
+            color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             font.family: Theme.iconFont
             font.pixelSize: 26
             RotationAnimation on rotation { running: pane.loading; loops: Animation.Infinite; from: 0; to: 360; duration: 900 }
@@ -966,11 +966,11 @@ FloatingWindow {
                 spacing: 10
                 Rectangle {
                     width: 30; height: 30; radius: 15
-                    color: Theme.accentSoft
-                    Text { anchors.centerIn: parent; text: "󰉋"; color: Theme.accent; font.family: Theme.iconFont; font.pixelSize: 16 }
+                    color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
+                    Text { anchors.centerIn: parent; text: "󰉋"; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 16 }
                 }
                 Text { anchors.verticalCenter: parent.verticalCenter; text: I18n.t("FILES"); color: Theme.fg; font.family: Theme.font; font.pixelSize: Theme.fontSize + 3; font.weight: Font.DemiBold }
-                Text { anchors.verticalCenter: parent.verticalCenter; visible: win.busy; text: "󰑓"; color: Theme.accent; font.family: Theme.iconFont; font.pixelSize: 15; RotationAnimation on rotation { running: win.busy; loops: Animation.Infinite; from: 0; to: 360; duration: 900 } }
+                Text { anchors.verticalCenter: parent.verticalCenter; visible: win.busy; text: "󰑓"; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 15; RotationAnimation on rotation { running: win.busy; loops: Animation.Infinite; from: 0; to: 360; duration: 900 } }
                 Text { anchors.verticalCenter: parent.verticalCenter; visible: win.busy && win.opLabel !== ""; text: win.opLabel; color: Theme.fgDim; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2 }
             }
 
@@ -1022,9 +1022,9 @@ FloatingWindow {
                     width: Math.min(220, tabLabel.implicitWidth + 56)
                     height: 34
                     radius: 9
-                    color: current ? Theme.accentSoft : tabMouse.containsMouse ? Theme.surfaceHi : Theme.surface
+                    color: current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : tabMouse.containsMouse ? Theme.surfaceHi : Theme.surface
                     border.width: 1
-                    border.color: current ? Theme.accentLine : Theme.border
+                    border.color: current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                     MouseArea {
                         id: tabMouse
                         anchors.fill: parent
@@ -1043,7 +1043,7 @@ FloatingWindow {
                         anchors.rightMargin: 2
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 6
-                        Text { anchors.verticalCenter: parent.verticalCenter; text: "󰉋"; color: current ? Theme.accent : Theme.fgDim; font.family: Theme.iconFont; font.pixelSize: 14 }
+                        Text { anchors.verticalCenter: parent.verticalCenter; text: "󰉋"; color: current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim; font.family: Theme.iconFont; font.pixelSize: 14 }
                         Text {
                             id: tabLabel
                             anchors.verticalCenter: parent.verticalCenter
@@ -1158,9 +1158,9 @@ FloatingWindow {
                                 width: sideCol.width
                                 height: 32
                                 radius: 7
-                                color: cur ? Theme.accentSoft : sideMouse.containsMouse ? Theme.surfaceHi : "transparent"
+                                color: cur ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : sideMouse.containsMouse ? Theme.surfaceHi : "transparent"
                                 border.width: cur ? 1 : 0
-                                border.color: Theme.accentLine
+                                border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                                 Row {
                                     anchors.left: parent.left
                                     anchors.leftMargin: 8
@@ -1171,7 +1171,7 @@ FloatingWindow {
                                         width: 18
                                         horizontalAlignment: Text.AlignHCenter
                                         text: ({ home: "󰋜", desktop: "󰍹", documents: "󰈙", download: "󰇚", music: "󰝚", pictures: "󰋩", videos: "󰕧", root: "󰋊", trash: "󰩹" })[modelData.id] ?? "󰉋"
-                                        color: cur ? Theme.accent : Theme.fgDim
+                                        color: cur ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                                         font.family: Theme.iconFont
                                         font.pixelSize: 14
                                     }
@@ -1203,9 +1203,9 @@ FloatingWindow {
                             width: sideCol.width
                             height: 32
                             radius: 7
-                            color: cur ? Theme.accentSoft : phoneMouse.containsMouse ? Theme.surfaceHi : "transparent"
+                            color: cur ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : phoneMouse.containsMouse ? Theme.surfaceHi : "transparent"
                             border.width: cur ? 1 : 0
-                            border.color: Theme.accentLine
+                            border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                             Text {
                                 id: phoneIcon
                                 anchors.left: parent.left
@@ -1214,7 +1214,7 @@ FloatingWindow {
                                 width: 18
                                 horizontalAlignment: Text.AlignHCenter
                                 text: "󰄜"
-                                color: phoneItem.cur ? Theme.accent : Theme.fgDim
+                                color: phoneItem.cur ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                                 font.family: Theme.iconFont
                                 font.pixelSize: 14
                             }
@@ -1273,7 +1273,7 @@ FloatingWindow {
                                     anchors.rightMargin: 4
                                     anchors.verticalCenter: parent.verticalCenter
                                     spacing: 6
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "󰖟"; color: Theme.accent2; font.family: Theme.iconFont; font.pixelSize: 14 }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: "󰖟"; color: Theme.accent2On(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 14 }
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
                                         width: parent.width - 18 - 6 - unmountBtn.width - 10
@@ -1380,7 +1380,7 @@ FloatingWindow {
                     width: 4
                     height: edge.pressed ? 72 : 48
                     radius: 2
-                    color: edge.pressed || edge.containsMouse ? Theme.accent : Theme.borderHi
+                    color: edge.pressed || edge.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.borderHi
                     Behavior on height { NumberAnimation { duration: Theme.fast } }
                 }
             }
@@ -1633,7 +1633,7 @@ FloatingWindow {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: 8
-                                        color: win.shareForm.scheme === modelData ? Theme.accent : Theme.surface
+                                        color: win.shareForm.scheme === modelData ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.surface
                                         border.width: 1
                                         border.color: win.shareForm.scheme === modelData ? "transparent" : Theme.border
                                         Text { anchors.centerIn: parent; text: modelData.toUpperCase(); color: win.shareForm.scheme === modelData ? Theme.accentInk : Theme.fg; font.family: Theme.font; font.pixelSize: Theme.fontSize - 2; font.weight: Font.DemiBold }

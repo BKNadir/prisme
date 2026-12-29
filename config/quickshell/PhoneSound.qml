@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Where the phone's music is heard: on the phone (or the headset it is paired with), or on this computer.
 Row {
@@ -26,16 +27,16 @@ Row {
             Rectangle {
                 anchors.fill: parent
                 radius: 14
-                color: chip.current ? Theme.accentSoft : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
+                color: chip.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
                 border.width: 1
-                border.color: chip.current ? Theme.accentLine : Theme.border
+                border.color: chip.current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                 Behavior on color { ColorAnimation { duration: Theme.med } }
             }
             Text {
                 id: label
                 anchors.centerIn: parent
                 text: chip.modelData.icon + "  " + chip.modelData.name
-                color: chip.current ? Theme.accent : Theme.fg
+                color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                 font.family: Theme.iconFont
                 font.pixelSize: Theme.fontSize - 2
             }

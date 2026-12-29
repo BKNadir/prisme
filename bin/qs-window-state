@@ -79,9 +79,14 @@ def window_key(c):
     return t or "unknown"
 
 
+def is_minimized(c):
+    ws = c.get("workspace") or {}
+    return ws.get("name") == "special:minimized"
+
+
 def observe(c, previous=None):
     floating = bool(c.get("floating"))
-    st = {"floating": floating, "pinned": bool(c.get("pinned"))}
+    st = {"floating": floating, "pinned": bool(c.get("pinned")), "minimized": is_minimized(c)}
     if floating:
         at = c.get("at") or [0, 0]
         size = c.get("size") or [0, 0]
@@ -139,6 +144,12 @@ def restore(c, desired):
     want_pin = bool(desired.get("pinned", False))
     if want_pin != bool(c.get("pinned")):
         dispatch(f'hl.dsp.window.pin({{ action = "{"on" if want_pin else "off"}", window = {sel} }})')
+        changed = True
+    # Minimized to the bar (Super + X) at the end of the last session: back there, attached to the session
+    want_min = bool(desired.get("minimized", False))
+    if want_min != is_minimized(c):
+        target = "special:minimized" if want_min else "1"
+        dispatch(f'hl.dsp.window.move({{ workspace = "{target}", window = {sel}, follow = false }})')
         changed = True
     if want_float and desired.get("at") and desired.get("size"):
         (x, y), (w, h) = placed(desired["at"], desired["size"], monitors(), c.get("monitor"))

@@ -177,7 +177,7 @@ FloatingWindow {
             // The highest seen, and at least 100 KB/s
             const max = most || Math.max(102400, ...points.map(p => Math.max(...p)));
             const x = i => width - (points.length - 1 - i) * width / (win.kept - 1), y = v => height - 2 - Math.min(1, v / max) * (height - 5);
-            [Theme.accent, Theme.accent2].slice(0, points[points.length - 1].length).forEach((color, s) => {
+            [Theme.accentOn(QsWindow.window?.screen?.name ?? ""), Theme.accent2On(QsWindow.window?.screen?.name ?? "")].slice(0, points[points.length - 1].length).forEach((color, s) => {
                 g.beginPath();
                 points.forEach((p, i) => i ? g.lineTo(x(i), y(p[s])) : g.moveTo(x(i), y(p[s])));
                 g.strokeStyle = color;
@@ -224,8 +224,8 @@ FloatingWindow {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 width: 30; height: 30; radius: 15
-                color: Theme.accentSoft
-                Text { anchors.centerIn: parent; text: "󰓅"; color: Theme.accent; font.family: Theme.iconFont; font.pixelSize: 16 }
+                color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
+                Text { anchors.centerIn: parent; text: "󰓅"; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 16 }
             }
             Label {
                 anchors { left: badge.right; leftMargin: 10; right: search.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
@@ -284,7 +284,7 @@ FloatingWindow {
                         radius: Theme.radius
                         color: Theme.surface
                         border.width: 1
-                        border.color: win.detail === modelData ? Theme.accentLine : over.containsMouse ? Theme.borderHi : Theme.border
+                        border.color: win.detail === modelData ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : over.containsMouse ? Theme.borderHi : Theme.border
                         clip: true
 
                         Graph {
@@ -297,7 +297,7 @@ FloatingWindow {
                             id: tileIcon
                             anchors { left: parent.left; leftMargin: 12; top: parent.top; topMargin: 9 }
                             text: tile.c.icon ?? ""
-                            color: Theme.accent
+                            color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                             font.family: Theme.iconFont
                             font.pixelSize: 17
                         }
@@ -348,7 +348,7 @@ FloatingWindow {
             Text {
                 id: aboutIcon
                 text: about.c.icon ?? ""
-                color: Theme.accent
+                color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 font.family: Theme.iconFont
                 font.pixelSize: 30
             }
@@ -436,7 +436,7 @@ FloatingWindow {
                     anchors { fill: parent; leftMargin: 4; rightMargin: 4 }
                     horizontalAlignment: hd.toEnd ? Text.AlignRight : Text.AlignLeft
                     text: hd.label + (win.sortKey === hd.key ? (win.sortUp ? " ↑" : " ↓") : "")
-                    color: win.sortKey === hd.key ? Theme.accent : hd.containsMouse ? Theme.fg : Theme.fgDim
+                    color: win.sortKey === hd.key ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : hd.containsMouse ? Theme.fg : Theme.fgDim
                     font.pixelSize: Theme.fontSize - 2
                     font.weight: Font.DemiBold
                 }
@@ -483,9 +483,9 @@ FloatingWindow {
                         anchors.fill: parent
                         visible: !line.head
                         radius: 8
-                        color: win.picked === line.modelData ? Theme.accentSoft : line.containsMouse ? Theme.surfaceHi : "transparent"
+                        color: win.picked === line.modelData ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : line.containsMouse ? Theme.surfaceHi : "transparent"
                         border.width: win.picked === line.modelData ? 1 : 0
-                        border.color: Theme.accentLine
+                        border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                     }
                     Text {
                         anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }

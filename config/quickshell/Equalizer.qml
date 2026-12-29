@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Petit égaliseur : barres qui ondulent selon le niveau sonore réel (Media.level).
 // Chaque barre a sa propre phase pour un mouvement organique ; immobiles en pause.
@@ -44,8 +45,8 @@ Item {
                 height: Math.max(3, root.implicitHeight * h)
                 radius: width / 2
                 gradient: Gradient {
-                    GradientStop { position: 0; color: Theme.accent2 }
-                    GradientStop { position: 1; color: Theme.accent }
+                    GradientStop { position: 0; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
+                    GradientStop { position: 1; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
                 }
             }
         }

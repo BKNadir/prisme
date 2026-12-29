@@ -12,7 +12,7 @@ infrared. No picture is ever written: only numbers that describe the face, reada
 """
 import ctypes, fcntl, glob, hashlib, importlib.util, json, os, struct, sys, time, urllib.request
 
-DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "simple-arch")
+DATA = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "prisme")
 FACES = os.path.join(DATA, "faces.json")
 MODELS = os.path.join(DATA, "face-models")
 ZOO = "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/"

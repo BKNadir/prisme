@@ -97,7 +97,7 @@ PanelWindow {
 
             BarItem {
                 icon: "󰣇"
-                iconColor: Theme.accent
+                iconColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 active: ShellState.launcherOpen && ShellState.launcherMode === "apps"
                 onClicked: ShellState.toggleLauncher("apps")
             }
@@ -132,7 +132,7 @@ PanelWindow {
                     width: Math.max(wsBox.cell, r - l)
                     height: wsBox.cell
                     radius: height / 2
-                    color: Theme.accent
+                    color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 }
 
                 Row {
@@ -392,8 +392,8 @@ PanelWindow {
                         radius: width / 2
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0; color: Theme.accent }
-                            GradientStop { position: 1; color: Theme.accent2 }
+                            GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
+                            GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                         }
                         Text {
                             anchors.centerIn: parent
@@ -426,7 +426,7 @@ PanelWindow {
                         visible: !Media.isVideo && !(Media.artUrl !== "" && artImage.status === Image.Ready)
                         anchors.centerIn: parent
                         text: "󰝚"
-                        color: Media.playing || Media.fallbackActive ? Theme.accent : Theme.fgDim
+                        color: Media.playing || Media.fallbackActive ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                         font.family: Theme.iconFont
                         font.pixelSize: 17
                     }

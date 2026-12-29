@@ -191,7 +191,7 @@ Column {
                             PathAngleArc { centerX: 135; centerY: 135; radiusX: 130; radiusY: 130; startAngle: -90; sweepAngle: 360 }
                         }
                         ShapePath {
-                            strokeColor: Theme.accent; strokeWidth: 6; fillColor: "transparent"; capStyle: ShapePath.RoundCap
+                            strokeColor: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); strokeWidth: 6; fillColor: "transparent"; capStyle: ShapePath.RoundCap
                             PathAngleArc { centerX: 135; centerY: 135; radiusX: 130; radiusY: 130; startAngle: -90; sweepAngle: 360 * ring.progress }
                         }
                     }
@@ -313,7 +313,7 @@ Column {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "󰈷"
-                color: root.b.last.hint ? Theme.warn : Theme.accent
+                color: root.b.last.hint ? Theme.warn : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 font.family: Theme.iconFont
                 font.pixelSize: 72
             }
@@ -333,7 +333,7 @@ Column {
                 Rectangle {
                     height: 6; radius: 3
                     width: parent.width * (root.b.last.progress ?? 0)
-                    color: Theme.accent
+                    color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     Behavior on width { NumberAnimation { duration: Theme.med } }
                 }
             }

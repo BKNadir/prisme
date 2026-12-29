@@ -244,9 +244,9 @@ Row {
             anchors.fill: parent
             anchors.margins: -1
             radius: height / 2
-            color: Theme.accentSoft
+            color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
             border.width: 1
-            border.color: Theme.accentLine
+            border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             visible: root.hiding
         }
 
@@ -261,7 +261,7 @@ Row {
             anchors.verticalCenter: parent.verticalCenter
             leftPadding: 6
             text: root.dragActive ? I18n.t("TRAY_DROP_TO_HIDE") : I18n.t("NO_HIDDEN_ICON")
-            color: root.hiding ? Theme.accent : Theme.fgDim
+            color: root.hiding ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
             font.family: Theme.font
             font.pixelSize: Theme.fontSize - 2
         }
@@ -315,10 +315,10 @@ Row {
             width: Math.max(diameter, countText.implicitWidth + Math.round(12 * Theme.ts))
             radius: height / 2
             // Hollow at rest, filled while the drawer is open.
-            color: root.hiding ? Theme.accentSoft
-                 : root.expanded ? Theme.accent : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0)
+            color: root.hiding ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
+                 : root.expanded ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Qt.rgba(Theme.accentOn(QsWindow.window?.screen?.name ?? "").r, Theme.accentOn(QsWindow.window?.screen?.name ?? "").g, Theme.accentOn(QsWindow.window?.screen?.name ?? "").b, 0)
             border.width: 1.5
-            border.color: root.hiding ? Theme.accentLine : Theme.accent
+            border.color: root.hiding ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             scale: toggle.containsMouse ? 1.08 : 1
             Behavior on color { ColorAnimation { duration: Theme.fast } }
             Behavior on width { NumberAnimation { duration: Theme.fast } }
@@ -329,7 +329,7 @@ Row {
                 anchors.centerIn: parent
                 anchors.horizontalCenterOffset: -0.75 * Theme.ts
                 text: root.hiddenItems.length
-                color: root.expanded && !root.hiding ? Theme.accentInk : Theme.accent
+                color: root.expanded && !root.hiding ? Theme.accentInk : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 font.family: Theme.font
                 font.pixelSize: Math.round(11 * Theme.ts)
                 font.weight: Font.Bold

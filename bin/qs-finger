@@ -13,7 +13,7 @@ import fnmatch, getpass, glob, importlib.util, json, os, subprocess, sys
 
 BUS, MANAGER, DEVICE = "net.reactivated.Fprint", "net.reactivated.Fprint.Manager", "net.reactivated.Fprint.Device"
 SUDO = "/etc/pam.d/sudo"
-MARK = "# simple-arch: fingerprint"
+MARK = "# prisme: fingerprint"
 LINE = "-auth\t\tsufficient\tpam_fprintd.so max-tries=2 timeout=10\t" + MARK
 MODULE = "/usr/lib/security/pam_fprintd.so"
 

@@ -61,7 +61,7 @@ Scope {
                 width: 36
                 height: 36
                 radius: 18
-                color: root.muted ? Theme.surfaceHi : Theme.accent
+                color: root.muted ? Theme.surfaceHi : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 Behavior on color { ColorAnimation { duration: Theme.med } }
 
                 Text {

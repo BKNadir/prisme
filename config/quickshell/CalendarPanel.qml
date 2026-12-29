@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Panneau « Calendrier » : mois courant, navigation et jour d'aujourd'hui mis en évidence.
 Column {
@@ -76,7 +77,7 @@ Column {
             Text {
                 anchors.centerIn: parent
                 text: "󰅁"
-                color: prevBtn.containsMouse ? Theme.accent : Theme.fg
+                color: prevBtn.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                 font.family: Theme.iconFont
                 font.pixelSize: 18
             }
@@ -108,7 +109,7 @@ Column {
             Text {
                 anchors.centerIn: parent
                 text: "󰅂"
-                color: nextBtn.containsMouse ? Theme.accent : Theme.fg
+                color: nextBtn.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                 font.family: Theme.iconFont
                 font.pixelSize: 18
             }
@@ -152,7 +153,7 @@ Column {
                     width: cell.modelData.isToday ? 30 : cell.cellW - 6
                     height: cell.modelData.isToday ? 30 : 30
                     radius: height / 2
-                    color: cell.modelData.isToday ? Theme.accent : "transparent"
+                    color: cell.modelData.isToday ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "transparent"
                 }
                 Text {
                     anchors.centerIn: parent

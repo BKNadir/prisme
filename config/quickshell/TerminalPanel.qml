@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Mini terminal intégré au centre de contrôle (fenêtre Réglages).
 // Affiche la sortie en direct de Terminal.run() et permet de répondre aux invites
@@ -43,7 +44,7 @@ Item {
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             text: "󰆍"
-            color: Theme.accent
+            color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             font.family: Theme.iconFont
             font.pixelSize: 18
         }
@@ -86,7 +87,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: Terminal.running || Terminal.finished
                     text: Terminal.running ? "󰑓" : (Terminal.exitCode === 0 ? "󰄬" : "󰅖")
-                    color: Terminal.running ? Theme.accent : (Terminal.exitCode === 0 ? Theme.good : Theme.bad)
+                    color: Terminal.running ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : (Terminal.exitCode === 0 ? Theme.good : Theme.bad)
                     font.family: Theme.iconFont
                     font.pixelSize: 15
                     RotationAnimation on rotation {

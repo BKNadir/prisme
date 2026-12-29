@@ -50,7 +50,7 @@ Singleton {
     Timer { id: release; interval: 1000; onTriggered: if (!root.other) root.guarded = false }
     Process {
         running: root.guarded
-        command: ["systemd-inhibit", "--what=handle-lid-switch", "--mode=block", "--who=simple-arch-lid",
+        command: ["systemd-inhibit", "--what=handle-lid-switch", "--mode=block", "--who=prisme-lid",
             "--why=Another screen is on", "tail", "--pid=" + Quickshell.processId, "-f", "/dev/null"]      // gone with the shell, even killed
     }
 

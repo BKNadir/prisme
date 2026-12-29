@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // One line of a phone list: picture, title, subtitle, and a small text on the right.
 MouseArea {
@@ -75,7 +76,7 @@ MouseArea {
             width: Math.max(18, count.implicitWidth + 10)
             height: 18
             radius: 9
-            color: Theme.accent
+            color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             Text {
                 id: count
                 anchors.centerIn: parent

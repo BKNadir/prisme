@@ -23,7 +23,7 @@ gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import GdkPixbuf, Gio, GLib
 
 RUNTIME = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
-CACHE = os.path.join(RUNTIME, "simple-arch-peek")
+CACHE = os.path.join(RUNTIME, "prisme-peek")
 FAR = (os.path.join(RUNTIME, "my-phone", ""), os.path.join(RUNTIME, "gvfs", ""))
 FAR_MOST = 30 << 20                 # looking inside a file of the phone or of a share downloads it
 TEXT_MOST = 20000

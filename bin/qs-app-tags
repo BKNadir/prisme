@@ -20,9 +20,10 @@ import tempfile
 HOME = os.path.expanduser("~")
 DATA = os.environ.get("XDG_DATA_HOME") or os.path.join(HOME, ".local/share")
 USER_APPS = os.path.join(DATA, "applications")
-STORE = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.join(HOME, ".config"), "simple-arch", "app-tags.json")
+STORE = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.join(HOME, ".config"), "prisme", "app-tags.json")
 SYSTEM = [d for d in (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":") if d]
-COPY = "X-SimpleArch-CopyOf"      # in our copies: the file they come from
+COPY = "X-Prisme-CopyOf"      # in our copies: the file they come from
+OLD_COPY = "X-SimpleArch-CopyOf"    # the same, under the old name of the desktop
 SECTION = "[Desktop Entry]"
 
 
@@ -154,7 +155,8 @@ def apply(app, saved, system):
         source = os.path.realpath(path)         # not written through: it may belong to a git repository
         saved["link"] = os.readlink(path)
     elif os.path.exists(path):
-        source = keys(read(path)).get(COPY)
+        entry = keys(read(path))
+        source = entry.get(COPY) or entry.get(OLD_COPY)
         if source is None:                      # the user's own file: only the key changes
             text = read(path)
             entry = keys(text)
@@ -181,7 +183,7 @@ def restore(app, saved):
     path = os.path.join(USER_APPS, app)
     if not os.path.exists(path) or os.path.islink(path):
         return
-    if COPY in keys(read(path)):
+    if COPY in keys(read(path)) or OLD_COPY in keys(read(path)):
         os.remove(path)
         if "link" in saved:
             os.symlink(saved["link"], path)
@@ -196,7 +198,7 @@ def original(app, saved, system):
         return saved["own"]
     if os.path.exists(path):
         entry = keys(read(path))
-        path = entry.get(COPY) or path
+        path = entry.get(COPY) or entry.get(OLD_COPY) or path
     else:
         path = system.get(app)
     return keys(read(path)) if path and os.path.exists(path) else {}

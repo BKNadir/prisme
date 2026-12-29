@@ -146,12 +146,12 @@ Column {
                         radius: height / 2
                         color: more.containsMouse ? Theme.surfaceHi : Theme.surface
                         border.width: 1
-                        border.color: row.adding ? Theme.accent : Theme.border
+                        border.color: row.adding ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                     }
                     Text {
                         anchors.centerIn: parent
                         text: "󰐕"
-                        color: row.adding ? Theme.accent : Theme.fg
+                        color: row.adding ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
                         font.family: Theme.iconFont
                         font.pixelSize: Theme.fontSize + 1
                     }

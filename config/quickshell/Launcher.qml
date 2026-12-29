@@ -175,7 +175,7 @@ PanelWindow {
                 radius: Theme.radius
                 color: Theme.surface
                 border.width: 1
-                border.color: search.activeFocus ? Theme.accentLine : Theme.border
+                border.color: search.activeFocus ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                 Behavior on border.color { ColorAnimation { duration: Theme.med } }
 
                 Text {
@@ -184,7 +184,7 @@ PanelWindow {
                     anchors.leftMargin: 16
                     anchors.verticalCenter: parent.verticalCenter
                     text: win.clipMode ? "󰅌" : "󰍉"
-                    color: Theme.accent
+                    color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     font.family: Theme.iconFont
                     font.pixelSize: 18
                 }
@@ -197,7 +197,7 @@ PanelWindow {
                     anchors.rightMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
                     color: Theme.fg
-                    selectionColor: Theme.accent
+                    selectionColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 3
                     clip: true

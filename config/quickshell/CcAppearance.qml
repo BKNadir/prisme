@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // Centre de contrôle : apparence du DE et des applications.
 Column {
@@ -7,9 +8,12 @@ Column {
     spacing: 16
     readonly property var s: Settings.data
     readonly property real w: Math.min(width, 760)
+    readonly property string bin: Quickshell.env("HOME") + "/.local/bin/"
 
     property var iconThemes: []
     property var cursorThemes: []
+    property var pictures: ({ icons: {}, cursors: {} })
+    property var fontFamilies: []
 
     // Thèmes installés : un dossier avec « cursors » = curseur, avec « Directories= » = icônes
     Cmd {
@@ -22,6 +26,24 @@ Column {
             root.iconThemes = lines.filter(l => l[0] === "i").map(l => l.slice(2));
             root.cursorThemes = lines.filter(l => l[0] === "c").map(l => l.slice(2));
         }
+    }
+    // Aperçus des thèmes d'icônes et de curseurs
+    Cmd {
+        id: previews
+        Component.onCompleted: run([root.bin + "qs-theme-preview"])
+        onDone: out => { try { root.pictures = JSON.parse(out); } catch (e) {} }
+    }
+    // Polices installées
+    Cmd {
+        id: fonts
+        Component.onCompleted: run(["sh", "-c", "fc-list : family | cut -d, -f1 | sort -uf"])
+        onDone: out => root.fontFamilies = out.split("\n").map(f => f.trim()).filter(f => f !== "")
+    }
+
+    function pickFont(title: string, current: string, key: string): void {
+        ShellState.askPick(title,
+            root.fontFamilies.map(f => ({ value: f, label: f, hint: f === current ? I18n.t("ACTIVE") : "" })),
+            current, v => root.s[key] = v);
     }
 
     SettingsPanel { width: root.w; fixedTab: "apparence" }
@@ -36,7 +58,8 @@ Column {
             value: root.s.iconTheme
             clickable: true
             onClicked: ShellState.askPick(I18n.t("ICON_THEME"),
-                root.iconThemes.map(t => ({ value: t, label: t })), root.s.iconTheme, v => root.s.iconTheme = v)
+                root.iconThemes.map(t => ({ value: t, label: t, pictures: root.pictures.icons?.[t] ?? [] })),
+                root.s.iconTheme, v => root.s.iconTheme = v)
         }
         CcRow {
             icon: "󰇀"
@@ -44,7 +67,8 @@ Column {
             value: root.s.cursorTheme
             clickable: true
             onClicked: ShellState.askPick(I18n.t("CURSOR_THEME"),
-                root.cursorThemes.map(t => ({ value: t, label: t })), root.s.cursorTheme, v => root.s.cursorTheme = v)
+                root.cursorThemes.map(t => ({ value: t, label: t, pictures: root.pictures.cursors?.[t] ?? [] })),
+                root.s.cursorTheme, v => root.s.cursorTheme = v)
         }
         CcRow {
             icon: "󰆿"
@@ -62,8 +86,29 @@ Column {
     CcCard {
         width: root.w
         title: I18n.t("FONTS")
-        CcRow { icon: "󰛖"; label: I18n.t("UI"); value: Theme.font }
-        CcRow { icon: "󰯂"; label: I18n.t("UI_ICONS"); value: Theme.iconFont }
-        CcRow { icon: "󰆍"; label: I18n.t("TERMINAL"); value: "JetBrainsMono Nerd Font"; separator: false }
+        CcRow {
+            icon: "󰛖"
+            label: I18n.t("UI")
+            value: Theme.font
+            clickable: true
+            onClicked: root.pickFont(I18n.t("UI"), root.s.uiFont, "uiFont")
+        }
+        CcRow {
+            icon: "󰯂"
+            label: I18n.t("UI_ICONS")
+            value: Theme.iconFont
+            clickable: true
+            onClicked: root.pickFont(I18n.t("UI_ICONS"), root.s.iconFont, "iconFont")
+        }
+        CcRow {
+            icon: "󰆍"
+            label: I18n.t("TERMINAL")
+            value: root.s.terminalFont
+            clickable: true
+            separator: false
+            onClicked: root.pickFont(I18n.t("TERMINAL"), root.s.terminalFont, "terminalFont")
+        }
     }
+
+    CcWallpaper { width: root.w }
 }
