@@ -14,6 +14,8 @@ import time
 STATE_PATH = os.path.expanduser("~/.config/hypr/qs-window-state.json")
 LOCK_PATH = f"/run/user/{os.getuid()}/qs-window-state.lock"
 POLL_MAX = 0.5
+# Applications qui gèrent elles-mêmes leur géométrie (ex. PCem : fenêtre fixe + dialogues)
+NEVER_TRACK_CLASSES = {"PCem"}
 EVENT_KEEP = (
     "openwindow", "closewindow", "movewindow", "activewindow", "windowtitle",
     "changefloatingmode", "pin", "fullscreen", "minimize", "workspace",
@@ -227,7 +229,7 @@ def main():
                                 key = window_key(c)
                                 seen[c.get("address")] = key
                                 break
-                    if key is not None:
+                    if key is not None and key not in NEVER_TRACK_CLASSES:
                         prev = state.get(key)
                         st = dict(prev) if isinstance(prev, dict) else {"pinned": False}
                         st["floating"] = parts[1] == "1"
@@ -242,6 +244,8 @@ def main():
         present = set()
         for c in clients():
             if not c.get("mapped", True):
+                continue
+            if (c.get("class") or c.get("initialClass") or "").strip() in NEVER_TRACK_CLASSES:
                 continue
             addr = c.get("address")
             if not addr:

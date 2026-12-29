@@ -185,9 +185,16 @@ Row {
         Component.onDestruction: if (dragging) root.endDrag(null, false)
         onClicked: mouse => {
             if (dragging || suppressClick) { suppressClick = false; return; }
+            const ident = (String(modelData.id ?? "") + " " + String(modelData.title ?? "")).toLowerCase();
             if (mouse.button === Qt.MiddleButton) {
                 root.setHidden(modelData, !inDrawer);
-            } else if ((mouse.button === Qt.RightButton || modelData.onlyMenu) && modelData.hasMenu) {
+            } else if (mouse.button === Qt.RightButton && modelData.hasMenu) {
+                const p = ti.mapToItem(null, 0, ti.height + 8);
+                modelData.display(root.barWindow, p.x, p.y);
+            } else if (mouse.button === Qt.LeftButton && ident.includes("steam")) {
+                // Steam's tray icon ignores Activate: open its window instead
+                Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/qs-defaults", "open", "steam.desktop"]);
+            } else if (modelData.onlyMenu && modelData.hasMenu) {
                 const p = ti.mapToItem(null, 0, ti.height + 8);
                 modelData.display(root.barWindow, p.x, p.y);
             } else {

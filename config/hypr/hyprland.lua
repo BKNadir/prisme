@@ -373,7 +373,8 @@ else
     hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3, bezier = "smooth", style = "popin 85%" })
     hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "drip", style = "slidefade 15%" })
 end
-hl.animation({ leaf = "border",     enabled = true, speed = 6, bezier = "smooth" })
+-- The colour of the border changes at once (grey on an OLED screen when focus goes there, no fade)
+hl.animation({ leaf = "border",     enabled = false })
 hl.animation({ leaf = "fade",       enabled = true, speed = 4, bezier = "smooth" })
 -- OLED screens keep only shades of grey: the active border of a window on such a screen follows it.
 local function is_oled_screen(name)

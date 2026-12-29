@@ -119,6 +119,33 @@ def dispatch(expr):
     subprocess.run(["hyprctl", "dispatch", expr], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def open_app(apps, desktop_id):
+    """Opens an application or brings its window to the front (used by the tray icon of Steam)."""
+    app = apps.get(desktop_id) or apps.get(desktop_id + ".desktop")
+    if not app:
+        if not desktop_id.endswith(".desktop"):
+            desktop_id += ".desktop"
+        app = apps.get(desktop_id)
+    if not app:
+        return 1
+    names = app_names(app)
+    windows = hypr_json("clients") or []
+    there = [w for w in windows if {w.get("class", "").lower(), w.get("initialClass", "").lower()} & names]
+    if not there:
+        subprocess.Popen(["gio", "launch", app["path"]], start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return 0
+    window = min(there, key=lambda w: w.get("focusHistoryID", 9999))
+    at = f'window = "address:{window["address"]}"'
+    if (window.get("workspace") or {}).get("name") == "special:minimized":
+        here = (hypr_json("activeworkspace") or {}).get("id", 1)
+        dispatch(f'hl.dsp.window.move({{ workspace = "{here}", {at}, follow = true }})')
+    elif (window.get("workspace") or {}).get("name") == "special:musique":
+        dispatch('hl.dsp.workspace.toggle_special("musique")')
+    dispatch(f"hl.dsp.focus({{ {at} }})")
+    return 0
+
+
 def play(apps):
     """Super + M: show the player, launch it if needed, or send it back to the background if it is in front."""
     app = apps.get(player(apps))
@@ -243,6 +270,8 @@ def main():
             subprocess.run(["xdg-settings", "set", "default-web-browser", app], check=False)
     elif cmd == "play":
         play(apps)
+    elif cmd == "open" and len(sys.argv) == 4:
+        sys.exit(open_app(apps, sys.argv[3]))
     elif cmd == "startup":
         startup(sys.argv[2:], apps)
     else:
