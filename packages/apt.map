@@ -153,3 +153,13 @@ networkmanager-vpnc=network-manager-vpnc
 networkmanager-pptp=network-manager-pptp
 qt6-wayland=qt6-wayland
 qt6-declarative=qml6-module-qtquick-effects,qml6-module-qtquick-shapes,qml6-module-qtquick-dialogs
+# Desktop helpers used by the settings and the greeter
+hyprland-guiutils=hyprland-guiutils
+python-opencv=python3-opencv
+fprintd=fprintd
+ufw=ufw
+fwupd=fwupd
+cups=cups
+cups-pdf=printer-driver-cups-pdf
+system-config-printer=system-config-printer
+hypr-rdp=-

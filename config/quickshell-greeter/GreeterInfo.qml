@@ -17,6 +17,23 @@ Singleton {
     property string hostname: ""
     property string wallpaper: ""
     property bool face: false
+    property string osId: "linux"
+    property string osName: "Linux"
+
+    readonly property string osIcon: {
+        const glyphs = {
+            arch: 0xf08c7, archarm: 0xf08c7, archlinux: 0xf08c7, cachyos: 0xf08c7,
+            debian: 0xf08da, raspbian: 0xf08da, devuan: 0xf08da,
+            ubuntu: 0xf0548, pop: 0xf0548, linuxmint: 0xf0548, elementary: 0xf0548, zorin: 0xf0548,
+            nixos: 0xf313,
+            fedora: 0xf30a, nobara: 0xf30a,
+            opensuse: 0xf314, "opensuse-tumbleweed": 0xf314, "opensuse-leap": 0xf314, suse: 0xf314,
+            manjaro: 0xf312, endeavouros: 0xf322, garuda: 0xf337, artix: 0xf31f,
+            gentoo: 0xf30d, alpine: 0xf300, void: 0xf32e, kali: 0xf327,
+            mx: 0xf33f, parrot: 0xf329, slackware: 0xf318, freebsd: 0xf30c
+        };
+        return String.fromCodePoint(glyphs[root.osId.toLowerCase()] ?? 0xf31a);
+    }
 
     // Emitted in preview mode instead of executing a real power action
     signal simulated(string action)
@@ -52,7 +69,9 @@ Singleton {
             '[ -n "${QS_GREETER_WALLPAPER:-}" ] && wall="$QS_GREETER_WALLPAPER"\n' +
             'host=$(hostname 2>/dev/null || cat /etc/hostname 2>/dev/null || true)\n' +
             'face=0; [ -f "$dir/face" ] && face=1\n' +
-            'printf "%s\\n%s\\n%s\\n%s\\n" "$user" "$host" "$wall" "$face"\n']
+            'osid=$( (. /etc/os-release 2>/dev/null; echo "${ID:-linux}") )\n' +
+            'osname=$( (. /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-${NAME:-Linux}}") )\n' +
+            'printf "%s\\n%s\\n%s\\n%s\\n%s\\n%s\\n" "$user" "$host" "$wall" "$face" "$osid" "$osname"\n']
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.split("\n");
@@ -60,6 +79,8 @@ Singleton {
                 root.hostname = (lines[1] ?? "").trim();
                 root.wallpaper = (lines[2] ?? "").trim();
                 root.face = (lines[3] ?? "").trim() === "1";
+                root.osId = (lines[4] ?? "linux").trim() || "linux";
+                root.osName = (lines[5] ?? "Linux").trim() || "Linux";
             }
         }
     }

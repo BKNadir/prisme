@@ -255,7 +255,7 @@ Column {
             CcButton {
                 visible: !root.sunsetInstalled
                 text: I18n.t("INSTALL")
-                onClicked: Terminal.run(I18n.t("WARM_FILTER"), "sudo pacman -S --needed hyprsunset")
+                onClicked: Terminal.run(I18n.t("WARM_FILTER"), "\"$HOME/.local/bin/qs-pkg\" install hyprsunset")
             }
         }
         CcRow {

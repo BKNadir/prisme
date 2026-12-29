@@ -119,7 +119,7 @@ Column {
             separator: false
             CcButton {
                 text: root.fwupd ? I18n.t("SEARCH") : I18n.t("INSTALL")
-                onClicked: root.term(I18n.t("FIRMWARE"), root.fwupd ? "fwupdmgr refresh; fwupdmgr get-updates && fwupdmgr update" : "sudo pacman -S --needed fwupd")
+                onClicked: root.term(I18n.t("FIRMWARE"), root.fwupd ? "fwupdmgr refresh; fwupdmgr get-updates && fwupdmgr update" : "\"$HOME/.local/bin/qs-pkg\" install fwupd")
             }
         }
     }

@@ -76,7 +76,9 @@ git clone https://github.com/BKNadir/prisme.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-Hyprland 0.55 and Quickshell 0.3 are supported (newer options are switched off automatically). Nerd icon fonts are downloaded to `~/.local/share/fonts/nerd` when no package provides them.
+Hyprland 0.55 and Quickshell 0.3 are supported (newer options are switched off automatically). Nerd icon fonts are downloaded to `/usr/share/fonts/truetype/prisme-nerd` (for the desktop and the login screen) when no package provides them. Kernels and firmware stay on the stable release even when `trixie-backports` is enabled.
+
+Tested in a virtual machine on **Debian 13.8 (trixie)**: full installation, Prisme login screen, Hyprland/Quickshell session, `qs-updates` (apt updates), `prisme update` (new packages through apt), zram, SSH, launcher and settings. Ubuntu has not been tried yet.
 
 ### On NixOS
 
@@ -102,7 +104,7 @@ git clone https://github.com/BKNadir/prisme.git ~/dotfiles
 mkdir -p ~/Pictures/wallpaper && cp ~/dotfiles/wallpapers/*.jpg ~/Pictures/wallpaper/
 ```
 
-Restart: the Prisme login screen appears (tested on NixOS unstable, nixpkgs of December 28, 2026). Packages come from NixOS; to update, change `nixpkgs` or `git pull` in `~/dotfiles`. `prisme update` stays for pacman-based distributions.
+Restart: the Prisme login screen appears (tested on NixOS unstable, nixpkgs of December 28, 2026). Packages come from NixOS; to update, change `nixpkgs` or `git pull` in `~/dotfiles`. `prisme update` is not used on NixOS; it serves Arch and Debian/Ubuntu.
 
 ### On an Arch that already has a desktop
 
@@ -350,6 +352,7 @@ Several keyboards can be set up in *Settings → Keyboard*, from the list or by 
 - Arch Linux, Arch-based distributions (pacman), Debian/Ubuntu (apt) and NixOS (nixpkgs-unstable) for now.
 - Tested on little hardware: NVIDIA cards and other convertible PCs have not been tried yet.
 - Face unlocking has been tried on one PC only, and fingerprints only with a simulated reader.
+- Debian/Ubuntu: Hyprland 0.55 and Quickshell 0.3 come from the repositories (backports on Debian); the remote desktop `hypr-rdp` exists on Arch only (AUR).
 
 ## Contributing
 

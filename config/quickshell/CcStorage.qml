@@ -24,9 +24,9 @@ Column {
     function refresh(): void {
         df.run(["df", "-B1", "--output=source,target,fstype,size,used,avail", "-x", "tmpfs", "-x", "devtmpfs", "-x", "efivarfs", "-x", "overlay"]);
         lsblk.run(["lsblk", "-J", "-b", "-d", "-o", "NAME,MODEL,SIZE,TYPE,ROTA"]);
-        du.run(["sh", "-c", "for p in /var/cache/pacman/pkg \"$HOME/.cache/yay\" \"$HOME/.cache\" \"$HOME/.local/share/Trash\" \"$HOME/.cache/thumbnails\"; do "
+        du.run(["sh", "-c", "for p in /var/cache/pacman/pkg /var/cache/apt/archives \"$HOME/.cache/yay\" \"$HOME/.cache\" \"$HOME/.local/share/Trash\" \"$HOME/.cache/thumbnails\"; do "
             + "printf '%s\\t%s\\n' \"$p\" \"$(du -sb \"$p\" 2>/dev/null | cut -f1)\"; done"]);
-        orph.run(["sh", "-c", "pacman -Qdtq 2>/dev/null | wc -l"]);
+        orph.run(["sh", "-c", "\"$HOME/.local/bin/qs-pkg\" orphans"]);
     }
     Cmd {
         id: df
@@ -117,10 +117,12 @@ Column {
         title: I18n.t("CLEANUP")
         CcRow {
             icon: "󰏗"
-            label: I18n.t("CACHE_PACMAN")
+            label: ["debian", "ubuntu", "raspbian", "linuxmint", "pop", "elementary", "zorin", "kali"].includes(OsInfo.osId.toLowerCase())
+                   ? I18n.t("CACHE_PACMAN").replace("(pacman)", "(apt)").replace("（pacman）", "（apt）")
+                   : I18n.t("CACHE_PACMAN")
             hint: I18n.t("CACHE_PACMAN_HINT")
-            value: root.human(root.sizes["/var/cache/pacman/pkg"] ?? 0)
-            CcButton { text: I18n.t("CLEAN"); onClicked: root.term(I18n.t("CACHE_PACMAN"), "sudo paccache -rk1 && sudo paccache -ruk0") }
+            value: root.human((root.sizes["/var/cache/pacman/pkg"] ?? 0) + (root.sizes["/var/cache/apt/archives"] ?? 0))
+            CcButton { text: I18n.t("CLEAN"); onClicked: root.term(I18n.t("CACHE_PACMAN"), "\"$HOME/.local/bin/qs-pkg\" clean-cache") }
         }
         CcRow {
             icon: "󰣇"
@@ -151,7 +153,7 @@ Column {
             hint: I18n.t("ORPHAN_PKGS_HINT")
             value: String(root.orphans)
             separator: false
-            CcButton { visible: root.orphans > 0; text: I18n.t("DELETE"); onClicked: root.term(I18n.t("ORPHAN_PKGS"), "sudo pacman -Rns $(pacman -Qdtq)") }
+            CcButton { visible: root.orphans > 0; text: I18n.t("DELETE"); onClicked: root.term(I18n.t("ORPHAN_PKGS"), "\"$HOME/.local/bin/qs-pkg\" remove-orphans") }
         }
     }
 }

@@ -78,7 +78,9 @@ git clone https://github.com/BKNadir/prisme.git ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-Hyprland 0.55 et Quickshell 0.3 sont pris en charge (les options plus récentes sont désactivées automatiquement). Les polices d'icônes Nerd sont téléchargées dans `~/.local/share/fonts/nerd` quand les paquets n'existent pas.
+Hyprland 0.55 et Quickshell 0.3 sont pris en charge (les options plus récentes sont désactivées automatiquement). Les polices d'icônes Nerd sont téléchargées dans `/usr/share/fonts/truetype/prisme-nerd` (pour le bureau et l'écran de connexion) quand les paquets n'existent pas. Les noyaux et les firmwares restent sur la version stable, même quand `trixie-backports` est activé.
+
+Testé en machine virtuelle sur **Debian 13.8 (trixie)** : installation complète, écran de connexion Prisme, session Hyprland/Quickshell, `qs-updates` (mise à jour apt), `prisme update` (nouveaux paquets via apt), zram, SSH, lanceur et réglages. Ubuntu n'a pas encore été essayé.
 
 ### Sur NixOS
 
@@ -104,7 +106,7 @@ git clone https://github.com/BKNadir/prisme.git ~/dotfiles
 mkdir -p ~/Pictures/wallpaper && cp ~/dotfiles/wallpapers/*.jpg ~/Pictures/wallpaper/
 ```
 
-Redémarre : l'écran de connexion Prisme s'affiche (testé sur NixOS unstable, nixpkgs du 28 décembre 2026). Les paquets viennent de NixOS ; pour mettre à jour, change `nixpkgs` ou `git pull` dans `~/dotfiles`. Le script `prisme update` reste réservé aux distributions basées sur pacman.
+Redémarre : l'écran de connexion Prisme s'affiche (testé sur NixOS unstable, nixpkgs du 28 décembre 2026). Les paquets viennent de NixOS ; pour mettre à jour, change `nixpkgs` ou `git pull` dans `~/dotfiles`. Sur NixOS, `prisme update` n'est pas utilisé ; il sert sur Arch et Debian/Ubuntu.
 
 ### Sur un Arch qui a déjà un bureau
 
@@ -352,6 +354,7 @@ On peut configurer plusieurs claviers dans *Réglages → Clavier*, depuis la li
 - Arch Linux, les distributions basées dessus (pacman), Debian/Ubuntu (apt) et NixOS (nixpkgs-unstable) pour le moment.
 - Testé sur peu de matériel : les cartes NVIDIA et les autres PC convertibles n'ont pas encore été essayés.
 - Le déverrouillage avec le visage n'a été essayé que sur un seul PC, et l'empreinte seulement avec un lecteur simulé.
+- Debian/Ubuntu : Hyprland 0.55 et Quickshell 0.3 viennent des dépôts (backports sur Debian) ; le bureau à distance `hypr-rdp` n'existe que sur Arch (AUR).
 
 ## Contribuer
 

@@ -24,7 +24,7 @@ Column {
             + "echo \"kernel=$(uname -r)\"; "
             + "echo \"hypr=$(hyprctl version -j | jq -r .version)\"; "
             + "echo \"qs=$(qs --version | head -1 | cut -d' ' -f2)\"; "
-            + "echo \"pkgs=$(pacman -Qq | wc -l)\"; "
+            + "echo \"pkgs=$($HOME/.local/bin/qs-pkg count)\"; "
             + "echo \"up=$(cut -d. -f1 /proc/uptime)\"; "
             + "echo \"res=$(hyprctl monitors -j | jq -r '.[] | \"\\(.width)x\\(.height)\"' | paste -sd ', ')\""])
         onDone: out => {
@@ -62,7 +62,7 @@ Column {
                 GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
                 GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
             }
-            Text { anchors.centerIn: parent; text: "󰣇"; color: Theme.accentInk; font.family: Theme.iconFont; font.pixelSize: 38 }
+            Text { anchors.centerIn: parent; text: OsInfo.osIcon; color: Theme.accentInk; font.family: Theme.iconFont; font.pixelSize: 38 }
         }
         Column {
             anchors.verticalCenter: parent.verticalCenter
@@ -105,7 +105,7 @@ Column {
     CcCard {
         width: root.w
         title: I18n.t("SOFTWARE")
-        CcRow { icon: "󰣇"; label: I18n.t("SYSTEM"); value: root.i.os ?? "" }
+        CcRow { icon: OsInfo.osIcon; label: I18n.t("SYSTEM"); value: root.i.os ?? "" }
         CcRow { icon: "󰌽"; label: I18n.t("KERNEL"); value: root.i.kernel ?? "" }
         CcRow { icon: "󰖯"; label: "Hyprland"; value: root.i.hypr ?? "" }
         CcRow { icon: "󰕮"; label: "Quickshell"; value: root.i.qs ?? "" }

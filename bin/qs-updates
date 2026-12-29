@@ -29,7 +29,9 @@ STATE = os.path.join(RUNTIME, "qs-updates.json")
 LOCK = os.path.join(RUNTIME, "qs-updates.lock")
 CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "qs-updates.json")
 LOG = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "qs-updates.log")
-ENV = {**os.environ, "LC_ALL": "C"}      # the messages are read below
+ENV = {**os.environ, "LC_ALL": "C", "DEBIAN_FRONTEND": "noninteractive"}      # the messages are read below
+PACMAN = bool(shutil.which("pacman"))
+APT = not PACMAN and bool(shutil.which("apt-get"))
 AUR = next((x for x in ("yay", "paru") if shutil.which(x)), "yay")
 TEST = os.environ.get("QS_UPDATES_PACMAN", "").split()      # another pacman, for the tests
 
@@ -70,7 +72,9 @@ def run(cmd, progress=False):
                 line = next((x for x in reversed(line) if x.strip()), "")
                 log.write(line + "\n")
                 out.append(line)
-                if progress and re.match(r"(\(\s*\d+/\d+\) )?(upgrading|installing|reinstalling) \S+\.\.\.", line):
+                if progress and state["done"] < state["total"] and (
+                        re.match(r"(\(\s*\d+/\d+\) )?(upgrading|installing|reinstalling) \S+\.\.\.", line)
+                        or re.match(r"^Unpacking \S+", line)):
                     state["done"] += 1
                     save()
             log.flush()
@@ -100,6 +104,45 @@ def outdated(pacman):
     return todo
 
 
+# ---- apt
+def apt_lines(out):
+    """The same lines as checkupdates: "name old -> new" (one per upgradable package)."""
+    found = []
+    for line in out.splitlines():
+        m = re.match(r"(\S+?)(?::\S+)?/\S+\s+(\S+)\s+\S+\s+\[upgradable from: (\S+)\]", line)
+        if m:
+            found.append(f"{m[1]} {m[3]} -> {m[2]}")
+    return found
+
+
+def apt_outdated():
+    return {line.split()[0]: line for line in apt_lines(quiet("apt", "list", "--upgradable"))}
+
+
+def update_apt(admin):
+    code, out = run([*admin, "apt-get", "update"])
+    if code:
+        why, detail = general(out)
+        fail("apt", why if why != "OTHER" else "DOWNLOAD", detail)
+        return
+    todo = apt_outdated()
+    code, out = run([*admin, "apt-get", "-y", "-o", "Dpkg::Options::=--force-confdef",
+                     "-o", "Dpkg::Options::=--force-confold", "full-upgrade"], True)
+    left = apt_outdated()
+    for name in todo:
+        if name not in left:
+            state["updated"].append(name)
+    if code:
+        why, detail = general(out)
+        for name in left:
+            fail(name, why if why != "OTHER" else "OTHER", detail)
+        if not left:
+            fail("apt", why, detail)
+    else:
+        for name in left:
+            fail(name, "OTHER", "")
+
+
 def in_file(path):
     """The package in a file name: name-version-release-arch.pkg.tar.zst"""
     return re.sub(r"-[^-]+-[^-]+-[^-]+\.pkg\.tar.*$", "", os.path.basename(path))
@@ -110,7 +153,8 @@ def general(out):
     for pattern, why in ((r"unable to lock database", "LOCKED"),
                          (r"not enough free disk space|No space left on device", "SPACE"),
                          (r"a password is required|Not authorized|dismissed", "REFUSED"),
-                         (r"failed to synchronize|failed to retrieve some files|failed retrieving file|Could not resolve host|error sending request", "DOWNLOAD")):
+                         (r"failed to synchronize|failed to retrieve some files|failed retrieving file|Could not resolve host|error sending request"
+                          r"|Unable to locate|Failed to fetch|Cannot initiate|Temporary failure|No usable package repositories", "DOWNLOAD")):
         if re.search(pattern, out):
             return why, ""
     lines = [x.strip() for x in out.splitlines() if re.match(r"\s*(==> ERROR|error|fatal)\b", x, re.I)]
@@ -327,18 +371,36 @@ def needs_restart(db="/var/lib/pacman/local", modules="/usr/lib/modules"):
     # The modules of the running kernel are gone: nothing new can be plugged in
     if not os.path.isdir(os.path.join(modules, os.uname().release)):
         found["reboot"].append("linux")
-    for d in os.listdir(db):
-        name = d.rsplit("-", 2)[0]
-        what, since = ("reboot", boot) if re.fullmatch(WHOLE, name) else ("session", session)
-        if what == "session" and not re.fullmatch(SESSION, name):
-            continue
-        try:
-            with open(os.path.join(db, d, "desc")) as f:
-                date = re.search(r"%INSTALLDATE%\n(\d+)", f.read())
-        except OSError:
-            continue
-        if date and int(date[1]) > since:
-            found[what].append(name)
+    if APT:
+        info = "/var/lib/dpkg/info"
+        whole = r"libc6|systemd|systemd-sysv|systemd-udev|udev|dbus|dbus-broker|(amd|intel)-microcode|nvidia-.+"
+        session_pkg = r"hyprland|aquamarine|quickshell|libqt6(core|gui|qml|quick|declarative|wayland).*|libwayland-.+|mesa-.+|libgl1-mesa-dri|mesa-vulkan-drivers"
+        for f in os.listdir(info) if os.path.isdir(info) else []:
+            if not f.endswith(".list"):
+                continue
+            name = f[:-5].split(":")[0]
+            what = "reboot" if re.fullmatch(whole, name) else "session" if re.fullmatch(session_pkg, name) else ""
+            if not what:
+                continue
+            try:
+                date = os.path.getmtime(os.path.join(info, f))
+            except OSError:
+                continue
+            if date > (boot if what == "reboot" else session):
+                found[what].append(name)
+    elif os.path.isdir(db):
+        for d in os.listdir(db):
+            name = d.rsplit("-", 2)[0]
+            what, since = ("reboot", boot) if re.fullmatch(WHOLE, name) else ("session", session)
+            if what == "session" and not re.fullmatch(SESSION, name):
+                continue
+            try:
+                with open(os.path.join(db, d, "desc")) as f:
+                    date = re.search(r"%INSTALLDATE%\n(\d+)", f.read())
+            except OSError:
+                continue
+            if date and int(date[1]) > since:
+                found[what].append(name)
     what = "reboot" if found["reboot"] else "session" if found["session"] else ""
     return {"what": what, "names": sorted(found[what]) if what else []}
 
@@ -353,8 +415,13 @@ def check():
     # One look at a time: two of them disturb each other, and the second one would think it is offline
     alone = open(LOCK + "-check", "w")
     fcntl.flock(alone, fcntl.LOCK_EX)
-    asked = {"desk": [DESKTOP, "check"], "repo": ["checkupdates"], "aur": [AUR, "-Qua"], "flat": ["flatpak", "remote-ls", "--updates", "--columns=application"],
+    asked = {"desk": [DESKTOP, "check"], "flat": ["flatpak", "remote-ls", "--updates", "--columns=application"],
              "snap": ["snap", "refresh", "--list"]}
+    if APT:
+        asked["repo"] = ["apt", "list", "--upgradable"]
+    else:
+        asked["repo"] = ["checkupdates"]
+        asked["aur"] = [AUR, "-Qua"]
     procs = {k: subprocess.Popen(c, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=ENV)
              for k, c in asked.items() if shutil.which(c[0])}
     lists = {"desk": [], "repo": [], "aur": [], "flat": [], "snap": [], "offline": False}
@@ -363,12 +430,15 @@ def check():
         if k == "snap" and "cannot communicate with server" in err:
             continue      # installed, but its service is not used
         # checkupdates and yay also end with an error code when there is nothing
-        if re.search(r"Cannot fetch|unable to access|request failed|error: |error while loading|Could not resolve", err):
+        if re.search(r"Cannot fetch|unable to access|request failed|error: |error while loading|Could not resolve"
+                     r"|Unable to locate|Failed to fetch|Cannot initiate|Temporary failure|No usable package repositories", err):
             lists[k], lists["offline"] = known.get(k, []), True
         elif k == "flat":
             lists[k] = apps(out)
         elif k == "snap":
             lists[k] = snap_names(out)
+        elif k == "repo" and APT:
+            lists[k] = apt_lines(out)
         else:
             lists[k] = [" ".join(x.split()[:4]) for x in out.splitlines() if " -> " in x and "[ignored" not in x]
     lists["restart"] = needs_restart()
@@ -469,7 +539,10 @@ def main():
                                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 try:
                     if lists["repo"] or lists["offline"]:
-                        update_pacman([root, *(["-n"] if root == "sudo" else []), "pacman"])
+                        if APT:
+                            update_apt([root, *(["-n"] if root == "sudo" else [])])
+                        else:
+                            update_pacman([root, *(["-n"] if root == "sudo" else []), "pacman"])
                     if lists["aur"]:
                         update_aur(root)
                     if lists["flat"]:

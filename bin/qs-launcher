@@ -13,6 +13,7 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -108,7 +109,52 @@ def of_the_desktop():
         if name.endswith(".txt") and name != "apps.txt":
             with open(os.path.join(folder, name), encoding="utf-8") as f:
                 out |= {line.split("#")[0].split()[0] for line in f if line.split("#")[0].strip()}
+    if not shutil.which("pacman"):
+        mapping = os.path.join(folder, "apt.map")
+        if os.path.exists(mapping):
+            with open(mapping, encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("#") or "=" not in line:
+                        continue
+                    value = line.split("=", 1)[1].strip()
+                    if value and value != "-":
+                        out |= set(value.split(","))
     return out
+
+
+def apt_about(path, desktop):
+    code, owner, _ = output("dpkg-query", "-S", path)
+    if code != 0:
+        return {"kind": "none"}
+    packages = sorted({line.split(": ", 1)[0].split(":")[0] for line in owner.splitlines() if ": " in line})
+    if not packages:
+        return {"kind": "none"}
+    package = packages[0]
+    if package in desktop:
+        return {"kind": "desktop"}
+    _, reverse, _ = output("apt-cache", "rdepends", "--installed", package)
+    needed = []
+    seen = False
+    for line in reverse.splitlines():
+        if line.startswith("Reverse Depends"):
+            seen = True
+            continue
+        if seen:
+            name = line.strip().strip("|").strip()
+            if re.fullmatch(r"\S+", name) and name != package:
+                needed.append(name)
+    if needed:
+        return {"kind": "package", "name": package, "needed": sorted(set(needed))}
+    code, listed, _ = output("apt-get", "-s", "purge", package)
+    also = []
+    if code == 0:
+        for line in listed.splitlines():
+            m = re.match(r"^(?:Remv|Purg) (\S+)", line)
+            if m and m[1] != package:
+                also.append(m[1])
+    _, size, _ = output("dpkg-query", "-W", "-f=${Installed-Size}", package)
+    return {"kind": "package", "name": package, "needed": [], "also": sorted(set(also)),
+            "size": int(size or 0) * 1024}
 
 
 def about(app):
@@ -140,6 +186,8 @@ def about(app):
     if "/snapd/" in path:
         return {"kind": "snap", "name": app.split("_")[0]}
 
+    if not shutil.which("pacman"):
+        return apt_about(path, of_the_desktop())
     code, owner, _ = output("pacman", "-Qqo", path)
     if code != 0:
         return {"kind": "none"}
@@ -167,7 +215,10 @@ def remove(app):
     if kind == "snap":
         return subprocess.run([*root, "snap", "remove", what["name"]]).returncode
     if kind == "package" and not what["needed"]:
-        return subprocess.run([*root, "pacman", "-Rs", "--noconfirm", what["name"]], stdin=subprocess.DEVNULL).returncode
+        if shutil.which("pacman"):
+            return subprocess.run([*root, "pacman", "-Rs", "--noconfirm", what["name"]], stdin=subprocess.DEVNULL).returncode
+        return subprocess.run([*root, "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "remove", "-y", what["name"]],
+                              stdin=subprocess.DEVNULL).returncode
     return 1
 
 

@@ -96,7 +96,7 @@ PanelWindow {
             spacing: 6
 
             BarItem {
-                icon: "󰣇"
+                icon: OsInfo.osIcon
                 iconColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 active: ShellState.launcherOpen && ShellState.launcherMode === "apps"
                 onClicked: ShellState.toggleLauncher("apps")

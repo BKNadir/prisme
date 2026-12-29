@@ -76,7 +76,7 @@ Column {
                 primary: true
                 text: I18n.t("INSTALL")
                 enabled: !Terminal.running
-                onClicked: Terminal.run(I18n.t("FACE_UNLOCK"), "sudo pacman -S --needed python-opencv && \"$HOME/.local/bin/qs-face\" models")
+                onClicked: Terminal.run(I18n.t("FACE_UNLOCK"), "\"$HOME/.local/bin/qs-pkg\" install python-opencv && \"$HOME/.local/bin/qs-face\" models")
             }
         }
         CcRow {
@@ -240,7 +240,7 @@ Column {
                 primary: true
                 text: I18n.t("INSTALL")
                 enabled: !Terminal.running
-                onClicked: Terminal.run(I18n.t("FINGERPRINT"), "sudo pacman -S --needed fprintd")
+                onClicked: Terminal.run(I18n.t("FINGERPRINT"), "\"$HOME/.local/bin/qs-pkg\" install fprintd")
             }
         }
         CcRow {

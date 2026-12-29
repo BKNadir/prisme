@@ -153,8 +153,10 @@ apt_prepare() {
             echo "deb http://deb.debian.org/debian ${codename}-backports main" |
                 sudo tee /etc/apt/sources.list.d/prisme-backports.list >/dev/null
         fi
-        # Backports packages and their newest libraries (libxkbcommon…) need the same priority as the release
-        printf 'Package: *\nPin: release n=%s-backports\nPin-Priority: 500\n' "$codename" |
+        # Backports packages and their newest libraries (libxkbcommon…) need the same priority as the release,
+        # but kernels and firmware stay on the stable release
+        printf 'Package: *\nPin: release n=%s-backports\nPin-Priority: 500\n\nPackage: linux-* firmware-*\nPin: release n=%s-backports\nPin-Priority: 100\n' \
+            "$codename" "$codename" |
             sudo tee /etc/apt/preferences.d/prisme-backports >/dev/null
     fi
     sudo apt-get update
@@ -239,7 +241,7 @@ installed() { local p; for p; do pkg_installed_one "$p" || return 1; done; }   #
 itself() {
     case "$PM" in
         pacman) [ "$(pacman -Qq "$1" 2>/dev/null)" = "$1" ] ;;     # "pacman -Q rust" also answers for rustup
-        apt) [ "$(dpkg-query -W -f='${Package}' "$1" 2>/dev/null)" = "$1" ] ;;
+        apt) dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q "install ok installed" ;;
     esac
 }
 
@@ -317,7 +319,7 @@ choose_category() {   # <category> <lines of apps.txt>…
 
 choose_apps() {
     if [ ! -t 0 ]; then
-        warn "No keyboard: no program offered. Later: $DOT/install.sh --apps"
+        warn "Not an interactive terminal: programs not offered. Later: $DOT/install.sh --apps"
         return
     fi
     info "Programs to install (press Enter to skip any question)"
@@ -656,6 +658,7 @@ greeter_files() {
     # Appearance shared with the greeter: written by the DE (this user), read by `greeter`
     sudo install -d -m755 -o "$USER" -g "$(id -gn "$USER")" /var/lib/prisme-greeter
     sudo install -d -m755 -o "$USER" -g "$(id -gn "$USER")" /var/lib/prisme-greeter/i18n
+    sudo chown -R "$USER":"$(id -gn "$USER")" /var/lib/prisme-greeter
     # Its cache, kept between two starts (greetd's package creates the `greeter` user)
     sudo install -d -m700 -o greeter -g greeter /var/cache/prisme-greeter
 }
@@ -761,8 +764,9 @@ install_system() {
         sudo sed -i -E "s/^#?Class *=.*/Class = $class/" /etc/bluetooth/main.conf
     fi
     if [ -n "$WANT_GREETER" ]; then install_greeter; else without_greeter; fi
-    local service
-    for service in bluetooth NetworkManager power-profiles-daemon paccache.timer; do
+    local service services="bluetooth NetworkManager power-profiles-daemon"
+    [ "$PM" = pacman ] && services="$services paccache.timer"
+    for service in $services; do
         sudo systemctl enable "$service" || warn "$service could not be enabled"
     done
 
@@ -848,7 +852,14 @@ install_user() {
 refresh_system() {
     local part; local -a pkgs=()
     for part; do [[ "$part" != package:* ]] || pkgs+=("${part#package:}"); done
-    [ ${#pkgs[@]} -eq 0 ] || pacman -S --needed --noconfirm --noprogressbar "${pkgs[@]}"
+    if [ ${#pkgs[@]} -gt 0 ]; then
+        case "$PM" in
+            pacman) pac -S --needed --noconfirm --noprogressbar "${pkgs[@]}" ;;
+            apt)
+                local -a mapped=(); mapfile -t mapped < <(map_pkg "${pkgs[@]}" | awk '!seen[$0]++')
+                install_actual_pkgs "${mapped[@]}" ;;
+        esac
+    fi
     for part; do
         case "$part" in
             rename) rename_files ;;

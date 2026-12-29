@@ -62,7 +62,7 @@ Column {
                 visible: root.firewall === ""
                 text: I18n.t("INSTALL")
                 onClicked: Terminal.run(I18n.t("FIREWALL"),
-                    "sudo pacman -S --needed ufw && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable && sudo systemctl enable --now ufw")
+                    "\"$HOME/.local/bin/qs-pkg\" install ufw && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable && sudo systemctl enable --now ufw")
             }
             CcButton {
                 visible: root.firewall === "ufw"

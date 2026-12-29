@@ -531,14 +531,14 @@ FocusScope {
                 spacing: 8
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "󰣇"
+                    text: GreeterInfo.osIcon
                     color: Theme.accent
                     font.family: Theme.iconFont
                     font.pixelSize: 18
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: GreeterInfo.hostname !== "" ? GreeterInfo.hostname : "ArchLinux"
+                    text: GreeterInfo.hostname !== "" ? GreeterInfo.hostname : GreeterInfo.osName
                     color: Theme.fg
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize + 1

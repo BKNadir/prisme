@@ -68,11 +68,19 @@ def addresses():
     return [a for _, a in sorted(found, key=lambda x: x[0])]
 
 
+SSHD = next((p for p in ("/usr/bin/sshd", "/usr/sbin/sshd") if os.path.exists(p)), "/usr/bin/sshd")
+
+
+def ssh_unit():
+    """sshd on Arch, ssh on Debian and Ubuntu."""
+    return "sshd" if any(os.path.exists(p) for p in ("/usr/lib/systemd/system/sshd.service", "/usr/lib/systemd/system/sshd.socket")) else "ssh"
+
+
 def status():
     return {
         "user": out("id", "-un"),
         "addresses": addresses(),
-        "ssh": {"installed": os.path.exists("/usr/bin/sshd"), "on": ok("systemctl", "is-active", "-q", "sshd")},
+        "ssh": {"installed": os.path.exists(SSHD), "on": ok("systemctl", "is-active", "-q", ssh_unit())},
         "desktop": {"installed": bool(shutil.which("hypr-rdp")), "on": os.path.exists(ENABLED),
                     "running": ok("systemctl", "--user", "is-active", "-q", UNIT),
                     "connected": connected(), "password": read(PASSWORD)},
@@ -102,9 +110,12 @@ def firewall():
 def root(what, state):
     is_open = state == "on"
     if what == "ssh":
-        if is_open and not os.path.exists("/usr/bin/sshd"):
-            subprocess.run(["pacman", "-S", "--needed", "--noconfirm", "openssh"], check=True)
-        subprocess.run(["systemctl", "enable" if is_open else "disable", "--now", "sshd"], check=True)
+        if is_open and not os.path.exists(SSHD):
+            if shutil.which("pacman"):
+                subprocess.run(["pacman", "-S", "--needed", "--noconfirm", "openssh"], check=True)
+            else:
+                subprocess.run(["env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "openssh-server"], check=True)
+        subprocess.run(["systemctl", "enable" if is_open else "disable", "--now", ssh_unit()], check=True)
         door(22, "ssh", is_open)
     elif what == "desktop":
         door(RDP, "desktop", is_open)
@@ -181,7 +192,13 @@ def left():
 def install():
     packages = ["hypr-rdp"]
     if "0x8086" in "".join(read(f"/sys/class/drm/{c}/device/vendor") for c in os.listdir("/sys/class/drm") if re.fullmatch(r"card\d+", c)):
-        subprocess.run(["sudo", "pacman", "-S", "--needed", "--noconfirm", "intel-media-driver"])      # the graphics card compresses the picture
+        if shutil.which("pacman"):
+            subprocess.run(["sudo", "pacman", "-S", "--needed", "--noconfirm", "intel-media-driver"])      # the graphics card compresses the picture
+        elif shutil.which("apt-get"):
+            subprocess.run(["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "intel-media-va-driver"], check=True)
+    if shutil.which("apt-get") and not (shutil.which("yay") or shutil.which("paru") or shutil.which("makepkg")):
+        print("hypr-rdp is only packaged on Arch (AUR)", file=sys.stderr)
+        return 1
     env = {**os.environ, "PACMAN_AUTH": "sudo"}
     if shutil.which("yay"):
         cmd, where = ["yay", "-S", "--needed", "--noconfirm", "--removemake", "--answerdiff", "None", "--answerclean", "None", *packages], None

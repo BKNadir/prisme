@@ -126,7 +126,10 @@ def root_set(gb):
         if os.path.exists(path):
             os.remove(path)
     if gb and not os.path.exists(GENERATOR):
-        subprocess.run(["pacman", "-S", "--needed", "--noconfirm", "--noprogressbar", "zram-generator"], check=True, stdout=sys.stderr)
+        if shutil.which("pacman"):
+            subprocess.run(["pacman", "-S", "--needed", "--noconfirm", "--noprogressbar", "zram-generator"], check=True, stdout=sys.stderr)
+        elif shutil.which("apt-get"):
+            subprocess.run(["env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "systemd-zram-generator"], check=True, stdout=sys.stderr)
     if gb or others():
         write(OURS, "# Written by the settings of prisme (memory)\n[zram0]\n"
               f"zram-size = {gb * 1024}\ncompression-algorithm = zstd\nswap-priority = 100\n")

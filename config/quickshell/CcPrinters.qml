@@ -45,7 +45,7 @@ Column {
                 text: I18n.t("INSTALL")
                 primary: true
                 onClicked: Terminal.run(I18n.t("PRINTERS"),
-                    "sudo pacman -S --needed cups cups-pdf system-config-printer && sudo systemctl enable --now cups.socket")
+                    "\"$HOME/.local/bin/qs-pkg\" install cups cups-pdf system-config-printer && sudo systemctl enable --now cups.socket")
             }
         }
     }

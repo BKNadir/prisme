@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Package manager bridge for the settings and the launcher: pacman on Arch-based systems, apt on Debian/Ubuntu.
+#
+#   qs-pkg install <arch package>...   installs packages (names are mapped through packages/apt.map on apt)
+#   qs-pkg count                       number of installed packages
+#   qs-pkg orphans                     number of packages no longer needed
+#   qs-pkg remove-orphans              removes them (asks for administrator rights)
+#   qs-pkg clean-cache                 removes the downloaded package cache
+set -euo pipefail
+
+DOT="${PRISME_DIR:-$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")}"
+PM=""
+if command -v pacman >/dev/null; then PM=pacman
+elif command -v apt-get >/dev/null; then PM=apt; fi
+
+map_pkg() {
+    local p m
+    for p; do
+        if [ "$PM" = apt ]; then
+            m="$(awk -F= -v k="$p" '$1 == k { print $2; exit }' "$DOT/packages/apt.map" 2>/dev/null || true)"
+            if [ -n "$m" ]; then
+                [ "$m" = "-" ] && continue
+                tr ',' '\n' <<<"$m"
+            else
+                printf '%s\n' "$p"
+            fi
+        else
+            printf '%s\n' "$p"
+        fi
+    done
+}
+
+case "${1:-}" in
+    install)
+        shift
+        [ $# -gt 0 ] || exit 2
+        if [ -z "$PM" ]; then
+            echo "qs-pkg: unsupported package manager" >&2
+            exit 1
+        fi
+        mapfile -t pkgs < <(map_pkg "$@" | awk '!seen[$0]++')
+        [ ${#pkgs[@]} -gt 0 ] || { echo "qs-pkg: nothing to install on this system" >&2; exit 1; }
+        if [ "$PM" = pacman ]; then
+            sudo pacman -S --needed "${pkgs[@]}"
+        else
+            sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${pkgs[@]}"
+        fi ;;
+    count)
+        case "$PM" in
+            pacman) pacman -Qq | wc -l ;;
+            apt) dpkg-query -W -f='${Status}\n' 2>/dev/null | grep -c '^install ok installed$' || true ;;
+            *) echo 0 ;;
+        esac ;;
+    orphans)
+        case "$PM" in
+            pacman) pacman -Qdtq 2>/dev/null | wc -l ;;
+            apt) apt-get -s autoremove 2>/dev/null | grep -c '^Remv ' || true ;;
+            *) echo 0 ;;
+        esac ;;
+    remove-orphans)
+        if [ "$PM" = pacman ]; then
+            mapfile -t pkgs < <(pacman -Qdtq 2>/dev/null || true)
+            [ ${#pkgs[@]} -gt 0 ] || exit 0
+            sudo pacman -Rns "${pkgs[@]}"
+        else
+            sudo env DEBIAN_FRONTEND=noninteractive apt-get autoremove --purge -y
+        fi ;;
+    clean-cache)
+        if [ "$PM" = pacman ]; then
+            if command -v paccache >/dev/null; then
+                sudo paccache -rk1 && sudo paccache -ruk0
+            else
+                sudo pacman -Sc --noconfirm
+            fi
+        else
+            sudo apt-get clean
+        fi ;;
+    *)
+        sed -n '2,/^set -/{/^set -/d;s/^# \{0,1\}//;p}' "${BASH_SOURCE[0]}"
+        [ "${1:-}" = "" ] || exit 2 ;;
+esac

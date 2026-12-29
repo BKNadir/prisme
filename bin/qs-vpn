@@ -485,7 +485,10 @@ def netbird_setup():
 
 def zerotier_setup():
     if not shutil.which("zerotier-cli"):
-        subprocess.run(["sudo", "pacman", "-S", "--needed", "zerotier-one"], check=True)
+        if shutil.which("pacman"):
+            subprocess.run(["sudo", "pacman", "-S", "--needed", "zerotier-one"], check=True)
+        else:
+            subprocess.run(["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "zerotier-one"], check=True)
     subprocess.run(["sudo", "systemctl", "enable", "--now", "zerotier-one"], check=True)
     # zerotier-cli looks for the service's token here when it does not run as root.
     # The service writes its token shortly after its first start.
