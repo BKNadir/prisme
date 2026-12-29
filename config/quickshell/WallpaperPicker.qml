@@ -68,9 +68,14 @@ PanelWindow {
     Timer { id: settle; interval: 220; onTriggered: if (win.open) win.use() }
 
     visible: open || stage.opacity > 0
-    screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
+    readonly property var targetScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
+    readonly property string screenName: targetScreen?.name ?? ""
+    readonly property bool black: Settings.oledOn(screenName)
+    // Fully opaque: the desktop does not show through the picker (black on an OLED screen, theme tint elsewhere)
+    readonly property color surface: black ? "#000000" : Theme.tinted(1)
+    screen: targetScreen
     anchors { top: true; bottom: true; left: true; right: true }
-    color: "transparent"
+    color: surface
     exclusionMode: ExclusionMode.Ignore
     mask: Region { item: win.open ? stage : null }
     WlrLayershell.layer: WlrLayer.Overlay
@@ -151,14 +156,13 @@ PanelWindow {
                 height: win.cardHeight * (1 + 0.08 * opened)
                 x: (stage.width - width) / 2 + centre
                 y: (stage.height - height) / 2
-                opacity: 0.55 + 0.45 * opened
                 visible: x + width > -height && x < stage.width + height
 
                 transform: Shear { origin.y: card.height / 2; xFactor: -win.slant }
 
                 Rectangle {
                     anchors.fill: parent
-                    color: Theme.glassStrong
+                    color: win.surface
                     clip: true
 
                     Loader {
@@ -198,7 +202,7 @@ PanelWindow {
             width: actions.width + 20
             height: actions.height + 16
             radius: height / 2
-            color: Theme.glassStrong
+            color: win.surface
             border { width: 1; color: Theme.border }
 
             MouseArea { anchors.fill: parent }
