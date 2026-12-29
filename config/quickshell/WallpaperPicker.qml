@@ -71,11 +71,11 @@ PanelWindow {
     readonly property var targetScreen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
     readonly property string screenName: targetScreen?.name ?? ""
     readonly property bool black: Settings.oledOn(screenName)
-    // Fully opaque: the desktop does not show through the picker (black on an OLED screen, theme tint elsewhere)
+    // The desktop stays visible around the cards; the cards themselves are fully opaque
     readonly property color surface: black ? "#000000" : Theme.tinted(1)
     screen: targetScreen
     anchors { top: true; bottom: true; left: true; right: true }
-    color: surface
+    color: "transparent"
     exclusionMode: ExclusionMode.Ignore
     mask: Region { item: win.open ? stage : null }
     WlrLayershell.layer: WlrLayer.Overlay
@@ -158,7 +158,13 @@ PanelWindow {
                 y: (stage.height - height) / 2
                 visible: x + width > -height && x < stage.width + height
 
-                transform: Shear { origin.y: card.height / 2; xFactor: -win.slant }
+                // Horizontal shear around the card's middle (Matrix4x4: works on Qt 6.8 too, unlike Shear)
+                transform: Matrix4x4 {
+                    matrix: Qt.matrix4x4(1, -win.slant, 0, win.slant * card.height / 2,
+                                         0, 1, 0, 0,
+                                         0, 0, 1, 0,
+                                         0, 0, 0, 1)
+                }
 
                 Rectangle {
                     anchors.fill: parent
@@ -173,7 +179,12 @@ PanelWindow {
                             readonly property string whole: "file://" + card.modelData
                             width: win.wide + win.cardHeight * 1.08 * win.slant
                             height: win.cardHeight * 1.08
-                            transform: Shear { origin.y: win.cardHeight * 0.54; xFactor: win.slant }
+                            transform: Matrix4x4 {
+                                matrix: Qt.matrix4x4(1, win.slant, 0, -win.slant * card.height * 1.08 * 0.54,
+                                                     0, 1, 0, 0,
+                                                     0, 0, 1, 0,
+                                                     0, 0, 0, 1)
+                            }
                             asynchronous: true
                             fillMode: Image.PreserveAspectCrop
                             sourceSize: Qt.size(width, height)
@@ -202,7 +213,7 @@ PanelWindow {
             width: actions.width + 20
             height: actions.height + 16
             radius: height / 2
-            color: win.surface
+            color: Theme.glassStrong
             border { width: 1; color: Theme.border }
 
             MouseArea { anchors.fill: parent }
