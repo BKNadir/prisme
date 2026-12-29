@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# prisme: full installation in one command, on a freshly installed Arch Linux.
+# prisme: full installation in one command, on a freshly installed Arch Linux or Arch-based distribution.
 #
 #   curl -fsSL https://raw.githubusercontent.com/BKNadir/prisme/main/bootstrap.sh | bash
 #
@@ -17,7 +17,7 @@ main() {
     info() { printf '\033[1;34m::\033[0m %s\n' "$*"; }
     die()  { printf '\033[1;31m!!\033[0m %s\n' "$*" >&2; exit 1; }
 
-    [ -f /etc/arch-release ] || die "This script is made for Arch Linux."
+    command -v pacman >/dev/null || die "This script is made for Arch Linux and distributions based on it (pacman)."
     [ "$(id -u)" -ne 0 ] || die "Run it with your user account, not as root (sudo will ask for the password)."
     command -v sudo >/dev/null || die "sudo is needed: pacman -S sudo, then add your account to the wheel group."
     [ -r /dev/tty ] || die "A terminal is needed (sudo password, confirmations)."

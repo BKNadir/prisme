@@ -312,7 +312,7 @@ On peut configurer plusieurs claviers dans *Réglages → Clavier*, depuis la li
 
 ## Limites connues
 
-- Arch Linux uniquement.
+- Arch Linux et les distributions basées dessus (pacman) uniquement pour le moment.
 - Testé sur peu de matériel : les cartes NVIDIA et les autres PC convertibles n'ont pas encore été essayés.
 - Le déverrouillage avec le visage n'a été essayé que sur un seul PC, et l'empreinte seulement avec un lecteur simulé.
 

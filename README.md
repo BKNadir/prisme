@@ -310,7 +310,7 @@ Several keyboards can be set up in *Settings → Keyboard*, from the list or by 
 
 ## Known limits
 
-- Arch Linux only.
+- Arch Linux and Arch-based distributions (pacman) only for now.
 - Tested on little hardware: NVIDIA cards and other convertible PCs have not been tried yet.
 - Face unlocking has been tried on one PC only, and fingerprints only with a simulated reader.
 

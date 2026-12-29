@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the dotfiles (Arch Linux + Hyprland + Quickshell).
+# Installs the dotfiles (Arch-based Linux + Hyprland + Quickshell).
 #
 #   ./install.sh            installs the packages, creates the links, sets up the system
 #   ./install.sh --links    only creates the symbolic links
@@ -21,6 +21,8 @@ if [ "${1:-}" = "--refresh-system" ]; then
     fi
 else [ "$(id -u)" -ne 0 ] || { echo "Run install.sh with your user account, not as root." >&2; exit 1; }
 fi
+
+command -v pacman >/dev/null || { echo "install.sh: this installer supports Arch Linux and distributions based on it (pacman) for now." >&2; exit 1; }
 
 DOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
