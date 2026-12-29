@@ -12,15 +12,19 @@
 # Existing files are moved to ~/.dotfiles-backup-<date> before they are replaced.
 set -euo pipefail
 
-# User links only need the user account; the system setup needs pacman (Arch-based). NixOS uses nixos/prisme.nix.
+# Package manager: pacman (Arch-based) or apt (Debian/Ubuntu and similar). NixOS uses nixos/prisme.nix.
+PM=""
+if command -v pacman >/dev/null; then PM=pacman
+elif command -v apt-get >/dev/null; then PM=apt
+fi
 case "${1:-}" in
     --links|--refresh-links|--wallpapers) ;;
     *)
-        if ! command -v pacman >/dev/null; then
+        if [ -z "$PM" ]; then
             if [ -f /etc/NIXOS ]; then
                 echo "NixOS: add ./nixos/prisme.nix to configuration.nix (see README), rebuild, then run ./install.sh --links as your user." >&2
             else
-                echo "install.sh: this installer supports Arch Linux and distributions based on it (pacman) for now." >&2
+                echo "install.sh: this installer supports Arch-based (pacman), Debian/Ubuntu (apt) and NixOS (module)." >&2
             fi
             exit 1
         fi ;;
@@ -63,7 +67,8 @@ missed() { warn "$*"; NOT_DONE+=("$*"); }
 
 # The password is asked once, and stays valid until the end
 keep_sudo() {
-    export PACMAN_AUTH=sudo      # on its own, makepkg runs "sudo -k", which asks for the password every time
+    [ "$PM" = pacman ] && export PACMAN_AUTH=sudo      # on its own, makepkg runs "sudo -k", which asks for the password every time
+    sudo -n true 2>/dev/null && return                 # no password needed on this account
     sudo -v
     (while sleep 50 && kill -0 $$; do sudo -n -v; done) </dev/null >/dev/null 2>&1 &
 }
@@ -84,6 +89,75 @@ pac() {
     [ -t 0 ] || return 1
     warn "pacman stopped: once more, with its questions this time"
     sudo pacman "$@"
+}
+
+load_map() {
+    [ "$PM" = apt ] || return 0
+    local k v
+    while IFS='=' read -r k v; do
+        case "$k" in ''|\#*) continue ;; esac
+        APT_MAP["$k"]="$v"
+    done < "$DOT/packages/apt.map"
+}
+declare -A APT_MAP=()
+load_map
+# Arch package names -> real names of the current package manager
+map_pkg() {
+    local p
+    for p; do
+        case "$PM" in
+            pacman) printf '%s\n' "$p" ;;
+            apt)
+                if [ -n "${APT_MAP[$p]+x}" ]; then
+                    [ "${APT_MAP[$p]}" = "-" ] && continue
+                    tr ',' '\n' <<<"${APT_MAP[$p]}"
+                else
+                    printf '%s\n' "$p"
+                fi ;;
+        esac
+    done
+}
+install_actual_pkgs() {
+    [ $# -gt 0 ] || return 0
+    case "$PM" in
+        pacman) pac -S --needed "$@" ;;
+        apt) sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$@" ;;
+        *) return 1 ;;
+    esac
+}
+install_pkgs() {
+    local -a mapped=()
+    mapfile -t mapped < <(map_pkg "$@" | awk '!seen[$0]++')
+    install_actual_pkgs "${mapped[@]}"
+}
+sys_update() {
+    case "$PM" in
+        pacman) pac -Syu ;;
+        apt) sudo apt-get update && sudo env DEBIAN_FRONTEND=noninteractive apt-get -y upgrade ;;
+    esac
+}
+pkg_installed_one() {
+    case "$PM" in
+        pacman) pacman -T "$1" >/dev/null 2>&1 ;;
+        apt) dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q "install ok installed" ;;
+    esac
+}
+# Debian needs backports for Hyprland and Quickshell (trixie-backports)
+apt_prepare() {
+    [ "$PM" = apt ] || return 0
+    local id="" codename="" file="/etc/os-release"
+    [ -r "$file" ] && . "$file" && id="${ID:-}" && codename="${VERSION_CODENAME:-}"
+    if [ "$id" = debian ] && [ -n "$codename" ]; then
+        if ! grep -rqs "${codename}-backports" /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null; then
+            info "Debian: backports enabled for Hyprland and Quickshell"
+            echo "deb http://deb.debian.org/debian ${codename}-backports main" |
+                sudo tee /etc/apt/sources.list.d/prisme-backports.list >/dev/null
+        fi
+        # Backports packages and their newest libraries (libxkbcommon…) need the same priority as the release
+        printf 'Package: *\nPin: release n=%s-backports\nPin-Priority: 500\n' "$codename" |
+            sudo tee /etc/apt/preferences.d/prisme-backports >/dev/null
+    fi
+    sudo apt-get update
 }
 
 link_files() {
@@ -160,9 +234,14 @@ install_links() {
 
 # ---- Programs offered (packages/apps.txt): everything is asked first, then installed in one go
 FLATPAKS="" APPS_REPO=() APPS_AUR=() WANT_YAY="" WANT_FLATPAK="" WANT_MULTILIB=""
-has_aur() { command -v yay >/dev/null || command -v paru >/dev/null; }
-installed() { pacman -T "$@" >/dev/null 2>&1; }             # or another package that does the same
-itself() { [ "$(pacman -Qq "$1" 2>/dev/null)" = "$1" ]; }     # "pacman -Q rust" also answers for rustup
+has_aur() { [ "$PM" = pacman ] && { command -v yay >/dev/null || command -v paru >/dev/null; }; }
+installed() { local p; for p; do pkg_installed_one "$p" || return 1; done; }   # or another package that does the same
+itself() {
+    case "$PM" in
+        pacman) [ "$(pacman -Qq "$1" 2>/dev/null)" = "$1" ] ;;     # "pacman -Q rust" also answers for rustup
+        apt) [ "$(dpkg-query -W -f='${Package}' "$1" 2>/dev/null)" = "$1" ] ;;
+    esac
+}
 
 ask_yes() {   # <question>
     local a
@@ -172,6 +251,7 @@ ask_yes() {   # <question>
 
 # Language of the system for the programs that have a package per language: "<prefix>-fr"
 language_pack() {   # <prefix>
+    [ "$PM" = pacman ] || return 0
     local l p; l="$( . /etc/locale.conf 2>/dev/null; echo "${LANG:-}")"; l="${l%%.*}"; l="${l,,}"
     for p in "${l/_/-}" "${l%%_*}"; do
         if [ -n "$p" ] && pacman -Si "$1-$p" >/dev/null 2>&1; then APPS_REPO+=("$1-$p"); return; fi
@@ -186,6 +266,12 @@ choose_category() {   # <category> <lines of apps.txt>…
     printf '\n\033[1m%s\033[0m\n' "$title"
     for line; do
         IFS='|' read -r _ source pkgs name text <<<"$line"
+        if [ "$PM" = apt ]; then
+            local mapped; mapped="$(map_pkg $pkgs | tr '\n' ' ' | sed 's/ $//')"
+            [ -n "$mapped" ] || continue                 # no counterpart here
+            if [ "$source" = aur ]; then source=repo; fi
+            pkgs="$mapped"
+        fi
         # shellcheck disable=SC2086
         if installed $pkgs; then
             printf '   \033[1;32m✓\033[0m %s — already installed\n' "$name"
@@ -193,7 +279,7 @@ choose_category() {   # <category> <lines of apps.txt>…
             printf '   \033[1;32m✓\033[0m %s — already installed (Flatpak)\n' "$name"
         elif [ -n "$(command -v snap)" ] && [[ "${SNAPS,,}" == *$'\n'"${name,,}"$'\n'* || "${SNAPS,,}" == *$'\n'"${pkgs,,}"$'\n'* || "${SNAPS,,}" == *$'\n'"${pkgs%% *}"$'\n'* ]]; then
             printf '   \033[1;32m✓\033[0m %s — already installed (Snap)\n' "$name"
-        elif [ "$source" = aur ] && [ -z "$WANT_YAY" ]; then
+        elif [ "$source" = aur ] && [ "$PM" = pacman ] && [ -z "$WANT_YAY" ]; then
             found+=("$name")
         else
             # There, but without what usually goes with it (VLC without its plugins)
@@ -235,12 +321,14 @@ choose_apps() {
         return
     fi
     info "Programs to install (press Enter to skip any question)"
-    if command -v yay >/dev/null; then
-        info "yay is already installed"; WANT_YAY=1
-    elif command -v paru >/dev/null; then
-        info "paru is already installed: it is used for the AUR"; WANT_YAY=1
-    elif ask_yes "Install yay? It gives access to the programs of the AUR (Brave, ONLYOFFICE…), and the updates icon of the bar needs it to update them."; then
-        WANT_YAY=1
+    if [ "$PM" = pacman ]; then
+        if command -v yay >/dev/null; then
+            info "yay is already installed"; WANT_YAY=1
+        elif command -v paru >/dev/null; then
+            info "paru is already installed: it is used for the AUR"; WANT_YAY=1
+        elif ask_yes "Install yay? It gives access to the programs of the AUR (Brave, ONLYOFFICE…), and the updates icon of the bar needs it to update them."; then
+            WANT_YAY=1
+        fi
     fi
     if command -v flatpak >/dev/null; then
         info "Flatpak is already installed"
@@ -263,7 +351,7 @@ choose_apps() {
 
 # Steam needs the 32-bit repository, and the 32-bit side of the graphics drivers
 enable_multilib() {
-    [ -n "$WANT_MULTILIB" ] || return 0
+    [ "$PM" = pacman ] && [ -n "$WANT_MULTILIB" ] || return 0
     if ! grep -qE '^\[multilib\]' /etc/pacman.conf; then
         info "Enabling the multilib repository"
         sudo sed -i '/^#\[multilib\]$/,/^#Include/s/^#//' /etc/pacman.conf
@@ -319,8 +407,8 @@ install_apps() {
     if [ ${#APPS_REPO[@]} -gt 0 ]; then
         info "Installing the chosen programs"
         # One by one when it does not work together: a program that fails stops no other
-        sudo pacman -S --needed --noconfirm "${APPS_REPO[@]}" ||
-            for p in "${APPS_REPO[@]}"; do sudo pacman -S --needed --noconfirm "$p" || missed "$p was not installed: $DOT/install.sh --apps"; done
+        install_actual_pkgs "${APPS_REPO[@]}" ||
+            for p in "${APPS_REPO[@]}"; do install_actual_pkgs "$p" || missed "$p was not installed: $DOT/install.sh --apps"; done
     fi
     if [ -n "$WANT_YAY" ]; then get_yay || missed "yay could not be installed"; fi
     if [ ${#APPS_AUR[@]} -gt 0 ]; then
@@ -362,7 +450,7 @@ nvidia_family() {   # <name given by lspci> <device number, in hexadecimal>
 }
 
 # Modules must match the kernels installed: ready-made ones for linux or linux-lts, built here (DKMS) otherwise
-kernels() { cat "${KERNEL_DIR:-/usr/lib/modules}"/*/pkgbase 2>/dev/null | sort -u; }
+kernels() { cat "${KERNEL_DIR:-/usr/lib/modules}"/*/pkgbase 2>/dev/null | sort -u || true; }
 
 detect_gpus() {
     local line name id vendor nvidia="" others="" k list
@@ -389,6 +477,13 @@ detect_gpus() {
     if [ "$nvidia" = old ]; then
         warn "Old NVIDIA card, no longer supported by NVIDIA: free driver nouveau"
         GPU_PKGS+=(vulkan-nouveau)
+    elif [ "$PM" = apt ] && [ -n "$nvidia" ]; then
+        if [ "$nvidia" = old ]; then
+            warn "Old NVIDIA card: the free driver nouveau is used"
+            GPU_PKGS+=(xserver-xorg-video-nouveau)
+        else
+            GPU_PKGS+=(nvidia-driver)
+        fi
     elif [ -n "$nvidia" ] && pacman -T NVIDIA-MODULE >/dev/null; then
         info "NVIDIA driver already installed: kept"
     elif [ -n "$nvidia" ]; then
@@ -425,34 +520,53 @@ install_packages() {
     done
     ready
     info "Graphics drivers"
-    command -v lspci >/dev/null || pac -S --needed pciutils
+    command -v lspci >/dev/null || install_pkgs pciutils
     detect_gpus
     enable_multilib
 
+    [ "$PM" = apt ] && apt_prepare
     info "Updating the system"
-    pac -Syu
+    sys_update
 
     info "Installing the official packages"
     local pkgs=() local_v repo_v
-    while read -r p; do
-        [ -z "$p" ] && continue
-        case "$p" in greetd|greetd-tuigreet|xorg-xinit) [ -n "$WANT_GREETER" ] || continue ;; esac     # only for the login screen
-        if itself "$p"; then
-            local_v="$(pacman -Q "$p" | awk '{print $2}')"
-            repo_v="$(pacman -Si "$p" 2>/dev/null | awk -F': ' '/^Version/{print $2; exit}')"
-            if [ -n "$repo_v" ] && [ "$(vercmp "$local_v" "$repo_v")" -gt 0 ]; then
-                warn "$p $local_v is newer than the repository ($repo_v): kept"
+    if [ "$PM" = pacman ]; then
+        while read -r p; do
+            [ -z "$p" ] && continue
+            case "$p" in greetd|greetd-tuigreet|xorg-xinit) [ -n "$WANT_GREETER" ] || continue ;; esac     # only for the login screen
+            if itself "$p"; then
+                local_v="$(pacman -Q "$p" | awk '{print $2}')"
+                repo_v="$(pacman -Si "$p" 2>/dev/null | awk -F': ' '/^Version/{print $2; exit}')"
+                if [ -n "$repo_v" ] && [ "$(vercmp "$local_v" "$repo_v")" -gt 0 ]; then
+                    warn "$p $local_v is newer than the repository ($repo_v): kept"
+                    continue
+                fi
+            elif installed "$p"; then       # rustup for rust, hyprland-git for hyprland…
+                info "$p: another package already does it, kept"
                 continue
             fi
-        elif installed "$p"; then       # rustup for rust, hyprland-git for hyprland…
-            info "$p: another package already does it, kept"
-            continue
-        fi
-        pkgs+=("$p")
-    done < <(printf '%s\n' "${GPU_PKGS[@]}"; grep -vE '^\s*(#|$)' "$DOT/packages/pacman.txt")
-    [ ${#pkgs[@]} -eq 0 ] || pac -S --needed "${replace[@]}" "${pkgs[@]}"
+            pkgs+=("$p")
+        done < <(printf '%s\n' "${GPU_PKGS[@]}"; grep -vE '^\s*(#|$)' "$DOT/packages/pacman.txt")
+        [ ${#pkgs[@]} -eq 0 ] || pac -S --needed "${replace[@]}" "${pkgs[@]}"
+    else
+        local -a wanted=() actual=()
+        while read -r p; do
+            [ -z "$p" ] && continue
+            case "$p" in greetd|greetd-tuigreet|xorg-xinit) [ -n "$WANT_GREETER" ] || continue ;; esac
+            wanted+=("$p")
+        done < <(printf '%s\n' "${GPU_PKGS[@]}"; grep -vE '^\s*(#|$)' "$DOT/packages/pacman.txt")
+        mapfile -t actual < <(map_pkg "${wanted[@]}" | awk '!seen[$0]++')
+        local -a todo=()
+        for p in "${actual[@]}"; do pkg_installed_one "$p" || todo+=("$p"); done
+        [ ${#todo[@]} -eq 0 ] || install_actual_pkgs "${todo[@]}"
+    fi
 
-    if [ ${#GPU_AUR[@]} -gt 0 ]; then
+    if [ "$PM" = apt ]; then
+        local -a extra=(); mapfile -t extra < <(map_pkg $(grep -vE '^\s*(#|$)' "$DOT/packages/aur.txt") | awk '!seen[$0]++')
+        [ ${#extra[@]} -eq 0 ] || install_actual_pkgs "${extra[@]}"
+    fi
+
+    if [ "$PM" = pacman ] && [ ${#GPU_AUR[@]} -gt 0 ]; then
         info "NVIDIA driver for an older card (AUR, built here)"
         # On its own: the desktop still gets installed if it fails, with the free driver
         if from_aur "${GPU_AUR[@]}"; then
@@ -461,9 +575,11 @@ install_packages() {
             missed "The NVIDIA driver could not be installed: run install.sh again"
         fi
     fi
-    info "Installing the AUR packages"
-    local -a aur; mapfile -t aur < <(grep -vE '^\s*(#|$)' "$DOT/packages/aur.txt")
-    installed "${aur[@]}" || from_aur "${aur[@]}"
+    if [ "$PM" = pacman ]; then
+        info "Installing the AUR packages"
+        local -a aur; mapfile -t aur < <(grep -vE '^\s*(#|$)' "$DOT/packages/aur.txt")
+        installed "${aur[@]}" || from_aur "${aur[@]}"
+    fi
     install_apps
 }
 
@@ -509,7 +625,15 @@ without_greeter() {
 greeter_files() {
     sudo install -Dm644 "$DOT/system/etc/greetd/config.toml" /etc/greetd/config.toml
     # Unlock the GNOME keyring (login keyring) with the login password at session start
-    sudo install -Dm644 "$DOT/system/etc/pam.d/greetd" /etc/pam.d/greetd
+    if [ "$PM" = apt ]; then
+        sudo install -Dm644 "$DOT/system/etc/pam.d/greetd.debian" /etc/pam.d/greetd
+    else
+        sudo install -Dm644 "$DOT/system/etc/pam.d/greetd" /etc/pam.d/greetd
+    fi
+    if ! id greeter >/dev/null 2>&1; then
+        sudo groupadd --system greeter 2>/dev/null || true
+        sudo useradd --system --gid greeter --home-dir /var/lib/greetd --shell /usr/sbin/nologin greeter 2>/dev/null || true
+    fi
     # The old name: carry the shared state over and remove what it left
     [ ! -d /var/lib/simple-arch-greeter ] || [ -e /var/lib/prisme-greeter ] || sudo mv /var/lib/simple-arch-greeter /var/lib/prisme-greeter
     [ ! -d /var/cache/simple-arch-greeter ] || [ -e /var/cache/prisme-greeter ] || sudo mv /var/cache/simple-arch-greeter /var/cache/prisme-greeter
@@ -611,10 +735,14 @@ install_system() {
         sudo sed -i -E 's/^(GRUB_CMDLINE_LINUX_DEFAULT=")([^"]*)"/\1\2 fbcon=nodefer"/' /etc/default/grub
     fi
     [ -f /etc/grub.d/10_linux ] && sudo "$DOT/system/boot/quiet-grub.sh"
-    if [ -f /boot/grub/grub.cfg ] && command -v grub-mkconfig >/dev/null; then
+    if command -v update-grub >/dev/null; then
+        sudo update-grub >/dev/null
+    elif [ -f /boot/grub/grub.cfg ] && command -v grub-mkconfig >/dev/null; then
         sudo grub-mkconfig -o /boot/grub/grub.cfg >/dev/null
     fi
-    if command -v mkinitcpio >/dev/null; then
+    if command -v update-initramfs >/dev/null; then
+        sudo update-initramfs -u -k all >/dev/null
+    elif command -v mkinitcpio >/dev/null; then
         sudo mkinitcpio -P
     fi
 
@@ -655,6 +783,32 @@ install_wallpapers() {
     for file; do [ -e "$wall/${file##*/}" ] || cp "$file" "$wall/"; done
 }
 
+# Nerd Fonts for the interface icons and the terminal (Arch packages have them; Debian/Ubuntu do not)
+install_fonts() {
+    [ "$PM" = apt ] || return 0
+    command -v fc-list >/dev/null || return 0
+    local need="" dir="$HOME/.local/share/fonts/nerd" tmp name
+    fc-list 2>/dev/null | grep -qi "FiraCode Nerd Font" || need="$need FiraCode"
+    fc-list 2>/dev/null | grep -qi "JetBrainsMono Nerd Font" || need="$need JetBrainsMono"
+    [ -n "$need" ] || return 0
+    info "Fonts: Nerd Fonts (icons)"
+    mkdir -p "$dir"
+    tmp="$(mktemp -d)"
+    for name in $need; do
+        curl -fsSL -o "$tmp/$name.zip" "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$name.zip" || continue
+        python3 - "$tmp/$name.zip" "$dir" <<'PY' || true
+import os, sys, zipfile
+z = zipfile.ZipFile(sys.argv[1])
+for n in z.namelist():
+    base = os.path.basename(n)
+    if base and base.lower().endswith((".ttf", ".otf")) and "Windows" not in n:
+        open(os.path.join(sys.argv[2], base), "wb").write(z.read(n))
+PY
+    done
+    rm -rf "$tmp"
+    fc-cache -f "$dir" >/dev/null 2>&1 || true
+}
+
 install_user() {
     info "User folders (Pictures, Documents…)"
     xdg-user-dirs-update || true
@@ -673,6 +827,7 @@ install_user() {
     done
 
     install_wallpapers "$DOT"/wallpapers/*.jpg
+    install_fonts
 
     if [ -n "$WANT_GREETER" ]; then
         info "Sharing the theme with the login screen"
@@ -725,7 +880,8 @@ elif [ "${1:-}" = "--apps" ]; then
         ready
         [ -z "$WANT_MULTILIB" ] || detect_gpus
         enable_multilib
-        pac -Syu
+        [ "$PM" = apt ] && apt_prepare
+        sys_update
         install_apps
         install_vpn
         finished
@@ -740,7 +896,8 @@ else
     if [ -n "$WANT_GREETER" ]; then info "Done. Restart: the login screen appears, then Hyprland starts with the Quickshell interface."
     elif [ -n "$(login_screen)" ]; then info "Done. Restart, then choose Hyprland on your login screen."
     else info "Done. Restart, log in on the text console, then type start-hyprland."; fi
-    info "Updates: an icon appears in the bar when there are some (prisme, pacman$(! has_aur || printf ', AUR')$(! command -v flatpak >/dev/null || printf ', Flatpak')$(! command -v snap >/dev/null || printf ', Snap'))."
+    manager="pacman"; [ "$PM" = apt ] && manager="apt"
+    info "Updates: an icon appears in the bar when there are some (prisme, $manager$(! has_aur || printf ', AUR')$(! command -v flatpak >/dev/null || printf ', Flatpak')$(! command -v snap >/dev/null || printf ', Snap'))."
     finished
     info "Shortcuts: Super + H. Settings: click the settings icon in the bar."
 fi

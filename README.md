@@ -67,6 +67,17 @@ prisme update
 
 Installed before December 25, 2026? Do it by hand one last time: `cd ~/dotfiles && git pull && ./install.sh --links`.
 
+### On Debian and Ubuntu
+
+The script works with **apt**. On Debian 13 it enables the `trixie-backports` repository (Hyprland 0.55, Quickshell 0.3) and its priorities by itself; the rest comes from the Debian repositories. Ubuntu and later Debian releases follow the same path when Hyprland and Quickshell packages are available.
+
+```sh
+git clone https://github.com/BKNadir/prisme.git ~/dotfiles
+~/dotfiles/install.sh
+```
+
+Hyprland 0.55 and Quickshell 0.3 are supported (newer options are switched off automatically). Nerd icon fonts are downloaded to `~/.local/share/fonts/nerd` when no package provides them.
+
 ### On NixOS
 
 Prisme installs as a NixOS module (requires **nixpkgs-unstable**: Hyprland 0.57+ with the Lua configuration, Quickshell 0.3).
@@ -336,7 +347,7 @@ Several keyboards can be set up in *Settings → Keyboard*, from the list or by 
 
 ## Known limits
 
-- Arch Linux, Arch-based distributions (pacman) and NixOS (nixpkgs-unstable) for now.
+- Arch Linux, Arch-based distributions (pacman), Debian/Ubuntu (apt) and NixOS (nixpkgs-unstable) for now.
 - Tested on little hardware: NVIDIA cards and other convertible PCs have not been tried yet.
 - Face unlocking has been tried on one PC only, and fingerprints only with a simulated reader.
 

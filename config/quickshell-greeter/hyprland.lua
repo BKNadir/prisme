@@ -95,10 +95,11 @@ hl.config({
 })
 
 -- Quickshell draws the greeter as a fullscreen overlay layer surface
+local qslog = (os.getenv("XDG_CACHE_HOME") or "/tmp") .. "/prisme-greeter-qs.log"
 hl.on("hyprland.start", function()
     -- Quickshell quits once the session is handed to greetd; nothing is left to show then.
     -- Hyprland lingers when asked to leave, on a black screen: it has nothing to save, so it is not asked.
-    hl.exec_cmd([[qs -p ]] .. gdir .. [[/shell.qml && touch "$HOME/signed-in"
+    hl.exec_cmd([[qs -p ]] .. gdir .. [[/shell.qml >]] .. qslog .. [[ 2>&1 && touch "$HOME/signed-in"
         kill -9 "$(cat "$HOME/hyprland.pid")"]])
     hl.exec_cmd("sleep 8; hyprctl eval 'hl.config({cursor={invisible=false}})'")   -- in any case
 end)

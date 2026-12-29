@@ -68,3 +68,5 @@ gvfs
 gvfs-smb
 gvfs-nfs
 gvfs-dnssd
+qt6-wayland
+qt6-declarative

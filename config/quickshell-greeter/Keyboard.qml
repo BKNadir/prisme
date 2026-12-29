@@ -64,7 +64,7 @@ Item {
             abc: ["a z e r t y u i o p".split(" "), latin2, latin3],
             sym: ["á à é è í ì ó ò ú ù".split(" ")].concat([sym]), num: num
         };
-        const native = {
+        const nativeLayouts = {
             ru: ["й ц у к е н г ш щ з х".split(" "), "ф ы в а п р о л д ж э".split(" "),
                  [shift].concat("я ч с м и т ь б ю".split(" "), [back])],
             uk: ["й ц у к е н г ш щ з х".split(" "), "ф і в а п р о л д ж".split(" "),
@@ -86,7 +86,7 @@ Item {
             return { abc: ["q w e r t z u i o p".split(" "), latin2, latin3],
                      sym: ["ä ö ü ß á à é è ú ù".split(" ")].concat([sym]), num: num };
         default:
-            return native[I18n.lang] ?? qwerty;
+            return nativeLayouts[I18n.lang] ?? qwerty;
         }
     }
     readonly property var layers: buildLayers()

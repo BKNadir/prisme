@@ -48,6 +48,18 @@ do
 end
 _G.qs_ui = ui
 
+-- Hyprland version: newer options (springs, glass, wobble, window.minimize) arrived in 0.56/0.57
+local hv_major, hv_minor = 0, 0
+do
+    local f = io.popen("Hyprland --version 2>/dev/null | head -n1")
+    local line = f and f:read("*l") or ""
+    if f then f:close() end
+    local a, b = line:match("Hyprland v?(%d+)%.(%d+)")
+    hv_major, hv_minor = tonumber(a or 0), tonumber(b or 0)
+end
+local hypr_modern = hv_major > 0 or hv_minor >= 56
+local hypr_minimize_event = hv_major > 0 or hv_minor >= 57
+
 -- ---------------------------------------------------------------------
 --  Écran
 -- ---------------------------------------------------------------------
@@ -271,20 +283,10 @@ hl.config({
         },
         blur = {
             enabled  = not ui.oled,
-            variant  = ui.glass and 1 or 0,   -- 1 = verre (réfraction), 0 = flou classique
             size     = 7,
             passes   = 3,
             noise    = 0.02,
             vibrancy = 0.2,
-            glass = {
-                refraction = 0.6,
-                roughness  = 0.15,
-            },
-        },
-        wobble = {
-            enabled   = ui.wobble,
-            stiffness = 180,
-            damping   = 14,
         },
     },
 
@@ -331,21 +333,45 @@ hl.config({
     gestures = { workspace_swipe_touch = true },
 })
 
+if hypr_modern then
+    hl.config({
+        decoration = {
+            blur = {
+                variant = ui.glass and 1 or 0,   -- 1 = verre (réfraction), 0 = flou classique
+                glass = { refraction = 0.6, roughness = 0.15 },
+            },
+            wobble = { enabled = ui.wobble, stiffness = 180, damping = 14 },
+        },
+    })
+end
+
 -- Animations : ressorts pour un rendu « liquide », ou courbes vives en mode rapide
 local fastMode = ui.animations == "rapide"
 hl.curve("smooth", { type = "bezier", points = { {0.25, 0.1}, {0.25, 1} } })
 hl.curve("snap",   { type = "bezier", points = { {0.2, 0.9}, {0.1, 1} } })
-hl.curve("jelly",  { type = "spring", mass = 1, stiffness = 220, damping = 17 })
-hl.curve("drip",   { type = "spring", mass = 1, stiffness = 160, damping = 15 })
+-- Springs exist from Hyprland 0.56; older versions use bezier curves under the same names
+local springs = hypr_modern
+if springs then
+    hl.curve("jelly", { type = "spring", mass = 1, stiffness = 220, damping = 17 })
+    hl.curve("drip", { type = "spring", mass = 1, stiffness = 160, damping = 15 })
+else
+    hl.curve("jelly", { type = "bezier", points = { {0.22, 1}, {0.36, 1} } })
+    hl.curve("drip",  { type = "bezier", points = { {0.25, 1}, {0.5, 1} } })
+end
 
 if fastMode then
     hl.animation({ leaf = "windows",    enabled = true, speed = 3, bezier = "snap", style = "popin 90%" })
     hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "snap", style = "slide" })
-else
+elseif springs then
     hl.animation({ leaf = "windowsIn",   enabled = true, speed = 5, spring = "jelly", style = "popin 80%" })
     hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, spring = "jelly" })
     hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3, bezier = "smooth", style = "popin 85%" })
     hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, spring = "drip", style = "slidefade 15%" })
+else
+    hl.animation({ leaf = "windowsIn",   enabled = true, speed = 5, bezier = "jelly", style = "popin 80%" })
+    hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "jelly" })
+    hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3, bezier = "smooth", style = "popin 85%" })
+    hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "drip", style = "slidefade 15%" })
 end
 hl.animation({ leaf = "border",     enabled = true, speed = 6, bezier = "smooth" })
 hl.animation({ leaf = "fade",       enabled = true, speed = 4, bezier = "smooth" })
@@ -597,10 +623,12 @@ function qs_minimize()
 end
 bind("win.minimize", mod .. " + X", qs_minimize, "CAT_WIN|WIN_MINIMIZE")
 -- The minimize button of an application: Hyprland announces the request, the window goes to the bar
-hl.on("window.minimize", function(w)
-    if not w or not w.address then return end
-    hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", window = "address:" .. w.address, follow = false }))
-end)
+if hypr_minimize_event then
+    hl.on("window.minimize", function(w)
+        if not w or not w.address then return end
+        hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", window = "address:" .. w.address, follow = false }))
+    end)
+end
 -- Super + M: shows / hides the players put in the background, or else opens the default one (Settings > Applications)
 function qs_music()
     hl.exec_cmd("~/.local/bin/qs-defaults play")
@@ -780,7 +808,8 @@ bind("media.next",  "XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       "
 bind("media.prev",  "XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   "CAT_MEDIA|BIND_MEDIA_PREV", lck)
 
 -- Système
-bind("sys.reload", mod .. " + SHIFT + R", hl.dsp.reload_config(), "CAT_SYSTEM|BIND_SYS_RELOAD")
+local reload_dsp = (hl.dsp.reload_config and hl.dsp.reload_config()) or hl.dsp.exec_cmd("hyprctl reload")
+bind("sys.reload", mod .. " + SHIFT + R", reload_dsp, "CAT_SYSTEM|BIND_SYS_RELOAD")
 
 -- ---------------------------------------------------------------------
 --  Sous-carte de capture pour Réglages → Raccourcis (les binds globaux sont

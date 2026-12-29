@@ -69,6 +69,17 @@ Installé avant le 25 décembre 2026 ? Fais-le à la main une dernière fois : `
 
 Passé de simple-arch à Prisme le 29 décembre 2026 ? Une dernière fois à la main : `cd ~/dotfiles && git pull && ./install.sh --links && sudo ./install.sh --refresh-system greeter rename`.
 
+### Sur Debian et Ubuntu
+
+Le script fonctionne avec **apt**. Sur Debian 13, il active tout seul le dépôt `trixie-backports` (Hyprland 0.55, Quickshell 0.3) et ses priorités ; le reste vient des dépôts Debian. Ubuntu et les versions suivantes sont traitées de la même façon si les paquets Hyprland et Quickshell sont disponibles.
+
+```sh
+git clone https://github.com/BKNadir/prisme.git ~/dotfiles
+~/dotfiles/install.sh
+```
+
+Hyprland 0.55 et Quickshell 0.3 sont pris en charge (les options plus récentes sont désactivées automatiquement). Les polices d'icônes Nerd sont téléchargées dans `~/.local/share/fonts/nerd` quand les paquets n'existent pas.
+
 ### Sur NixOS
 
 Prisme s'installe comme module NixOS (nécessite **nixpkgs-unstable** : Hyprland 0.57+ avec la configuration en Lua, Quickshell 0.3).
@@ -338,7 +349,7 @@ On peut configurer plusieurs claviers dans *Réglages → Clavier*, depuis la li
 
 ## Limites connues
 
-- Arch Linux, les distributions basées dessus (pacman) et NixOS (nixpkgs-unstable) pour le moment.
+- Arch Linux, les distributions basées dessus (pacman), Debian/Ubuntu (apt) et NixOS (nixpkgs-unstable) pour le moment.
 - Testé sur peu de matériel : les cartes NVIDIA et les autres PC convertibles n'ont pas encore été essayés.
 - Le déverrouillage avec le visage n'a été essayé que sur un seul PC, et l'empreinte seulement avec un lecteur simulé.
 
