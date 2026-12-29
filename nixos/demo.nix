@@ -25,5 +25,10 @@
   security.sudo.wheelNeedsPassword = false;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nixpkgs.config.allowUnfree = true;
+
+  # Test helpers: SSH into the VM, and several music players
+  services.openssh.enable = true;
+  environment.systemPackages = with pkgs; [ vlc audacity spotify strawberry ];
   system.stateVersion = "25.11";
 }
