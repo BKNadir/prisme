@@ -40,7 +40,7 @@ Scope {
 
     // ---- Sound: bin/qs-screen-sound turns it back on
     readonly property string present: JSON.stringify([
-        Pipewire.nodes.values.filter(n => n.isSink && !n.isStream && !Channels.own(n)).map(n => n.id + n.name),
+        Pipewire.nodes.values.filter(n => n.isSink && !n.isStream && Channels.physical(n)).map(n => n.id + n.name),
         Outputs.unavailable, Pipewire.defaultAudioSink?.name ?? "", Quickshell.screens.map(s => s.name)])
     onPresentChanged: { soon.restart(); later.restart(); }
 

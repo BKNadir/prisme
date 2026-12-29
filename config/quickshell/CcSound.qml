@@ -13,7 +13,7 @@ Column {
     readonly property var source: Pipewire.defaultAudioSource
 
     // Audio devices for the visualizers (enabled only on this page)
-    readonly property var audioNodes: Pipewire.nodes.values.filter(n => n.audio !== null && !n.isStream && !Channels.own(n))
+    readonly property var audioNodes: Pipewire.nodes.values.filter(n => n.audio !== null && !n.isStream && Channels.physical(n))
     // Outputs whose active port is not available (unplugged HDMI/DisplayPort) are hidden
     readonly property var sinks: audioNodes.filter(n => n.isSink && !Outputs.unavailable.includes(n.name))
     readonly property var sources: audioNodes.filter(n => !n.isSink && !(n.name ?? "").includes(".monitor"))

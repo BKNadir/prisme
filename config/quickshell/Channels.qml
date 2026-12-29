@@ -20,9 +20,22 @@ Singleton {
     readonly property bool micFilter: conf.micFilter ?? false
     function filterMic(on: bool): void { save({ micFilter: on, micFilterName: I18n.t("MIC_NOISE") }); }
 
-    // The nodes the channels are made of: never shown among the outputs, microphones and apps
-    function own(n: var): bool { return (n?.name ?? "").startsWith("prisme."); }
-    readonly property var nodes: Pipewire.nodes.values.filter(n => own(n) && n.audio !== null)
+    // The nodes the channels are made of: never shown among the outputs, microphones and apps.
+    // The old simple-arch.* prefix is kept for channels started before the rename that may still live until logout.
+    function own(n: var): bool {
+        const name = n?.name ?? "";
+        return name.startsWith("prisme.") || name.startsWith("simple-arch.");
+    }
+    // Only real audio hardware: channels and any other PipeWire virtual sink/source stay out of the menus.
+    function physical(n: var): bool {
+        const p = n?.properties ?? {};
+        const virtual = p["node.virtual"];
+        if (virtual === true || virtual === "true") return false;
+        if (p["media.class"] === "Audio/Source/Internal") return false;
+        if ((n?.name ?? "").endsWith(".monitor")) return false;
+        return !own(n);
+    }
+    readonly property var nodes: Pipewire.nodes.values.filter(n => (n?.name ?? "").startsWith("prisme.") && n.audio !== null)
     function node(name: string): var { return nodes.find(n => n.name === "prisme." + name) ?? null; }
     PwObjectTracker { objects: root.on ? root.nodes.concat(root.streams) : [] }
 

@@ -27,6 +27,7 @@ import fcntl
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -34,7 +35,12 @@ CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~
 RUN = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}", "prisme-channels")
 UNIT = os.environ.get("QS_CHANNELS_UNIT", "prisme-channel")      # another name for the tests
 NODE = "prisme."
+LEGACY_NODE = "simple-arch."      # before the rename
 VOICE = "voice"      # the filtered microphone
+
+
+def is_ours(name):
+    return (name or "").startswith((NODE, LEGACY_NODE))
 
 
 def settings():
@@ -108,7 +114,17 @@ def systemctl(*args):
     return subprocess.run(["systemctl", "--user", *args], capture_output=True, text=True).stdout
 
 
+def clean_old():
+    """Channels started before the rename: their services and files can outlive the old name until logout."""
+    runtime = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+    shutil.rmtree(os.path.join(runtime, "simple-arch-channels"), ignore_errors=True)
+    for unit in re.findall(r"^(simple-arch-channel-\w+)\.service", systemctl(
+            "list-units", "--plain", "--no-legend", "--state=active,activating", "simple-arch-channel-*"), re.M):
+        systemctl("stop", unit)
+
+
 def apply():
+    clean_old()
     units = wanted(settings())
     os.makedirs(RUN, exist_ok=True)
     active = {m[1] for m in re.finditer(rf"^{re.escape(UNIT)}-(\w+)\.service", systemctl(
@@ -267,7 +283,7 @@ class Graph:
         self.named = {p.get("node.name"): i for i, p in self.nodes.items()}
 
     def microphones(self):
-        return {i for i, p in self.nodes.items() if (p.get("media.class") or "").startswith("Audio/Source") and not p.get("node.name", "").startswith(NODE)} - self.unplugged
+        return {i for i, p in self.nodes.items() if (p.get("media.class") or "").startswith("Audio/Source") and not is_ours(p.get("node.name", ""))} - self.unplugged
 
     def usual_microphone(self):
         """The PC's one; never our mix, which would hear itself."""
@@ -320,9 +336,9 @@ def route(auto):
         g, playing = Graph(), []
         apps = {k: v for k, v in c.get("apps", {}).items() if isinstance(v, dict)}
         sinks = {i for i, p in g.nodes.items() if p.get("media.class") == "Audio/Sink"}
-        ours = {str(g.nodes[i].get("object.serial")) for i in sinks if g.nodes[i].get("node.name", "").startswith(NODE)}
+        ours = {str(g.nodes[i].get("object.serial")) for i in sinks if is_ours(g.nodes[i].get("node.name", ""))}
         for i, p in g.nodes.items():
-            if p.get("media.class") != "Stream/Output/Audio" or p.get("node.name", "").startswith(NODE):
+            if p.get("media.class") != "Stream/Output/Audio" or is_ours(p.get("node.name", "")):
                 continue
             app, kind = place_of(p, apps, auto.get("apps", []))
             alone = by_kind.get(kind or "system") if app is None else None

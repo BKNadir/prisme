@@ -10,7 +10,7 @@ Column {
 
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property var source: Pipewire.defaultAudioSource
-    readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio !== null && !Channels.own(n))
+    readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio !== null && Channels.physical(n))
     readonly property var sinks: nodes.filter(n => n.isSink && !n.isStream && !Outputs.unavailable.includes(n.name))
     readonly property var sources: nodes.filter(n => !n.isSink && !n.isStream && !(n.name ?? "").includes(".monitor"))
     readonly property var streams: nodes.filter(n => n.isSink && n.isStream)
