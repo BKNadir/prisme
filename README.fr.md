@@ -95,7 +95,8 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 - Polices du système au choix (interface, icônes, terminal), et aperçus dans les listes de thèmes d'icônes et de curseurs.
 - **Météo** dans l'îlot central, avec une icône animée qui suit le temps qu'il fait dehors, et les cinq prochains jours dans son menu. Ville, unité, couleur ou monochrome, animée ou non : au choix.
 - Le **bouton d'alimentation** ouvre un menu au lieu d'éteindre le PC d'un coup.
-- **Déverrouillage avec le visage** sur les PC qui ont une caméra infrarouge, ou **avec le doigt**, qui peut aussi remplacer le mot de passe de `sudo`. Facultatif ; le mot de passe marche toujours.
+- **Déverrouillage avec le visage** sur les PC qui ont une caméra infrarouge, à l'écran de verrouillage comme à l'écran de connexion, ou **avec le doigt**, qui peut aussi remplacer le mot de passe de `sudo`. Facultatif ; le mot de passe marche toujours.
+- **Écran de verrouillage assorti à l'écran de connexion**, avec un bouton pour changer de compte (il ferme la session et revient à l'écran de connexion).
 - Écran de connexion aux mêmes couleurs, au choix à l'installation, qui ouvre aussi les autres bureaux installés.
 
 L'îlot central : calendrier, lecteur et météo.

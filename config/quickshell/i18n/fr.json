@@ -1285,5 +1285,10 @@
   "LANGUAGE_TIME": "Langue, heure et région",
   "ACCOUNTS_SECURITY": "Comptes et sécurité",
   "SYSTEM_UPDATES": "Système et mises à jour",
-  "SHORTCUTS_CUSTOM": "Raccourcis et scripts custom"
+  "SHORTCUTS_CUSTOM": "Raccourcis et scripts custom",
+  "NEW_MESSAGE": "Nouveau message",
+  "MSG_RECIPIENT": "Nom ou numéro",
+  "SWITCH_ACCOUNT": "Autre compte",
+  "SWITCH_ACCOUNT_ASK": "Changer de compte ? La session sera fermée.",
+  "UNLOCK": "Déverrouiller"
 }

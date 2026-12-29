@@ -16,6 +16,7 @@ Singleton {
     property string user: ""
     property string hostname: ""
     property string wallpaper: ""
+    property bool face: false
 
     // Emitted in preview mode instead of executing a real power action
     signal simulated(string action)
@@ -50,13 +51,15 @@ Singleton {
             '[ -n "${QS_GREETER_USER:-}" ] && user="$QS_GREETER_USER"\n' +
             '[ -n "${QS_GREETER_WALLPAPER:-}" ] && wall="$QS_GREETER_WALLPAPER"\n' +
             'host=$(hostname 2>/dev/null || cat /etc/hostname 2>/dev/null || true)\n' +
-            'printf "%s\\n%s\\n%s\\n" "$user" "$host" "$wall"\n']
+            'face=0; [ -f "$dir/face" ] && face=1\n' +
+            'printf "%s\\n%s\\n%s\\n%s\\n" "$user" "$host" "$wall" "$face"\n']
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.split("\n");
                 root.user = (lines[0] ?? "").trim();
                 root.hostname = (lines[1] ?? "").trim();
                 root.wallpaper = (lines[2] ?? "").trim();
+                root.face = (lines[3] ?? "").trim() === "1";
             }
         }
     }

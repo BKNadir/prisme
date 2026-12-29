@@ -30,5 +30,8 @@
   "WAYLAND": "Wayland",
   "X11": "X11",
   "X_SESSION": "%1 session",
-  "X_SESSIONS": "%1 sessions"
+  "X_SESSIONS": "%1 sessions",
+  "FACE_LOOKING": "Looking for your face…",
+  "FACE_UNLOCK": "Unlock with face",
+  "ERR_FACE_UNKNOWN": "Face not recognised"
 }

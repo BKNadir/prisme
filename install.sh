@@ -13,7 +13,12 @@
 set -euo pipefail
 
 # prisme update runs the files of the system as root, with the name and the home of the user
-if [ "${1:-}" = "--refresh-system" ]; then sudo() { "$@"; }
+if [ "${1:-}" = "--refresh-system" ]; then
+    sudo() { "$@"; }
+    # Under sudo, keep the name and home of the user who called it
+    if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ]; then
+        USER="$SUDO_USER"; HOME="$(getent passwd "$USER" | cut -d: -f6)"; export USER HOME
+    fi
 else [ "$(id -u)" -ne 0 ] || { echo "Run install.sh with your user account, not as root." >&2; exit 1; }
 fi
 
@@ -500,6 +505,7 @@ greeter_files() {
     sudo rm -rf /usr/local/lib/simple-arch /usr/share/simple-arch-greeter
     sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-greeter" /usr/local/bin/prisme-greeter
     sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-greeter-session" /usr/local/bin/prisme-greeter-session
+    sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-face-pam" /usr/local/bin/prisme-face-pam
     sudo install -Dm755 "$DOT/system/usr/local/lib/prisme/fast-start/lspci" /usr/local/lib/prisme/fast-start/lspci
     # Greeter files, outside $HOME so the `greeter` user can read them
     sudo rm -rf /usr/share/prisme-greeter

@@ -1,5 +1,6 @@
 #%PAM-1.0
 
+auth       sufficient   pam_exec.so quiet /usr/local/bin/prisme-face-pam
 auth       required     pam_securetty.so
 auth       requisite    pam_nologin.so
 auth       include      system-local-login

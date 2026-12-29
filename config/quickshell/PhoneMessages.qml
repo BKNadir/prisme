@@ -6,12 +6,59 @@ Item {
     id: root
     property var conversation: null     // { id, name, numbers }
     readonly property var thread: Phone.topics.thread?.id === conversation?.id ? Phone.topics.thread : null
+    readonly property bool newRecipient: conversation !== null && !conversation.id && (conversation.numbers ?? []).length === 0
+    property bool composing: false
+    // Contacts that match what is typed as a recipient
+    readonly property var matches: {
+        const q = (recipient.text ?? "").trim().toLowerCase();
+        if (q === "" || !root.newRecipient) return [];
+        const digits = q.replace(/\D/g, ""), out = [];
+        for (const c of Phone.topics.contacts ?? [])
+            for (const n of c.numbers)
+                if (c.name.toLowerCase().includes(q) || (digits !== "" && n.replace(/\D/g, "").includes(digits)))
+                    out.push({ name: c.name, number: n });
+        return out.slice(0, 6);
+    }
 
     function open(target: var): void {
+        root.composing = false;
         root.conversation = target;
         Phone.run("messages.open", target.id ?? null);
         if ((target.unread ?? 0) > 0) Phone.run("messages.read", target.id);
         field.input.forceActiveFocus();
+    }
+    function startNew(): void {
+        root.composing = true;
+        root.conversation = { name: "", numbers: [] };
+        recipient.text = "";
+        recipient.input.forceActiveFocus();
+    }
+    function chooseRecipient(name: string, number: string): void {
+        root.composing = false;
+        root.conversation = { name: name || number, numbers: [number] };
+        Phone.run("messages.open", null);
+        field.input.forceActiveFocus();
+    }
+    function useRecipient(text: string): void {
+        const typed = text.trim();
+        if (typed === "") return;
+        if (/^\+?[\d\s().\/*#-]+$/.test(typed)) {
+            const clean = typed.replace(/[^\d+*#]/g, "");
+            const known = (Phone.topics.contacts ?? []).find(c => c.numbers.some(n => Phone.sameNumber(n, clean)));
+            root.chooseRecipient(known?.name || clean, clean);
+        } else if (root.matches.length > 0) {
+            root.chooseRecipient(root.matches[0].name, root.matches[0].number);
+        }
+    }
+    function call(): void {
+        const number = (root.conversation?.numbers ?? [])[0];
+        if (!number || !Phone.canCall) return;
+        ShellState.confirm = {
+            title: I18n.t("CALL_X_ASK", [root.conversation.name || number]),
+            text: number,
+            button: I18n.t("CALL"),
+            action: () => Phone.run("call.dial", number)
+        };
     }
     // Writes to a number, in its conversation when there is one.
     function write(name: string, number: string): void {
@@ -21,8 +68,25 @@ Item {
 
     Component.onDestruction: Phone.run("messages.open", null)
 
+    // New message to a recipient who is not in the list yet
+    BarItem {
+        id: newMsg
+        anchors { right: parent.right; top: parent.top }
+        visible: root.conversation === null
+        icon: "󰎟"
+        onClicked: root.startNew()
+    }
+    Text {
+        visible: root.conversation === null
+        anchors { left: parent.left; top: parent.top; right: newMsg.left; verticalCenter: newMsg.verticalCenter }
+        elide: Text.ElideRight
+        text: I18n.t("NEW_MESSAGE")
+        color: Theme.fgDim
+        font.family: Theme.font
+        font.pixelSize: Theme.fontSize - 2
+    }
     ListView {
-        anchors.fill: parent
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; top: newMsg.bottom; topMargin: 4 }
         visible: root.conversation === null
         clip: true
         boundsBehavior: Flickable.StopAtBounds
@@ -49,8 +113,17 @@ Item {
             icon: "󰁍"
             onClicked: { root.conversation = null; Phone.run("messages.open", null); }
         }
+        // Recipient field for a new conversation
+        CcField {
+            id: recipient
+            anchors { left: back.right; right: callBtn.visible ? callBtn.left : parent.right; leftMargin: 8; rightMargin: 8; verticalCenter: back.verticalCenter }
+            visible: root.newRecipient
+            placeholder: I18n.t("MSG_RECIPIENT")
+            onAccepted: text => root.useRecipient(text)
+        }
         Text {
-            anchors { left: back.right; right: parent.right; leftMargin: 8; verticalCenter: back.verticalCenter }
+            anchors { left: back.right; right: callBtn.visible ? callBtn.left : parent.right; leftMargin: 8; rightMargin: 8; verticalCenter: back.verticalCenter }
+            visible: !root.newRecipient
             elide: Text.ElideRight
             textFormat: Text.PlainText
             text: root.conversation?.name ?? ""
@@ -59,9 +132,35 @@ Item {
             font.pixelSize: Theme.fontSize + 1
             font.weight: Font.DemiBold
         }
+        // Call the person of the conversation
+        BarItem {
+            id: callBtn
+            anchors { right: parent.right; verticalCenter: back.verticalCenter }
+            visible: !root.newRecipient && Phone.canCall && (root.conversation?.numbers ?? []).length > 0
+            icon: "󰏲"
+            iconColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
+            onClicked: root.call()
+        }
+        // Matches while the recipient is being typed
+        ListView {
+            anchors { left: parent.left; right: parent.right; top: back.bottom; topMargin: 6 }
+            visible: root.newRecipient && root.matches.length > 0
+            height: visible ? Math.min(220, root.matches.length * 50) : 0
+            clip: true
+            model: root.matches
+            z: 3
+            delegate: PhoneEntry {
+                required property var modelData
+                width: ListView.view.width
+                title: modelData.name
+                subtitle: modelData.number
+                onClicked: root.chooseRecipient(modelData.name, modelData.number)
+            }
+        }
 
         // Newest at the bottom, so the view starts there.
         ListView {
+            visible: !root.newRecipient
             anchors { left: parent.left; right: parent.right; top: back.bottom; bottom: field.top; topMargin: 6; bottomMargin: 8 }
             clip: true
             spacing: 6
@@ -138,6 +237,7 @@ Item {
         CcField {
             id: field
             property bool sending: false
+            visible: !root.newRecipient
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
             enabled: !sending
             opacity: sending ? 0.5 : 1

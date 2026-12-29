@@ -365,7 +365,7 @@
   "ERR_ENROLL": "Nothing was saved. Try again.",
   "ERR_EXISTS": "Already exists",
   "ERR_FACE_BLOCKED": "Too many attempts: enter your password",
-  "ERR_FACE_UNKNOWN": "Face not recognized",
+  "ERR_FACE_UNKNOWN": "Face not recognised",
   "ERR_FILES_BAD_ANSWER": "Invalid response from file manager",
   "ERR_FILES_NOT_RECEIVED": "Files from the phone not received",
   "ERR_FILES_TOO_MANY": "The phone takes 100 files at a time at most",
@@ -490,7 +490,7 @@
   "FACE_STEP_LEFT": "Turn your head slightly to the left",
   "FACE_STEP_RIGHT": "Turn your head slightly to the right",
   "FACE_STEP_UP": "Raise your head slightly",
-  "FACE_UNLOCK": "Unlock with the face",
+  "FACE_UNLOCK": "Unlock with face",
   "FACE_UNLOCK_HINT": "Only for the lock screen. Logging in and administrator rights still ask for the password.",
   "FACE_X": "Face %1",
   "FAST": "Fast",
@@ -1285,5 +1285,10 @@
   "LANGUAGE_TIME": "Language, time and region",
   "ACCOUNTS_SECURITY": "Accounts and security",
   "SYSTEM_UPDATES": "System and updates",
-  "SHORTCUTS_CUSTOM": "Shortcuts and custom scripts"
+  "SHORTCUTS_CUSTOM": "Shortcuts and custom scripts",
+  "NEW_MESSAGE": "New message",
+  "MSG_RECIPIENT": "Name or number",
+  "SWITCH_ACCOUNT": "Other account",
+  "SWITCH_ACCOUNT_ASK": "Switch account? The session will be closed.",
+  "UNLOCK": "Unlock"
 }

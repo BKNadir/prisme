@@ -87,6 +87,13 @@ if [ -n "$wall" ] && [ -r "$wall" ]; then
     fi
 fi
 
+# Face unlock available on the login screen for this user
+if [ -s "$home/.local/share/prisme/faces.json" ] && ! grep -q '"faceUnlock"[[:space:]]*:[[:space:]]*false' "$cfg/settings.json" 2>/dev/null; then
+    put_value 1 "$DST/face"
+else
+    rm -f "$DST/face"
+fi
+
 # Last signed-in user, preselected on the login screen
 if [ -n "${USER:-}" ] && [ "$(cat "$DST/last-user" 2>/dev/null || true)" != "$USER" ]; then
     printf '%s\n' "$USER" > "$DST/last-user.tmp" && chmod 644 "$DST/last-user.tmp" \

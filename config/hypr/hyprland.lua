@@ -576,6 +576,11 @@ function qs_minimize()
     hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
 end
 bind("win.minimize", mod .. " + X", qs_minimize, "CAT_WIN|WIN_MINIMIZE")
+-- The minimize button of an application: Hyprland announces the request, the window goes to the bar
+hl.on("window.minimize", function(w)
+    if not w or not w.address then return end
+    hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", window = "address:" .. w.address, follow = false }))
+end)
 -- Super + M: shows / hides the players put in the background, or else opens the default one (Settings > Applications)
 function qs_music()
     local hidden = hl.get_workspace("special:musique")

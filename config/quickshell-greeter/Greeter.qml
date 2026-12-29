@@ -29,6 +29,9 @@ FocusScope {
     property real appear: 0
     property bool refused: false        // the password was, on this try
     property bool leaving: false        // signed in, the session is starting
+    property bool faceTrying: false     // the login screen is looking for the face
+    property bool faceQuiet: false      // automatic try: nothing to say when it fails
+    property bool faceAutoDone: false
 
     readonly property bool demo: !root.live
     readonly property var session: Sessions.current
@@ -64,10 +67,40 @@ FocusScope {
         }
     }
 
+    // Opens a session with the face: PAM runs prisme-face-pam, only because of our marker file.
+    function canFace(): bool {
+        return !root.demo && GreeterInfo.face && !root.busy && !root.success && !root.modal
+            && root.username.trim() !== "" && root.session !== null && root.password === "";
+    }
+    function faceLogin(autoTry: bool): void {
+        if (!root.canFace()) return;
+        const name = root.username.trim();
+        if (!/^[A-Za-z0-9_.-]+$/.test(name)) return;
+        root.faceTrying = true;
+        root.faceQuiet = autoTry;
+        root.statusText = "";
+        root.refused = false;
+        root.busy = true;
+        faceTimeout.restart();
+        marker.run(["touch", "/tmp/prisme-face-" + name]);
+    }
+    function endFace(): void {
+        if (!root.faceTrying) return;
+        root.faceTrying = false;
+        root.busy = false;
+        faceTimeout.stop();
+        Quickshell.execDetached(["rm", "-f", "/tmp/prisme-face-" + root.username.trim()]);
+    }
+    Cmd { id: marker; onDone: Greetd.createSession(root.username.trim()); }
+    Timer { id: faceTimeout; interval: 12000; onTriggered: root.endFace(); }
+    Timer { id: faceAuto; interval: 1500; onTriggered: { root.faceAutoDone = true; root.faceLogin(true); } }
+
     function fail(message: string): void {
         root.statusText = message !== "" ? message : I18n.t("ERR_PWD_WRONG");
         root.busy = false;
         root.password = "";
+        root.faceTrying = false;
+        faceTimeout.stop();
         if (root.leaving) {
             root.leaving = false;
             root.showPointer(true);
@@ -141,6 +174,14 @@ FocusScope {
             }
         }
         function onAuthFailure(message) {
+            if (root.faceTrying) {
+                const quiet = root.faceQuiet;
+                root.endFace();
+                root.refused = true;
+                root.statusText = quiet ? "" : I18n.t("ERR_FACE_UNKNOWN");
+                if (!root.modal) field.forceActiveFocus();
+                return;
+            }
             // greetd only gives a technical name; what PAM said (locked account…) is worth more
             root.refused = true;
             root.fail(root.statusText !== "" ? root.statusText : I18n.t("ERR_PWD_WRONG"));
@@ -154,6 +195,13 @@ FocusScope {
         }
         function onError(error) {
             if (root.refused) return;       // greetd hangs up after a refusal: nothing more to say
+            if (root.faceTrying) {
+                const quiet = root.faceQuiet;
+                root.endFace();
+                root.refused = true;
+                root.statusText = quiet ? "" : I18n.t("ERR_FACE_UNKNOWN");
+                return;
+            }
             root.fail(error && error.length > 0 ? error : I18n.t("ERR_SIGN_IN"));
         }
         function onUserChanged() {
@@ -279,6 +327,14 @@ FocusScope {
         entrance.start();
         root.showPointer(true);
         if (!root.busy) field.forceActiveFocus();
+        if (GreeterInfo.face && GreeterInfo.live && !root.demo) faceAuto.restart();
+    }
+    Connections {
+        target: GreeterInfo
+        function onFaceChanged() {
+            if (root.faceAutoDone || !GreeterInfo.face || !GreeterInfo.live || root.demo) return;
+            faceAuto.restart();
+        }
     }
 
     SequentialAnimation {
@@ -909,6 +965,46 @@ FocusScope {
                         }
                     }
                     id: eyeArea
+                }
+            }
+
+            // Face unlock, as on the lock screen
+            MouseArea {
+                id: faceArea
+                visible: !root.demo && GreeterInfo.face
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: faceRow.implicitWidth + 16
+                height: 30
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                enabled: !root.busy
+                onClicked: root.faceLogin(false)
+
+                Row {
+                    id: faceRow
+                    anchors.centerIn: parent
+                    spacing: 8
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "󰄀"
+                        color: root.faceTrying || faceArea.containsMouse ? Theme.accent : Theme.fgDim
+                        font.family: Theme.iconFont
+                        font.pixelSize: 18
+                        SequentialAnimation on opacity {
+                            running: root.faceTrying
+                            loops: Animation.Infinite
+                            alwaysRunToEnd: true
+                            NumberAnimation { to: 0.35; duration: 500 }
+                            NumberAnimation { to: 1; duration: 500 }
+                        }
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: root.faceTrying ? I18n.t("FACE_LOOKING") : I18n.t("FACE_UNLOCK")
+                        color: root.faceTrying ? Theme.fgDim : faceArea.containsMouse ? Theme.accent : Theme.fgDim
+                        font.family: Theme.font
+                        font.pixelSize: Theme.fontSize - 2
+                    }
                 }
             }
 

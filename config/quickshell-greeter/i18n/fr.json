@@ -30,5 +30,8 @@
   "WAYLAND": "Wayland",
   "X11": "X11",
   "X_SESSION": "%1 session",
-  "X_SESSIONS": "%1 sessions"
+  "X_SESSIONS": "%1 sessions",
+  "FACE_LOOKING": "Recherche de ton visage…",
+  "FACE_UNLOCK": "Déverrouiller avec le visage",
+  "ERR_FACE_UNKNOWN": "Visage non reconnu"
 }

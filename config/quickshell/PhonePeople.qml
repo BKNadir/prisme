@@ -91,8 +91,9 @@ Item {
             onClicked: if (modelData.number) root.write(modelData.name || modelData.number, modelData.number)
 
             BarItem {
-                anchors { right: parent.right; rightMargin: root.searching ? 8 : 52; verticalCenter: parent.verticalCenter }
-                visible: Phone.canCall && (parent.containsMouse || containsMouse) && !!parent.modelData.number
+                anchors { right: parent.right; rightMargin: root.searching ? 8 : 62; verticalCenter: parent.verticalCenter }
+                visible: Phone.canCall && !!parent.modelData.number
+                opacity: (parent.containsMouse || containsMouse) ? 1 : 0.7
                 icon: "󰏲"
                 iconColor: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 active: true

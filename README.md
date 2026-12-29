@@ -93,7 +93,8 @@ The script was tested in a virtual machine on a plain Arch and on KDE, GNOME, Xf
 - System fonts can be chosen (interface, icons, terminal), and the icon and cursor theme lists show previews.
 - **Weather** in the central island, with an animated icon that follows the sky outside, and the next five days in its menu. City, unit, color or monochrome, animated or not: your choice.
 - The **power button** opens a menu instead of switching the PC off at once.
-- **Unlocking with the face** on PCs with an infrared camera, or **with a finger**, which can also replace the password of `sudo`. Optional; the password always keeps working.
+- **Unlocking with the face** on PCs with an infrared camera, on the lock screen and on the login screen, or **with a finger**, which can also replace the password of `sudo`. Optional; the password always keeps working.
+- **Lock screen matching the login screen**, with a button to switch account (it closes the session and goes back to the login screen).
 - Matching login screen, optional at installation, which also opens the other installed desktops.
 
 The central island: calendar, player and weather.
