@@ -384,7 +384,7 @@ Column {
             SliderRow {
                 icon: "󰂵"
                 label: I18n.t("GLASS_OPACITY")
-                enabled: !root.s.oled
+                enabled: !root.black      // only the screens in OLED mode keep opaque surfaces
                 opacity: enabled ? 1 : 0.4
                 value: (root.s.transparency - 0.3) / 0.65
                 valueText: Math.round(root.s.transparency * 100) + "%"
@@ -447,7 +447,7 @@ Column {
                 icon: "󰃟"
                 label: I18n.t("GLASS_EFFECT")
                 hint: I18n.t("GLASS_EFFECT_HINT")
-                enabled: !root.s.oled
+                enabled: !root.black      // only the screens in OLED mode keep opaque surfaces
                 checked: root.s.glassBlur
                 onToggled: root.s.glassBlur = !root.s.glassBlur
             }
