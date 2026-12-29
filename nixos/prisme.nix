@@ -77,7 +77,6 @@ in
       enable = true;
       alsa.enable = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber.enable = true;
     };
     # The phone volume rule of the DE (WirePlumber)
@@ -106,7 +105,7 @@ in
     ];
 
     environment.systemPackages = with pkgs; [
-      quickshell kitty greetd
+      quickshell kitty greetd git
       xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
       xdg-utils xdg-user-dirs
       grim slurp wl-clipboard cliphist wtype hyprsunset
