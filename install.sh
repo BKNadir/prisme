@@ -610,6 +610,7 @@ without_greeter() {
     local dm; dm="$(login_screen)"
     if [ "$dm" = greetd.service ] && our_greeter; then
         sudo systemctl disable greetd
+        if [ "$PM" = apt ]; then sudo systemctl unmask getty@tty1.service 2>/dev/null || true; fi
         dm="$(cat "$REPLACED" 2>/dev/null || true)"
         if [ -f /etc/greetd/config.toml.before-prisme ]; then
             sudo mv /etc/greetd/config.toml.before-prisme /etc/greetd/config.toml
@@ -674,6 +675,11 @@ install_greeter() {
         mkdir -p "$(dirname "$REPLACED")"
         printf '%s\n' "$dm" > "$REPLACED"
         sudo systemctl disable "$dm" || true
+    fi
+    if [ "$PM" = apt ]; then
+        # Debian's greetd unit only conflicts getty@tty7; our greeter uses tty1
+        sudo systemctl mask getty@tty1.service 2>/dev/null || true
+        sudo systemctl stop getty@tty1.service 2>/dev/null || true
     fi
     sudo systemctl enable greetd
 
@@ -787,24 +793,27 @@ install_wallpapers() {
 install_fonts() {
     [ "$PM" = apt ] || return 0
     command -v fc-list >/dev/null || return 0
-    local need="" dir="$HOME/.local/share/fonts/nerd" tmp name
+    local need="" dir="/usr/share/fonts/truetype/prisme-nerd" tmp name
     fc-list 2>/dev/null | grep -qi "FiraCode Nerd Font" || need="$need FiraCode"
     fc-list 2>/dev/null | grep -qi "JetBrainsMono Nerd Font" || need="$need JetBrainsMono"
     [ -n "$need" ] || return 0
-    info "Fonts: Nerd Fonts (icons)"
-    mkdir -p "$dir"
+    info "Fonts: Nerd Fonts (icons, for the user and the login screen)"
     tmp="$(mktemp -d)"
     for name in $need; do
         curl -fsSL -o "$tmp/$name.zip" "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$name.zip" || continue
-        python3 - "$tmp/$name.zip" "$dir" <<'PY' || true
+        python3 - "$tmp/$name.zip" "$tmp/$name" <<'PY' || true
 import os, sys, zipfile
+out = sys.argv[2]
+os.makedirs(out, exist_ok=True)
 z = zipfile.ZipFile(sys.argv[1])
 for n in z.namelist():
     base = os.path.basename(n)
     if base and base.lower().endswith((".ttf", ".otf")) and "Windows" not in n:
-        open(os.path.join(sys.argv[2], base), "wb").write(z.read(n))
+        open(os.path.join(out, base), "wb").write(z.read(n))
 PY
     done
+    sudo install -d -m755 "$dir"
+    for name in $need; do [ -d "$tmp/$name" ] && sudo cp -n "$tmp/$name"/* "$dir/" || true; done
     rm -rf "$tmp"
     fc-cache -f "$dir" >/dev/null 2>&1 || true
 }

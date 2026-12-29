@@ -115,7 +115,6 @@ end
 hl.on("window.active", function(w) qs_pointer_rest(w); qs_border() end)
 hl.on("monitor.focused", function() qs_border() end)
 hl.on("config.reloaded", function() qs_pointer_rest(); qs_border() end)
-pcall(qs_border)
 
 -- A screen plugged in shows a desktop that is already open rather than a new empty one: the one it had the last time,
 -- whatever its socket, else the first that no screen shows. With none left to show, the new one stays.
@@ -373,8 +372,7 @@ else
     hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3, bezier = "smooth", style = "popin 85%" })
     hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "drip", style = "slidefade 15%" })
 end
--- The colour of the border changes at once (grey on an OLED screen when focus goes there, no fade)
-hl.animation({ leaf = "border",     enabled = false })
+hl.animation({ leaf = "border",     enabled = true, speed = 6, bezier = "smooth" })
 hl.animation({ leaf = "fade",       enabled = true, speed = 4, bezier = "smooth" })
 -- OLED screens keep only shades of grey: the active border of a window on such a screen follows it.
 local function is_oled_screen(name)
@@ -384,14 +382,28 @@ end
 function qs_border()
     local m = hl.get_active_monitor()
     local name = m and m.name or ""
-    local colors = is_oled_screen(name)
+    local oled = is_oled_screen(name)
+    local colors = oled
         and { "rgb(c8cce0)", "rgb(8a8e9e)" }
         or { "rgb(" .. ui.accent .. ")", "rgb(" .. ui.accent2 .. ")" }
-    hl.config({ general = { col = {
-        active_border = { colors = colors, angle = 45 },
-        inactive_border = ui.oled and "rgba(ffffff10)" or "rgba(ffffff18)",
-    } } })
+    local function apply()
+        hl.config({ general = { col = {
+            active_border = { colors = colors, angle = 45 },
+            inactive_border = ui.oled and "rgba(ffffff10)" or "rgba(ffffff18)",
+        } } })
+    end
+    if oled then
+        -- Already grey on an OLED screen: no colour fade on the way there, then the fade comes back for other changes
+        hl.animation({ leaf = "border", enabled = false })
+        apply()
+        hl.timer(function()
+            hl.animation({ leaf = "border", enabled = true, speed = 6, bezier = "smooth" })
+        end, { timeout = 150, type = "oneshot" })
+    else
+        apply()
+    end
 end
+pcall(qs_border)
 
 -- Les surfaces Quickshell animent elles-mêmes leur apparition
 hl.animation({ leaf = "layers",     enabled = true, speed = 2, bezier = "smooth", style = "fade" })
