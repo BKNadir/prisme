@@ -10,6 +10,7 @@ Singleton {
     property bool powerOpen: false
     property bool helpOpen: false          // fenêtre d'aide des raccourcis
     property bool wallpaperPickerOpen: false // sélecteur animé de fond d'écran
+    property bool wallpaperWindowOpen: false // galerie des fonds d'écran, dans sa propre fenêtre
     // Shared by the file manager's windows
     property var fileClip: []
     property string fileClipMode: ""       // "" | "copy" | "cut"
@@ -128,6 +129,11 @@ Singleton {
         const reopen = !helpOpen;
         closeAll();
         helpOpen = reopen;
+    }
+
+    function openWallpaperWindow(): void {
+        if (MinimizedState.bring(I18n.t("WALLPAPERS"))) return;
+        wallpaperWindowOpen = true;
     }
 
     function toggleWallpaperPicker(): void {

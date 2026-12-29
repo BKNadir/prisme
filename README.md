@@ -124,7 +124,7 @@ The script was tested in a virtual machine on a plain Arch and on KDE, GNOME, Xf
 - Clipboard history, screenshots, notifications, screen lock.
 - Notifications in eight looks (glass, neon, terminal, comic, ticket, sticky note, aurora, line) and eight movements, to choose in Settings → Notifications.
 - Light, dark or **OLED** (pure black, set per screen, with burn-in protection; on those screens, accents and window borders turn to shades of grey).
-- Animated wallpaper picker, with a wallpaper for each of the six theme colors. Accent color of your choice: the wallpaper's colors or a fixed palette; turned grey on a screen in OLED mode.
+- Animated wallpaper picker, with a wallpaper for each of the six theme colors. Accent color of your choice: the wallpaper's colors or a fixed palette; turned grey on a screen in OLED mode. The full gallery opens in its own window, always floating (Super + T does not tile it).
 - Six interface styles: glass, matte, neon, retro, minimal and aurora, in *Settings → Appearance*.
 - **Icons on the right of the bar**: each one can be hidden, and dragged into another place. In *Settings → Bar*.
 - **Startup applications**: those that set their own autostart (Steam, Discord…) are listed too, and a window minimized to the bar is still there at the next login. Steam and Discord start in the background, with their icon in the bar.

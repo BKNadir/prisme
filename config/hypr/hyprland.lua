@@ -450,6 +450,29 @@ hl.window_rule({
     center = true,
     size = "1240 800",
 })
+-- Galerie des fonds d'écran : fenêtre flottante, jamais accolée (Super + T ne la bascule pas)
+local wallpaper_titles = { "الخلفيات", "Tapety", "Baggrunde", "Hintergrundbilder", "Ταπετσαρίες", "Wallpapers", "Fondos de pantalla", "Taustakuvat", "Fonds d'écran", "טפטים", "वॉलपेपर", "Háttérképek", "Wallpaper", "Sfondi", "壁紙", "배경 화면", "Bakgrunner", "Achtergronden", "Tapety", "Papéis de parede", "Tapete", "Обои", "Bakgrundsbilder", "Duvar kağıtları", "Шпалери", "Hình nền", "壁纸" }
+local function is_wallpaper_window(w)
+    if not w then return false end
+    local title = w.title or ""
+    for _, t in ipairs(wallpaper_titles) do
+        if title == t or w.initialTitle == t then return true end
+    end
+    return false
+end
+local function lua_regex(s) return (s:gsub("([%(%)%.%%%+%-%*%?%[%]%^%$])", "%%%1")) end
+hl.window_rule({
+    name = "qs-wallpaper-window",
+    match = { class = "^org\\.quickshell$", title = "^(" .. table.concat((function()
+        local out = {}
+        for _, t in ipairs(wallpaper_titles) do out[#out + 1] = lua_regex(t) end
+        return out
+    end)(), "|") .. ")$" },
+    float = true,
+    center = true,
+    size = "1180 800",
+    tile = false,
+})
 -- Écran et applis du téléphone (My Phone) : flottants, à la taille que la fenêtre demande
 hl.window_rule({
     name = "my-phone-window",
@@ -672,7 +695,11 @@ end)
 hl.on("window.update_rules", function(w)
     if w and enlarged[w.address] and w.fullscreen == 2 and w.fullscreen_client == 1 then full_state(w, 0) end
 end)
-bind("win.float",      mod .. " + T",         hl.dsp.window.float({ action = "toggle" }), "CAT_WIN|BIND_WIN_FLOAT")
+local function qs_toggle_float()
+    if is_wallpaper_window(hl.get_active_window()) then return end
+    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+end
+bind("win.float",      mod .. " + T",         qs_toggle_float, "CAT_WIN|BIND_WIN_FLOAT")
 bind("win.split.toggle", mod .. " + J",       hl.dsp.layout("togglesplit"),              "CAT_WIN|BIND_WIN_SPLIT_DIR")
 bind("win.split.swap",   mod .. " + K",       hl.dsp.layout("swapsplit"),                "CAT_WIN|BIND_WIN_SPLIT_SWAP")
 bind("win.group",        mod .. " + G",       hl.dsp.group.toggle(),                     "CAT_WIN|BIND_WIN_GROUP")

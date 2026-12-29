@@ -12,6 +12,7 @@ import Quickshell.Io
 //   qs ipc call panel toggle wifi|bluetooth|audio|system|media|settings
 //   qs ipc call lock lock
 //   qs ipc call wallpaper toggle | open | close | next | prev | random | set <chemin>
+//   qs ipc call wallpapers toggle | open | close
 //   qs ipc call files toggle | open [chemin/uri] | close
 //   qs ipc call calculator toggle | open | close
 ShellRoot {
@@ -20,7 +21,7 @@ ShellRoot {
     property bool shown: false
     readonly property var surfaces: [
         "Launcher", "PowerMenu", "Idle", "Notifications", "PolkitDialog", "Osd", "KeyboardOsd",
-        "Panels", "Help", "WallpaperPicker", "FileManager", "TaskManager", "Calculator", "FilePicker", "PortalChooser", "Osk",
+        "Panels", "Help", "WallpaperPicker", "WallpaperWindow", "FileManager", "TaskManager", "Calculator", "FilePicker", "PortalChooser", "Osk",
         "OskHandle", "PhoneCare", "PluggedScreen", "LidPrompt", "ScreenIdentify", "ControlCenter", "NightLight", "Calibration"
     ]
     Timer { interval: 1; running: true; onTriggered: root.shown = true }
