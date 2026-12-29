@@ -91,8 +91,10 @@ Singleton {
         id: file
         path: Quickshell.shellPath("settings.json")
         watchChanges: true
+        blockLoading: true      // never export or save defaults before the saved settings are read
         printErrors: false
         onFileChanged: reload()
+        onLoaded: hyprExport.restart()
         onAdapterUpdated: {
             writeAdapter();
             hyprExport.restart();
@@ -333,7 +335,7 @@ Singleton {
     }
     Timer { interval: 600; running: true; onTriggered: if (WallpaperState.path !== "") colorOf.running = true }
 
-    Component.onCompleted: { hyprExport.restart(); GreeterSync.schedule(); }
+    Component.onCompleted: GreeterSync.schedule()
 
     function reset(): void {
         adapter.accent = "bleu";

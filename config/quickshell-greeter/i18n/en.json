@@ -8,8 +8,11 @@
   "DEMO_SENT_TO_GREETD": "Command sent to greetd",
   "DEMO_SIGN_IN": "Simulated sign-in",
   "DEMO_TITLE": "Session manager preview",
+  "ERR_FACE_UNKNOWN": "Face not recognised",
   "ERR_NO_SESSION": "No session found",
   "ERR_SIGN_IN": "Sign-in failed",
+  "FACE_LOOKING": "Looking for your face…",
+  "FACE_UNLOCK": "Unlock with face",
   "KBD_ONSCREEN": "On-screen keyboard",
   "KEY_ESC": "Esc",
   "LANG": "Language",
@@ -30,8 +33,5 @@
   "WAYLAND": "Wayland",
   "X11": "X11",
   "X_SESSION": "%1 session",
-  "X_SESSIONS": "%1 sessions",
-  "FACE_LOOKING": "Looking for your face…",
-  "FACE_UNLOCK": "Unlock with face",
-  "ERR_FACE_UNKNOWN": "Face not recognised"
+  "X_SESSIONS": "%1 sessions"
 }

@@ -8,8 +8,11 @@
   "DEMO_SENT_TO_GREETD": "Commande envoyée à greetd",
   "DEMO_SIGN_IN": "Connexion simulée",
   "DEMO_TITLE": "Aperçu du gestionnaire de session",
+  "ERR_FACE_UNKNOWN": "Visage non reconnu",
   "ERR_NO_SESSION": "Aucune session trouvée",
   "ERR_SIGN_IN": "Échec de la connexion",
+  "FACE_LOOKING": "Recherche de ton visage…",
+  "FACE_UNLOCK": "Déverrouiller avec le visage",
   "KBD_ONSCREEN": "Clavier tactile",
   "KEY_ESC": "Échap",
   "LANG": "Langue",
@@ -30,8 +33,5 @@
   "WAYLAND": "Wayland",
   "X11": "X11",
   "X_SESSION": "%1 session",
-  "X_SESSIONS": "%1 sessions",
-  "FACE_LOOKING": "Recherche de ton visage…",
-  "FACE_UNLOCK": "Déverrouiller avec le visage",
-  "ERR_FACE_UNKNOWN": "Visage non reconnu"
+  "X_SESSIONS": "%1 sessions"
 }
