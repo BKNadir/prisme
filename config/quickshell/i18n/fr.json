@@ -1290,5 +1290,7 @@
   "MSG_RECIPIENT": "Nom ou numéro",
   "SWITCH_ACCOUNT": "Autre compte",
   "SWITCH_ACCOUNT_ASK": "Changer de compte ? La session sera fermée.",
-  "UNLOCK": "Déverrouiller"
+  "UNLOCK": "Déverrouiller",
+  "CALL_UNAVAILABLE": "Les appels demandent le téléphone connecté en Bluetooth.",
+  "NO_CONTACTS": "Aucun contact sur le téléphone pour le moment"
 }

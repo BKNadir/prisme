@@ -10,6 +10,13 @@ Column {
     readonly property bool home: tab === "home"
     readonly property var status: Phone.topics.status ?? null
     readonly property int unread: (Phone.topics.conversations ?? []).reduce((sum, c) => sum + c.unread, 0)
+    property var pendingWrite: null    // { name, number } asked from another tab
+
+    // Switches to Messages and opens the conversation with this person
+    function openMessages(name: string, number: string): void {
+        root.pendingWrite = { name: name, number: number };
+        Phone.tab = "messages";
+    }
 
     PanelHeader { icon: "󰏲"; title: "My Phone" }
 
@@ -18,8 +25,9 @@ Column {
         spacing: 6
         Repeater {
             model: [
-                { tab: "home", icon: "󰋜" }, { tab: "messages", icon: "󰍡" }, { tab: "notifications", icon: "󰂚" },
-                { tab: "people", icon: "󰏲" }, { tab: "photos", icon: "󰋩" }, { tab: "apps", icon: "󰀻" }
+                { tab: "home", icon: "󰋜" }, { tab: "messages", icon: "󰍡" }, { tab: "contacts", icon: "󰀄" },
+                { tab: "notifications", icon: "󰂚" }, { tab: "people", icon: "󰏲" }, { tab: "photos", icon: "󰋩" },
+                { tab: "apps", icon: "󰀻" }
             ]
             delegate: BarItem {
                 required property var modelData
@@ -54,9 +62,20 @@ Column {
         height: 500
         active: !root.home
         visible: active
-        sourceComponent: ({ messages: messages, notifications: notifications, people: people, photos: photos, apps: apps })[root.tab] ?? null
+        sourceComponent: ({ messages: messages, contacts: contacts, notifications: notifications, people: people,
+                            photos: photos, apps: apps })[root.tab] ?? null
+        onLoaded: {
+            if (root.tab !== "messages" || root.pendingWrite === null) return;
+            const target = root.pendingWrite;
+            root.pendingWrite = null;
+            item.write(target.name, target.number);
+        }
     }
     Component { id: messages; PhoneMessages {} }
+    Component {
+        id: contacts
+        PhoneContacts { onWrite: (name, number) => root.openMessages(name, number) }
+    }
     Component { id: notifications; PhoneNotifications {} }
     Component { id: photos; PhonePhotos {} }
     Component { id: apps; PhoneApps {} }
