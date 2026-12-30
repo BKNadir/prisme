@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Génère ~/.config/kitty/qs-theme.conf aux couleurs du DE (accent, transparence, OLED).
-Usage: qs-kitty-theme [accent_hex accent2_hex transparency oled]  (sans args : lit settings.json)."""
+"""Génère le thème du terminal aux couleurs du DE : kitty (~/.config/kitty/qs-theme.conf),
+fastfetch (~/.config/prisme/terminal/prisme-ff.jsonc + logo ASCII) et oh-my-posh
+(~/.config/prisme/terminal/prisme.omp.json).
+Usage: qs-kitty-theme [accent_hex accent2_hex transparency oled [font]]  (sans args : lit settings.json)."""
 import json
 import os
 import subprocess
@@ -15,6 +17,10 @@ ACCENTS = {
     "cyan":   ["#7fdcf0", "#8ab4ff"],
 }
 
+
+# Logo Arch détaillé (fastfetch arch3), colorié avec les couleurs du thème
+ARCH_ART = '                  -`\n                 .o+`\n                `ooo/\n               `+oooo:\n              `+oooooo:\n              -+oooooo+:\n            `/:-:++oooo+:\n           `/++++/+++++++:\n          `/++++++++++++++:\n         `/+++ooooooooooooo/`\n        ./ooosssso++osssssso+`\n       .oossssso-````/ossssss+`\n      -osssssso.      :ssssssso.\n     :osssssss/        osssso+++.\n    /ossssssss/        +ssssooo/-\n  `/ossssso+/:-        -:/+osssso+-\n `+sso+:-`                 `.-/+oso:\n`++:.                           `-/+/\n.`                                 `/'
+
 def hex_rgb(h):
     h = h.lstrip("#")
     if len(h) == 3:
@@ -27,6 +33,124 @@ def rgb_hex(rgb):
 def mix(a, b, t):
     ra, rb = hex_rgb(a), hex_rgb(b)
     return rgb_hex(tuple(ra[i] * t + rb[i] * (1 - t) for i in range(3)))
+
+
+INK = "#0b0d14"
+
+def write_if_changed(path, text):
+    try:
+        if open(path, encoding="utf-8").read() == text:
+            return False
+    except OSError:
+        pass
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return True
+
+
+def os_id():
+    try:
+        for line in open("/etc/os-release", encoding="utf-8"):
+            k, _, v = line.partition("=")
+            if k == "ID":
+                return v.strip().strip('"').lower()
+    except OSError:
+        pass
+    return "linux"
+
+
+def write_terminal_theme(accent, accent2, bg, fg, transparency, black, oled, font):
+    """fastfetch + oh-my-posh, aux mêmes couleurs que le thème du DE."""
+    base = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "prisme", "terminal")
+    cyan = "#7fdcf0"
+    red = "#ff7e94"
+    bright = mix(accent, "#ffffff", 0.72)
+    surface = mix(accent, bg, 0.35)
+    palette = {"accent": accent, "accent2": accent2, "bg": bg, "fg": fg, "red": red, "cyan": cyan, "bright": bright}
+
+    # --- fastfetch : logo ASCII multicolore + config ---
+    logo_path = os.path.join(base, "prisme-logo.txt")
+    if os_id() in ("arch", "archarm", "archlinux", "cachyos", "manjaro", "endeavouros", "garuda", "artix"):
+        def seq(h):
+            r, g, b = hex_rgb(h)
+            return f"\x1b[38;2;{r};{g};{b}m"
+        chars = {"o": accent, "s": accent2, "+": bright, "`": cyan, "/": cyan, "\\": accent2,
+                 ".": cyan, ":": cyan, "-": cyan, ",": cyan, "_": cyan, "'": cyan}
+        lines = []
+        for i, line in enumerate(ARCH_ART.splitlines()):
+            out = ""
+            for ch in line:
+                if ch == " ":
+                    out += " "
+                else:
+                    c = chars.get(ch, accent)
+                    if ch == "o" and i >= 12:
+                        c = mix(accent, fg, 0.35)
+                    out += seq(c) + ch
+            lines.append(out + "\x1b[0m")
+        logo = "\n".join(lines) + "\n"
+        write_if_changed(logo_path, logo)
+        logo_cfg = {"type": "file", "source": logo_path, "padding": {"top": 1, "right": 2}}
+    else:
+        logo_cfg = {"type": "small", "color": {"1": "blue", "2": "magenta"}, "padding": {"top": 1}}
+    ff = {
+        "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+        "logo": logo_cfg,
+        "display": {"separator": " "},
+        "modules": [
+            {"key": "{#35}╭─ Prisme ──{#35}╮", "type": "custom"},
+            {"key": "{#34}│ 󰀄 {#keys}user    │", "type": "title", "format": "{user-name}"},
+            {"key": "{#35}│ 󰇅 {#keys}hname   │", "type": "title", "format": "{host-name}"},
+            {"key": "{#36}│ 󰅐 {#keys}uptime  │", "type": "uptime"},
+            {"key": "{#34}│ {icon} {#keys}distro  │", "type": "os"},
+            {"key": "{#35}│  {#keys}kernel  │", "type": "kernel"},
+            {"key": "{#34}│  {#keys}term    │", "type": "terminal"},
+            {"key": "{#35}│  {#keys}shell   │", "type": "shell"},
+            {"key": "{#36}│ 󰍛 {#keys}cpu     │", "type": "cpu", "showPeCoreCount": True},
+            {"key": "{#34}│ 󰉉 {#keys}disk    │", "type": "disk", "folders": "/"},
+            {"key": "{#35}│  {#keys}memory  │", "type": "memory"},
+            {"key": "{#36}│ 󰩟 {#keys}network │", "type": "localip", "format": "{ipv4} ({ifname})"},
+            {"key": "{#35}├───────────┤", "type": "custom"},
+            {"key": "{#34}│  {#keys}colors  │", "type": "colors", "symbol": "circle"},
+            {"key": "{#35}╰───────────╯", "type": "custom"},
+        ],
+    }
+    write_if_changed(os.path.join(base, "prisme-ff.jsonc"), json.dumps(ff, indent=2, ensure_ascii=False) + "\n")
+
+    # --- oh-my-posh : garde la forme des bulles, seules les couleurs suivent le thème (git inchangé) ---
+    template = os.path.expanduser("~/.config/ohmyposh/EDM115-newline.omp.json")
+    try:
+        d = json.load(open(template, encoding="utf-8"))
+    except Exception:
+        return
+    try:
+        if d.get("transient_prompt"):
+            d["transient_prompt"]["foreground"] = fg
+        left = d["blocks"][0]["segments"]
+        for seg in left:
+            t = seg.get("type")
+            if t == "text":
+                seg["foreground"] = fg
+            elif t == "session":
+                seg["background"] = surface
+                seg["foreground"] = fg
+            elif t == "root":
+                seg["background"] = surface
+                seg["foreground"] = red
+            elif t == "os":
+                seg["background"] = accent
+                seg["foreground"] = INK
+            elif t == "path":
+                seg["background"] = accent2
+                seg["foreground"] = INK
+        bottom = d["blocks"][2]["segments"][0]
+        bottom["foreground"] = fg
+        bottom["template"] = "\u2570\u2500 <" + accent2 + ">\u276f\u276f</>"
+        write_if_changed(os.path.join(base, "prisme.omp.json"), json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
 
 def main():
     args = sys.argv[1:]
@@ -102,6 +226,8 @@ def main():
         if old is not None:
             subprocess.run(["pkill", "-USR1", "-x", "kitty"], stdout=subprocess.DEVNULL,
                            stderr=subprocess.DEVNULL)
+    # The terminal welcome banner and prompt bubbles follow the same colours
+    write_terminal_theme(accent, accent2, bg, fg, transparency, black, oled, font)
     return 0
 
 if __name__ == "__main__":
