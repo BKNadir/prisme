@@ -581,6 +581,8 @@ impl Phone {
                 let closed = self.keep_away(phone, true).and_then(|()| self.close_music());
                 self.settling.store(false, Ordering::Relaxed);
                 closed?;
+                self.heard_here.store(false, Ordering::Relaxed);
+                self.refresh()?;
             }
             "phone.connect" => self.call(phone, stays_away(&objects[phone][DEVICE]))?,
             "phone.disconnect" => {

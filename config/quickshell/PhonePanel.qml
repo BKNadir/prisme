@@ -50,8 +50,17 @@ Column {
             player: modelData
         }
     }
+    // Where the phone's sound is heard: always available while it is connected, even without music
+    Text {
+        visible: root.home && Phone.phone !== null && Phone.connected && Phone.players.length === 0
+        anchors.horizontalCenter: parent.horizontalCenter
+        text: I18n.t("AUDIO_PLAYBACK")
+        color: Theme.fgDim
+        font.family: Theme.font
+        font.pixelSize: Theme.fontSize - 2
+    }
     PhoneSound {
-        visible: root.home && Phone.phone !== null && Phone.players.length > 0
+        visible: root.home && Phone.phone !== null && Phone.connected
         anchors.horizontalCenter: parent.horizontalCenter
     }
 
