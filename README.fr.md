@@ -45,7 +45,7 @@ Le script s'occupe du reste. Ses questions viennent en premier ; une fois tes ch
 
 **Redémarre** à la fin, connecte-toi, et le bureau s'ouvre. Si tu as gardé ton écran de connexion, choisis Hyprland dans sa liste. Sans aucun écran de connexion, connecte-toi dans la console et tape `start-hyprland`.
 
-Pour changer d'avis sur l'écran de connexion, relance `install.sh` : il repose la question.
+Pour changer d'avis sur l'écran de connexion, relance `install.sh` : il repose la question. Il demande aussi si tu veux le **terminal personnalisé Prisme** (bandeau fastfetch et bulles oh-my-posh aux couleurs du thème) : l'ancien `~/.zshrc` est sauvegardé dans `~/.dotfiles-backup-…` avant d'être remplacé, puis il n'est plus modifié, sauf si tu relances `install.sh`.
 
 ```sh
 ~/dotfiles/install.sh --apps   # choisir d'autres logiciels plus tard

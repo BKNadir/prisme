@@ -45,7 +45,7 @@ The script takes care of the rest. Its questions come first; once you have chose
 
 **Restart** when it is done, log in, and the desktop opens. If you kept your own login screen, choose Hyprland in its list. With no login screen at all, log in on the text console and type `start-hyprland`.
 
-To change your mind about the login screen, run `install.sh` again: it asks the question again.
+To change your mind about the login screen, run `install.sh` again: it asks the question again. It also asks whether you want the **Prisme custom terminal** (fastfetch banner and oh-my-posh bubbles in the theme colors): the old `~/.zshrc` is saved in `~/.dotfiles-backup-…` before being replaced, and is not modified afterwards unless you run `install.sh` again.
 
 ```sh
 ~/dotfiles/install.sh --apps   # choose other programs later

@@ -168,6 +168,8 @@ link_files() {
         link "$d" "$HOME/.config/$(basename "$d")"
     done
     for f in "$DOT"/home/.[!.]*; do
+        # ~/.zshrc is installed once by install_zshrc (not linked, never overwritten by updates)
+        [ "$(basename "$f")" = ".zshrc" ] && continue
         link "$f" "$HOME/$(basename "$f")"
     done
     for f in "$DOT"/bin/*; do
@@ -884,6 +886,40 @@ PY
     fc-cache -f "$dir" >/dev/null 2>&1 || true
 }
 
+# ~/.zshrc is copied once at installation (never linked, so updates do not touch it).
+# Re-running the installer backs up the existing file before writing the new one.
+install_zshrc() {
+    local template="$DOT/config/zsh/zshrc.template" dst="$HOME/.zshrc" custom=1 a
+    [ -r "$template" ] || { warn "zsh template missing: $template"; return 0; }
+    if [ -t 0 ]; then
+        echo
+        read -rp "Custom Prisme terminal theme (fastfetch banner and oh-my-posh bubbles in the theme colours)? [Y/n] " a || a=""
+        [[ "$a" =~ ^[nN] ]] && custom=0
+    fi
+    if [ -e "$dst" ] || [ -L "$dst" ]; then
+        mkdir -p "$BACKUP"
+        if [ -L "$dst" ] && [ -r "$dst" ]; then cp -L "$dst" "$BACKUP/zshrc" 2>/dev/null || true
+        else cp -a "$dst" "$BACKUP/zshrc" 2>/dev/null || true; fi
+        warn "saved: $dst -> $BACKUP/zshrc"
+    fi
+    sed "s/@CUSTOM@/$custom/" "$template" > "$dst"
+    if [ "$custom" = 1 ]; then
+        info "zsh configuration: Prisme custom terminal (banner and prompt follow the theme colours)"
+        if ! command -v oh-my-posh >/dev/null; then
+            if [ "$PM" = pacman ] && { command -v yay >/dev/null || command -v paru >/dev/null; }; then
+                info "Installing oh-my-posh (AUR)"
+                { command -v yay >/dev/null && yay -S --needed --noconfirm oh-my-posh-bin; } ||
+                { command -v paru >/dev/null && paru -S --needed --noconfirm oh-my-posh-bin; } ||
+                    warn "oh-my-posh could not be installed (AUR oh-my-posh-bin)"
+            else
+                warn "oh-my-posh is not installed (AUR oh-my-posh-bin, unavailable on Debian): the bubble prompt falls back to the simple prompt"
+            fi
+        fi
+    else
+        info "zsh configuration: standard (without the Prisme custom terminal theme)"
+    fi
+}
+
 install_user() {
     info "User folders (Pictures, Documents…)"
     xdg-user-dirs-update || true
@@ -900,6 +936,7 @@ install_user() {
         [ ! -d "$omz" ] || [ -e "$omz/custom/plugins/${plug#*/}" ] ||
             git clone -q --depth 1 "https://github.com/$plug.git" "$omz/custom/plugins/${plug#*/}" || warn "$plug could not be downloaded"
     done
+    install_zshrc
 
     install_wallpapers "$DOT"/wallpapers/*.jpg
     install_fonts
