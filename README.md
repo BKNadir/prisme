@@ -129,6 +129,7 @@ The script was tested in a virtual machine on a plain Arch and on KDE, GNOME, Xf
 - **Icons on the right of the bar**: each one can be hidden, and dragged into another place. In *Settings → Bar*.
 - **Startup applications**: those that set their own autostart (Steam, Discord…) are listed too, and a window minimized to the bar is still there at the next login. Steam and Discord start in the background, with their icon in the bar.
 - **Compressed memory** (zram), from 0 to the memory of the PC: apps are not closed when it runs short. In *Settings → Storage*.
+- **Terminal**: fastfetch welcome banner and oh-my-posh bubble prompt in the theme colors, distribution logo; offered at installation, old `~/.zshrc` backed up.
 - Interface translated into **27 languages**.
 - System fonts can be chosen (interface, icons, terminal), and the icon and cursor theme lists show previews.
 - **Weather** in the central island, with an animated icon that follows the sky outside, and the next five days in its menu. City, unit, color or monochrome, animated or not: your choice.
@@ -152,6 +153,10 @@ The launcher and the clipboard history:
 The wallpaper picker:
 
 ![Wallpaper picker](docs/screenshots/wallpaper.webp)
+
+The terminal (option offered at installation): fastfetch banner and oh-my-posh bubble prompt in the theme colors, with the distribution logo (here Debian):
+
+![Terminal](docs/screenshots/terminal.webp)
 
 The login screen:
 
