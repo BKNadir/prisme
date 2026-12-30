@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Bandeau d'accueil du terminal (fastfetch) aux couleurs du thème Prisme.
+# Fenêtre étroite : le logo passe au-dessus du cadre au lieu de couper les lignes d'infos.
+cfg="$HOME/.config/prisme/terminal/prisme-ff.jsonc"
+[ -r "$cfg" ] || cfg="examples/13"
+cols=""
+if [ -t 1 ]; then
+    cols=$(tput cols 2>/dev/null || true)
+    [[ "$cols" =~ ^[0-9]+$ ]] || cols=$(stty size 2>/dev/null | awk '{print $2}')
+fi
+extra=()
+if [[ "$cols" =~ ^[0-9]+$ ]]; then
+    # Logo à gauche seulement si la ligne la plus longue (CPU) tient à côté
+    [ "$cols" -lt 112 ] && extra+=(--logo-position top)
+    # Fenêtre très étroite : ligne CPU raccourcie pour que rien ne se coupe
+    if [ "$cols" -lt 78 ]; then
+        narrow="${cfg%/*}/prisme-ff-narrow.jsonc"
+        [ -r "$narrow" ] && cfg="$narrow"
+    fi
+fi
+exec fastfetch --config "$cfg" "${extra[@]}"

@@ -94,29 +94,34 @@ def write_terminal_theme(accent, accent2, bg, fg, transparency, black, oled, fon
         logo_cfg = {"type": "file", "source": logo_path, "padding": {"top": 1, "right": 2}}
     else:
         logo_cfg = {"type": "small", "color": {"1": "blue", "2": "magenta"}, "padding": {"top": 1}}
-    ff = {
-        "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-        "logo": logo_cfg,
-        "display": {"separator": " "},
-        "modules": [
-            {"key": "{#35}╭─ Prisme ──{#35}╮", "type": "custom"},
-            {"key": "{#34}│ 󰀄 {#keys}user    │", "type": "title", "format": "{user-name}"},
-            {"key": "{#35}│ 󰇅 {#keys}hname   │", "type": "title", "format": "{host-name}"},
-            {"key": "{#36}│ 󰅐 {#keys}uptime  │", "type": "uptime"},
-            {"key": "{#34}│ {icon} {#keys}distro  │", "type": "os"},
-            {"key": "{#35}│  {#keys}kernel  │", "type": "kernel"},
-            {"key": "{#34}│  {#keys}term    │", "type": "terminal"},
-            {"key": "{#35}│  {#keys}shell   │", "type": "shell"},
-            {"key": "{#36}│ 󰍛 {#keys}cpu     │", "type": "cpu", "showPeCoreCount": True},
-            {"key": "{#34}│ 󰉉 {#keys}disk    │", "type": "disk", "folders": "/"},
-            {"key": "{#35}│  {#keys}memory  │", "type": "memory"},
-            {"key": "{#36}│ 󰩟 {#keys}network │", "type": "localip", "format": "{ipv4} ({ifname})"},
-            {"key": "{#35}├───────────┤", "type": "custom"},
-            {"key": "{#34}│  {#keys}colors  │", "type": "colors", "symbol": "circle"},
-            {"key": "{#35}╰───────────╯", "type": "custom"},
-        ],
-    }
+    modules = [
+        {"key": "{#35}╭─ Prisme ──{#35}╮", "type": "custom"},
+        {"key": "{#34}│ 󰀄 {#keys}user    │", "type": "title", "format": "{user-name}"},
+        {"key": "{#35}│ 󰇅 {#keys}hname   │", "type": "title", "format": "{host-name}"},
+        {"key": "{#36}│ 󰅐 {#keys}uptime  │", "type": "uptime"},
+        {"key": "{#34}│ {icon} {#keys}distro  │", "type": "os"},
+        {"key": "{#35}│  {#keys}kernel  │", "type": "kernel"},
+        {"key": "{#34}│  {#keys}term    │", "type": "terminal"},
+        {"key": "{#35}│  {#keys}shell   │", "type": "shell"},
+        {"key": "{#36}│ 󰍛 {#keys}cpu     │", "type": "cpu", "showPeCoreCount": True},
+        {"key": "{#34}│ 󰉉 {#keys}disk    │", "type": "disk", "folders": "/"},
+        {"key": "{#35}│  {#keys}memory  │", "type": "memory"},
+        {"key": "{#36}│ 󰩟 {#keys}network │", "type": "localip", "format": "{ipv4} ({ifname})"},
+        {"key": "{#35}├───────────┤", "type": "custom"},
+        {"key": "{#34}│  {#keys}colors  │", "type": "colors", "symbol": "circle"},
+        {"key": "{#35}╰───────────╯", "type": "custom"},
+    ]
+    ff = {"$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+          "logo": logo_cfg, "display": {"separator": " "}, "modules": modules}
     write_if_changed(os.path.join(base, "prisme-ff.jsonc"), json.dumps(ff, indent=2, ensure_ascii=False) + "\n")
+    # Narrow window: shorter CPU line so every row fits without wrapping
+    import copy
+    narrow = copy.deepcopy(modules)
+    for m in narrow:
+        if m.get("type") == "cpu":
+            m.clear(); m.update({"key": "{#36}│ 󰍛 {#keys}cpu     │", "type": "cpu", "format": "{1}"})
+    ffn = {"$schema": ff["$schema"], "logo": logo_cfg, "display": {"separator": " "}, "modules": narrow}
+    write_if_changed(os.path.join(base, "prisme-ff-narrow.jsonc"), json.dumps(ffn, indent=2, ensure_ascii=False) + "\n")
 
     # --- oh-my-posh : garde la forme des bulles, seules les couleurs suivent le thème (git inchangé) ---
     template = os.path.expanduser("~/.config/ohmyposh/EDM115-newline.omp.json")
