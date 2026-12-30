@@ -14,8 +14,8 @@ Singleton {
     function accent2On(screenName: string): color { return pairOn(screenName)[1] }
     function pairOn(screenName: string): var {
         const p = pair;
-        return screenName !== "" && Settings.oledOn(screenName)
-            ? [Settings.greyHex(p[0], 0.06), Settings.greyHex(p[1], 0.06)] : p;
+        // On an OLED screen the accent is pure white (no colour, maximum brightness)
+        return screenName !== "" && Settings.oledOn(screenName) ? ["#ffffff", "#ffffff"] : p;
     }
     function accentSoftOn(screenName: string): color {
         const c = accentOn(screenName);

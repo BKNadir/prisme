@@ -31,7 +31,7 @@ Singleton {
         const a = adapter.wallpaperColor1, b = adapter.wallpaperColor2;
         const ok = /^#[0-9a-fA-F]{6}$/.test(a) && /^#[0-9a-fA-F]{6}$/.test(b);
         const pair = ok ? [a, b] : (root.accents[adapter.accent] ?? root.accents["bleu"]);
-        return adapter.oled ? [root.greyHex(pair[0], 0.06), root.greyHex(pair[1], 0.06)] : pair;
+        return adapter.oled ? ["#ffffff", "#ffffff"] : pair;   // pure white on OLED
     }
 
     readonly property string themePath: {
