@@ -139,7 +139,7 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 - **Écran de verrouillage assorti à l'écran de connexion**, avec un bouton pour changer de compte (il ferme la session et revient à l'écran de connexion).
 - Écran de connexion aux mêmes couleurs, au choix à l'installation, qui ouvre aussi les autres bureaux installés.
 
-L'îlot central : calendrier, lecteur et météo.
+L'îlot central : calendrier, lecteur et météo. Quand la musique vient du téléphone, les boutons icônes de sortie audio (haut-parleur + téléphone / PC) s'affichent sous le lecteur, comme dans le panneau My Phone.
 
 ![Îlot central](docs/screenshots/island.webp)
 
@@ -313,6 +313,8 @@ Relie un téléphone Android au bureau, à la manière de Link to Windows : noti
 | *Accueil* | *Messages* | *Notifications* |
 | ![Appels](docs/screenshots/my-phone-calls.webp) | ![Photos](docs/screenshots/my-phone-photos.webp) | ![Applications](docs/screenshots/my-phone-apps.webp) |
 | *Appels* | *Photos* | *Applications* |
+
+Sur les captures, le téléphone est un téléphone de démonstration : les noms et numéros sont fictifs. L'accueil montre les lecteurs et le sélecteur de sortie audio (haut-parleur + téléphone / haut-parleur + PC).
 
 Il faut l'application « Lien avec Windows » sur le téléphone et un compte Microsoft. Cette partie est écrite en Rust, dans `my-phone/`. Elle a été essayée avec peu de téléphones. Ce projet n'est pas lié à Microsoft.
 

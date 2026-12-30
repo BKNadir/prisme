@@ -137,7 +137,7 @@ The script was tested in a virtual machine on a plain Arch and on KDE, GNOME, Xf
 - **Lock screen matching the login screen**, with a button to switch account (it closes the session and goes back to the login screen).
 - Matching login screen, optional at installation, which also opens the other installed desktops.
 
-The central island: calendar, player and weather.
+The central island: calendar, player and weather. When the music comes from the phone, the audio-output icon buttons (speaker + phone / PC) appear under the player, as in the My Phone panel.
 
 ![Central island](docs/screenshots/island.webp)
 
@@ -311,6 +311,8 @@ Links an Android phone to the desktop, in the manner of Link to Windows: notific
 |                     *Home*                     |                      *Messages*                      |                        *Notifications*                         |
 | ![Calls](docs/screenshots/my-phone-calls.webp) |   ![Photos](docs/screenshots/my-phone-photos.webp)   |          ![Apps](docs/screenshots/my-phone-apps.webp)          |
 |                    *Calls*                     |                       *Photos*                       |                             *Apps*                             |
+
+The screenshots use a demo phone: names and numbers are fictional. The home screen shows the players and the audio-output selector (speaker + phone / speaker + PC).
 
 It needs the "Link to Windows" app on the phone and a Microsoft account. This part is written in Rust, in `my-phone/`. It has been tried with few phones so far. This project is not affiliated with Microsoft.
 
