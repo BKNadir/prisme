@@ -191,9 +191,10 @@ Row {
             } else if (mouse.button === Qt.RightButton && modelData.hasMenu) {
                 const p = ti.mapToItem(null, 0, ti.height + 8);
                 modelData.display(root.barWindow, p.x, p.y);
-            } else if (mouse.button === Qt.LeftButton && ident.includes("steam")) {
-                // Steam's tray icon ignores Activate: open its window instead
-                Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/qs-defaults", "open", "steam.desktop"]);
+            } else if (mouse.button === Qt.LeftButton && (ident.includes("steam") || ident.includes("discord"))) {
+                // Steam and Discord tray icons ignore Activate: open (or bring back) their window instead
+                const app = ident.includes("steam") ? "steam.desktop" : "discord.desktop";
+                Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/qs-defaults", "open", app]);
             } else if (modelData.onlyMenu && modelData.hasMenu) {
                 const p = ti.mapToItem(null, 0, ti.height + 8);
                 modelData.display(root.barWindow, p.x, p.y);
