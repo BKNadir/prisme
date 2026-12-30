@@ -4,7 +4,9 @@
 cfg="$HOME/.config/prisme/terminal/prisme-ff.jsonc"
 [ -r "$cfg" ] || cfg="examples/13"
 cols=""
-if [ -t 1 ]; then
+# Optional width given by the caller (zsh TRAPWINCH knows the new COLUMNS at once)
+[[ "${1:-}" =~ ^[0-9]+$ ]] && cols="$1"
+if [ -z "$cols" ] && [ -t 1 ]; then
     cols=$(stty size 2>/dev/null | awk '{print $2}')
     [[ "$cols" =~ ^[0-9]+$ ]] || cols=$(tput cols 2>/dev/null || true)
 fi
