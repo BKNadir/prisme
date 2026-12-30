@@ -5,8 +5,8 @@ cfg="$HOME/.config/prisme/terminal/prisme-ff.jsonc"
 [ -r "$cfg" ] || cfg="examples/13"
 cols=""
 if [ -t 1 ]; then
-    cols=$(tput cols 2>/dev/null || true)
-    [[ "$cols" =~ ^[0-9]+$ ]] || cols=$(stty size 2>/dev/null | awk '{print $2}')
+    cols=$(stty size 2>/dev/null | awk '{print $2}')
+    [[ "$cols" =~ ^[0-9]+$ ]] || cols=$(tput cols 2>/dev/null || true)
 fi
 extra=()
 if [[ "$cols" =~ ^[0-9]+$ ]]; then
