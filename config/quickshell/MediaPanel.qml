@@ -284,9 +284,21 @@ Column {
     }
 
     // ---- Where the phone's music is heard ----
-    PhoneSound {
-        visible: Media.phone !== null && Phone.phone !== null
+    Column {
+        visible: Phone.phone !== null && Phone.connected
         anchors.horizontalCenter: parent.horizontalCenter
+        spacing: 6
+        Text {
+            visible: Media.phone === null
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: I18n.t("AUDIO_PLAYBACK")
+            color: Theme.fgDim
+            font.family: Theme.font
+            font.pixelSize: Theme.fontSize - 2
+        }
+        PhoneSound {
+            anchors.horizontalCenter: parent.horizontalCenter
+        }
     }
 
     // ---- Choix du lecteur (si plusieurs) ----

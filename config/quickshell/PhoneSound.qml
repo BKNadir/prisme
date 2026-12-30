@@ -39,7 +39,8 @@ Row {
                 spacing: 6
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "󰕾"
+                    // Active route: full speaker; inactive route: muted speaker, greyed
+                    text: chip.current ? "󰕾" : "󰖁"
                     color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                     font.family: Theme.iconFont
                     font.pixelSize: Math.round(14 * Theme.ts)
@@ -47,7 +48,7 @@ Row {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: chip.modelData.icon
-                    color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
+                    color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                     font.family: Theme.iconFont
                     font.pixelSize: Math.round(17 * Theme.ts)
                 }
