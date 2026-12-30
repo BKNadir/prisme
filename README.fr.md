@@ -306,7 +306,7 @@ L'assistant demande de replier et de tourner le PC, et apprend ainsi ses capteur
 
 ### My Phone
 
-Relie un téléphone Android au bureau, à la manière de Link to Windows : notifications, messages, appels, contacts, photos, applications et écran du téléphone, envoi de fichiers, presse-papiers, musique et partage de connexion allumé depuis le PC. Quand sa musique est écoutée sur le PC, les deux partagent le même volume : régler l'un règle l'autre.
+Relie un téléphone Android au bureau, à la manière de Link to Windows : notifications, messages, appels, contacts, photos, applications et écran du téléphone, envoi de fichiers, presse-papiers, musique et partage de connexion allumé depuis le PC. La sortie audio du téléphone se choisit à tout moment dans le panneau My Phone ou l'îlot central, même sans musique en cours : boutons icônes **haut-parleur + téléphone** (sur le téléphone ou son casque) et **haut-parleur + PC** (sur le PC) ; l'option active est en couleur, l'inactive est grise avec un haut-parleur barré. Quand sa musique est écoutée sur le PC, les deux partagent le même volume : régler l'un règle l'autre.
 
 | ![Accueil](docs/screenshots/my-phone.webp) | ![Messages](docs/screenshots/my-phone-messages.webp) | ![Notifications](docs/screenshots/my-phone-notifications.webp) |
 |:---:|:---:|:---:|

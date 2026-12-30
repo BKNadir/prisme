@@ -304,7 +304,7 @@ The assistant asks you to fold and turn the PC, and learns its sensors from it:
 
 ### My Phone
 
-Links an Android phone to the desktop, in the manner of Link to Windows: notifications, messages, calls, contacts, photos, the phone's apps and screen, file sending, clipboard, music, and a hotspot you can turn on from the PC. While its music is heard on the PC, both share one volume: changing one changes the other.
+Links an Android phone to the desktop, in the manner of Link to Windows: notifications, messages, calls, contacts, photos, the phone's apps and screen, file sending, clipboard, music, and a hotspot you can turn on from the PC. The phone's audio output can be chosen at any time from the My Phone panel or the central island, even with no music playing: **speaker + phone** (on the phone or its headset) and **speaker + PC** (on the PC) icon buttons; the active option is coloured, the inactive one is grey with a muted speaker. While its music is heard on the PC, both share one volume: changing one changes the other.
 
 |    ![Home](docs/screenshots/my-phone.webp)     | ![Messages](docs/screenshots/my-phone-messages.webp) | ![Notifications](docs/screenshots/my-phone-notifications.webp) |
 | :--------------------------------------------: | :--------------------------------------------------: | :------------------------------------------------------------: |
