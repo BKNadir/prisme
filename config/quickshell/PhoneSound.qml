@@ -1,10 +1,11 @@
 import QtQuick
 import Quickshell
 
-// Where the phone's music is heard: on the phone (or the headset it is paired with), or on this computer.
+// Where the phone's sound is heard: on the phone (or its headset), or on this computer.
+// Two speaker pills: speaker + phone, speaker + computer.
 Row {
     id: root
-    spacing: 6
+    spacing: 8
     visible: Phone.phone !== null
 
     Repeater {
@@ -16,8 +17,8 @@ Row {
             id: chip
             required property var modelData
             readonly property bool current: Phone.soundHere === modelData.here
-            width: label.implicitWidth + 24
-            height: 28
+            width: Math.round(66 * Theme.ts)
+            height: Math.round(34 * Theme.ts)
             hoverEnabled: true
             enabled: !Phone.soundMoving
             opacity: Phone.soundMoving ? 0.5 : 1
@@ -26,19 +27,30 @@ Row {
 
             Rectangle {
                 anchors.fill: parent
-                radius: 14
-                color: chip.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
+                radius: height / 2
+                color: chip.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
+                                    : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
                 border.width: 1
                 border.color: chip.current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                 Behavior on color { ColorAnimation { duration: Theme.med } }
             }
-            Text {
-                id: label
+            Row {
                 anchors.centerIn: parent
-                text: chip.modelData.icon + "  " + chip.modelData.name
-                color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
-                font.family: Theme.iconFont
-                font.pixelSize: Theme.fontSize - 2
+                spacing: 6
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "󰕾"
+                    color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
+                    font.family: Theme.iconFont
+                    font.pixelSize: Math.round(14 * Theme.ts)
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: chip.modelData.icon
+                    color: chip.current ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
+                    font.family: Theme.iconFont
+                    font.pixelSize: Math.round(17 * Theme.ts)
+                }
             }
         }
     }
