@@ -83,6 +83,16 @@ def is_minimized(c):
     return ws.get("name") == "special:minimized"
 
 
+def is_silent_steam(c):
+    """Steam started in the background (-silent) has a tiny hidden window: never remember its size/floating,
+    or the real Steam window would always reopen tiny."""
+    cls = (c.get("class") or c.get("initialClass") or "").strip().lower()
+    if cls != "steam":
+        return False
+    size = c.get("size") or [0, 0]
+    return len(size) < 2 or int(size[0]) < 500 or int(size[1]) < 300
+
+
 def observe(c, previous=None):
     floating = bool(c.get("floating"))
     st = {"floating": floating, "pinned": bool(c.get("pinned")), "minimized": is_minimized(c)}
@@ -176,10 +186,18 @@ def main():
         return 0
 
     state = load_state()
+    dirty_at_start = False
+    # Old tiny floating Steam state saved by -silent must not force the main window small
+    for k in list(state):
+        if k.lower() == "steam" and isinstance(state.get(k), dict) and state[k].get("floating"):
+            sz = state[k].get("size") or [0, 0]
+            if len(sz) < 2 or int(sz[0]) < 500 or int(sz[1]) < 300:
+                del state[k]
+                dirty_at_start = True
     seen = {}        # address -> key
     guard = {}       # address -> time until which we don't overwrite saved state
     min_try = {}     # address -> tries left to put the window back in the minimized workspace
-    dirty = False
+    dirty = dirty_at_start
     last_poll = 0.0
 
     sock = None
@@ -224,7 +242,10 @@ def main():
                         # retrouve la clé depuis le client courant
                         for c in clients():
                             if c.get("address", "").lstrip("0x") == parts[0].lstrip("0x"):
-                                key = window_key(c)
+                                if is_silent_steam(c):
+                                    key = None
+                                else:
+                                    key = window_key(c)
                                 if key is not None:
                                     seen[c.get("address")] = key
                                 break
@@ -248,6 +269,8 @@ def main():
             if not addr:
                 continue
             present.add(addr)
+            if is_silent_steam(c):
+                continue
             key = window_key(c)
             if key is None:
                 continue
