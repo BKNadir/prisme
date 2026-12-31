@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "긴 바",
   "BAR_STYLE_ISLAND": "중앙 섬",
   "BAR_STYLE_EDGE": "가장자리",
-  "BAR_STYLE_CONVEX": "볼록"
+  "BAR_STYLE_CONVEX": "볼록",
+  "BAR_STYLE_ISLAND_ATTACHED": "고정된 섬"
 }

@@ -168,6 +168,7 @@ Column {
         { id: "islands", label: I18n.t("BAR_STYLE_ISLANDS") },
         { id: "unified", label: I18n.t("BAR_STYLE_UNIFIED") },
         { id: "island",  label: I18n.t("BAR_STYLE_ISLAND") },
+        { id: "island_attached", label: I18n.t("BAR_STYLE_ISLAND_ATTACHED") },
         { id: "edge",    label: I18n.t("BAR_STYLE_EDGE") },
         { id: "convex",  label: I18n.t("BAR_STYLE_CONVEX") }
     ]

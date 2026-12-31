@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Bară lungă",
   "BAR_STYLE_ISLAND": "Insulă centrată",
   "BAR_STYLE_EDGE": "Margine",
-  "BAR_STYLE_CONVEX": "Convex"
+  "BAR_STYLE_CONVEX": "Convex",
+  "BAR_STYLE_ISLAND_ATTACHED": "Insulă atașată"
 }

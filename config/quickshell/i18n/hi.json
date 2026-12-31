@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "लंबा बार",
   "BAR_STYLE_ISLAND": "केंद्रित द्वीप",
   "BAR_STYLE_EDGE": "किनारा",
-  "BAR_STYLE_CONVEX": "उत्तल"
+  "BAR_STYLE_CONVEX": "उत्तल",
+  "BAR_STYLE_ISLAND_ATTACHED": "जुड़ा हुआ द्वीप"
 }

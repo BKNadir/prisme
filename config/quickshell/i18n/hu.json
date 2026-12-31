@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Hosszú sáv",
   "BAR_STYLE_ISLAND": "Középre igazított sziget",
   "BAR_STYLE_EDGE": "Szél",
-  "BAR_STYLE_CONVEX": "Domború"
+  "BAR_STYLE_CONVEX": "Domború",
+  "BAR_STYLE_ISLAND_ATTACHED": "Rögzített sziget"
 }

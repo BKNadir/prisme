@@ -42,6 +42,11 @@ Item {
         Rectangle { visible: card.styleId === "island"; x: 22; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
         Rectangle { visible: card.styleId === "island"; x: 34; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
         Rectangle { visible: card.styleId === "island"; x: 46; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
+        // Single centered island attached to the screen edge
+        Rectangle { visible: card.styleId === "island_attached"; x: 14; y: 0; width: 50; height: 15; radius: 7; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 7; bottomRightRadius: 7 }
+        Rectangle { visible: card.styleId === "island_attached"; x: 22; y: 5; width: 10; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island_attached"; x: 34; y: 5; width: 10; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island_attached"; x: 46; y: 5; width: 10; height: 6; radius: 3; color: preview.color }
         // Edge bar attached to the screen edge
         Rectangle { visible: card.styleId === "edge"; x: 0; y: 0; width: 78; height: 15; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 6; bottomRightRadius: 6 }
         // Convex: one thin bridge with three rounded lobes attached to the screen edge

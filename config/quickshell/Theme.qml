@@ -14,6 +14,9 @@ Singleton {
     readonly property bool barEdge: barMode === "edge"
     readonly property bool barConvex: barMode === "convex"
     readonly property bool barGrouped: barMode === "island"
+    readonly property bool barIslandAttached: barMode === "island_attached"
+    readonly property bool barPill: barGrouped || barIslandAttached
+    readonly property bool barFlush: barEdge || barConvex || barIslandAttached
     readonly property var pair: Settings.accentPair
     // On an OLED screen the accent loses its color: grey, as on a black surface.
     function accentOn(screenName: string): color { return pairOn(screenName)[0] }
@@ -78,8 +81,8 @@ Singleton {
     readonly property int radiusLg: s.radius
     readonly property int barHeight: Math.round(38 * Math.max(1, s.textScale) * ts)
     // The new attached/compact styles are a little slimmer; spacing to the windows stays the same
-    readonly property int barVisual: (barEdge || barConvex || barGrouped) ? Math.max(30, barHeight - 6) : barHeight
-    readonly property int barExtent: (barEdge || barConvex) ? barVisual : gap + barVisual
+    readonly property int barVisual: (barEdge || barConvex || barGrouped || barIslandAttached) ? Math.max(30, barHeight - 6) : barHeight
+    readonly property int barExtent: barFlush ? barVisual : gap + barVisual
     // One gap everywhere: screen edge, bar, menus and tiles follow the windows' spacing setting.
     readonly property int gap: Math.max(4, s.gaps)
 

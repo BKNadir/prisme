@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Lang linje",
   "BAR_STYLE_ISLAND": "Sentrert øy",
   "BAR_STYLE_EDGE": "Kant",
-  "BAR_STYLE_CONVEX": "Konveks"
+  "BAR_STYLE_CONVEX": "Konveks",
+  "BAR_STYLE_ISLAND_ATTACHED": "Festet øy"
 }

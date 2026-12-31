@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Uzun çubuk",
   "BAR_STYLE_ISLAND": "Ortalanmış ada",
   "BAR_STYLE_EDGE": "Kenar",
-  "BAR_STYLE_CONVEX": "Dışbükey"
+  "BAR_STYLE_CONVEX": "Dışbükey",
+  "BAR_STYLE_ISLAND_ATTACHED": "Sabit ada"
 }

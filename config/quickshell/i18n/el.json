@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Μακριά γραμμή",
   "BAR_STYLE_ISLAND": "Κεντρικό νησί",
   "BAR_STYLE_EDGE": "Άκρη",
-  "BAR_STYLE_CONVEX": "Κυρτό"
+  "BAR_STYLE_CONVEX": "Κυρτό",
+  "BAR_STYLE_ISLAND_ATTACHED": "Στερεωμένο νησί"
 }

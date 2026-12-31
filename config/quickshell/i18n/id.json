@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Bilah panjang",
   "BAR_STYLE_ISLAND": "Pulau tengah",
   "BAR_STYLE_EDGE": "Tepi",
-  "BAR_STYLE_CONVEX": "Cembung"
+  "BAR_STYLE_CONVEX": "Cembung",
+  "BAR_STYLE_ISLAND_ATTACHED": "Pulau menempel"
 }

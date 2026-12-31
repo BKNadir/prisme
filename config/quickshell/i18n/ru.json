@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Длинная панель",
   "BAR_STYLE_ISLAND": "Центральный остров",
   "BAR_STYLE_EDGE": "Край",
-  "BAR_STYLE_CONVEX": "Выпуклый"
+  "BAR_STYLE_CONVEX": "Выпуклый",
+  "BAR_STYLE_ISLAND_ATTACHED": "Закреплённый остров"
 }

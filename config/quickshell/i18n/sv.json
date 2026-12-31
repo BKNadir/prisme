@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Lång rad",
   "BAR_STYLE_ISLAND": "Centrerad ö",
   "BAR_STYLE_EDGE": "Kant",
-  "BAR_STYLE_CONVEX": "Konvex"
+  "BAR_STYLE_CONVEX": "Konvex",
+  "BAR_STYLE_ISLAND_ATTACHED": "Fäst ö"
 }

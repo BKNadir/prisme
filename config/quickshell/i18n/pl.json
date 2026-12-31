@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Długi pasek",
   "BAR_STYLE_ISLAND": "Wyśrodkowana wyspa",
   "BAR_STYLE_EDGE": "Krawędź",
-  "BAR_STYLE_CONVEX": "Wypukły"
+  "BAR_STYLE_CONVEX": "Wypukły",
+  "BAR_STYLE_ISLAND_ATTACHED": "Przypięta wyspa"
 }

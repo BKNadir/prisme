@@ -21,8 +21,10 @@ PanelWindow {
     readonly property bool edge: Theme.barEdge
     readonly property bool convex: Theme.barConvex
     readonly property bool grouped: Theme.barGrouped
-    readonly property bool longSurface: bar.unified || bar.edge || bar.grouped
-    readonly property bool flush: bar.edge || bar.convex
+    readonly property bool attachedIsland: Theme.barIslandAttached
+    readonly property bool pillMode: bar.grouped || bar.attachedIsland
+    readonly property bool longSurface: bar.unified || bar.edge || bar.pillMode
+    readonly property bool flush: bar.edge || bar.convex || bar.attachedIsland
     readonly property int surfaceH: Theme.barVisual
     readonly property int surfaceY: atBottom ? height - Theme.barExtent : (flush ? 0 : Theme.gap)
     readonly property int contentY: surfaceY
@@ -33,16 +35,17 @@ PanelWindow {
     readonly property real groupedWidth: leftIsland.width + groupedGap + centerIsland.width + groupedGap + rightIsland.width
     readonly property real groupedX: Math.max(Theme.gap, Math.round((bar.width - groupedWidth) / 2))
     readonly property int convexPad: 16
-    readonly property int convexFw: 14
-    readonly property int convexTb: 2
-    readonly property int convexFh: 8
-    readonly property int convexBr: Math.min(12, Math.round(Theme.radiusLg * 0.6))
+    readonly property int convexFw: 18
+    readonly property int convexTb: 3
+    readonly property int convexFh: 10
+    readonly property int convexBr: Math.min(14, Math.round(Theme.radiusLg * 0.65))
     function convexPath(w, h, lW, cX, cW, rW, tb, fw, fh, br, cH) {
         if (w <= 0 || h <= 0) return "";
         const bh = h, cr = Math.min(br, cH / 2), rX = w - rW;
         let p = "M 0 0 ";
-        p += "L 0 " + bh + " ";
-        p += "L " + Math.max(0, lW - fw - br) + " " + bh + " ";
+        p += "L 0 " + (bh - br) + " ";
+        p += "C 0 " + (bh - br * 0.45) + ", " + (br * 0.45) + " " + bh + ", " + br + " " + bh + " ";
+        p += "L " + Math.max(br, lW - fw - br) + " " + bh + " ";
         p += "C " + (lW - fw - br * 0.45) + " " + bh + ", " + (lW - fw) + " " + (bh - br * 0.45) + ", " + (lW - fw) + " " + (bh - br) + " ";
         p += "L " + (lW - fw) + " " + Math.min(bh - br, fh + tb) + " ";
         p += "C " + (lW - fw) + " " + (fh * 0.45 + tb) + ", " + (lW - fw * 0.55) + " " + tb + ", " + lW + " " + tb + " ";
@@ -58,7 +61,8 @@ PanelWindow {
         p += "C " + (rX + fw * 0.55) + " " + tb + ", " + (rX + fw) + " " + (fh * 0.45 + tb) + ", " + (rX + fw) + " " + (fh + tb) + " ";
         p += "L " + (rX + fw) + " " + (bh - br) + " ";
         p += "C " + (rX + fw) + " " + (bh - br * 0.45) + ", " + (rX + fw + br * 0.45) + " " + bh + ", " + (rX + fw + br) + " " + bh + " ";
-        p += "L " + w + " " + bh + " ";
+        p += "L " + (w - br) + " " + bh + " ";
+        p += "C " + (w - br * 0.45) + " " + bh + ", " + w + " " + (bh - br * 0.45) + ", " + w + " " + (bh - br) + " ";
         p += "L " + w + " 0 Z";
         return p;
     }
@@ -107,17 +111,17 @@ PanelWindow {
     Glass {
         id: singleBar
         visible: bar.longSurface
-        strong: bar.edge || bar.grouped
-        noBorder: bar.edge || bar.grouped
-        x: bar.edge ? 0 : bar.grouped ? bar.groupedX : Theme.gap
-        width: bar.edge ? bar.width : bar.grouped ? bar.groupedWidth : bar.width - 2 * Theme.gap
+        strong: bar.edge || bar.pillMode
+        noBorder: bar.edge || bar.pillMode
+        x: bar.edge ? 0 : bar.pillMode ? bar.groupedX : Theme.gap
+        width: bar.edge ? bar.width : bar.pillMode ? bar.groupedWidth : bar.width - 2 * Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
         radius: bar.edge ? Theme.radius : height / 2
-        cornerTopLeft: bar.edge ? (bar.atBottom ? radius : 0) : -1
-        cornerTopRight: bar.edge ? (bar.atBottom ? radius : 0) : -1
-        cornerBottomLeft: bar.edge ? (bar.atBottom ? 0 : radius) : -1
-        cornerBottomRight: bar.edge ? (bar.atBottom ? 0 : radius) : -1
+        cornerTopLeft: (bar.edge || bar.attachedIsland) ? (bar.atBottom ? radius : 0) : -1
+        cornerTopRight: (bar.edge || bar.attachedIsland) ? (bar.atBottom ? radius : 0) : -1
+        cornerBottomLeft: (bar.edge || bar.attachedIsland) ? (bar.atBottom ? 0 : radius) : -1
+        cornerBottomRight: (bar.edge || bar.attachedIsland) ? (bar.atBottom ? 0 : radius) : -1
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
     }
 
@@ -179,10 +183,10 @@ PanelWindow {
         }
         bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.convex ? 0 : bar.edge ? 16 : bar.grouped ? bar.groupedX : Theme.gap
+        x: bar.convex ? 0 : bar.edge ? 16 : bar.pillMode ? bar.groupedX : Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
-        width: leftRow.implicitWidth + (bar.grouped ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 14)
+        width: leftRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 14)
         radius: height / 2
         Behavior on width {
             enabled: Theme.animOn
@@ -194,7 +198,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
-            anchors.leftMargin: bar.grouped ? bar.groupedPad : bar.convex ? bar.convexPad : 4       // the launcher has its own room around it, the badge has none
+            anchors.leftMargin: bar.pillMode ? bar.groupedPad : bar.convex ? bar.convexPad : 4       // the launcher has its own room around it, the badge has none
             spacing: 6
 
             BarItem {
@@ -386,10 +390,10 @@ PanelWindow {
         }
         bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.grouped ? bar.groupedX + leftIsland.width + bar.groupedGap : (bar.width - width) / 2
+        x: bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap : (bar.width - width) / 2
         y: bar.surfaceY
         height: bar.surfaceH
-        width: centerRow.implicitWidth + (bar.grouped ? 2 * bar.groupedPad : 32)
+        width: centerRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : 32)
         radius: height / 2
         Behavior on width {
             enabled: Theme.animOn
@@ -562,10 +566,10 @@ PanelWindow {
         opacity: rightRow.implicitWidth > 0 ? 1 : 0     // nothing left of it when every icon is hidden
         bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - 16 : bar.grouped ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
+        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - 16 : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
-        width: rightRow.implicitWidth + (bar.grouped ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 12)
+        width: rightRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 12)
         radius: height / 2
         Behavior on width {
             enabled: Theme.animOn
@@ -577,7 +581,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            anchors.rightMargin: bar.grouped ? bar.groupedPad : bar.convex ? bar.convexPad : 6
+            anchors.rightMargin: bar.pillMode ? bar.groupedPad : bar.convex ? bar.convexPad : 6
             barWindow: bar
         }
     }

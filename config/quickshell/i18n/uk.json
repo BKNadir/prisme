@@ -1335,5 +1335,6 @@
   "BAR_STYLE_UNIFIED": "Довга панель",
   "BAR_STYLE_ISLAND": "Центральний острів",
   "BAR_STYLE_EDGE": "Край",
-  "BAR_STYLE_CONVEX": "Опуклий"
+  "BAR_STYLE_CONVEX": "Опуклий",
+  "BAR_STYLE_ISLAND_ATTACHED": "Закріплений острів"
 }
