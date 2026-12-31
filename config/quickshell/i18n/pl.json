@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Wyspy",
   "BAR_STYLE_UNIFIED": "Długi pasek",
   "BAR_STYLE_ISLAND": "Wyśrodkowana wyspa",
-  "BAR_STYLE_ISLAND_ATTACHED": "Przypięta wyspa"
+  "BAR_STYLE_ISLAND_ATTACHED": "Przypięta wyspa",
+  "WINDOW_ANIMATIONS": "Animacje okien",
+  "WINDOW_ANIMATIONS_HINT": "Styl animacji przy otwieraniu i zamykaniu okien.",
+  "WIN_ANIM_OPEN": "Otwieranie",
+  "WIN_ANIM_CLOSE": "Zamykanie",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Przesunięcie",
+  "WIN_ANIM_GNOME": "GNOME"
 }

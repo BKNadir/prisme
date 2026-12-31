@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Szigetek",
   "BAR_STYLE_UNIFIED": "Hosszú sáv",
   "BAR_STYLE_ISLAND": "Középre igazított sziget",
-  "BAR_STYLE_ISLAND_ATTACHED": "Rögzített sziget"
+  "BAR_STYLE_ISLAND_ATTACHED": "Rögzített sziget",
+  "WINDOW_ANIMATIONS": "Ablakanimációk",
+  "WINDOW_ANIMATIONS_HINT": "Az animáció stílusa ablakok megnyitásakor és bezárásakor.",
+  "WIN_ANIM_OPEN": "Megnyitás",
+  "WIN_ANIM_CLOSE": "Bezárás",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Csúszás",
+  "WIN_ANIM_GNOME": "GNOME"
 }

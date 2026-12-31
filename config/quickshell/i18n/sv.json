@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Öar",
   "BAR_STYLE_UNIFIED": "Lång rad",
   "BAR_STYLE_ISLAND": "Centrerad ö",
-  "BAR_STYLE_ISLAND_ATTACHED": "Fäst ö"
+  "BAR_STYLE_ISLAND_ATTACHED": "Fäst ö",
+  "WINDOW_ANIMATIONS": "Fönsteranimationer",
+  "WINDOW_ANIMATIONS_HINT": "Animationsstil när fönster öppnas och stängs.",
+  "WIN_ANIM_OPEN": "Öppning",
+  "WIN_ANIM_CLOSE": "Stängning",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Glid",
+  "WIN_ANIM_GNOME": "GNOME"
 }

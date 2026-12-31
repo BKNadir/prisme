@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "島",
   "BAR_STYLE_UNIFIED": "長いバー",
   "BAR_STYLE_ISLAND": "中央の島",
-  "BAR_STYLE_ISLAND_ATTACHED": "固定された島"
+  "BAR_STYLE_ISLAND_ATTACHED": "固定された島",
+  "WINDOW_ANIMATIONS": "ウィンドウアニメーション",
+  "WINDOW_ANIMATIONS_HINT": "ウィンドウを開くときと閉じるときのアニメーションのスタイル。",
+  "WIN_ANIM_OPEN": "開く",
+  "WIN_ANIM_CLOSE": "閉じる",
+  "WIN_ANIM_POP": "ポップ",
+  "WIN_ANIM_SLIDE": "スライド",
+  "WIN_ANIM_GNOME": "GNOME"
 }

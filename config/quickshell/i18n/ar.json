@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "جزر",
   "BAR_STYLE_UNIFIED": "شريط طويل",
   "BAR_STYLE_ISLAND": "جزيرة مركزية",
-  "BAR_STYLE_ISLAND_ATTACHED": "جزيرة مثبتة"
+  "BAR_STYLE_ISLAND_ATTACHED": "جزيرة مثبتة",
+  "WINDOW_ANIMATIONS": "حركات النوافذ",
+  "WINDOW_ANIMATIONS_HINT": "نمط الحركة عند فتح النوافذ وإغلاقها.",
+  "WIN_ANIM_OPEN": "الفتح",
+  "WIN_ANIM_CLOSE": "الإغلاق",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "انزلاق",
+  "WIN_ANIM_GNOME": "GNOME"
 }

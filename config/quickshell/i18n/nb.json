@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Øyer",
   "BAR_STYLE_UNIFIED": "Lang linje",
   "BAR_STYLE_ISLAND": "Sentrert øy",
-  "BAR_STYLE_ISLAND_ATTACHED": "Festet øy"
+  "BAR_STYLE_ISLAND_ATTACHED": "Festet øy",
+  "WINDOW_ANIMATIONS": "Vindusanimasjoner",
+  "WINDOW_ANIMATIONS_HINT": "Animasjonsstil når vinduer åpnes og lukkes.",
+  "WIN_ANIM_OPEN": "Åpne",
+  "WIN_ANIM_CLOSE": "Lukke",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Gli",
+  "WIN_ANIM_GNOME": "GNOME"
 }

@@ -118,6 +118,8 @@ Singleton {
         onFileChanged: reload()
         onLoaded: {
             if (!["islands", "unified", "island", "island_attached"].includes(adapter.barMode)) adapter.barMode = "islands";
+            if (!["popin", "slide", "gnome", "none"].includes(adapter.winOpenAnim)) adapter.winOpenAnim = "popin";
+            if (!["popin", "slide", "gnome", "none"].includes(adapter.winCloseAnim)) adapter.winCloseAnim = "popin";
             hyprExport.restart();
         }
         onAdapterUpdated: {
@@ -144,6 +146,8 @@ Singleton {
 
             // Effets
             property string animations: "liquide"  // liquide | rapide | aucune
+            property string winOpenAnim: "popin"   // popin | slide | gnome | none
+            property string winCloseAnim: "popin"  // popin | slide | gnome | none
             property bool glassBlur: true          // flou « verre » (réfraction) de Hyprland
             property bool wobble: false            // fenêtres élastiques
 
@@ -274,6 +278,8 @@ Singleton {
                 + "    gaps = " + adapter.gaps + ",\n"
                 + "    rounding = " + (adapter.windowStyle === "retro" ? 0 : Math.max(0, adapter.radius - 8)) + ",\n"
                 + "    animations = \"" + adapter.animations + "\",\n"
+                + "    win_open_anim = " + JSON.stringify(adapter.winOpenAnim) + ",\n"
+                + "    win_close_anim = " + JSON.stringify(adapter.winCloseAnim) + ",\n"
                 + "    oled = " + root.allBlack + ",\n"
                 + "    " + root.blackLua + ",\n"
                 + "    dim_inactive = " + adapter.dimInactive + ",\n"
@@ -345,6 +351,9 @@ Singleton {
                 adapter.oled = on;
                 return;
             }
+            if (key === "winOpenAnim" || key === "winCloseAnim") {
+                if (!["popin", "slide", "gnome", "none"].includes(v)) return;
+            }
             adapter[key] = v;
         }
         function toggle(key: string): void {
@@ -387,6 +396,8 @@ Singleton {
         adapter.radius = 22;
         adapter.textScale = 1.0;
         adapter.animations = "liquide";
+        adapter.winOpenAnim = "popin";
+        adapter.winCloseAnim = "popin";
         adapter.glassBlur = true;
         adapter.wobble = false;
         adapter.gaps = 8;

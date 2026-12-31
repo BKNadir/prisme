@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Islas",
   "BAR_STYLE_UNIFIED": "Barra larga",
   "BAR_STYLE_ISLAND": "Isla centrada",
-  "BAR_STYLE_ISLAND_ATTACHED": "Isla anclada"
+  "BAR_STYLE_ISLAND_ATTACHED": "Isla anclada",
+  "WINDOW_ANIMATIONS": "Animaciones de ventanas",
+  "WINDOW_ANIMATIONS_HINT": "Estilo de la animación al abrir y cerrar ventanas.",
+  "WIN_ANIM_OPEN": "Apertura",
+  "WIN_ANIM_CLOSE": "Cierre",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Deslizar",
+  "WIN_ANIM_GNOME": "GNOME"
 }

@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "द्वीप",
   "BAR_STYLE_UNIFIED": "लंबा बार",
   "BAR_STYLE_ISLAND": "केंद्रित द्वीप",
-  "BAR_STYLE_ISLAND_ATTACHED": "जुड़ा हुआ द्वीप"
+  "BAR_STYLE_ISLAND_ATTACHED": "जुड़ा हुआ द्वीप",
+  "WINDOW_ANIMATIONS": "विंडो एनिमेशन",
+  "WINDOW_ANIMATIONS_HINT": "विंडो खुलने और बंद होने पर एनिमेशन का स्टाइल।",
+  "WIN_ANIM_OPEN": "खुलना",
+  "WIN_ANIM_CLOSE": "बंद होना",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "स्लाइड",
+  "WIN_ANIM_GNOME": "GNOME"
 }

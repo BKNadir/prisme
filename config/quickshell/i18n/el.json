@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Νησιά",
   "BAR_STYLE_UNIFIED": "Μακριά γραμμή",
   "BAR_STYLE_ISLAND": "Κεντρικό νησί",
-  "BAR_STYLE_ISLAND_ATTACHED": "Στερεωμένο νησί"
+  "BAR_STYLE_ISLAND_ATTACHED": "Στερεωμένο νησί",
+  "WINDOW_ANIMATIONS": "Κινήσεις παραθύρων",
+  "WINDOW_ANIMATIONS_HINT": "Στυλ κίνησης όταν ανοίγουν και κλείνουν τα παράθυρα.",
+  "WIN_ANIM_OPEN": "Άνοιγμα",
+  "WIN_ANIM_CLOSE": "Κλείσιμο",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Ολίσθηση",
+  "WIN_ANIM_GNOME": "GNOME"
 }

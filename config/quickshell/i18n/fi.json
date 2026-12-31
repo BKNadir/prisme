@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Saarekkeet",
   "BAR_STYLE_UNIFIED": "Pitkä palkki",
   "BAR_STYLE_ISLAND": "Keskitetty saareke",
-  "BAR_STYLE_ISLAND_ATTACHED": "Kiinnitetty saareke"
+  "BAR_STYLE_ISLAND_ATTACHED": "Kiinnitetty saareke",
+  "WINDOW_ANIMATIONS": "Ikkuna-animaatiot",
+  "WINDOW_ANIMATIONS_HINT": "Animaatiotyyli, kun ikkunat avautuvat ja sulkeutuvat.",
+  "WIN_ANIM_OPEN": "Avautuminen",
+  "WIN_ANIM_CLOSE": "Sulkeutuminen",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Liuku",
+  "WIN_ANIM_GNOME": "GNOME"
 }

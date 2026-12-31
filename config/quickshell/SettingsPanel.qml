@@ -450,6 +450,55 @@ Column {
                 onSelected: i => root.s.animations = modes[i]
             }
 
+            Section { text: I18n.t("WINDOW_ANIMATIONS") }
+            PageHint { text: I18n.t("WINDOW_ANIMATIONS_HINT") }
+            Text {
+                width: root.width
+                leftPadding: 4
+                text: I18n.t("WIN_ANIM_OPEN")
+                color: Theme.fg
+                font.family: Theme.font
+                font.pixelSize: Theme.fontSize - 1
+                font.weight: Font.DemiBold
+                opacity: root.s.animations === "aucune" ? 0.4 : 1
+            }
+            Segmented {
+                width: root.width
+                readonly property var modes: ["popin", "slide", "gnome", "none"]
+                opacity: root.s.animations === "aucune" ? 0.4 : 1
+                options: [
+                    { icon: "", label: I18n.t("WIN_ANIM_POP") },
+                    { icon: "", label: I18n.t("WIN_ANIM_SLIDE") },
+                    { icon: "", label: I18n.t("WIN_ANIM_GNOME") },
+                    { icon: "", label: I18n.t("NONE") }
+                ]
+                currentIndex: Math.max(0, modes.indexOf(root.s.winOpenAnim))
+                onSelected: i => { if (root.s.animations !== "aucune") root.s.winOpenAnim = modes[i]; }
+            }
+            Text {
+                width: root.width
+                leftPadding: 4
+                text: I18n.t("WIN_ANIM_CLOSE")
+                color: Theme.fg
+                font.family: Theme.font
+                font.pixelSize: Theme.fontSize - 1
+                font.weight: Font.DemiBold
+                opacity: root.s.animations === "aucune" ? 0.4 : 1
+            }
+            Segmented {
+                width: root.width
+                readonly property var modes: ["popin", "slide", "gnome", "none"]
+                opacity: root.s.animations === "aucune" ? 0.4 : 1
+                options: [
+                    { icon: "", label: I18n.t("WIN_ANIM_POP") },
+                    { icon: "", label: I18n.t("WIN_ANIM_SLIDE") },
+                    { icon: "", label: I18n.t("WIN_ANIM_GNOME") },
+                    { icon: "", label: I18n.t("NONE") }
+                ]
+                currentIndex: Math.max(0, modes.indexOf(root.s.winCloseAnim))
+                onSelected: i => { if (root.s.animations !== "aucune") root.s.winCloseAnim = modes[i]; }
+            }
+
             SwitchRow {
                 icon: "󰃟"
                 label: I18n.t("GLASS_EFFECT")

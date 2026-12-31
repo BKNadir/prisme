@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Islands",
   "BAR_STYLE_UNIFIED": "Long bar",
   "BAR_STYLE_ISLAND": "Centered island",
-  "BAR_STYLE_ISLAND_ATTACHED": "Attached island"
+  "BAR_STYLE_ISLAND_ATTACHED": "Attached island",
+  "WINDOW_ANIMATIONS": "Window animations",
+  "WINDOW_ANIMATIONS_HINT": "Style of the animation when windows open and close.",
+  "WIN_ANIM_OPEN": "Opening",
+  "WIN_ANIM_CLOSE": "Closing",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Slide",
+  "WIN_ANIM_GNOME": "GNOME"
 }

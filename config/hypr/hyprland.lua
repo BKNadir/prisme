@@ -33,7 +33,7 @@ end
 local system_layout = system_keyboard("LAYOUT")
 local ui = {
     accent = "8ab4ff", accent2 = "c4a7ff", glass = true, wobble = false,
-    gaps = 8, rounding = 14, animations = "liquide", oled = false, dim_inactive = false,
+    gaps = 8, rounding = 14, animations = "liquide", win_open_anim = "popin", win_close_anim = "popin", oled = false, dim_inactive = false,
     kb_layout = system_layout ~= "" and system_layout or "us", kb_variant = system_keyboard("VARIANT"), repeat_rate = 25, repeat_delay = 600, numlock = true,
     tap = true, natural_scroll = false, dwt = true, touchpad_speed = 0,
     mouse_speed = 0, mouse_accel = "adaptive", mouse_natural = false,
@@ -358,18 +358,35 @@ else
     hl.curve("drip",  { type = "bezier", points = { {0.25, 1}, {0.5, 1} } })
 end
 
+-- Window open/close styles, chosen in Settings > Appearance > Animations
+local function apply_win_anim(leaf, kind, speed, curve, fallback)
+    local value = kind == "open" and ui.win_open_anim or ui.win_close_anim
+    if value == "none" then
+        hl.animation({ leaf = leaf, enabled = false })
+        return
+    end
+    local style = fallback
+    if value == "slide" then style = "slide"
+    elseif value == "gnome" then style = "gnomed" end
+    local anim = { leaf = leaf, enabled = true, speed = speed, style = style }
+    anim[curve[1]] = curve[2]
+    hl.animation(anim)
+end
+
 if fastMode then
     hl.animation({ leaf = "windows",    enabled = true, speed = 3, bezier = "snap", style = "popin 90%" })
+    apply_win_anim("windowsIn",  "open",  3, {"bezier", "snap"}, "popin 90%")
+    apply_win_anim("windowsOut", "close", 3, {"bezier", "snap"}, "popin 90%")
     hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "snap", style = "slide" })
 elseif springs then
-    hl.animation({ leaf = "windowsIn",   enabled = true, speed = 5, spring = "jelly", style = "popin 80%" })
+    apply_win_anim("windowsIn",  "open",  5, {"spring", "jelly"}, "popin 80%")
     hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, spring = "jelly" })
-    hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3, bezier = "smooth", style = "popin 85%" })
+    apply_win_anim("windowsOut", "close", 3, {"bezier", "smooth"}, "popin 85%")
     hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, spring = "drip", style = "slidefade 15%" })
 else
-    hl.animation({ leaf = "windowsIn",   enabled = true, speed = 5, bezier = "jelly", style = "popin 80%" })
+    apply_win_anim("windowsIn",  "open",  5, {"bezier", "jelly"}, "popin 80%")
     hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "jelly" })
-    hl.animation({ leaf = "windowsOut",  enabled = true, speed = 3, bezier = "smooth", style = "popin 85%" })
+    apply_win_anim("windowsOut", "close", 3, {"bezier", "smooth"}, "popin 85%")
     hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "drip", style = "slidefade 15%" })
 end
 hl.animation({ leaf = "border",     enabled = true, speed = 6, bezier = "smooth" })

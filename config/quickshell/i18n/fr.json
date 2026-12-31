@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Îlots",
   "BAR_STYLE_UNIFIED": "Barre longue",
   "BAR_STYLE_ISLAND": "Îlot centré",
-  "BAR_STYLE_ISLAND_ATTACHED": "Îlot attaché"
+  "BAR_STYLE_ISLAND_ATTACHED": "Îlot attaché",
+  "WINDOW_ANIMATIONS": "Animations des fenêtres",
+  "WINDOW_ANIMATIONS_HINT": "Style de l’animation à l’ouverture et à la fermeture des fenêtres.",
+  "WIN_ANIM_OPEN": "Ouverture",
+  "WIN_ANIM_CLOSE": "Fermeture",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Glissement",
+  "WIN_ANIM_GNOME": "GNOME"
 }

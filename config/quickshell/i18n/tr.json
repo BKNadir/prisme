@@ -1334,5 +1334,12 @@
   "BAR_STYLE_ISLANDS": "Adalar",
   "BAR_STYLE_UNIFIED": "Uzun çubuk",
   "BAR_STYLE_ISLAND": "Ortalanmış ada",
-  "BAR_STYLE_ISLAND_ATTACHED": "Sabit ada"
+  "BAR_STYLE_ISLAND_ATTACHED": "Sabit ada",
+  "WINDOW_ANIMATIONS": "Pencere animasyonları",
+  "WINDOW_ANIMATIONS_HINT": "Pencereler açılırken ve kapanırken kullanılan animasyon stili.",
+  "WIN_ANIM_OPEN": "Açılış",
+  "WIN_ANIM_CLOSE": "Kapanış",
+  "WIN_ANIM_POP": "Pop",
+  "WIN_ANIM_SLIDE": "Kaydırma",
+  "WIN_ANIM_GNOME": "GNOME"
 }
