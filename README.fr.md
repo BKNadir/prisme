@@ -121,7 +121,8 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 
 ### Le bureau
 
-- Barre en îlots : bureaux, heure, musique en cours avec sa pochette, réseau, son, batterie, icônes des applications, à glisser pour les ranger ou les cacher.
+- Barre en îlots : bureaux, heure, musique en cours avec sa pochette, réseau, son, batterie, icônes des applications, à glisser pour les ranger ou les cacher. Six styles de barre sont disponibles dans *Réglages → Barre*, flottants ou rattachés au bord haut ou bas : îlots, îlot pleine taille, îlot centré, îlots rattachés, îlot pleine taille rattaché et îlot centré rattaché.
+- **Animations des fenêtres** : choisis comment les fenêtres s’ouvrent et se ferment (Pop, Zoom, Fondu, Glissement, Dépliage, Aucune), avec un aperçu en direct dans *Réglages → Apparence*.
 - Lanceur : les applications les plus utilisées, toutes les autres, et une recherche qui trouve aussi les fenêtres ouvertes, les réglages et, au choix, les fichiers. Un clic droit désinstalle une application.
 - Historique du presse-papiers, captures d'écran, notifications, verrouillage.
 - Notifications en huit apparences (verre, néon, terminal, BD, ticket, post-it, aurore, ligne) et huit mouvements, au choix dans Réglages → Notifications.
@@ -251,6 +252,8 @@ Les **canaux virtuels** sont désactivés par défaut ; active-les dans Réglage
 Une **réduction de bruit** du micro (menu Son, sous le micro) enlève le bruit autour de toi et ce que joue le PC, pour toutes les applications qui utilisent le micro habituel. Elle est éteinte au départ.
 
 ![Canaux de son](docs/screenshots/sound-channels.webp)
+
+![Applications d’un canal de son](docs/screenshots/sound-channels-apps.webp)
 
 ### Les outils intégrés
 
