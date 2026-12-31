@@ -12,8 +12,8 @@ that OBS or Discord can use as a microphone.
 A channel is a PipeWire client of its own: adding one does not cut the sound of the others, and they go
 on if the interface restarts. WirePlumber keeps their volumes.
 
-  app(s) -> playback channel -+-> <id>.listen -> the PC's output, or the outputs chosen
-                              +-> <id>.stream -> each recording channel -> its microphone source
+  app(s) -> playback channel -+-> <id>.listen -> the PC's output, the outputs chosen, or a recording channel
+                              +-> <id>.stream -> each recording channel not chosen as an output -> its microphone source
   input(s) -------------------> recording channel bus (never to the outputs: a microphone near the speakers would howl)
 
 Channels have a type: "playback" (the playback devices of the apps) or "recording" (virtual microphones;
@@ -142,12 +142,16 @@ def wanted(c):
             {"node.name": source, "media.class": "Audio/Source", "node.description": label, "priority.session": 1})]
     for ch in playback(c):
         i, name = ch["id"], ch.get("name") or ch["id"]
+        outputs = set(ch.get("outputs") or [])
         loops = [loopback(name,
             {"node.name": NODE + i, "media.class": "Audio/Sink", "node.description": name, "priority.session": 1},
             {"node.name": f"{NODE}{i}.listen", "application.id": f"{NODE}{i}.listen", "state.restore-target": False, "node.passive": True})]
         for rec in recs:
             rid = rec["id"]
             sink, _ = rec_nodes(rid)
+            # A recording channel chosen as an output is fed by the listen stream itself, not twice
+            if sink in outputs:
+                continue
             loops.append(loopback(name,
                 {"node.name": capture_node(i, rid), "target.object": NODE + i, "stream.capture.sink": True,
                  "node.dont-fallback": True, "node.linger": True, "node.passive": True},

@@ -211,7 +211,12 @@ Singleton {
     function remove(id: string): void {
         if (id === autoChannels.system) return;
         const ch = list.find(c => c.id === id);
-        if (ch && isRecording(ch) && recording.length <= 1) return;
+        if (ch && isRecording(ch)) {
+            if (recording.length <= 1) return;
+            const bus = "prisme." + recBus(id);
+            save({ channels: list.filter(c => c.id !== id).map(c => isRecording(c) ? c : Object.assign({}, c, { outputs: (c.outputs ?? []).filter(n => n !== bus) })), apps: without(id, "") });
+            return;
+        }
         save({ channels: list.filter(c => c.id !== id), apps: without(id, "") });
     }
 

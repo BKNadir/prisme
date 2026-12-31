@@ -33,15 +33,22 @@ Column {
         ShellState.askPick(ch.name, Object.keys(Channels.kinds).filter(k => k !== "system" || !Channels.autoChannels.system)
             .map(k => ({ value: k, label: I18n.t(Channels.kinds[k].name) })), "", k => Channels.edit(ch.id, { auto: k }));
     }
+    // Recording channels can be chosen as outputs of playback channels, like the PC's devices
+    readonly property var recordingOutputs: Channels.recording.map(r => ({
+        name: "prisme." + Channels.recBus(r.id), description: r.name, nickname: "", properties: {}, recording: true
+    }))
+    readonly property var allOutputs: root.outputs.concat(recordingOutputs)
+    function pool(kind: string): var { return kind === "outputs" ? root.allOutputs : root.inputs; }
     function addDevice(ch: var, kind: string): void {
-        const left = root[kind].filter(n => !(ch[kind] ?? []).includes(n.name));
-        ShellState.askPick(ch.name, left.map(n => ({ value: n.name, label: root.nameOf(n) })), "",
+        const left = root.pool(kind).filter(n => !(ch[kind] ?? []).includes(n.name));
+        ShellState.askPick(ch.name, left.map(n => ({ value: n.name, label: root.nameOf(n), hint: n.recording ? I18n.t("CHANNELS_RECORDING") : "" })), "",
             name => Channels.edit(ch.id, { [kind]: (ch[kind] ?? []).concat([name]) }));
     }
     // A device that is not plugged in keeps its place
     function devices(ch: var, kind: string): var {
+        const nodes = root.pool(kind);
         return (ch[kind] ?? []).map(name => {
-            const n = root[kind].find(x => x.name === name);
+            const n = nodes.find(x => x.name === name);
             return { key: name, name: n ? root.nameOf(n) : name.split(".").pop().replace(/_+/g, " "), missing: !n };
         });
     }
@@ -320,14 +327,14 @@ Column {
                     label: I18n.t("CHANNEL_OUTPUTS")
                     none: I18n.t("CHANNEL_USUAL_OUTPUT")
                     items: root.devices(channel.ch, "outputs")
-                    more: root.outputs.some(n => !(channel.ch.outputs ?? []).includes(n.name))
+                    more: root.allOutputs.some(n => !(channel.ch.outputs ?? []).includes(n.name))
                     onAdd: root.addDevice(channel.ch, "outputs")
                     onTake: key => Channels.edit(channel.ch.id, { outputs: channel.ch.outputs.filter(n => n !== key) })
                 }
                 Volume { node: Channels.node(channel.ch.id + ".listen"); icon: "󰋋"; label: I18n.t("CHANNEL_HEARD") }
-                // One level per recording channel (Stream, ...), like the mixes of Wave Link
+                // One level per recording channel (Stream, ...) not already chosen as an output
                 Repeater {
-                    model: Channels.recording
+                    model: Channels.recording.filter(r => !(channel.ch.outputs ?? []).includes("prisme." + Channels.recBus(r.id)))
                     delegate: Volume {
                         required property var modelData
                         node: Channels.node(Channels.streamNode(channel.ch.id, modelData.id))
