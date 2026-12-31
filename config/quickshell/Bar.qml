@@ -39,6 +39,20 @@ PanelWindow {
     readonly property int convexTb: 3
     readonly property int convexFh: 10
     readonly property int convexBr: Math.min(14, Math.round(Theme.radiusLg * 0.65))
+    readonly property int edgeRadius: Math.min(12, Math.round(Theme.radiusLg * 0.55))
+    function edgePath(w, h, r) {
+        if (w <= 0 || h <= 0) return "";
+        const rr = Math.min(r, h / 2, w / 6);
+        let p = "M 0 0 ";
+        p += "A " + rr + " " + rr + " 0 0 1 " + rr + " " + rr + " ";
+        p += "L " + rr + " " + (h - rr) + " ";
+        p += "A " + rr + " " + rr + " 0 0 0 " + (2 * rr) + " " + h + " ";
+        p += "L " + (w - 2 * rr) + " " + h + " ";
+        p += "A " + rr + " " + rr + " 0 0 0 " + (w - rr) + " " + (h - rr) + " ";
+        p += "L " + (w - rr) + " " + rr + " ";
+        p += "A " + rr + " " + rr + " 0 0 1 " + w + " 0 Z";
+        return p;
+    }
     function convexPath(w, h, lW, cX, cW, rW, tb, fw, fh, br, cH) {
         if (w <= 0 || h <= 0) return "";
         const bh = h, cr = Math.min(br, cH / 2), rX = w - rW;
@@ -99,7 +113,11 @@ PanelWindow {
     // The whole bar while a tray icon is dragged: it would be let go as soon as the pointer leaves the island.
     property bool trayDragging: false
     mask: covered ? noMask : trayDragging ? null : (bar.longSurface ? singleMask : islandsMask)
-    Region { id: singleMask; Region { item: singleBar } }
+    Region {
+        id: singleMask
+        Region { item: singleBar }
+        Region { item: edgeBg }
+    }
     Region {
         id: islandsMask
         Region { item: leftIsland }
@@ -110,19 +128,47 @@ PanelWindow {
     // One surface: floating capsule (bar or single centered island), or flush bar attached to the edge
     Glass {
         id: singleBar
-        visible: bar.longSurface
-        strong: bar.edge || bar.pillMode
-        noBorder: bar.edge || bar.pillMode
-        x: bar.edge ? 0 : bar.pillMode ? bar.groupedX : Theme.gap
-        width: bar.edge ? bar.width : bar.pillMode ? bar.groupedWidth : bar.width - 2 * Theme.gap
+        visible: bar.unified || bar.pillMode
+        strong: bar.pillMode
+        noBorder: bar.pillMode
+        x: bar.pillMode ? bar.groupedX : Theme.gap
+        width: bar.pillMode ? bar.groupedWidth : bar.width - 2 * Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
-        radius: bar.edge ? Theme.radius : height / 2
-        cornerTopLeft: bar.edge ? (bar.atBottom ? 0 : radius) : bar.attachedIsland ? (bar.atBottom ? radius : 0) : -1
-        cornerTopRight: bar.edge ? (bar.atBottom ? 0 : radius) : bar.attachedIsland ? (bar.atBottom ? radius : 0) : -1
-        cornerBottomLeft: bar.edge ? (bar.atBottom ? radius : 0) : bar.attachedIsland ? (bar.atBottom ? 0 : radius) : -1
-        cornerBottomRight: bar.edge ? (bar.atBottom ? radius : 0) : bar.attachedIsland ? (bar.atBottom ? 0 : radius) : -1
+        radius: height / 2
+        cornerTopLeft: bar.attachedIsland ? (bar.atBottom ? radius : 0) : -1
+        cornerTopRight: bar.attachedIsland ? (bar.atBottom ? radius : 0) : -1
+        cornerBottomLeft: bar.attachedIsland ? (bar.atBottom ? 0 : radius) : -1
+        cornerBottomRight: bar.attachedIsland ? (bar.atBottom ? 0 : radius) : -1
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
+    }
+
+    // Edge: full-width bar whose rounded corners flare out to follow the screen edge
+    Item {
+        id: edgeBg
+        visible: bar.edge
+        x: 0
+        y: bar.surfaceY
+        width: bar.width
+        height: bar.surfaceH
+        transform: Translate { x: bar.shiftX; y: bar.shiftY }
+        Item {
+            id: edgeFlip
+            width: parent.width
+            height: parent.height
+            transform: Scale { origin.x: edgeFlip.width / 2; origin.y: edgeFlip.height / 2; yScale: bar.atBottom ? -1 : 1 }
+            Shape {
+                width: edgeFlip.width
+                height: edgeFlip.height
+                preferredRendererType: Shape.CurveRenderer
+                ShapePath {
+                    fillColor: Theme.glassOn(Settings.oledOn(bar.screen?.name ?? ""), true)
+                    strokeColor: "transparent"
+                    strokeWidth: 0
+                    PathSvg { path: bar.edgePath(bar.width, bar.surfaceH, bar.edgeRadius) }
+                }
+            }
+        }
     }
 
     // Convex: a clean connected surface drawn as one path over the screen edge
