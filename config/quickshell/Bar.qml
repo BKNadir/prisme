@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
@@ -27,6 +28,38 @@ PanelWindow {
         ? (flush ? height - surfaceH : height - Theme.gap - Theme.barHeight)
         : (flush ? 0 : Theme.gap)
     readonly property int contentY: surfaceY + Math.round((surfaceH - Theme.barHeight) / 2)
+
+    // Convex shape: one top bridge with three rounded lobes hanging from the screen edge
+    readonly property int convexPad: 16
+    readonly property int convexFw: 14
+    readonly property int convexTb: 3
+    readonly property int convexFh: 10
+    readonly property int convexBr: Math.min(18, Math.round(Theme.radiusLg * 0.8))
+    function convexPath(w, h, lW, cX, cW, rW, tb, fw, fh, br, cH) {
+        if (w <= 0 || h <= 0) return "";
+        const bh = h, cr = Math.min(br, cH / 2), rX = w - rW;
+        let p = "M 0 0 ";
+        p += "L 0 " + bh + " ";
+        p += "L " + Math.max(0, lW - fw - br) + " " + bh + " ";
+        p += "C " + (lW - fw - br * 0.45) + " " + bh + ", " + (lW - fw) + " " + (bh - br * 0.45) + ", " + (lW - fw) + " " + (bh - br) + " ";
+        p += "L " + (lW - fw) + " " + Math.min(bh - br, fh + tb) + " ";
+        p += "C " + (lW - fw) + " " + (fh * 0.45 + tb) + ", " + (lW - fw * 0.55) + " " + tb + ", " + lW + " " + tb + " ";
+        p += "L " + cX + " " + tb + " ";
+        p += "C " + (cX + fw * 0.55) + " " + tb + ", " + (cX + fw) + " " + (fh * 0.45 + tb) + ", " + (cX + fw) + " " + (fh + tb) + " ";
+        p += "L " + (cX + fw) + " " + (cH - cr) + " ";
+        p += "C " + (cX + fw) + " " + (cH - cr * 0.45) + ", " + (cX + fw + cr * 0.45) + " " + cH + ", " + (cX + fw + cr) + " " + cH + " ";
+        p += "L " + (cX + cW - fw - cr) + " " + cH + " ";
+        p += "C " + (cX + cW - fw - cr * 0.45) + " " + cH + ", " + (cX + cW - fw) + " " + (cH - cr * 0.45) + ", " + (cX + cW - fw) + " " + (cH - cr) + " ";
+        p += "L " + (cX + cW - fw) + " " + (fh + tb) + " ";
+        p += "C " + (cX + cW - fw) + " " + (fh * 0.45 + tb) + ", " + (cX + cW - fw * 0.55) + " " + tb + ", " + (cX + cW) + " " + tb + " ";
+        p += "L " + rX + " " + tb + " ";
+        p += "C " + (rX + fw * 0.55) + " " + tb + ", " + (rX + fw) + " " + (fh * 0.45 + tb) + ", " + (rX + fw) + " " + (fh + tb) + " ";
+        p += "L " + (rX + fw) + " " + (bh - br) + " ";
+        p += "C " + (rX + fw) + " " + (bh - br * 0.45) + ", " + (rX + fw + br * 0.45) + " " + bh + ", " + (rX + fw + br) + " " + bh + " ";
+        p += "L " + w + " " + bh + " ";
+        p += "L " + w + " 0 Z";
+        return p;
+    }
     anchors { left: true; right: true; top: !bar.atBottom; bottom: bar.atBottom }
     // The compositor adds the same gap under the reserved zone; the window is a little taller for the pixel shift.
     implicitHeight: Theme.barHeight + Theme.gap + 4
@@ -77,12 +110,45 @@ PanelWindow {
         width: bar.edge ? bar.width : bar.width - 2 * Theme.gap
         y: bar.edge ? bar.surfaceY : bar.contentY
         height: bar.edge ? bar.surfaceH : Theme.barHeight
-        radius: bar.edge ? Theme.radiusLg : height / 2
+        radius: bar.edge ? Theme.radius : height / 2
         cornerTopLeft: bar.edge ? (bar.atBottom ? radius : 0) : -1
         cornerTopRight: bar.edge ? (bar.atBottom ? radius : 0) : -1
         cornerBottomLeft: bar.edge ? (bar.atBottom ? 0 : radius) : -1
         cornerBottomRight: bar.edge ? (bar.atBottom ? 0 : radius) : -1
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
+    }
+
+    // Convex: a clean connected surface drawn as one path over the screen edge
+    Item {
+        id: convexBg
+        visible: bar.convex
+        x: 0
+        y: bar.surfaceY
+        width: bar.width
+        height: bar.surfaceH
+        transform: Translate { x: bar.shiftX; y: bar.shiftY }
+        Item {
+            id: convexFlip
+            width: parent.width
+            height: parent.height
+            transform: Scale { origin.x: convexFlip.width / 2; origin.y: convexFlip.height / 2; yScale: bar.atBottom ? -1 : 1 }
+            Shape {
+                width: convexFlip.width
+                height: convexFlip.height
+                preferredRendererType: Shape.CurveRenderer
+                ShapePath {
+                    fillColor: Theme.glassOn(Settings.oledOn(bar.screen?.name ?? ""), true)
+                    strokeColor: Theme.border
+                    strokeWidth: 1
+                    PathSvg {
+                        path: bar.convexPath(bar.width, bar.surfaceH,
+                            leftIsland.width + bar.convexFw, centerIsland.x - bar.convexFw,
+                            centerIsland.width + 2 * bar.convexFw, rightIsland.width + bar.convexFw,
+                            bar.convexTb, bar.convexFw, bar.convexFh, bar.convexBr, bar.surfaceH)
+                    }
+                }
+            }
+        }
     }
 
     // =================================================================
@@ -108,18 +174,14 @@ PanelWindow {
                 ShellState.leftIslandShot = null;
             }
         }
-        bare: bar.longSurface
-        strong: bar.convex || bar.grouped
+        bare: bar.longSurface || bar.convex
+        strong: bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.grouped ? Math.max(Theme.gap, centerIsland.x - width - 10) : (bar.convex ? 0 : Theme.gap)
+        x: bar.convex ? 0 : bar.edge ? 16 : bar.grouped ? Math.max(Theme.gap, centerIsland.x - width - 10) : Theme.gap
         y: bar.convex ? bar.surfaceY : bar.contentY
         height: bar.convex ? bar.surfaceH : Theme.barHeight
-        width: leftRow.implicitWidth + (bar.convex ? Theme.gap + 14 : 14)
+        width: leftRow.implicitWidth + (bar.convex ? 2 * bar.convexPad : 14)
         radius: height / 2
-        cornerTopLeft: bar.convex ? 0 : -1
-        cornerTopRight: bar.convex ? (bar.atBottom ? Theme.radiusLg : 0) : -1
-        cornerBottomLeft: bar.convex ? 0 : -1
-        cornerBottomRight: bar.convex ? (bar.atBottom ? 0 : Theme.radiusLg) : -1
         Behavior on width {
             enabled: Theme.animOn
             SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
@@ -130,7 +192,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
-            anchors.leftMargin: bar.convex ? Theme.gap + 4 : 4       // the launcher has its own room around it, the badge has none
+            anchors.leftMargin: bar.convex ? bar.convexPad : 4       // the launcher has its own room around it, the badge has none
             spacing: 6
 
             BarItem {
@@ -320,18 +382,14 @@ PanelWindow {
                 ShellState.centerIslandShot = null;
             }
         }
-        bare: bar.longSurface
-        strong: bar.convex || bar.grouped
+        bare: bar.longSurface || bar.convex
+        strong: bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         x: (bar.width - width) / 2
         y: bar.convex ? bar.surfaceY : bar.contentY
         height: bar.convex ? bar.surfaceH : Theme.barHeight
         width: centerRow.implicitWidth + 32
         radius: height / 2
-        cornerTopLeft: bar.convex ? (bar.atBottom ? Theme.radiusLg : 0) : -1
-        cornerTopRight: bar.convex ? (bar.atBottom ? Theme.radiusLg : 0) : -1
-        cornerBottomLeft: bar.convex ? (bar.atBottom ? 0 : Theme.radiusLg) : -1
-        cornerBottomRight: bar.convex ? (bar.atBottom ? 0 : Theme.radiusLg) : -1
         Behavior on width {
             enabled: Theme.animOn
             SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
@@ -501,18 +559,14 @@ PanelWindow {
     Glass {
         id: rightIsland
         opacity: rightRow.implicitWidth > 0 ? 1 : 0     // nothing left of it when every icon is hidden
-        bare: bar.longSurface
-        strong: bar.convex || bar.grouped
+        bare: bar.longSurface || bar.convex
+        strong: bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.grouped ? Math.min(bar.width - width - Theme.gap, centerIsland.x + centerIsland.width + 10) : (bar.convex ? bar.width - width : bar.width - width - Theme.gap)
+        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - 16 : bar.grouped ? Math.min(bar.width - width - Theme.gap, centerIsland.x + centerIsland.width + 10) : bar.width - width - Theme.gap
         y: bar.convex ? bar.surfaceY : bar.contentY
         height: bar.convex ? bar.surfaceH : Theme.barHeight
-        width: rightRow.implicitWidth + (bar.convex ? Theme.gap + 12 : 12)
+        width: rightRow.implicitWidth + (bar.convex ? 2 * bar.convexPad : 12)
         radius: height / 2
-        cornerTopLeft: bar.convex ? (bar.atBottom ? Theme.radiusLg : 0) : -1
-        cornerTopRight: bar.convex ? 0 : -1
-        cornerBottomLeft: bar.convex ? (bar.atBottom ? 0 : Theme.radiusLg) : -1
-        cornerBottomRight: bar.convex ? 0 : -1
         Behavior on width {
             enabled: Theme.animOn
             SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
@@ -523,7 +577,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            anchors.rightMargin: bar.convex ? Theme.gap + 6 : 6
+            anchors.rightMargin: bar.convex ? bar.convexPad : 6
             barWindow: bar
         }
     }

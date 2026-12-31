@@ -43,7 +43,8 @@ Item {
         Rectangle { visible: card.styleId === "island"; x: 56; y: 8; width: 18; height: 14; radius: 7; color: card.ink }
         // Edge bar attached to the screen edge
         Rectangle { visible: card.styleId === "edge"; x: 0; y: 0; width: 78; height: 15; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 6; bottomRightRadius: 6 }
-        // Convex tabs attached to the screen edge
+        // Convex: one thin bridge with three rounded lobes attached to the screen edge
+        Rectangle { visible: card.styleId === "convex"; x: 0; y: 0; width: 78; height: 4; radius: 0; color: card.ink }
         Rectangle { visible: card.styleId === "convex"; x: 0; y: 0; width: 25; height: 15; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 0; bottomRightRadius: 6 }
         Rectangle { visible: card.styleId === "convex"; x: 28; y: 0; width: 22; height: 22; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 6; bottomRightRadius: 6 }
         Rectangle { visible: card.styleId === "convex"; x: 53; y: 0; width: 25; height: 15; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 6; bottomRightRadius: 0 }
