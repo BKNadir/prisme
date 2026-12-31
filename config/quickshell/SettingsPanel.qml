@@ -498,6 +498,13 @@ Column {
                 currentIndex: Math.max(0, modes.indexOf(root.s.winCloseAnim))
                 onSelected: i => { if (root.s.animations !== "aucune") root.s.winCloseAnim = modes[i]; }
             }
+            Section { text: I18n.t("PREVIEW") }
+            WinAnimPreview {
+                width: root.width
+                openKind: root.s.winOpenAnim
+                closeKind: root.s.winCloseAnim
+                active: root.s.animations !== "aucune"
+            }
 
             SwitchRow {
                 icon: "󰃟"
