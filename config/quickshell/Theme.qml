@@ -78,8 +78,8 @@ Singleton {
     readonly property int radius: Math.round(s.radius * 0.64)
     readonly property int radiusLg: s.radius
     readonly property int barHeight: Math.round(38 * Math.max(1, s.textScale) * ts)
-    // The new attached/compact styles are a little slimmer; spacing to the windows stays the same
-    readonly property int barVisual: (barGrouped || barIslandAttached) ? Math.max(30, barHeight - 6) : barHeight
+    // Every bar style keeps the slim height of the centered island; spacing to the windows stays the same
+    readonly property int barVisual: Math.max(30, barHeight - 6)
     readonly property int barExtent: barFlush ? barVisual : gap + barVisual
     // One gap everywhere: screen edge, bar, menus and tiles follow the windows' spacing setting.
     readonly property int gap: Math.max(4, s.gaps)
