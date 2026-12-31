@@ -80,6 +80,13 @@ Singleton {
         if (controlOpen) MinimizedState.bring(I18n.t("SETTINGS"));
         controlOpen = true;
     }
+    // Applications window of a playback channel (Control Center): channel id, "" when closed
+    property string channelApps: ""
+    function openChannelApps(id: string): void {
+        if (id === "") return;
+        pick = null;
+        channelApps = id;
+    }
     // Liste de choix avec recherche (centre de contrôle) : { title, items: [{ value, label, hint }], current, onPick }
     property var pick: null
     function askPick(title: string, items: var, current: var, onPick: var): void {
@@ -107,6 +114,7 @@ Singleton {
         powerOpen = false;
         helpOpen = false;
         wallpaperPickerOpen = false;
+        channelApps = "";
         filePick = null;
         panel = "";
     }

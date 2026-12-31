@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Estompare",
   "BAR_STYLE_FULL": "Insulă atașată de dimensiune completă",
-  "BAR_STYLE_SIDE_ISLANDS": "Insule atașate"
+  "BAR_STYLE_SIDE_ISLANDS": "Insule atașate",
+  "CHANNEL_APPS_IN": "În acest canal",
+  "CHANNEL_APPS_ADD": "Adaugă o aplicație",
+  "CHANNEL_APPS_SEARCH": "Caută o aplicație…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Încă nu există aplicații în acest canal.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Nu s-a găsit nicio aplicație.",
+  "CHANNEL_APPS_ALL_ADDED": "Toate aplicațiile sunt deja în acest canal.",
+  "CHANNEL_APPS_SUB_ONE": "1 aplicație folosește acest canal",
+  "CHANNEL_APPS_SUB_X": "%1 aplicații folosesc acest canal"
 }

@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Pudar",
   "BAR_STYLE_FULL": "Pulau menempel ukuran penuh",
-  "BAR_STYLE_SIDE_ISLANDS": "Pulau menempel"
+  "BAR_STYLE_SIDE_ISLANDS": "Pulau menempel",
+  "CHANNEL_APPS_IN": "Di saluran ini",
+  "CHANNEL_APPS_ADD": "Tambah aplikasi",
+  "CHANNEL_APPS_SEARCH": "Cari aplikasi…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Belum ada aplikasi di saluran ini.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Tidak ada aplikasi yang ditemukan.",
+  "CHANNEL_APPS_ALL_ADDED": "Semua aplikasi sudah ada di saluran ini.",
+  "CHANNEL_APPS_SUB_ONE": "1 aplikasi menggunakan saluran ini",
+  "CHANNEL_APPS_SUB_X": "%1 aplikasi menggunakan saluran ini"
 }

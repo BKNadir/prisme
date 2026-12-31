@@ -138,13 +138,13 @@ Singleton {
     function placeOf(app: string, kind: string): var { return apps[app]?.channels ?? [autoChannels[kind || "system"]].filter(c => c); }
 
     readonly property var installed: DesktopEntries.applications.values.filter(e => !e.noDisplay && !e.runInTerminal)
-        .map(e => ({ id: e.id, name: e.name, match: names(e), kind: kindOf(e.categories ?? []), sound: (e.categories ?? []).some(c => soundKinds.includes(c)) }))
+        .map(e => ({ id: e.id, name: e.name, match: names(e), kind: kindOf(e.categories ?? []), icon: e.icon ?? "", sound: (e.categories ?? []).some(c => soundKinds.includes(c)) }))
     function plays(match: var): bool { return playing.some(p => match.some(m => p.names.includes(m.toLowerCase()))) }
 
     // An app that plays without being in the menu
     function unlisted(p: var): var {
         const [program, name] = p.key.split("|");
-        return { id: "=" + p.key, name: name || program, match: ["=" + p.key.toLowerCase()], kind: Object.keys(autoChannels).find(k => autoChannels[k] === p.auto) ?? "", sound: true };
+        return { id: "=" + p.key, name: name || program, match: ["=" + p.key.toLowerCase()], kind: Object.keys(autoChannels).find(k => autoChannels[k] === p.auto) ?? "", icon: "", sound: true };
     }
     function appOf(p: var): var { return installed.find(a => a.match.some(m => p.names.includes(m.toLowerCase()))) ?? unlisted(p); }
 
@@ -160,12 +160,13 @@ Singleton {
             .map(a => Object.assign({ rank: rank(a) }, a)).sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
     }
     function appsOf(id: string): var {
-        const here = Object.keys(apps).filter(k => (apps[k].channels ?? []).includes(id)).map(k => ({ key: k, name: apps[k].name }));
+        const here = Object.keys(apps).filter(k => (apps[k].channels ?? []).includes(id))
+            .map(k => ({ key: k, name: apps[k].name, match: apps[k].match ?? [], icon: installed.find(a => a.id === k)?.icon ?? "" }));
         // Those that come by themselves: the installed ones of its kind, playing or not, and what else plays there now.
         // What lands in "system" for want of a kind is not listed.
         const byKind = installed.filter(a => a.kind !== "" && autoChannels[a.kind] === id && !apps[a.id]);
         for (const a of byKind.concat(id === autoChannels.system ? [] : playing.filter(p => p.auto === id).map(appOf))) {
-            if (!here.some(h => h.key === a.id)) here.push({ key: a.id, name: a.name, auto: a });
+            if (!here.some(h => h.key === a.id)) here.push({ key: a.id, name: a.name, match: a.match ?? [], icon: a.icon ?? "", auto: a });
         }
         return here.sort((a, b) => a.name.localeCompare(b.name));
     }

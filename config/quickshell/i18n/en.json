@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Fade",
   "BAR_STYLE_FULL": "Attached full size island",
-  "BAR_STYLE_SIDE_ISLANDS": "Attached islands"
+  "BAR_STYLE_SIDE_ISLANDS": "Attached islands",
+  "CHANNEL_APPS_IN": "In this channel",
+  "CHANNEL_APPS_ADD": "Add an application",
+  "CHANNEL_APPS_SEARCH": "Search an application…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "No application in this channel yet.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "No application found.",
+  "CHANNEL_APPS_ALL_ADDED": "All applications are already in this channel.",
+  "CHANNEL_APPS_SUB_ONE": "1 application uses this channel",
+  "CHANNEL_APPS_SUB_X": "%1 applications use this channel"
 }

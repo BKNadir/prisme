@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Ζουμ",
   "WIN_ANIM_FADE": "Σβήσιμο",
   "BAR_STYLE_FULL": "Στερεωμένο νησί πλήρους μεγέθους",
-  "BAR_STYLE_SIDE_ISLANDS": "Στερεωμένα νησιά"
+  "BAR_STYLE_SIDE_ISLANDS": "Στερεωμένα νησιά",
+  "CHANNEL_APPS_IN": "Σε αυτό το κανάλι",
+  "CHANNEL_APPS_ADD": "Προσθήκη εφαρμογής",
+  "CHANNEL_APPS_SEARCH": "Αναζήτηση εφαρμογής…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Καμία εφαρμογή σε αυτό το κανάλι ακόμη.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Δεν βρέθηκε εφαρμογή.",
+  "CHANNEL_APPS_ALL_ADDED": "Όλες οι εφαρμογές είναι ήδη σε αυτό το κανάλι.",
+  "CHANNEL_APPS_SUB_ONE": "1 εφαρμογή χρησιμοποιεί αυτό το κανάλι",
+  "CHANNEL_APPS_SUB_X": "%1 εφαρμογές χρησιμοποιούν αυτό το κανάλι"
 }

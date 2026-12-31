@@ -29,6 +29,7 @@ FloatingWindow {
     onClosed: if (ShellState.controlOpen) {
         ShellState.pick = null;
         ShellState.confirm = null;
+        ShellState.channelApps = "";
         ShellState.controlOpen = false;
     }
     onOpenChanged: if (open) { query = ""; searchField.text = ""; focusTimer.restart(); }
@@ -52,6 +53,7 @@ FloatingWindow {
     function close(): void {
         ShellState.pick = null;
         ShellState.confirm = null;
+        ShellState.channelApps = "";
         ShellState.controlOpen = false;
     }
 
@@ -344,5 +346,6 @@ FloatingWindow {
 
         CcPicker { anchors.fill: parent; z: 20 }
         ConfirmDialog { host: "control"; anchors.fill: parent; z: 21 }
+        CcChannelApps { anchors.fill: parent; z: 22 }
     }
 }

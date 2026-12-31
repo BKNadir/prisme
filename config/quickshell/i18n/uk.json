@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Зум",
   "WIN_ANIM_FADE": "Згасання",
   "BAR_STYLE_FULL": "Закріплений острів повного розміру",
-  "BAR_STYLE_SIDE_ISLANDS": "Закріплені острівці"
+  "BAR_STYLE_SIDE_ISLANDS": "Закріплені острівці",
+  "CHANNEL_APPS_IN": "У цьому каналі",
+  "CHANNEL_APPS_ADD": "Додати застосунок",
+  "CHANNEL_APPS_SEARCH": "Пошук застосунку…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "У цьому каналі ще немає застосунків.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Застосунок не знайдено.",
+  "CHANNEL_APPS_ALL_ADDED": "Усі застосунки вже в цьому каналі.",
+  "CHANNEL_APPS_SUB_ONE": "1 застосунок використовує цей канал",
+  "CHANNEL_APPS_SUB_X": "%1 застосунків використовують цей канал"
 }

@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Зум",
   "WIN_ANIM_FADE": "Затухание",
   "BAR_STYLE_FULL": "Закреплённый остров полного размера",
-  "BAR_STYLE_SIDE_ISLANDS": "Закреплённые островки"
+  "BAR_STYLE_SIDE_ISLANDS": "Закреплённые островки",
+  "CHANNEL_APPS_IN": "В этом канале",
+  "CHANNEL_APPS_ADD": "Добавить приложение",
+  "CHANNEL_APPS_SEARCH": "Поиск приложения…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "В этом канале пока нет приложений.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Приложение не найдено.",
+  "CHANNEL_APPS_ALL_ADDED": "Все приложения уже в этом канале.",
+  "CHANNEL_APPS_SUB_ONE": "1 приложение использует этот канал",
+  "CHANNEL_APPS_SUB_X": "%1 приложений используют этот канал"
 }

@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Esmaecimento",
   "BAR_STYLE_FULL": "Ilha fixa de tamanho completo",
-  "BAR_STYLE_SIDE_ISLANDS": "Ilhas fixas"
+  "BAR_STYLE_SIDE_ISLANDS": "Ilhas fixas",
+  "CHANNEL_APPS_IN": "Neste canal",
+  "CHANNEL_APPS_ADD": "Adicionar uma aplicação",
+  "CHANNEL_APPS_SEARCH": "Procurar uma aplicação…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Ainda não há aplicações neste canal.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Nenhuma aplicação encontrada.",
+  "CHANNEL_APPS_ALL_ADDED": "Todas as aplicações já estão neste canal.",
+  "CHANNEL_APPS_SUB_ONE": "1 aplicação usa este canal",
+  "CHANNEL_APPS_SUB_X": "%1 aplicações usam este canal"
 }

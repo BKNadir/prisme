@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "ズーム",
   "WIN_ANIM_FADE": "フェード",
   "BAR_STYLE_FULL": "固定されたフルサイズの島",
-  "BAR_STYLE_SIDE_ISLANDS": "固定された島々"
+  "BAR_STYLE_SIDE_ISLANDS": "固定された島々",
+  "CHANNEL_APPS_IN": "このチャンネル内",
+  "CHANNEL_APPS_ADD": "アプリを追加",
+  "CHANNEL_APPS_SEARCH": "アプリを検索…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "このチャンネルにはまだアプリがありません。",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "アプリが見つかりません。",
+  "CHANNEL_APPS_ALL_ADDED": "すべてのアプリはすでにこのチャンネルにあります。",
+  "CHANNEL_APPS_SUB_ONE": "1 個のアプリがこのチャンネルを使用中",
+  "CHANNEL_APPS_SUB_X": "%1 個のアプリがこのチャンネルを使用中"
 }

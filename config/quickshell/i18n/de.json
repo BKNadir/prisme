@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Überblenden",
   "BAR_STYLE_FULL": "Angeheftete Insel in voller Größe",
-  "BAR_STYLE_SIDE_ISLANDS": "Angeheftete Inseln"
+  "BAR_STYLE_SIDE_ISLANDS": "Angeheftete Inseln",
+  "CHANNEL_APPS_IN": "In diesem Kanal",
+  "CHANNEL_APPS_ADD": "Anwendung hinzufügen",
+  "CHANNEL_APPS_SEARCH": "Anwendung suchen…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Noch keine Anwendung in diesem Kanal.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Keine Anwendung gefunden.",
+  "CHANNEL_APPS_ALL_ADDED": "Alle Anwendungen sind bereits in diesem Kanal.",
+  "CHANNEL_APPS_SUB_ONE": "1 Anwendung nutzt diesen Kanal",
+  "CHANNEL_APPS_SUB_X": "%1 Anwendungen nutzen diesen Kanal"
 }

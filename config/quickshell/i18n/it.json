@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Dissolvenza",
   "BAR_STYLE_FULL": "Isola agganciata a dimensione piena",
-  "BAR_STYLE_SIDE_ISLANDS": "Isole agganciate"
+  "BAR_STYLE_SIDE_ISLANDS": "Isole agganciate",
+  "CHANNEL_APPS_IN": "In questo canale",
+  "CHANNEL_APPS_ADD": "Aggiungi un'applicazione",
+  "CHANNEL_APPS_SEARCH": "Cerca un'applicazione…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Nessuna applicazione in questo canale per ora.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Nessuna applicazione trovata.",
+  "CHANNEL_APPS_ALL_ADDED": "Tutte le applicazioni sono già in questo canale.",
+  "CHANNEL_APPS_SUB_ONE": "1 applicazione usa questo canale",
+  "CHANNEL_APPS_SUB_X": "%1 applicazioni usano questo canale"
 }

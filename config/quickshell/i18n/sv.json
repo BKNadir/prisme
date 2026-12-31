@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Toning",
   "BAR_STYLE_FULL": "Fäst ö i full storlek",
-  "BAR_STYLE_SIDE_ISLANDS": "Fästa öar"
+  "BAR_STYLE_SIDE_ISLANDS": "Fästa öar",
+  "CHANNEL_APPS_IN": "I den här kanalen",
+  "CHANNEL_APPS_ADD": "Lägg till en app",
+  "CHANNEL_APPS_SEARCH": "Sök efter en app…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Inga appar i den här kanalen än.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Ingen app hittades.",
+  "CHANNEL_APPS_ALL_ADDED": "Alla appar finns redan i den här kanalen.",
+  "CHANNEL_APPS_SUB_ONE": "1 app använder den här kanalen",
+  "CHANNEL_APPS_SUB_X": "%1 appar använder den här kanalen"
 }

@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Toning",
   "BAR_STYLE_FULL": "Fastgjort ø i fuld størrelse",
-  "BAR_STYLE_SIDE_ISLANDS": "Fastgjorte øer"
+  "BAR_STYLE_SIDE_ISLANDS": "Fastgjorte øer",
+  "CHANNEL_APPS_IN": "I denne kanal",
+  "CHANNEL_APPS_ADD": "Tilføj en applikation",
+  "CHANNEL_APPS_SEARCH": "Søg efter en applikation…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Ingen applikation i denne kanal endnu.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Ingen applikation fundet.",
+  "CHANNEL_APPS_ALL_ADDED": "Alle applikationer er allerede i denne kanal.",
+  "CHANNEL_APPS_SUB_ONE": "1 applikation bruger denne kanal",
+  "CHANNEL_APPS_SUB_X": "%1 applikationer bruger denne kanal"
 }

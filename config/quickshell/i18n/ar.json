@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "تكبير",
   "WIN_ANIM_FADE": "تلاشي",
   "BAR_STYLE_FULL": "جزيرة كاملة الحجم مثبتة",
-  "BAR_STYLE_SIDE_ISLANDS": "جزر مثبتة"
+  "BAR_STYLE_SIDE_ISLANDS": "جزر مثبتة",
+  "CHANNEL_APPS_IN": "في هذه القناة",
+  "CHANNEL_APPS_ADD": "إضافة تطبيق",
+  "CHANNEL_APPS_SEARCH": "البحث عن تطبيق…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "لا توجد تطبيقات في هذه القناة بعد.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "لم يتم العثور على تطبيق.",
+  "CHANNEL_APPS_ALL_ADDED": "جميع التطبيقات موجودة بالفعل في هذه القناة.",
+  "CHANNEL_APPS_SUB_ONE": "تطبيق واحد يستخدم هذه القناة",
+  "CHANNEL_APPS_SUB_X": "%1 تطبيقات تستخدم هذه القناة"
 }

@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "缩放",
   "WIN_ANIM_FADE": "淡入淡出",
   "BAR_STYLE_FULL": "贴边全尺寸岛",
-  "BAR_STYLE_SIDE_ISLANDS": "贴边岛群"
+  "BAR_STYLE_SIDE_ISLANDS": "贴边岛群",
+  "CHANNEL_APPS_IN": "在此频道中",
+  "CHANNEL_APPS_ADD": "添加应用",
+  "CHANNEL_APPS_SEARCH": "搜索应用…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "此频道中还没有应用。",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "未找到应用。",
+  "CHANNEL_APPS_ALL_ADDED": "所有应用都已在此频道中。",
+  "CHANNEL_APPS_SUB_ONE": "1 个应用正在使用此频道",
+  "CHANNEL_APPS_SUB_X": "%1 个应用正在使用此频道"
 }

@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Thu phóng",
   "WIN_ANIM_FADE": "Mờ dần",
   "BAR_STYLE_FULL": "Đảo gắn cạnh kích thước đầy đủ",
-  "BAR_STYLE_SIDE_ISLANDS": "Các đảo gắn cạnh"
+  "BAR_STYLE_SIDE_ISLANDS": "Các đảo gắn cạnh",
+  "CHANNEL_APPS_IN": "Trong kênh này",
+  "CHANNEL_APPS_ADD": "Thêm ứng dụng",
+  "CHANNEL_APPS_SEARCH": "Tìm ứng dụng…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Chưa có ứng dụng nào trong kênh này.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Không tìm thấy ứng dụng.",
+  "CHANNEL_APPS_ALL_ADDED": "Tất cả ứng dụng đã có trong kênh này.",
+  "CHANNEL_APPS_SUB_ONE": "1 ứng dụng đang dùng kênh này",
+  "CHANNEL_APPS_SUB_X": "%1 ứng dụng đang dùng kênh này"
 }

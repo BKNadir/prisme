@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Áttűnés",
   "BAR_STYLE_FULL": "Rögzített teljes méretű sziget",
-  "BAR_STYLE_SIDE_ISLANDS": "Rögzített szigetek"
+  "BAR_STYLE_SIDE_ISLANDS": "Rögzített szigetek",
+  "CHANNEL_APPS_IN": "Ebben a csatornában",
+  "CHANNEL_APPS_ADD": "Alkalmazás hozzáadása",
+  "CHANNEL_APPS_SEARCH": "Alkalmazás keresése…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Még nincs alkalmazás ebben a csatornában.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Nem található alkalmazás.",
+  "CHANNEL_APPS_ALL_ADDED": "Minden alkalmazás már ebben a csatornában van.",
+  "CHANNEL_APPS_SUB_ONE": "1 alkalmazás használja ezt a csatornát",
+  "CHANNEL_APPS_SUB_X": "%1 alkalmazás használja ezt a csatornát"
 }

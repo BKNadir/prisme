@@ -13,12 +13,6 @@ Column {
     property string renaming: ""
     spacing: 16
 
-    function addApp(ch: var): void {
-        const all = Channels.choices(ch.id);
-        ShellState.askPick(ch.name, all.map(a => ({ value: a.id, label: a.name,
-            hint: [a.rank === 0 ? I18n.t("PLAYING_NOW") : ""].concat(Channels.placeOf(a.id, a.kind).map(c => Channels.list.find(x => x.id === c)?.name ?? "")).filter(t => t !== "").join(" · ") })),
-            "", id => Channels.put(all.find(a => a.id === id), ch.id));
-    }
     // The playback kinds that have no channel yet, or a custom playback channel
     function addChannel(): void {
         const left = Object.keys(Channels.kinds).filter(k => !Channels.playback.some(c => c.kind === k));
@@ -86,6 +80,80 @@ Column {
             y: 12
             width: parent.width - 24
             spacing: 2
+        }
+    }
+
+    // Applications row of a playback channel: a + button with the count opens the applications window
+    component AppsRow: Item {
+        id: row
+        property var ch: null
+        readonly property var items: Channels.appsOf(row.ch?.id ?? "")
+        readonly property string names: items.map(a => a.name).join(", ")
+        width: parent.width
+        height: 38
+
+        Text { y: 9; text: "󰀻"; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 17 }
+        Text { x: 40; y: 10; width: 146; text: I18n.t("APPS"); color: Theme.fgDim; elide: Text.ElideRight; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
+        Row {
+            x: 190
+            y: 5
+            width: row.width - 190
+            height: 28
+            spacing: 8
+
+            MouseArea {
+                id: appsButton
+                width: btnRow.implicitWidth + 20
+                height: 28
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: ShellState.openChannelApps(row.ch.id)
+                Rectangle {
+                    anchors.fill: parent
+                    radius: height / 2
+                    color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
+                    border.width: 1
+                    border.color: appsButton.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
+                    Behavior on border.color { ColorAnimation { duration: Animations.fast } }
+                }
+                Row {
+                    id: btnRow
+                    anchors.centerIn: parent
+                    spacing: 6
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 18
+                        height: 18
+                        radius: 9
+                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
+                        Text {
+                            anchors.centerIn: parent
+                            text: "󰐕"
+                            color: Theme.accentInk
+                            font.family: Theme.iconFont
+                            font.pixelSize: 10
+                        }
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: row.items.length
+                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
+                        font.family: Theme.font
+                        font.pixelSize: Theme.fontSize
+                        font.weight: Font.DemiBold
+                    }
+                }
+            }
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.max(0, parent.width - appsButton.width - parent.spacing)
+                text: row.names
+                visible: text !== ""
+                elide: Text.ElideRight
+                color: Theme.fgDim
+                font.family: Theme.font
+                font.pixelSize: Theme.fontSize - 1
+            }
         }
     }
 
@@ -315,13 +383,7 @@ Column {
                         Behavior on width { NumberAnimation { duration: 80 } }
                     }
                 }
-                Picks {
-                    icon: "󰀻"
-                    label: I18n.t("APPS")
-                    items: Channels.appsOf(channel.ch.id)
-                    onAdd: root.addApp(channel.ch)
-                    onTake: key => Channels.take(key, channel.ch.id)
-                }
+                AppsRow { ch: channel.ch }
                 Picks {
                     icon: "󰓃"
                     label: I18n.t("CHANNEL_OUTPUTS")

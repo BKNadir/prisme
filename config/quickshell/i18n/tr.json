@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Yakınlaştır",
   "WIN_ANIM_FADE": "Solma",
   "BAR_STYLE_FULL": "Sabit tam boyutlu ada",
-  "BAR_STYLE_SIDE_ISLANDS": "Sabit adalar"
+  "BAR_STYLE_SIDE_ISLANDS": "Sabit adalar",
+  "CHANNEL_APPS_IN": "Bu kanalda",
+  "CHANNEL_APPS_ADD": "Uygulama ekle",
+  "CHANNEL_APPS_SEARCH": "Uygulama ara…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Bu kanalda henüz uygulama yok.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Uygulama bulunamadı.",
+  "CHANNEL_APPS_ALL_ADDED": "Tüm uygulamalar zaten bu kanalda.",
+  "CHANNEL_APPS_SUB_ONE": "1 uygulama bu kanalı kullanıyor",
+  "CHANNEL_APPS_SUB_X": "%1 uygulama bu kanalı kullanıyor"
 }

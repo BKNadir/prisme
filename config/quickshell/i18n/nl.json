@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Vervagen",
   "BAR_STYLE_FULL": "Vastgezet eiland op volledige grootte",
-  "BAR_STYLE_SIDE_ISLANDS": "Vastgezette eilanden"
+  "BAR_STYLE_SIDE_ISLANDS": "Vastgezette eilanden",
+  "CHANNEL_APPS_IN": "In dit kanaal",
+  "CHANNEL_APPS_ADD": "Een applicatie toevoegen",
+  "CHANNEL_APPS_SEARCH": "Zoek een applicatie…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Nog geen applicaties in dit kanaal.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Geen applicatie gevonden.",
+  "CHANNEL_APPS_ALL_ADDED": "Alle applicaties staan al in dit kanaal.",
+  "CHANNEL_APPS_SUB_ONE": "1 applicatie gebruikt dit kanaal",
+  "CHANNEL_APPS_SUB_X": "%1 applicaties gebruiken dit kanaal"
 }

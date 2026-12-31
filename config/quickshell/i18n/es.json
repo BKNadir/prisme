@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Fundido",
   "BAR_STYLE_FULL": "Isla anclada de tamaño completo",
-  "BAR_STYLE_SIDE_ISLANDS": "Islas ancladas"
+  "BAR_STYLE_SIDE_ISLANDS": "Islas ancladas",
+  "CHANNEL_APPS_IN": "En este canal",
+  "CHANNEL_APPS_ADD": "Añadir una aplicación",
+  "CHANNEL_APPS_SEARCH": "Buscar una aplicación…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Aún no hay aplicaciones en este canal.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "No se encontró ninguna aplicación.",
+  "CHANNEL_APPS_ALL_ADDED": "Todas las aplicaciones ya están en este canal.",
+  "CHANNEL_APPS_SUB_ONE": "1 aplicación usa este canal",
+  "CHANNEL_APPS_SUB_X": "%1 aplicaciones usan este canal"
 }

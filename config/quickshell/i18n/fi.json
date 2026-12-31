@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Häivytys",
   "BAR_STYLE_FULL": "Kiinnitetty täysikokoinen saareke",
-  "BAR_STYLE_SIDE_ISLANDS": "Kiinnitetyt saarekkeet"
+  "BAR_STYLE_SIDE_ISLANDS": "Kiinnitetyt saarekkeet",
+  "CHANNEL_APPS_IN": "Tässä kanavassa",
+  "CHANNEL_APPS_ADD": "Lisää sovellus",
+  "CHANNEL_APPS_SEARCH": "Hae sovellusta…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Tässä kanavassa ei ole vielä sovelluksia.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Sovellusta ei löytynyt.",
+  "CHANNEL_APPS_ALL_ADDED": "Kaikki sovellukset ovat jo tässä kanavassa.",
+  "CHANNEL_APPS_SUB_ONE": "1 sovellus käyttää tätä kanavaa",
+  "CHANNEL_APPS_SUB_X": "%1 sovellusta käyttää tätä kanavaa"
 }

@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "줌",
   "WIN_ANIM_FADE": "페이드",
   "BAR_STYLE_FULL": "고정된 전체 크기 섬",
-  "BAR_STYLE_SIDE_ISLANDS": "고정된 섬들"
+  "BAR_STYLE_SIDE_ISLANDS": "고정된 섬들",
+  "CHANNEL_APPS_IN": "이 채널에서",
+  "CHANNEL_APPS_ADD": "앱 추가",
+  "CHANNEL_APPS_SEARCH": "앱 검색…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "이 채널에는 아직 앱이 없습니다.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "앱을 찾을 수 없습니다.",
+  "CHANNEL_APPS_ALL_ADDED": "모든 앱이 이미 이 채널에 있습니다.",
+  "CHANNEL_APPS_SUB_ONE": "앱 1개가 이 채널을 사용 중",
+  "CHANNEL_APPS_SUB_X": "앱 %1개가 이 채널을 사용 중"
 }

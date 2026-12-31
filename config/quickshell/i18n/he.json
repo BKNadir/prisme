@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "זום",
   "WIN_ANIM_FADE": "דהייה",
   "BAR_STYLE_FULL": "אי מוצמד בגודל מלא",
-  "BAR_STYLE_SIDE_ISLANDS": "איים מוצמדים"
+  "BAR_STYLE_SIDE_ISLANDS": "איים מוצמדים",
+  "CHANNEL_APPS_IN": "בערוץ הזה",
+  "CHANNEL_APPS_ADD": "הוסף יישום",
+  "CHANNEL_APPS_SEARCH": "חפש יישום…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "אין עדיין יישומים בערוץ הזה.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "לא נמצא יישום.",
+  "CHANNEL_APPS_ALL_ADDED": "כל היישומים כבר בערוץ הזה.",
+  "CHANNEL_APPS_SUB_ONE": "יישום אחד משתמש בערוץ הזה",
+  "CHANNEL_APPS_SUB_X": "%1 יישומים משתמשים בערוץ הזה"
 }

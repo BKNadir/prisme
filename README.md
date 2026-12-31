@@ -243,7 +243,7 @@ To go the other way, Remmina (RDP, VNC and SSH) is offered at installation. Once
 
 **Virtual channels** are off by default; switch them on in Settings → Sound. They are grouped in two categories, Wave Link style:
 
-- **Playback**: each channel (System, Games, Chat, Browser, Media…) is an audio output device for your apps. Set what you hear and, for each recording channel, how much is sent into its mix. A recording channel can also be chosen among a channel's outputs: its sound then goes to that recording channel like to a device.
+- **Playback**: each channel (System, Games, Chat, Browser, Media…) is an audio output device for your apps. Set what you hear and, for each recording channel, how much is sent into its mix. The Applications row button shows how many apps use the channel; clicking it opens the Applications window to see them and add or remove others. A recording channel can also be chosen among a channel's outputs: its sound then goes to that recording channel like to a device.
 - **Recording**: each channel is a virtual microphone ("Stream" by default) and its own playback device. In OBS or Discord, choose "Stream" as the microphone; you can add more recording channels and give them microphone inputs.
 
 A microphone **noise reduction** (Sound menu, under the microphone) removes the noise around you and what the PC plays, for every app that uses the usual microphone. It is off at first.

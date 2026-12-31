@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Toning",
   "BAR_STYLE_FULL": "Festet øy i full størrelse",
-  "BAR_STYLE_SIDE_ISLANDS": "Festede øyer"
+  "BAR_STYLE_SIDE_ISLANDS": "Festede øyer",
+  "CHANNEL_APPS_IN": "I denne kanalen",
+  "CHANNEL_APPS_ADD": "Legg til en applikasjon",
+  "CHANNEL_APPS_SEARCH": "Søk etter en applikasjon…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "Ingen applikasjoner i denne kanalen ennå.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Ingen applikasjon funnet.",
+  "CHANNEL_APPS_ALL_ADDED": "Alle applikasjoner er allerede i denne kanalen.",
+  "CHANNEL_APPS_SUB_ONE": "1 applikasjon bruker denne kanalen",
+  "CHANNEL_APPS_SUB_X": "%1 applikasjoner bruker denne kanalen"
 }

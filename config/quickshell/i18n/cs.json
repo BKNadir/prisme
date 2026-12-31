@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "Přiblížení",
   "WIN_ANIM_FADE": "Prolnutí",
   "BAR_STYLE_FULL": "Připnutý ostrov plné velikosti",
-  "BAR_STYLE_SIDE_ISLANDS": "Připnuté ostrovy"
+  "BAR_STYLE_SIDE_ISLANDS": "Připnuté ostrovy",
+  "CHANNEL_APPS_IN": "V tomto kanálu",
+  "CHANNEL_APPS_ADD": "Přidat aplikaci",
+  "CHANNEL_APPS_SEARCH": "Hledat aplikaci…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "V tomto kanálu zatím žádná aplikace není.",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "Žádná aplikace nebyla nalezena.",
+  "CHANNEL_APPS_ALL_ADDED": "Všechny aplikace už jsou v tomto kanálu.",
+  "CHANNEL_APPS_SUB_ONE": "1 aplikace používá tento kanál",
+  "CHANNEL_APPS_SUB_X": "%1 aplikací používá tento kanál"
 }

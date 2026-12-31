@@ -1345,5 +1345,13 @@
   "WIN_ANIM_ZOOM": "ज़ूम",
   "WIN_ANIM_FADE": "फ़ेड",
   "BAR_STYLE_FULL": "जुड़ा हुआ पूर्ण आकार का द्वीप",
-  "BAR_STYLE_SIDE_ISLANDS": "जुड़े हुए द्वीप"
+  "BAR_STYLE_SIDE_ISLANDS": "जुड़े हुए द्वीप",
+  "CHANNEL_APPS_IN": "इस चैनल में",
+  "CHANNEL_APPS_ADD": "एक ऐप जोड़ें",
+  "CHANNEL_APPS_SEARCH": "ऐप खोजें…",
+  "CHANNEL_APPS_EMPTY_CURRENT": "इस चैनल में अभी कोई ऐप नहीं है।",
+  "CHANNEL_APPS_EMPTY_AVAILABLE": "कोई ऐप नहीं मिला।",
+  "CHANNEL_APPS_ALL_ADDED": "सभी ऐप्स पहले से इस चैनल में हैं।",
+  "CHANNEL_APPS_SUB_ONE": "1 ऐप इस चैनल का उपयोग करता है",
+  "CHANNEL_APPS_SUB_X": "%1 ऐप्स इस चैनल का उपयोग करते हैं"
 }
