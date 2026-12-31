@@ -39,16 +39,24 @@ PanelWindow {
     readonly property int convexTb: 3
     readonly property int convexFh: 10
     readonly property int convexBr: Math.min(14, Math.round(Theme.radiusLg * 0.65))
-    readonly property int edgeRadius: Math.min(12, Math.round(Theme.radiusLg * 0.55))
-    function edgePath(w, h, r) {
+    readonly property int edgeFoot: Math.max(5, Math.min(9, Math.round(Theme.barVisual * 0.22)))
+    readonly property int edgeFootW: Math.max(7, Math.round(edgeFoot * 1.5))
+    readonly property int edgeTopR: Math.max(8, Math.round(Theme.barVisual * 0.30))
+    readonly property int edgeContentOffset: bar.edge ? (bar.atBottom ? Math.round(edgeFoot / 2) : -Math.round(edgeFoot / 2)) : 0
+    function edgePath(w, h, f, fw, tr) {
         if (w <= 0 || h <= 0) return "";
-        const rr = Math.min(r, h / 2, w / 2);
-        let p = "M 0 0 ";
-        p += "L " + w + " 0 ";
-        p += "L " + w + " " + (h - rr) + " ";
-        p += "Q " + w + " " + h + ", " + (w - rr) + " " + h + " ";
-        p += "L " + rr + " " + h + " ";
-        p += "Q 0 " + h + ", 0 " + (h - rr) + " Z";
+        const mid = h - f;
+        const c = 0.5523;
+        const r = Math.min(tr, h / 2, w / 2);
+        let p = "M " + r + " 0 ";
+        p += "L " + (w - r) + " 0 ";
+        p += "Q " + w + " 0, " + w + " " + r + " ";
+        p += "L " + w + " " + h + " ";
+        p += "C " + w + " " + (h - c * f) + ", " + (w - (1 - c) * fw) + " " + mid + ", " + (w - fw) + " " + mid + " ";
+        p += "L " + fw + " " + mid + " ";
+        p += "C " + ((1 - c) * fw) + " " + mid + ", 0 " + (h - c * f) + ", 0 " + h + " ";
+        p += "L 0 " + r + " ";
+        p += "Q 0 0, " + r + " 0 Z";
         return p;
     }
     function convexPath(w, h, lW, cX, cW, rW, tb, fw, fh, br, cH) {
@@ -163,7 +171,7 @@ PanelWindow {
                     fillColor: Theme.glassOn(Settings.oledOn(bar.screen?.name ?? ""), true)
                     strokeColor: "transparent"
                     strokeWidth: 0
-                    PathSvg { path: bar.edgePath(bar.width, bar.surfaceH, bar.edgeRadius) }
+                    PathSvg { path: bar.edgePath(bar.width, bar.surfaceH, bar.edgeFoot, bar.edgeFootW, bar.edgeTopR) }
                 }
             }
         }
@@ -228,7 +236,7 @@ PanelWindow {
         bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         x: bar.convex ? 0 : bar.edge ? 16 : bar.pillMode ? bar.groupedX : Theme.gap
-        y: bar.surfaceY
+        y: bar.surfaceY + bar.edgeContentOffset
         height: bar.surfaceH
         width: leftRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 14)
         radius: height / 2
@@ -435,7 +443,7 @@ PanelWindow {
         bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         x: bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap : (bar.width - width) / 2
-        y: bar.surfaceY
+        y: bar.surfaceY + bar.edgeContentOffset
         height: bar.surfaceH
         width: centerRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : 32)
         radius: height / 2
@@ -611,7 +619,7 @@ PanelWindow {
         bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - 16 : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
-        y: bar.surfaceY
+        y: bar.surfaceY + bar.edgeContentOffset
         height: bar.surfaceH
         width: rightRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 12)
         radius: height / 2
