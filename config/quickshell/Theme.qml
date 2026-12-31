@@ -16,7 +16,7 @@ Singleton {
     readonly property bool barFull: barMode === "full"
     readonly property bool barSideIslands: barMode === "side_islands"
     readonly property bool barPill: barGrouped || barIslandAttached
-    readonly property bool barFlush: barIslandAttached || barFull
+    readonly property bool barFlush: barIslandAttached || barFull || barSideIslands
     readonly property var pair: Settings.accentPair
     // On an OLED screen the accent loses its color: grey, as on a black surface.
     function accentOn(screenName: string): color { return pairOn(screenName)[0] }

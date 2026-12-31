@@ -23,7 +23,7 @@ PanelWindow {
     readonly property bool sideIslands: Theme.barSideIslands
     readonly property bool pillMode: bar.grouped || bar.attachedIsland
     readonly property bool longSurface: bar.unified || bar.full || bar.pillMode
-    readonly property bool flush: bar.attachedIsland || bar.full
+    readonly property bool flush: bar.attachedIsland || bar.full || bar.sideIslands
     readonly property int surfaceH: Theme.barVisual
     readonly property int surfaceY: atBottom ? (flush ? height - surfaceH : height - Theme.gap - surfaceH) : (flush ? 0 : Theme.gap)
 
@@ -126,6 +126,8 @@ PanelWindow {
         radius: height / 2
         cornerTopLeft: bar.sideIslands ? 0 : -1
         cornerBottomLeft: bar.sideIslands ? 0 : -1
+        cornerTopRight: bar.sideIslands ? (bar.atBottom ? radius : 0) : -1
+        cornerBottomRight: bar.sideIslands ? (bar.atBottom ? 0 : radius) : -1
         Behavior on width {
             enabled: Animations.animOn
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
@@ -333,6 +335,10 @@ PanelWindow {
         height: bar.surfaceH
         width: centerRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : 32)
         radius: height / 2
+        cornerTopLeft: bar.sideIslands ? (bar.atBottom ? radius : 0) : -1
+        cornerTopRight: bar.sideIslands ? (bar.atBottom ? radius : 0) : -1
+        cornerBottomLeft: bar.sideIslands ? (bar.atBottom ? 0 : radius) : -1
+        cornerBottomRight: bar.sideIslands ? (bar.atBottom ? 0 : radius) : -1
         Behavior on width {
             enabled: Animations.animOn
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
@@ -511,6 +517,8 @@ PanelWindow {
         radius: height / 2
         cornerTopRight: bar.sideIslands ? 0 : -1
         cornerBottomRight: bar.sideIslands ? 0 : -1
+        cornerTopLeft: bar.sideIslands ? (bar.atBottom ? radius : 0) : -1
+        cornerBottomLeft: bar.sideIslands ? (bar.atBottom ? 0 : radius) : -1
         Behavior on width {
             enabled: Animations.animOn
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
