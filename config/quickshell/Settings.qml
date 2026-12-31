@@ -89,7 +89,10 @@ Singleton {
     readonly property var blackScreens: Displays.live.filter(m => !m.disabled && oledOn(m.name)).map(m => m.name)
     readonly property bool anyOled: blackScreens.length > 0
     readonly property string blackLua: "oled_screens = {" + blackScreens.map(n => JSON.stringify(n)).join(", ") + "}"
-    onBlackScreensChanged: if (Displays.live.length > 0 && adapter.oled !== anyOled) adapter.oled = anyOled
+    onBlackScreensChanged: {
+        const on = blackScreens.length > 0;
+        if (Displays.live.length > 0 && adapter.oled !== on) adapter.oled = on;
+    }
     onBlackLuaChanged: if (Displays.live.length > 0 && hyprFile.text().indexOf(blackLua) < 0) hyprExport.restart()
     // Blur and shadows are the compositor's, for every screen at once: off only when all are black.
     readonly property bool allBlack: Displays.live.length > 0 && Displays.live.every(m => m.disabled || oledOn(m.name))
@@ -115,7 +118,8 @@ Singleton {
         onFileChanged: reload()
         onLoaded: hyprExport.restart()
         onAdapterUpdated: {
-            if (Displays.live.length > 0 && adapter.oled !== root.anyOled) adapter.oled = root.anyOled;
+            const on = Displays.live.some(m => !m.disabled && oledOn(m.name));
+            if (Displays.live.length > 0 && adapter.oled !== on) adapter.oled = on;
             writeAdapter();
             hyprExport.restart();
             GreeterSync.schedule();

@@ -722,6 +722,7 @@ greeter_files() {
     sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-greeter" /usr/local/bin/prisme-greeter
     sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-greeter-session" /usr/local/bin/prisme-greeter-session
     sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-face-pam" /usr/local/bin/prisme-face-pam
+    sudo install -Dm755 "$DOT/system/usr/local/bin/prisme-finger-pam" /usr/local/bin/prisme-finger-pam
     sudo install -Dm755 "$DOT/system/usr/local/lib/prisme/fast-start/lspci" /usr/local/lib/prisme/fast-start/lspci
     # Greeter files, outside $HOME so the `greeter` user can read them
     sudo rm -rf /usr/share/prisme-greeter

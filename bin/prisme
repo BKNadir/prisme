@@ -83,7 +83,7 @@ prepare() {   # <old>
     ! touches '^(install\.sh$|bin/prisme-keyring$|system/etc/pam\.d/)' || parts+=(keyring)
     ! touches '^system/(usr/share|etc)/plymouth/' || parts+=(boot)
     ! touches '^system/boot/' || parts+=(grub)
-    if greeter && touches '^(system/(etc/(greetd|pam\.d)|usr/local/(bin/prisme-(greeter|face-pam)|lib))|config/quickshell-greeter/|config/hypr/screens\.lua$)'; then parts+=(greeter); fi
+    if greeter && touches '^(system/(etc/(greetd|pam\.d)|usr/local/(bin/prisme-(greeter|face-pam|finger-pam)|lib))|config/quickshell-greeter/|config/hypr/screens\.lua$)'; then parts+=(greeter); fi
 
     # All in one go: the password is asked once
     if [ ${#repo[@]} -gt 0 ] || [ ${#parts[@]} -gt 0 ]; then

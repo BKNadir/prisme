@@ -136,7 +136,7 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 - Polices du système au choix (interface, icônes, terminal), et aperçus dans les listes de thèmes d'icônes et de curseurs.
 - **Météo** dans l'îlot central, avec une icône animée qui suit le temps qu'il fait dehors, et les cinq prochains jours dans son menu. Ville, unité, couleur ou monochrome, animée ou non : au choix.
 - Le **bouton d'alimentation** ouvre un menu au lieu d'éteindre le PC d'un coup.
-- **Déverrouillage avec le visage** sur les PC qui ont une caméra infrarouge, à l'écran de verrouillage comme à l'écran de connexion, ou **avec le doigt**, qui peut aussi remplacer le mot de passe de `sudo`. Facultatif ; le mot de passe marche toujours.
+- **Déverrouillage avec le visage** sur les PC qui ont une caméra infrarouge, ou **avec le doigt**, à l'écran de verrouillage comme à l'écran de connexion ; le doigt peut aussi remplacer le mot de passe de `sudo`. Facultatif ; le mot de passe marche toujours.
 - **Écran de verrouillage assorti à l'écran de connexion**, avec un bouton pour changer de compte (il ferme la session et revient à l'écran de connexion).
 - Écran de connexion aux mêmes couleurs, au choix à l'installation, qui ouvre aussi les autres bureaux installés.
 
@@ -274,8 +274,8 @@ Leurs fenêtres ont des boutons pour réduire dans la barre (`Super + X`) et pas
 
 La page n'apparaît que sur un PC qui a une caméra infrarouge ou un lecteur d'empreinte reconnu. Rien n'est actif tant que tu n'as pas ajouté un visage ou un doigt, et le mot de passe marche toujours.
 
-- **Visage** : pour l'écran de verrouillage seulement. La fenêtre te guide, avec l'image de la caméra, et demande d'abord ton mot de passe. Aucune image n'est gardée, seulement des nombres qui restent sur le PC. Après cinq visages inconnus, il ne reste que le mot de passe.
-- **Doigt** : pour l'écran de verrouillage, et pour `sudo` dans le terminal si tu l'actives. Après dix secondes ou deux doigts refusés, `sudo` demande le mot de passe.
+- **Visage** : pour l'écran de verrouillage et l'écran de connexion. La fenêtre te guide, avec l'image de la caméra, et demande d'abord ton mot de passe. Aucune image n'est gardée, seulement des nombres qui restent sur le PC. Après cinq visages inconnus, il ne reste que le mot de passe.
+- **Doigt** : pour l'écran de verrouillage et l'écran de connexion, et pour `sudo` dans le terminal si tu l'actives. À la connexion, le trousseau se déverrouille automatiquement avec la clé enregistrée (Réglages → Comptes). Après dix secondes ou deux doigts refusés, `sudo` demande le mot de passe.
 
 ![Visage et empreinte](docs/screenshots/settings-identity.webp)
 

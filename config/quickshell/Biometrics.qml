@@ -72,6 +72,7 @@ Singleton {
             root.learning = "";
             root.picture = "";
             root.refresh();
+            GreeterSync.schedule();
         }
     }
 
@@ -79,5 +80,5 @@ Singleton {
     function removeFinger(name: string): void { change.run([bin + "qs-finger", "remove", name]); }
     function setSudo(on: bool): void { change.run([bin + "qs-finger", "sudo", on ? "on" : "off"]); }
     readonly property bool changing: change.busy
-    Cmd { id: change; onDone: root.refresh() }
+    Cmd { id: change; onDone: { root.refresh(); GreeterSync.schedule(); } }
 }

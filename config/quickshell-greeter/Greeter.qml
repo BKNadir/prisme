@@ -32,6 +32,9 @@ FocusScope {
     property bool faceTrying: false     // the login screen is looking for the face
     property bool faceQuiet: false      // automatic try: nothing to say when it fails
     property bool faceAutoDone: false
+    property bool fingerTrying: false   // the login screen is waiting for a finger
+    property bool fingerQuiet: false    // automatic try: nothing to say when it fails
+    property bool fingerAutoDone: false
 
     readonly property bool demo: !root.live
     readonly property var session: Sessions.current
@@ -95,12 +98,42 @@ FocusScope {
     Timer { id: faceTimeout; interval: 12000; onTriggered: root.endFace(); }
     Timer { id: faceAuto; interval: 1500; onTriggered: { root.faceAutoDone = true; root.faceLogin(true); } }
 
+    // Opens a session with the fingerprint: PAM runs prisme-finger-pam, only because of our marker file.
+    function canFinger(): bool {
+        return !root.demo && GreeterInfo.finger && !root.busy && !root.success && !root.modal
+            && root.username.trim() !== "" && root.session !== null && root.password === "" && !root.faceTrying;
+    }
+    function fingerLogin(autoTry: bool): void {
+        if (!root.canFinger()) return;
+        const name = root.username.trim();
+        if (!/^[A-Za-z0-9_.-]+$/.test(name)) return;
+        root.fingerTrying = true;
+        root.fingerQuiet = autoTry;
+        root.statusText = "";
+        root.refused = false;
+        root.busy = true;
+        fingerTimeout.restart();
+        fingerMarker.run(["touch", "/tmp/prisme-finger-" + name]);
+    }
+    function endFinger(): void {
+        if (!root.fingerTrying) return;
+        root.fingerTrying = false;
+        root.busy = false;
+        fingerTimeout.stop();
+        Quickshell.execDetached(["rm", "-f", "/tmp/prisme-finger-" + root.username.trim()]);
+    }
+    Cmd { id: fingerMarker; onDone: Greetd.createSession(root.username.trim()); }
+    Timer { id: fingerTimeout; interval: 12000; onTriggered: root.endFinger(); }
+    Timer { id: fingerAuto; interval: 1500; onTriggered: { root.fingerAutoDone = true; root.fingerLogin(true); } }
+
     function fail(message: string): void {
         root.statusText = message !== "" ? message : I18n.t("ERR_PWD_WRONG");
         root.busy = false;
         root.password = "";
         root.faceTrying = false;
+        root.fingerTrying = false;
         faceTimeout.stop();
+        fingerTimeout.stop();
         if (root.leaving) {
             root.leaving = false;
             root.showPointer(true);
@@ -179,6 +212,19 @@ FocusScope {
                 root.endFace();
                 root.refused = true;
                 root.statusText = quiet ? "" : I18n.t("ERR_FACE_UNKNOWN");
+                if (quiet && GreeterInfo.finger && root.password === "") {
+                    root.fingerAutoDone = true;
+                    root.fingerLogin(true);
+                    return;
+                }
+                if (!root.modal) field.forceActiveFocus();
+                return;
+            }
+            if (root.fingerTrying) {
+                const quiet = root.fingerQuiet;
+                root.endFinger();
+                root.refused = true;
+                root.statusText = quiet ? "" : I18n.t("ERR_FINGER_UNKNOWN");
                 if (!root.modal) field.forceActiveFocus();
                 return;
             }
@@ -200,6 +246,17 @@ FocusScope {
                 root.endFace();
                 root.refused = true;
                 root.statusText = quiet ? "" : I18n.t("ERR_FACE_UNKNOWN");
+                if (quiet && GreeterInfo.finger && root.password === "") {
+                    root.fingerAutoDone = true;
+                    root.fingerLogin(true);
+                }
+                return;
+            }
+            if (root.fingerTrying) {
+                const quiet = root.fingerQuiet;
+                root.endFinger();
+                root.refused = true;
+                root.statusText = quiet ? "" : I18n.t("ERR_FINGER_UNKNOWN");
                 return;
             }
             root.fail(error && error.length > 0 ? error : I18n.t("ERR_SIGN_IN"));
@@ -328,12 +385,17 @@ FocusScope {
         root.showPointer(true);
         if (!root.busy) field.forceActiveFocus();
         if (GreeterInfo.face && GreeterInfo.live && !root.demo) faceAuto.restart();
+        else if (GreeterInfo.finger && GreeterInfo.live && !root.demo) fingerAuto.restart();
     }
     Connections {
         target: GreeterInfo
         function onFaceChanged() {
             if (root.faceAutoDone || !GreeterInfo.face || !GreeterInfo.live || root.demo) return;
             faceAuto.restart();
+        }
+        function onFingerChanged() {
+            if (root.fingerAutoDone || !GreeterInfo.finger || !GreeterInfo.live || root.demo) return;
+            if (!GreeterInfo.face) fingerAuto.restart();
         }
     }
 
@@ -968,42 +1030,86 @@ FocusScope {
                 }
             }
 
-            // Face unlock, as on the lock screen
-            MouseArea {
-                id: faceArea
-                visible: !root.demo && GreeterInfo.face
+            // Face and fingerprint unlock, as on the lock screen
+            Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                width: faceRow.implicitWidth + 16
+                visible: !root.demo && (GreeterInfo.face || GreeterInfo.finger)
+                spacing: 22
                 height: 30
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                enabled: !root.busy
-                onClicked: root.faceLogin(false)
 
-                Row {
-                    id: faceRow
-                    anchors.centerIn: parent
-                    spacing: 8
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: "󰄀"
-                        color: root.faceTrying || faceArea.containsMouse ? Theme.accent : Theme.fgDim
-                        font.family: Theme.iconFont
-                        font.pixelSize: 18
-                        SequentialAnimation on opacity {
-                            running: root.faceTrying
-                            loops: Animation.Infinite
-                            alwaysRunToEnd: true
-                            NumberAnimation { to: 0.35; duration: 500 }
-                            NumberAnimation { to: 1; duration: 500 }
+                MouseArea {
+                    id: faceArea
+                    visible: !root.demo && GreeterInfo.face
+                    width: faceRow.implicitWidth + 16
+                    height: 30
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    enabled: !root.busy
+                    onClicked: root.faceLogin(false)
+
+                    Row {
+                        id: faceRow
+                        anchors.centerIn: parent
+                        spacing: 8
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "󰄀"
+                            color: root.faceTrying || faceArea.containsMouse ? Theme.accent : Theme.fgDim
+                            font.family: Theme.iconFont
+                            font.pixelSize: 18
+                            SequentialAnimation on opacity {
+                                running: root.faceTrying
+                                loops: Animation.Infinite
+                                alwaysRunToEnd: true
+                                NumberAnimation { to: 0.35; duration: 500 }
+                                NumberAnimation { to: 1; duration: 500 }
+                            }
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: root.faceTrying ? I18n.t("FACE_LOOKING") : I18n.t("FACE_UNLOCK")
+                            color: root.faceTrying ? Theme.fgDim : faceArea.containsMouse ? Theme.accent : Theme.fgDim
+                            font.family: Theme.font
+                            font.pixelSize: Theme.fontSize - 2
                         }
                     }
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.faceTrying ? I18n.t("FACE_LOOKING") : I18n.t("FACE_UNLOCK")
-                        color: root.faceTrying ? Theme.fgDim : faceArea.containsMouse ? Theme.accent : Theme.fgDim
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fontSize - 2
+                }
+
+                MouseArea {
+                    id: fingerArea
+                    visible: !root.demo && GreeterInfo.finger
+                    width: fingerRow.implicitWidth + 16
+                    height: 30
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    enabled: !root.busy
+                    onClicked: root.fingerLogin(false)
+
+                    Row {
+                        id: fingerRow
+                        anchors.centerIn: parent
+                        spacing: 8
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "󰈷"
+                            color: root.fingerTrying || fingerArea.containsMouse ? Theme.accent : Theme.fgDim
+                            font.family: Theme.iconFont
+                            font.pixelSize: 18
+                            SequentialAnimation on opacity {
+                                running: root.fingerTrying
+                                loops: Animation.Infinite
+                                alwaysRunToEnd: true
+                                NumberAnimation { to: 0.35; duration: 500 }
+                                NumberAnimation { to: 1; duration: 500 }
+                            }
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: root.fingerTrying ? I18n.t("FINGER_LOOKING") : I18n.t("FINGER_UNLOCK")
+                            color: root.fingerTrying ? Theme.fgDim : fingerArea.containsMouse ? Theme.accent : Theme.fgDim
+                            font.family: Theme.font
+                            font.pixelSize: Theme.fontSize - 2
+                        }
                     }
                 }
             }

@@ -17,6 +17,7 @@ Singleton {
     property string hostname: ""
     property string wallpaper: ""
     property bool face: false
+    property bool finger: false
     property string osId: "linux"
     property string osName: "Linux"
 
@@ -69,9 +70,10 @@ Singleton {
             '[ -n "${QS_GREETER_WALLPAPER:-}" ] && wall="$QS_GREETER_WALLPAPER"\n' +
             'host=$(hostname 2>/dev/null || cat /etc/hostname 2>/dev/null || true)\n' +
             'face=0; [ -f "$dir/face" ] && face=1\n' +
+            'finger=0; [ -f "$dir/finger" ] && finger=1\n' +
             'osid=$( (. /etc/os-release 2>/dev/null; echo "${ID:-linux}") )\n' +
             'osname=$( (. /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-${NAME:-Linux}}") )\n' +
-            'printf "%s\\n%s\\n%s\\n%s\\n%s\\n%s\\n" "$user" "$host" "$wall" "$face" "$osid" "$osname"\n']
+            'printf "%s\\n%s\\n%s\\n%s\\n%s\\n%s\\n%s\\n" "$user" "$host" "$wall" "$face" "$osid" "$osname" "$finger"\n']
         stdout: StdioCollector {
             onStreamFinished: {
                 const lines = text.split("\n");
@@ -81,6 +83,7 @@ Singleton {
                 root.face = (lines[3] ?? "").trim() === "1";
                 root.osId = (lines[4] ?? "linux").trim() || "linux";
                 root.osName = (lines[5] ?? "Linux").trim() || "Linux";
+                root.finger = (lines[6] ?? "").trim() === "1";
             }
         }
     }

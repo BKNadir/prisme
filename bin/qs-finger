@@ -2,6 +2,7 @@
 """Fingerprints, through fprintd.
 
   qs-finger status            what this PC has, as JSON
+  qs-finger verify <user> [s] 0: the user's finger was recognised, 1: no, 2: not possible
   qs-finger enroll <finger>   learns a finger (right-index-finger…); one JSON line per event
   qs-finger remove <finger>|all
   qs-finger sudo on|off       the finger instead of the password in the terminal
@@ -64,9 +65,9 @@ class Reader:
         args = self.GLib.Variant("(ss)", (DEVICE, "num-enroll-stages"))
         return self.call(self.path, "org.freedesktop.DBus.Properties", "Get", args).unpack()[0]
 
-    def fingers(self):
+    def fingers(self, user=None):
         try:
-            return self.ask("ListEnrolledFingers", getpass.getuser()).unpack()[0]
+            return self.ask("ListEnrolledFingers", user or getpass.getuser()).unpack()[0]
         except self.GLib.Error as error:
             if "NoEnrolledPrints" in error.message:
                 return []
@@ -137,6 +138,39 @@ def remove(finger):
     return 0
 
 
+def verify(user, seconds):
+    """Waits for a finger of the user on the reader. Called by the greeter PAM helper as root."""
+    reader = Reader()
+    if not reader.fingers(user):
+        return 2
+    loop, ended = reader.GLib.MainLoop(), []
+    reader.ask("Claim", user)
+    sub = None
+    try:
+        def said(_bus, _sender, _path, _interface, _signal, values):
+            result, done = values.unpack()
+            if result in ("verify-match", "verify-no-match", "verify-disconnected", "verify-unknown-error") or done:
+                ended.append(result)
+                loop.quit()
+
+        sub = reader.bus.signal_subscribe(BUS, DEVICE, "VerifyStatus", reader.path, None, 0, said)
+        reader.GLib.timeout_add_seconds(max(1, int(seconds)), lambda: (ended.append("timeout"), loop.quit())[1])
+        reader.ask("VerifyStart", "any")
+        loop.run()
+    finally:
+        try:
+            reader.ask("VerifyStop")
+        except Exception:
+            pass
+        if sub is not None:
+            reader.bus.signal_unsubscribe(sub)
+        try:
+            reader.ask("Release")
+        except Exception:
+            pass
+    return 0 if ended and ended[0] == "verify-match" else 1
+
+
 # Runs as the administrator. The new file is complete before it takes the place of the other one.
 CHANGE = r'''
 set -eu
@@ -169,6 +203,12 @@ if __name__ == "__main__":
         sys.exit(status())
     if len(args) == 2 and args[0] == "sudo" and args[1] in ("on", "off"):
         sys.exit(sudo(args[1]))
+    if args[0] == "verify" and len(args) in (2, 3):
+        try:
+            sys.exit(verify(args[1], int(args[2]) if len(args) == 3 else 12))
+        except Exception as error:
+            print(getattr(error, "message", str(error)), file=sys.stderr)
+            sys.exit(2)
     if len(args) == 2 and args[0] in ("enroll", "remove"):
         try:
             sys.exit((enroll if args[0] == "enroll" else remove)(args[1]))

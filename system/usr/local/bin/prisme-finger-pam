@@ -1,0 +1,18 @@
+#!/bin/sh
+# Greetd PAM helper: unlocks the login screen with the fingerprint of the user who asked it.
+# Run by pam_exec as root; succeeds only when the greeter left its marker in /tmp/prisme-finger-<user>.
+PATH="/run/current-system/sw/bin:/usr/local/bin:/usr/bin:/bin:${PATH:-}"
+export PATH
+user="${PAM_USER:-}"
+case "$user" in ''|*[!A-Za-z0-9_.-]*) exit 1 ;; esac
+marker="/tmp/prisme-finger-$user"
+[ -f "$marker" ] || exit 1
+[ "$(stat -c '%U' "$marker" 2>/dev/null)" = "greeter" ] || exit 1
+rm -f "$marker"
+home="$(getent passwd "$user" | cut -d: -f6)"
+[ -n "$home" ] && [ -x "$home/.local/bin/qs-finger" ] || exit 1
+grep -q '"fingerUnlock"[[:space:]]*:[[:space:]]*false' "$home/.config/quickshell/settings.json" 2>/dev/null && exit 1
+PATH="$home/.nix-profile/bin:/etc/profiles/per-user/$user/bin:$PATH"
+export PATH
+# fprintd is on the system bus; as root the reader is reachable before login
+timeout 10 env HOME="$home" PAM_USER="$user" "$home/.local/bin/qs-finger" verify "$user" 8 >/dev/null 2>&1
