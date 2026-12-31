@@ -30,6 +30,9 @@ PanelWindow {
     readonly property int contentY: surfaceY + Math.round((surfaceH - Theme.barHeight) / 2)
 
     // Convex shape: one top bridge with three rounded lobes hanging from the screen edge
+    readonly property int groupedGap: 10
+    readonly property real groupedWidth: leftIsland.width + groupedGap + centerIsland.width + groupedGap + rightIsland.width
+    readonly property real groupedX: Math.max(Theme.gap, Math.round((bar.width - groupedWidth) / 2))
     readonly property int convexPad: 16
     readonly property int convexFw: 14
     readonly property int convexTb: 3
@@ -177,7 +180,7 @@ PanelWindow {
         bare: bar.longSurface || bar.convex
         strong: bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.convex ? 0 : bar.edge ? 16 : bar.grouped ? Math.max(Theme.gap, centerIsland.x - width - 10) : Theme.gap
+        x: bar.convex ? 0 : bar.edge ? 16 : bar.grouped ? bar.groupedX : Theme.gap
         y: bar.convex ? bar.surfaceY : bar.contentY
         height: bar.convex ? bar.surfaceH : Theme.barHeight
         width: leftRow.implicitWidth + (bar.convex ? 2 * bar.convexPad : 14)
@@ -385,7 +388,7 @@ PanelWindow {
         bare: bar.longSurface || bar.convex
         strong: bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: (bar.width - width) / 2
+        x: bar.grouped ? bar.groupedX + leftIsland.width + bar.groupedGap : (bar.width - width) / 2
         y: bar.convex ? bar.surfaceY : bar.contentY
         height: bar.convex ? bar.surfaceH : Theme.barHeight
         width: centerRow.implicitWidth + 32
@@ -562,7 +565,7 @@ PanelWindow {
         bare: bar.longSurface || bar.convex
         strong: bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - 16 : bar.grouped ? Math.min(bar.width - width - Theme.gap, centerIsland.x + centerIsland.width + 10) : bar.width - width - Theme.gap
+        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - 16 : bar.grouped ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
         y: bar.convex ? bar.surfaceY : bar.contentY
         height: bar.convex ? bar.surfaceH : Theme.barHeight
         width: rightRow.implicitWidth + (bar.convex ? 2 * bar.convexPad : 12)
