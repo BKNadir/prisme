@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 
 // Panneau « Réglages » : paramètres principaux de l'interface (enregistrés dans settings.json).
 Column {
@@ -9,7 +10,7 @@ Column {
     // Dans le centre de contrôle : une seule catégorie, sans en-tête ni onglets
     property string fixedTab: ""
     // The OLED options are about the screen the panel was opened on; the settings' screen page has them for each one.
-    readonly property string screenName: QsWindow.window?.screen?.name ?? ""
+    readonly property string screenName: QsWindow.window?.screen?.name || Hyprland.focusedMonitor?.name || Displays.live[0]?.name || ""
     readonly property bool black: Settings.oledOn(screenName)
     spacing: 10
 

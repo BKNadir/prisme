@@ -48,29 +48,35 @@ Singleton {
     }
 
     // OLED mode, screen by screen: an LCD beside an OLED keeps its colors.
+    // An entry of oledScreens always wins; the legacy common value only serves screens never set.
     function oledOn(name: string): bool {
-        if (!adapter.oled) return false;
         const m = Displays.live.find(m => m.name === name);
-        const own = m ? adapter.oledScreens?.[m.id] : undefined;
-        return own ?? (/^(eDP|DSI|LVDS)/.test(name) || !Displays.live.some(m => m.internal));
+        if (!m) return false;
+        const own = adapter.oledScreens?.[m.id];
+        if (own !== undefined) return !!own;
+        if (!adapter.oled) return false;
+        return /^(eDP|DSI|LVDS)/.test(name) || !Displays.live.some(m => m.internal);
     }
     // What goes with it on one screen: "pixelShift" or "blackWallpaper". The common value serves screens never set.
     function oledOption(name: string, option: string): bool {
         const m = Displays.live.find(m => m.name === name);
-        return (m ? adapter.oledOptions?.[m.id]?.[option] : undefined) ?? adapter[option];
+        if (!m) return false;
+        return adapter.oledOptions?.[m.id]?.[option] ?? adapter[option];
     }
     function setOledOption(name: string, option: string, on: bool): void {
+        const me = Displays.live.find(m => m.name === name);
+        if (!me) return;
         const all = Object.assign({}, adapter.oledOptions);
-        for (const m of Displays.live) all[m.id] = Object.assign({}, all[m.id], { [option]: m.name === name ? on : oledOption(m.name, option) });
+        for (const m of Displays.live) all[m.id] = Object.assign({}, all[m.id], { [option]: m === me ? on : oledOption(m.name, option) });
         adapter.oledOptions = all;
         // The login screen only knows the common value.
         const black = Displays.live.filter(m => oledOn(m.name));
         adapter[option] = black.length > 0 ? black.every(m => all[m.id][option]) : on;
     }
-    // Switch for one screen, whatever the others do. The mode itself goes with the last black screen.
+    // Switch for one screen, whatever the others do. The legacy common value follows "at least one screen".
     function switchOled(name: string): void {
         const me = Displays.live.find(m => m.name === name);
-        if (!me) { adapter.oled = !adapter.oled; return; }
+        if (!me) return;
         const on = !oledOn(name), all = Object.assign({}, adapter.oledScreens);
         const others = Displays.live.filter(m => m !== me);
         const black = others.some(m => oledOn(m.name));
@@ -81,10 +87,12 @@ Singleton {
         if (on !== adapter.oled && !black) adapter.oled = on;
     }
     readonly property var blackScreens: Displays.live.filter(m => !m.disabled && oledOn(m.name)).map(m => m.name)
+    readonly property bool anyOled: blackScreens.length > 0
     readonly property string blackLua: "oled_screens = {" + blackScreens.map(n => JSON.stringify(n)).join(", ") + "}"
+    onBlackScreensChanged: if (Displays.live.length > 0 && adapter.oled !== anyOled) adapter.oled = anyOled
     onBlackLuaChanged: if (Displays.live.length > 0 && hyprFile.text().indexOf(blackLua) < 0) hyprExport.restart()
     // Blur and shadows are the compositor's, for every screen at once: off only when all are black.
-    readonly property bool allBlack: adapter.oled && Displays.live.every(m => m.disabled || oledOn(m.name))
+    readonly property bool allBlack: Displays.live.length > 0 && Displays.live.every(m => m.disabled || oledOn(m.name))
     onAllBlackChanged: if (Displays.live.length > 0 && hyprFile.text().indexOf("oled = " + allBlack) < 0) hyprExport.restart()
 
     FileView {
@@ -107,6 +115,7 @@ Singleton {
         onFileChanged: reload()
         onLoaded: hyprExport.restart()
         onAdapterUpdated: {
+            if (Displays.live.length > 0 && adapter.oled !== root.anyOled) adapter.oled = root.anyOled;
             writeAdapter();
             hyprExport.restart();
             GreeterSync.schedule();
@@ -282,12 +291,12 @@ Singleton {
             const appMode = adapter.appThemeMode;
             const appDark = appMode === "light" ? false
                 : (appMode === "dark" || appMode === "oled") ? true
-                : (adapter.oled || adapter.appsDark);
+                : (root.anyOled || adapter.appsDark);
             applyTheme.command = [Quickshell.env("HOME") + "/.local/bin/qs-apply-theme", adapter.iconTheme,
                                   adapter.cursorTheme, String(adapter.cursorSize), appDark ? "dark" : "light",
                                   a[0], a[1], String(adapter.transparency),
                                   // 2: some screens only; the compositor makes the terminal opaque there
-                                  root.allBlack || appMode === "oled" ? "1" : adapter.oled ? "2" : "0",
+                                  root.allBlack || appMode === "oled" ? "1" : root.anyOled ? "2" : "0",
                                   adapter.uiFont, adapter.iconFont, adapter.terminalFont];
             applyTheme.running = true;
         }
@@ -319,9 +328,18 @@ Singleton {
             if (!(key in adapter)) return;
             let v = value;
             try { v = JSON.parse(value); } catch (e) {}
+            if (key === "oled") {
+                const on = v === true;
+                const all = {};
+                for (const m of Displays.live) all[m.id] = on;
+                adapter.oledScreens = all;
+                adapter.oled = on;
+                return;
+            }
             adapter[key] = v;
         }
         function toggle(key: string): void {
+            if (key === "oled") { set("oled", adapter.oled ? "false" : "true"); return; }
             if (key in adapter && typeof adapter[key] === "boolean") adapter[key] = !adapter[key];
         }
         function get(key: string): string { return JSON.stringify(adapter[key]); }

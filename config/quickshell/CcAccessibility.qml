@@ -1,4 +1,6 @@
 import QtQuick
+import Quickshell
+import Quickshell.Hyprland
 
 // Control center: accessibility (text size, cursor size, motion, transparency, touch UI).
 Column {
@@ -7,6 +9,8 @@ Column {
     spacing: 16
     readonly property real w: Math.min(width, 760)
     readonly property var s: Settings.data
+    readonly property string screenName: QsWindow.window?.screen?.name || Hyprland.focusedMonitor?.name || Displays.live[0]?.name || ""
+    readonly property bool black: Settings.oledOn(screenName)
 
     CcCard {
         width: root.w
@@ -34,7 +38,7 @@ Column {
             label: I18n.t("HIGH_CONTRAST")
             hint: I18n.t("HIGH_CONTRAST_HINT")
             separator: false
-            Toggle { checked: root.s.oled; onToggled: root.s.oled = !root.s.oled }
+            Toggle { checked: root.black; onToggled: Settings.switchOled(root.screenName) }
         }
     }
 

@@ -7,7 +7,7 @@ import Quickshell
 // Le flou/réfraction derrière les surfaces est fait par Hyprland (layer rules dans hyprland.lua).
 Singleton {
     readonly property var s: Settings.data
-    readonly property bool oled: s.oled
+    readonly property bool oled: Settings.anyOled
     readonly property var pair: Settings.accentPair
     // On an OLED screen the accent loses its color: grey, as on a black surface.
     function accentOn(screenName: string): color { return pairOn(screenName)[0] }
