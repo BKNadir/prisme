@@ -42,15 +42,13 @@ PanelWindow {
     readonly property int edgeRadius: Math.min(12, Math.round(Theme.radiusLg * 0.55))
     function edgePath(w, h, r) {
         if (w <= 0 || h <= 0) return "";
-        const rr = Math.min(r, h / 2, w / 6);
+        const rr = Math.min(r, h / 2, w / 2);
         let p = "M 0 0 ";
-        p += "A " + rr + " " + rr + " 0 0 1 " + rr + " " + rr + " ";
-        p += "L " + rr + " " + (h - rr) + " ";
-        p += "A " + rr + " " + rr + " 0 0 0 " + (2 * rr) + " " + h + " ";
-        p += "L " + (w - 2 * rr) + " " + h + " ";
-        p += "A " + rr + " " + rr + " 0 0 0 " + (w - rr) + " " + (h - rr) + " ";
-        p += "L " + (w - rr) + " " + rr + " ";
-        p += "A " + rr + " " + rr + " 0 0 1 " + w + " 0 Z";
+        p += "L " + w + " 0 ";
+        p += "L " + w + " " + (h - rr) + " ";
+        p += "Q " + w + " " + h + ", " + (w - rr) + " " + h + " ";
+        p += "L " + rr + " " + h + " ";
+        p += "Q 0 " + h + ", 0 " + (h - rr) + " Z";
         return p;
     }
     function convexPath(w, h, lW, cX, cW, rW, tb, fw, fh, br, cH) {
