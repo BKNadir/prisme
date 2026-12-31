@@ -41,22 +41,17 @@ PanelWindow {
     readonly property int convexBr: Math.min(14, Math.round(Theme.radiusLg * 0.65))
     readonly property int edgeFoot: Math.max(5, Math.min(9, Math.round(Theme.barVisual * 0.22)))
     readonly property int edgeFootW: Math.max(7, Math.round(edgeFoot * 1.5))
-    readonly property int edgeTopR: Math.max(8, Math.round(Theme.barVisual * 0.30))
     readonly property int edgeContentOffset: bar.edge ? (bar.atBottom ? Math.round(edgeFoot / 2) : -Math.round(edgeFoot / 2)) : 0
-    function edgePath(w, h, f, fw, tr) {
+    function edgePath(w, h, f, fw) {
         if (w <= 0 || h <= 0) return "";
         const mid = h - f;
         const c = 0.5523;
-        const r = Math.min(tr, h / 2, w / 2);
-        let p = "M " + r + " 0 ";
-        p += "L " + (w - r) + " 0 ";
-        p += "Q " + w + " 0, " + w + " " + r + " ";
+        let p = "M 0 0 ";
+        p += "L " + w + " 0 ";
         p += "L " + w + " " + h + " ";
         p += "C " + w + " " + (h - c * f) + ", " + (w - (1 - c) * fw) + " " + mid + ", " + (w - fw) + " " + mid + " ";
         p += "L " + fw + " " + mid + " ";
-        p += "C " + ((1 - c) * fw) + " " + mid + ", 0 " + (h - c * f) + ", 0 " + h + " ";
-        p += "L 0 " + r + " ";
-        p += "Q 0 0, " + r + " 0 Z";
+        p += "C " + ((1 - c) * fw) + " " + mid + ", 0 " + (h - c * f) + ", 0 " + h + " Z";
         return p;
     }
     function convexPath(w, h, lW, cX, cW, rW, tb, fw, fh, br, cH) {
@@ -171,7 +166,7 @@ PanelWindow {
                     fillColor: Theme.glassOn(Settings.oledOn(bar.screen?.name ?? ""), true)
                     strokeColor: "transparent"
                     strokeWidth: 0
-                    PathSvg { path: bar.edgePath(bar.width, bar.surfaceH, bar.edgeFoot, bar.edgeFootW, bar.edgeTopR) }
+                    PathSvg { path: bar.edgePath(bar.width, bar.surfaceH, bar.edgeFoot, bar.edgeFootW) }
                 }
             }
         }
