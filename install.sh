@@ -674,6 +674,32 @@ without_greeter() {
     else warn "No login screen: log in on the text console, then type start-hyprland"; fi
 }
 
+# Changing the login password also changes the GNOME keyring ("login" collection) password.
+# pam_gnome_keyring.so is already in greetd's auth/session stack; its password module only needs to be in passwd's stack.
+keyring_files() {
+    local file=/etc/pam.d/passwd mod inc
+    [ -f "$file" ] || return 0
+    for mod in \
+        /usr/lib/security/pam_gnome_keyring.so \
+        /lib/security/pam_gnome_keyring.so \
+        /usr/lib/*/security/pam_gnome_keyring.so \
+        /lib/*/security/pam_gnome_keyring.so; do
+        [ -e "$mod" ] && break
+    done
+    [ -e "$mod" ] || { warn "Keyring: pam_gnome_keyring.so is missing (gnome-keyring / libpam-gnome-keyring)"; return 0; }
+    # Already configured, directly or through the stack included by passwd (system-auth on Arch, common-password on Debian)?
+    if grep -qE '^[[:space:]]*password[[:space:]].*pam_gnome_keyring\.so' "$file"; then return 0; fi
+    for inc in /etc/pam.d/system-auth /etc/pam.d/common-password; do
+        if grep -qE "^[[:space:]]*(@include|include)[[:space:]]+${inc##*/}([[:space:]]|$)" "$file" &&
+           grep -qE '^[[:space:]]*password[[:space:]].*pam_gnome_keyring\.so' "$inc" 2>/dev/null; then
+            return 0
+        fi
+    done
+    info "Keyring: follow the login password when it changes"
+    [ -e "$file.before-prisme" ] || sudo cp "$file" "$file.before-prisme"
+    printf '\n# Prisme: change the login keyring password with the login password\npassword optional pam_gnome_keyring.so\n' | sudo tee -a "$file" >/dev/null
+}
+
 greeter_files() {
     sudo install -Dm644 "$DOT/system/etc/greetd/config.toml" /etc/greetd/config.toml
     # Unlock the GNOME keyring (login keyring) with the login password at session start
@@ -782,6 +808,7 @@ install_system() {
     # Scheduled user rename (applied before the login screen on next boot, from the settings)
     rename_files
     portal_files
+    keyring_files
 
     # The desktop and the login screen take the keyboard of the console. systemd knows the matching layout.
     local keymap; keymap="$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf 2>/dev/null | tr -d "\"'" | tail -1 || true)"
@@ -965,6 +992,7 @@ refresh_system() {
             portal) portal_files ;;
             rules) rule_files ;;
             greeter) greeter_files ;;
+            keyring) keyring_files ;;
             boot)
                 boot_files
                 ! grep -qsE '^[[:space:]]*HOOKS=.*\bplymouth\b' /etc/mkinitcpio.conf || mkinitcpio -P ;;

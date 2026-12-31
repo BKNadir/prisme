@@ -80,6 +80,7 @@ prepare() {   # <old>
     ! touches '^(system/(usr/local/bin/prisme-rename-user|etc/systemd/)|install\.sh$|bin/qs-zram$|bin/qs-channels$)' || parts+=(rename)
     ! touches '^(bin/qs-portal$|system/usr/share/dbus-1/|config/quickshell/PortalChooser\.qml$|config/quickshell/shell\.qml$)' || parts+=(portal)
     ! touches '^system/etc/udev/' || parts+=(rules)
+    ! touches '^(install\.sh$|bin/prisme-keyring$|system/etc/pam\.d/)' || parts+=(keyring)
     ! touches '^system/(usr/share|etc)/plymouth/' || parts+=(boot)
     ! touches '^system/boot/' || parts+=(grub)
     if greeter && touches '^(system/(etc/(greetd|pam\.d)|usr/local/(bin/prisme-(greeter|face-pam)|lib))|config/quickshell-greeter/|config/hypr/screens\.lua$)'; then parts+=(greeter); fi

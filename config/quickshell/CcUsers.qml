@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 
 // Control center: user accounts (current user details, picture, password, shell, other users)
-// and account security: login name rename, keyring auto-unlock and keyring password change.
+// and account security: login name rename, keyring status and keyring password repair.
 Column {
     id: root
     width: parent ? parent.width : 800
@@ -20,7 +20,6 @@ Column {
     // Security section state
     property string pendingRename: ""
     property string keyringLocked: ""   // "0" unlocked, "1" locked
-    property bool keyringSaved: false
     property string secMsg: ""
     property bool secBad: false
     property string pwMsg: ""
@@ -45,7 +44,7 @@ Column {
     }
     Cmd { id: act; onDone: { root.faceStamp++; root.refresh(); } }
 
-    // Keyring status + saved key + pending rename
+    // Keyring status + pending rename
     function refreshSecurity(): void {
         krStatus.run([root.keyringBin, "status"]);
         renameState.run([root.renameBin, "pending"]);
@@ -56,37 +55,11 @@ Column {
             for (const l of out.trim().split("\n")) {
                 const [k, v] = l.split("=");
                 if (k === "locked") root.keyringLocked = v;
-                else if (k === "saved") root.keyringSaved = v === "1";
             }
         }
     }
     Cmd { id: renameState; onDone: out => root.pendingRename = out.trim() }
     Timer { interval: 3000; repeat: true; running: root.visible; onTriggered: root.refreshSecurity() }
-
-    function saveKey(t: string): void {
-        if (krSave.running) return;
-        if (t === "") { root.secMsg = I18n.t("KEYRING_ENTER_KEY"); root.secBad = true; return; }
-        krSave.run([root.keyringBin, "save"], t + "\n");
-    }
-    Cmd {
-        id: krSave
-        onDone: (out, code) => {
-            if (code === 0) {
-                keyField.text = "";
-                root.secMsg = I18n.t("KEYRING_KEY_SAVED");
-                root.secBad = false;
-            } else {
-                root.secMsg = root.err.includes("invalid password") ? I18n.t("ERR_KEYRING_KEY_WRONG") : I18n.t("ERR_KEYRING_ACCESS");
-                root.secBad = true;
-            }
-            root.refreshSecurity();
-        }
-    }
-    Cmd {
-        id: krForget
-        onDone: { root.secMsg = I18n.t("KEYRING_KEY_REMOVED"); root.secBad = false; root.refreshSecurity(); }
-    }
-    function forgetKey(): void { krForget.run([root.keyringBin, "forget"]) }
 
     function changeKey(): void {
         if (krChange.running) return;
@@ -256,39 +229,8 @@ Column {
         CcRow {
             icon: root.keyringLocked === "0" ? "󰌾" : "󰌿"
             label: I18n.t("KEYRING")
-            hint: root.keyringSaved
-                ? I18n.t("KEYRING_KEY_SAVED_AUTO")
-                : I18n.t("KEYRING_UNLOCK_HINT")
+            hint: I18n.t("KEYRING_UNLOCK_HINT")
             value: root.keyringLocked === "0" ? I18n.t("UNLOCKED") : I18n.t("LOCKED")
-        }
-        CcRow {
-            icon: "󰌋"
-            label: I18n.t("KEYRING_KEY")
-            hint: I18n.t("KEYRING_KEY_HINT")
-            Row {
-                spacing: 8
-                CcField {
-                    id: keyField
-                    width: 180
-                    anchors.verticalCenter: parent.verticalCenter
-                    password: true
-                    revealable: true
-                    placeholder: I18n.t("PWD")
-                    onAccepted: t => root.saveKey(t)
-                }
-                CcButton {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: root.keyringSaved ? I18n.t("UPDATE") : I18n.t("SAVE")
-                    busy: krSave.running
-                    onClicked: root.saveKey(keyField.text)
-                }
-                CcButton {
-                    visible: root.keyringSaved
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: I18n.t("FORGET")
-                    onClicked: root.forgetKey()
-                }
-            }
             separator: false
         }
     }
