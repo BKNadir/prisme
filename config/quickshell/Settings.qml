@@ -116,7 +116,10 @@ Singleton {
         blockLoading: true      // never export or save defaults before the saved settings are read
         printErrors: false
         onFileChanged: reload()
-        onLoaded: hyprExport.restart()
+        onLoaded: {
+            if (!["islands", "unified", "island", "island_attached"].includes(adapter.barMode)) adapter.barMode = "islands";
+            hyprExport.restart();
+        }
         onAdapterUpdated: {
             const on = Displays.live.some(m => !m.disabled && oledOn(m.name));
             if (Displays.live.length > 0 && adapter.oled !== on) adapter.oled = on;

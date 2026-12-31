@@ -1334,7 +1334,5 @@
   "BAR_STYLE_ISLANDS": "岛屿",
   "BAR_STYLE_UNIFIED": "长栏",
   "BAR_STYLE_ISLAND": "居中岛",
-  "BAR_STYLE_EDGE": "边缘",
-  "BAR_STYLE_CONVEX": "凸形",
   "BAR_STYLE_ISLAND_ATTACHED": "贴边岛"
 }

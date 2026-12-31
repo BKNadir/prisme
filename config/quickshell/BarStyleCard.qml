@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Shapes
 import Quickshell
 
 // A card choosing one of the bar styles in Réglages → Barre.
@@ -47,24 +46,6 @@ Item {
         Rectangle { visible: card.styleId === "island_attached"; x: 34; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
         Rectangle { visible: card.styleId === "island_attached"; x: 52; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
         Rectangle { visible: card.styleId === "island_attached"; x: 70; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
-        // Edge: full-width bar attached to the screen edge, straight sides, curved feet below
-        Shape {
-            visible: card.styleId === "edge"
-            width: preview.width
-            height: preview.height
-            preferredRendererType: Shape.CurveRenderer
-            ShapePath {
-                fillColor: card.ink
-                strokeColor: "transparent"
-                strokeWidth: 0
-                PathSvg { path: "M 0 0 L 120 0 L 120 20 C 120 17.2, 115.5 15, 111 15 L 9 15 C 4.5 15, 0 17.2, 0 20 Z" }
-            }
-        }
-        // Convex: thin bridge with three rounded lobes attached to the screen edge
-        Rectangle { visible: card.styleId === "convex"; x: 0; y: 0; width: 120; height: 4; radius: 0; color: card.ink }
-        Rectangle { visible: card.styleId === "convex"; x: 0; y: 0; width: 38; height: 20; radius: 8; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 8; bottomRightRadius: 8 }
-        Rectangle { visible: card.styleId === "convex"; x: 43; y: 0; width: 34; height: 20; radius: 8; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 8; bottomRightRadius: 8 }
-        Rectangle { visible: card.styleId === "convex"; x: 82; y: 0; width: 38; height: 20; radius: 8; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 8; bottomRightRadius: 8 }
     }
     Text {
         anchors.bottom: parent.bottom

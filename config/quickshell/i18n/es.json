@@ -1334,7 +1334,5 @@
   "BAR_STYLE_ISLANDS": "Islas",
   "BAR_STYLE_UNIFIED": "Barra larga",
   "BAR_STYLE_ISLAND": "Isla centrada",
-  "BAR_STYLE_EDGE": "Borde",
-  "BAR_STYLE_CONVEX": "Convexo",
   "BAR_STYLE_ISLAND_ATTACHED": "Isla anclada"
 }

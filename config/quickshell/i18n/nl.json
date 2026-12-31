@@ -1334,7 +1334,5 @@
   "BAR_STYLE_ISLANDS": "Eilanden",
   "BAR_STYLE_UNIFIED": "Lange balk",
   "BAR_STYLE_ISLAND": "Gecentreerd eiland",
-  "BAR_STYLE_EDGE": "Rand",
-  "BAR_STYLE_CONVEX": "Convex",
   "BAR_STYLE_ISLAND_ATTACHED": "Vastgezet eiland"
 }

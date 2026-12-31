@@ -122,7 +122,7 @@ PanelWindow {
         readonly property real edgeY: Theme.barBottom
             ? (Theme.barFlush ? win.height - islandH : win.height - Theme.gap - islandH)
             : (Theme.barFlush ? 0 : Theme.gap)
-        readonly property real edgeX: Theme.barPill ? ShellState.barLeftX : Theme.barConvex ? 0 : Theme.barEdge ? 16 : Theme.gap
+        readonly property real edgeX: Theme.barPill ? ShellState.barLeftX : Theme.gap
         readonly property real islandW: ShellState.barLeftWidth > 1 ? ShellState.barLeftWidth : 130
         readonly property real islandH: Theme.barVisual
         property real cardProgress: open ? 1 : 0

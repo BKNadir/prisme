@@ -1334,7 +1334,5 @@
   "BAR_STYLE_ISLANDS": "Saarekkeet",
   "BAR_STYLE_UNIFIED": "Pitkä palkki",
   "BAR_STYLE_ISLAND": "Keskitetty saareke",
-  "BAR_STYLE_EDGE": "Reuna",
-  "BAR_STYLE_CONVEX": "Kupera",
   "BAR_STYLE_ISLAND_ATTACHED": "Kiinnitetty saareke"
 }

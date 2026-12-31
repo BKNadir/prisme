@@ -1334,7 +1334,5 @@
   "BAR_STYLE_ISLANDS": "島",
   "BAR_STYLE_UNIFIED": "長いバー",
   "BAR_STYLE_ISLAND": "中央の島",
-  "BAR_STYLE_EDGE": "エッジ",
-  "BAR_STYLE_CONVEX": "凸型",
   "BAR_STYLE_ISLAND_ATTACHED": "固定された島"
 }
