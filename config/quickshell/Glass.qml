@@ -11,6 +11,7 @@ Rectangle {
     // Fills a window of the compositor, which already draws its outline and rounds its corners.
     property bool framed: false
     property bool bare: false           // no background or border: drawn by a parent bar
+    property bool noBorder: false       // no outline (bar surfaces attached to the edge)
     // Optional per-corner radii (-1 keeps the common radius)
     property real cornerTopLeft: -1
     property real cornerTopRight: -1
@@ -46,7 +47,7 @@ Rectangle {
             default:        return Theme.glassOn(black, strong);
         }
     }
-    border.width: root.bare || framed ? 0 : (style === "retro" ? 2 : style === "neon" ? 1.5 : 1)
+    border.width: root.bare || root.noBorder || framed ? 0 : (style === "retro" ? 2 : style === "neon" ? 1.5 : 1)
     border.color: {
         if (highlighted) return Theme.borderHi;
         switch (style) {
@@ -84,7 +85,7 @@ Rectangle {
         bottomLeftRadius: Math.max(0, root.rBL - inset)
         bottomRightRadius: Math.max(0, root.rBR - inset)
         color: "transparent"
-        visible: !root.bare && (root.style === "neon" || root.style === "retro")
+        visible: !root.bare && !root.noBorder && (root.style === "neon" || root.style === "retro")
         border.width: 1
         border.color: root.style === "retro"
             ? Qt.rgba(root.accent2.r, root.accent2.g, root.accent2.b, 0.55)

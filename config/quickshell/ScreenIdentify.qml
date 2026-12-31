@@ -10,7 +10,7 @@ Variants {
         required property var modelData
         screen: modelData
         anchors { bottom: true; left: true }
-        margins { bottom: 40 + (Theme.barBottom ? Theme.barHeight + Theme.gap : 0); left: 40 }
+        margins { bottom: 40 + (Theme.barBottom ? Theme.barExtent + Theme.gap : 0); left: 40 }
         implicitWidth: 170
         implicitHeight: 170
         color: "transparent"

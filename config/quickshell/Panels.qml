@@ -44,7 +44,7 @@ PanelWindow {
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
     anchors { top: !Theme.barBottom; bottom: Theme.barBottom; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore   // ne pas réserver d'espace : les fenêtres restent collées à la barre
-    margins { top: Theme.barBottom ? 0 : Theme.gap; bottom: Theme.barBottom ? Theme.gap : 0 }
+    margins { top: 0; bottom: 0 }
     implicitHeight: 720
     color: "transparent"
     mask: !open ? emptyMask : (win.current === "media" ? mediaMask : sideMask)
@@ -52,9 +52,9 @@ PanelWindow {
     Region {
         id: sideMask
         x: (win.screen ? win.screen.width : 1920) - 470
-        y: Theme.barBottom ? 0 : Theme.barHeight + Theme.gap
+        y: Theme.barBottom ? 0 : Theme.barExtent + Theme.gap
         width: 470
-        height: Theme.barBottom ? win.height - Theme.barHeight - Theme.gap : 720
+        height: win.height - (Theme.barExtent + Theme.gap)
     }
     Region { id: mediaMask; Region { item: mediaCard } }
     WlrLayershell.layer: WlrLayer.Top
@@ -77,10 +77,10 @@ PanelWindow {
         readonly property real finalW: Theme.touch ? 440 : 380
         readonly property real activeContentH: (sideSlot === 0 ? sideLoaderA.item?.implicitHeight
                                                                : sideLoaderB.item?.implicitHeight) ?? 0
-        readonly property real innerH: Math.min(win.height - Theme.barHeight - Theme.gap - 32, activeContentH)
+        readonly property real innerH: Math.min(win.height - Theme.barExtent - Theme.gap - 32, activeContentH)
         readonly property real finalH: innerH + 32
         readonly property real islandW: ShellState.barRightWidth > 1 ? ShellState.barRightWidth : 200
-        readonly property real islandH: Theme.barHeight
+        readonly property real islandH: Theme.barVisual
         property bool collapsing: false
         property int sideSlot: 0
         property string sideShown: ""
@@ -119,7 +119,7 @@ PanelWindow {
         width: active ? finalW : islandW
         height: active ? finalH : 0
         x: win.width - Theme.gap - width
-        y: Theme.barBottom ? win.height - islandH - Theme.gap - height : islandH + Theme.gap
+        y: Theme.barBottom ? win.height - (Theme.barExtent + Theme.gap) - height : Theme.barExtent + Theme.gap
         radius: Theme.radiusLg
 
         Behavior on width {
@@ -302,7 +302,7 @@ PanelWindow {
         readonly property real innerH: Math.min(win.height - 32, mediaMenu.implicitHeight)
         readonly property real finalH: innerH + 32
         readonly property real islandW: ShellState.barCenterWidth > 1 ? ShellState.barCenterWidth : 260
-        readonly property real islandH: Theme.barHeight
+        readonly property real islandH: Theme.barVisual
         property bool collapsing: false
         property real cardProgress: active ? 1 : 0
 
@@ -337,8 +337,8 @@ PanelWindow {
         // Replié : rectangle exact de l'îlot central. Déployé : carte de menu.
         width: active ? finalW : islandW
         height: active ? finalH : islandH
-        x: (win.width - width) / 2
-        y: Theme.barBottom ? win.height - height : 0
+        x: ShellState.barCenterX + ShellState.barCenterWidth / 2 - width / 2
+        y: Theme.barBottom ? win.height - (Theme.barFlush ? 0 : Theme.gap) - height : (Theme.barFlush ? 0 : Theme.gap)
         radius: active ? Theme.radiusLg : islandH / 2
 
         Behavior on width {

@@ -44,8 +44,8 @@ Variants {
 
         Item {
             id: area
-            readonly property real topEdge: Theme.barBottom ? Theme.gap : Theme.barHeight + 2 * Theme.gap
-            readonly property real bottomEdge: Theme.barBottom ? Theme.barHeight + 2 * Theme.gap : Theme.gap
+            readonly property real topEdge: Theme.barBottom ? Theme.gap : Theme.barExtent + Theme.gap
+            readonly property real bottomEdge: Theme.barBottom ? Theme.barExtent + Theme.gap : Theme.gap
             readonly property real room: win.height - topEdge - bottomEdge
             x: Theme.gap
             width: win.width - 2 * Theme.gap

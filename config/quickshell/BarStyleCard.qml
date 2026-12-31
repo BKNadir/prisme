@@ -10,7 +10,7 @@ Item {
     signal picked()
     width: 180
     height: 84
-    readonly property string screen: QsWindow.window?.screen?.name ?? ""
+    readonly property string screen: (QsWindow.window && QsWindow.window.screen && QsWindow.window.screen.name) ? QsWindow.window.screen.name : ""
     readonly property color ink: card.selected ? Theme.accentOn(card.screen) : Theme.fgDim
 
     Rectangle {
@@ -37,10 +37,11 @@ Item {
         Rectangle { visible: card.styleId === "islands"; x: 56; y: 8; width: 20; height: 14; radius: 7; color: card.ink }
         // One long floating bar
         Rectangle { visible: card.styleId === "unified"; x: 3; y: 8; width: 72; height: 14; radius: 7; color: card.ink }
-        // Centered island cluster
-        Rectangle { visible: card.styleId === "island"; x: 4; y: 8; width: 16; height: 14; radius: 7; color: card.ink }
-        Rectangle { visible: card.styleId === "island"; x: 24; y: 8; width: 28; height: 14; radius: 7; color: card.ink }
-        Rectangle { visible: card.styleId === "island"; x: 56; y: 8; width: 18; height: 14; radius: 7; color: card.ink }
+        // One single centered island
+        Rectangle { visible: card.styleId === "island"; x: 14; y: 8; width: 50; height: 14; radius: 7; color: card.ink }
+        Rectangle { visible: card.styleId === "island"; x: 22; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island"; x: 34; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island"; x: 46; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
         // Edge bar attached to the screen edge
         Rectangle { visible: card.styleId === "edge"; x: 0; y: 0; width: 78; height: 15; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 6; bottomRightRadius: 6 }
         // Convex: one thin bridge with three rounded lobes attached to the screen edge
