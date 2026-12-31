@@ -164,6 +164,15 @@ def cmd_auto(conn):
                 if login_locked(conn) is False:
                     return
             except (OSError, GLib.Error) as e:
+                msg = str(e).lower()
+                if "invalid" in msg or "denied" in msg:
+                    # The session password (and the keyring password) changed since this key was saved.
+                    try:
+                        os.unlink(path)
+                    except OSError:
+                        pass
+                    sys.stderr.write("keyring auto-unlock: stored key is no longer valid, removed\n")
+                    return
                 last_error = e
         time.sleep(0.5)
     if last_error is not None:
