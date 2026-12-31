@@ -118,10 +118,10 @@ PanelWindow {
         y: bar.surfaceY
         height: bar.surfaceH
         radius: bar.edge ? Theme.radius : height / 2
-        cornerTopLeft: (bar.edge || bar.attachedIsland) ? (bar.atBottom ? radius : 0) : -1
-        cornerTopRight: (bar.edge || bar.attachedIsland) ? (bar.atBottom ? radius : 0) : -1
-        cornerBottomLeft: (bar.edge || bar.attachedIsland) ? (bar.atBottom ? 0 : radius) : -1
-        cornerBottomRight: (bar.edge || bar.attachedIsland) ? (bar.atBottom ? 0 : radius) : -1
+        cornerTopLeft: bar.edge ? (bar.atBottom ? 0 : radius) : bar.attachedIsland ? (bar.atBottom ? radius : 0) : -1
+        cornerTopRight: bar.edge ? (bar.atBottom ? 0 : radius) : bar.attachedIsland ? (bar.atBottom ? radius : 0) : -1
+        cornerBottomLeft: bar.edge ? (bar.atBottom ? radius : 0) : bar.attachedIsland ? (bar.atBottom ? 0 : radius) : -1
+        cornerBottomRight: bar.edge ? (bar.atBottom ? radius : 0) : bar.attachedIsland ? (bar.atBottom ? 0 : radius) : -1
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
     }
 
