@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Trượt",
   "WIN_ANIM_UNFOLD": "Trải ra",
   "WIN_ANIM_ZOOM": "Thu phóng",
-  "WIN_ANIM_FADE": "Mờ dần"
+  "WIN_ANIM_FADE": "Mờ dần",
+  "BAR_STYLE_FULL": "Thanh đầy đủ"
 }

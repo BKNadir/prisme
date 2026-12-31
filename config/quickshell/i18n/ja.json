@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "スライド",
   "WIN_ANIM_UNFOLD": "展開",
   "WIN_ANIM_ZOOM": "ズーム",
-  "WIN_ANIM_FADE": "フェード"
+  "WIN_ANIM_FADE": "フェード",
+  "BAR_STYLE_FULL": "フルバー"
 }

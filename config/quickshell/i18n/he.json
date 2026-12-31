@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "החלקה",
   "WIN_ANIM_UNFOLD": "פרישה",
   "WIN_ANIM_ZOOM": "זום",
-  "WIN_ANIM_FADE": "דהייה"
+  "WIN_ANIM_FADE": "דהייה",
+  "BAR_STYLE_FULL": "סרגל מלא"
 }

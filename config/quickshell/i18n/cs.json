@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Posun",
   "WIN_ANIM_UNFOLD": "Rozbalení",
   "WIN_ANIM_ZOOM": "Přiblížení",
-  "WIN_ANIM_FADE": "Prolnutí"
+  "WIN_ANIM_FADE": "Prolnutí",
+  "BAR_STYLE_FULL": "Celá lišta"
 }

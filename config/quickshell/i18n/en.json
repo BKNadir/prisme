@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Slide",
   "WIN_ANIM_UNFOLD": "Unfold",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Fade"
+  "WIN_ANIM_FADE": "Fade",
+  "BAR_STYLE_FULL": "Full bar"
 }

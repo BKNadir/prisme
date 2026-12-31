@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Liuku",
   "WIN_ANIM_UNFOLD": "Avautuminen",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Häivytys"
+  "WIN_ANIM_FADE": "Häivytys",
+  "BAR_STYLE_FULL": "Koko palkki"
 }

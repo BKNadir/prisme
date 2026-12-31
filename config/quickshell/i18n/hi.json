@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "स्लाइड",
   "WIN_ANIM_UNFOLD": "फैलाव",
   "WIN_ANIM_ZOOM": "ज़ूम",
-  "WIN_ANIM_FADE": "फ़ेड"
+  "WIN_ANIM_FADE": "फ़ेड",
+  "BAR_STYLE_FULL": "पूरी बार"
 }

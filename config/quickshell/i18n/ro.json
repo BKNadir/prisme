@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Glisare",
   "WIN_ANIM_UNFOLD": "Desfășurare",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Estompare"
+  "WIN_ANIM_FADE": "Estompare",
+  "BAR_STYLE_FULL": "Bară completă"
 }

@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "انزلاق",
   "WIN_ANIM_UNFOLD": "طي",
   "WIN_ANIM_ZOOM": "تكبير",
-  "WIN_ANIM_FADE": "تلاشي"
+  "WIN_ANIM_FADE": "تلاشي",
+  "BAR_STYLE_FULL": "شريط كامل"
 }

@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Deslizar",
   "WIN_ANIM_UNFOLD": "Desplegar",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Fundido"
+  "WIN_ANIM_FADE": "Fundido",
+  "BAR_STYLE_FULL": "Barra completa"
 }

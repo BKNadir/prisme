@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Csúszás",
   "WIN_ANIM_UNFOLD": "Kihajtás",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Áttűnés"
+  "WIN_ANIM_FADE": "Áttűnés",
+  "BAR_STYLE_FULL": "Teljes sáv"
 }

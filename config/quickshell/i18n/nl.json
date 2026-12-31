@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Glijden",
   "WIN_ANIM_UNFOLD": "Ontvouwen",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Vervagen"
+  "WIN_ANIM_FADE": "Vervagen",
+  "BAR_STYLE_FULL": "Volle balk"
 }

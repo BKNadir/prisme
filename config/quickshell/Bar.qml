@@ -19,9 +19,10 @@ PanelWindow {
     readonly property bool unified: Theme.barUnified
     readonly property bool grouped: Theme.barGrouped
     readonly property bool attachedIsland: Theme.barIslandAttached
+    readonly property bool full: Theme.barFull
     readonly property bool pillMode: bar.grouped || bar.attachedIsland
-    readonly property bool longSurface: bar.unified || bar.pillMode
-    readonly property bool flush: bar.attachedIsland
+    readonly property bool longSurface: bar.unified || bar.full || bar.pillMode
+    readonly property bool flush: bar.attachedIsland || bar.full
     readonly property int surfaceH: Theme.barVisual
     readonly property int surfaceY: atBottom ? (flush ? height - surfaceH : height - Theme.gap - surfaceH) : (flush ? 0 : Theme.gap)
 
@@ -74,17 +75,17 @@ PanelWindow {
         Region { item: rightIsland }
     }
 
-    // One surface: floating capsule (bar or single centered island), or flush bar attached to the edge
+    // One surface: floating capsule (bar or single centered island), attached pill, or full-width attached bar
     Glass {
         id: singleBar
-        visible: bar.unified || bar.pillMode
-        strong: bar.pillMode
-        noBorder: bar.pillMode
-        x: bar.pillMode ? bar.groupedX : Theme.gap
-        width: bar.pillMode ? bar.groupedWidth : bar.width - 2 * Theme.gap
+        visible: bar.unified || bar.full || bar.pillMode
+        strong: bar.pillMode || bar.full
+        noBorder: bar.pillMode || bar.full
+        x: bar.full ? 0 : bar.pillMode ? bar.groupedX : Theme.gap
+        width: bar.full ? bar.width : bar.pillMode ? bar.groupedWidth : bar.width - 2 * Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
-        radius: height / 2
+        radius: bar.full ? 0 : height / 2
         cornerTopLeft: bar.attachedIsland ? (bar.atBottom ? radius : 0) : -1
         cornerTopRight: bar.attachedIsland ? (bar.atBottom ? radius : 0) : -1
         cornerBottomLeft: bar.attachedIsland ? (bar.atBottom ? 0 : radius) : -1
@@ -117,10 +118,10 @@ PanelWindow {
         }
         bare: bar.longSurface
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.pillMode ? bar.groupedX : Theme.gap
+        x: bar.full ? 0 : bar.pillMode ? bar.groupedX : Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
-        width: leftRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : 14)
+        width: leftRow.implicitWidth + (bar.pillMode || bar.full ? 2 * bar.groupedPad : 14)
         radius: height / 2
         Behavior on width {
             enabled: Animations.animOn
@@ -132,7 +133,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
-            anchors.leftMargin: bar.pillMode ? bar.groupedPad : 4       // the launcher has its own room around it, the badge has none
+            anchors.leftMargin: bar.pillMode || bar.full ? bar.groupedPad : 4       // the launcher has its own room around it, the badge has none
             spacing: 6
 
             BarItem {
@@ -500,10 +501,10 @@ PanelWindow {
         opacity: rightRow.implicitWidth > 0 ? 1 : 0     // nothing left of it when every icon is hidden
         bare: bar.longSurface
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
+        x: bar.full ? bar.width - width : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
-        width: rightRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : 12)
+        width: rightRow.implicitWidth + (bar.pillMode || bar.full ? 2 * bar.groupedPad : 12)
         radius: height / 2
         Behavior on width {
             enabled: Animations.animOn
@@ -515,7 +516,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            anchors.rightMargin: bar.pillMode ? bar.groupedPad : 6
+            anchors.rightMargin: bar.pillMode || bar.full ? bar.groupedPad : 6
             barWindow: bar
         }
     }

@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Ολίσθηση",
   "WIN_ANIM_UNFOLD": "Ξεδίπλωμα",
   "WIN_ANIM_ZOOM": "Ζουμ",
-  "WIN_ANIM_FADE": "Σβήσιμο"
+  "WIN_ANIM_FADE": "Σβήσιμο",
+  "BAR_STYLE_FULL": "Πλήρης γραμμή"
 }

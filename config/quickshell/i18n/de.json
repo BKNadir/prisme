@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Gleiten",
   "WIN_ANIM_UNFOLD": "Entfalten",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Überblenden"
+  "WIN_ANIM_FADE": "Überblenden",
+  "BAR_STYLE_FULL": "Volle Leiste"
 }

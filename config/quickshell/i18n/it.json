@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Scorrimento",
   "WIN_ANIM_UNFOLD": "Srotolamento",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Dissolvenza"
+  "WIN_ANIM_FADE": "Dissolvenza",
+  "BAR_STYLE_FULL": "Barra piena"
 }

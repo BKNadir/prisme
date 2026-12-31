@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Geser",
   "WIN_ANIM_UNFOLD": "Terbentang",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Pudar"
+  "WIN_ANIM_FADE": "Pudar",
+  "BAR_STYLE_FULL": "Bilah penuh"
 }

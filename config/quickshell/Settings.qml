@@ -117,7 +117,7 @@ Singleton {
         printErrors: false
         onFileChanged: reload()
         onLoaded: {
-            if (!["islands", "unified", "island", "island_attached"].includes(adapter.barMode)) adapter.barMode = "islands";
+            if (!["islands", "unified", "island", "island_attached", "full"].includes(adapter.barMode)) adapter.barMode = "islands";
             if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(adapter.winOpenAnim)) adapter.winOpenAnim = "popin";
             if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(adapter.winCloseAnim)) adapter.winCloseAnim = "popin";
             hyprExport.restart();
@@ -155,7 +155,7 @@ Singleton {
             property int gaps: 8
 
             // Barre
-            property string barMode: "islands"     // islands (separate) | unified (one long bar)
+            property string barMode: "islands"     // islands | unified | island | island_attached | full
             property string barPosition: "top"     // top | bottom
             property bool showMedia: true
             property bool clockSeconds: false

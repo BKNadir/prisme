@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Gli",
   "WIN_ANIM_UNFOLD": "Utfold",
   "WIN_ANIM_ZOOM": "Zoom",
-  "WIN_ANIM_FADE": "Toning"
+  "WIN_ANIM_FADE": "Toning",
+  "BAR_STYLE_FULL": "Full linje"
 }

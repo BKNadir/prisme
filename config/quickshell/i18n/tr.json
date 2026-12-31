@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Kaydırma",
   "WIN_ANIM_UNFOLD": "Yayılma",
   "WIN_ANIM_ZOOM": "Yakınlaştır",
-  "WIN_ANIM_FADE": "Solma"
+  "WIN_ANIM_FADE": "Solma",
+  "BAR_STYLE_FULL": "Tam çubuk"
 }

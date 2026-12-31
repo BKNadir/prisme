@@ -29,6 +29,7 @@ Item {
         height: 40
         radius: 10
         color: Theme.surfaceHi
+        clip: true
 
         // Islands: separate pills at the left, center and right
         Rectangle { visible: card.styleId === "islands"; x: 3; y: 12; width: 28; height: 16; radius: 8; color: card.ink }
@@ -46,6 +47,8 @@ Item {
         Rectangle { visible: card.styleId === "island_attached"; x: 34; y: 5; width: 14; height: 6; radius: 3; color: preview.color }
         Rectangle { visible: card.styleId === "island_attached"; x: 52; y: 5; width: 14; height: 6; radius: 3; color: preview.color }
         Rectangle { visible: card.styleId === "island_attached"; x: 70; y: 5; width: 14; height: 6; radius: 3; color: preview.color }
+        // Full-width attached bar: one plain rectangle on the screen edge
+        Rectangle { visible: card.styleId === "full"; x: 0; y: 0; width: preview.width; height: 16; radius: 0; color: card.ink }
     }
     Text {
         anchors.bottom: parent.bottom

@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "滑动",
   "WIN_ANIM_UNFOLD": "展开",
   "WIN_ANIM_ZOOM": "缩放",
-  "WIN_ANIM_FADE": "淡入淡出"
+  "WIN_ANIM_FADE": "淡入淡出",
+  "BAR_STYLE_FULL": "全宽栏"
 }

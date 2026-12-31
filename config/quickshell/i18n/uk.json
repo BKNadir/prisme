@@ -1343,5 +1343,6 @@
   "WIN_ANIM_SLIDE": "Зсув",
   "WIN_ANIM_UNFOLD": "Розгортання",
   "WIN_ANIM_ZOOM": "Зум",
-  "WIN_ANIM_FADE": "Згасання"
+  "WIN_ANIM_FADE": "Згасання",
+  "BAR_STYLE_FULL": "Повна панель"
 }
