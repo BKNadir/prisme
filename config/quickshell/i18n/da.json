@@ -1341,7 +1341,7 @@
   "WIN_ANIM_CLOSE": "Lukning",
   "WIN_ANIM_POP": "Pop",
   "WIN_ANIM_SLIDE": "Glid",
-  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_UNFOLD": "Udfold",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Toning"
 }

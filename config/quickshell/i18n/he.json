@@ -1341,7 +1341,7 @@
   "WIN_ANIM_CLOSE": "סגירה",
   "WIN_ANIM_POP": "Pop",
   "WIN_ANIM_SLIDE": "החלקה",
-  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_UNFOLD": "פרישה",
   "WIN_ANIM_ZOOM": "זום",
   "WIN_ANIM_FADE": "דהייה"
 }

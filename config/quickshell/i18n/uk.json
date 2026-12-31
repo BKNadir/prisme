@@ -1341,7 +1341,7 @@
   "WIN_ANIM_CLOSE": "Закриття",
   "WIN_ANIM_POP": "Pop",
   "WIN_ANIM_SLIDE": "Зсув",
-  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_UNFOLD": "Розгортання",
   "WIN_ANIM_ZOOM": "Зум",
   "WIN_ANIM_FADE": "Згасання"
 }

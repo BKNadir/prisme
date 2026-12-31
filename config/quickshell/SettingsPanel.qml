@@ -471,7 +471,7 @@ Column {
                     { icon: "", label: I18n.t("WIN_ANIM_ZOOM") },
                     { icon: "", label: I18n.t("WIN_ANIM_FADE") },
                     { icon: "", label: I18n.t("WIN_ANIM_SLIDE") },
-                    { icon: "", label: I18n.t("WIN_ANIM_GNOME") },
+                    { icon: "", label: I18n.t("WIN_ANIM_UNFOLD") },
                     { icon: "", label: I18n.t("NONE") }
                 ]
                 currentIndex: Math.max(0, modes.indexOf(root.s.winOpenAnim))
@@ -496,7 +496,7 @@ Column {
                     { icon: "", label: I18n.t("WIN_ANIM_ZOOM") },
                     { icon: "", label: I18n.t("WIN_ANIM_FADE") },
                     { icon: "", label: I18n.t("WIN_ANIM_SLIDE") },
-                    { icon: "", label: I18n.t("WIN_ANIM_GNOME") },
+                    { icon: "", label: I18n.t("WIN_ANIM_UNFOLD") },
                     { icon: "", label: I18n.t("NONE") }
                 ]
                 currentIndex: Math.max(0, modes.indexOf(root.s.winCloseAnim))

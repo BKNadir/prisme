@@ -1341,7 +1341,7 @@
   "WIN_ANIM_CLOSE": "关闭",
   "WIN_ANIM_POP": "弹出",
   "WIN_ANIM_SLIDE": "滑动",
-  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_UNFOLD": "展开",
   "WIN_ANIM_ZOOM": "缩放",
   "WIN_ANIM_FADE": "淡入淡出"
 }
