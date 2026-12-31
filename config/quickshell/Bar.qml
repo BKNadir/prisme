@@ -39,6 +39,7 @@ PanelWindow {
     readonly property int convexTb: 3
     readonly property int convexFh: 10
     readonly property int convexBr: Math.min(14, Math.round(Theme.radiusLg * 0.65))
+    readonly property int edgeSide: 6
     readonly property int edgeFoot: Math.max(5, Math.min(9, Math.round(Theme.barVisual * 0.22)))
     readonly property int edgeFootW: Math.max(7, Math.round(edgeFoot * 1.5))
     readonly property int edgeContentOffset: bar.edge ? (bar.atBottom ? Math.round(edgeFoot / 2) : -Math.round(edgeFoot / 2)) : 0
@@ -230,7 +231,7 @@ PanelWindow {
         }
         bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.convex ? 0 : bar.edge ? 16 : bar.pillMode ? bar.groupedX : Theme.gap
+        x: bar.convex ? 0 : bar.edge ? bar.edgeSide : bar.pillMode ? bar.groupedX : Theme.gap
         y: bar.surfaceY + bar.edgeContentOffset
         height: bar.surfaceH
         width: leftRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 14)
@@ -613,7 +614,7 @@ PanelWindow {
         opacity: rightRow.implicitWidth > 0 ? 1 : 0     // nothing left of it when every icon is hidden
         bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - 16 : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
+        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - bar.edgeSide : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
         y: bar.surfaceY + bar.edgeContentOffset
         height: bar.surfaceH
         width: rightRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 12)
@@ -628,7 +629,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            anchors.rightMargin: bar.pillMode ? bar.groupedPad : bar.convex ? bar.convexPad : 6
+            anchors.rightMargin: bar.pillMode ? bar.groupedPad : bar.convex ? bar.convexPad : bar.edge ? 4 : 6
             barWindow: bar
         }
     }
