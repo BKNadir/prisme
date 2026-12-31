@@ -42,10 +42,10 @@ Item {
         Rectangle { visible: card.styleId === "island"; x: 52; y: 17; width: 14; height: 6; radius: 3; color: preview.color }
         Rectangle { visible: card.styleId === "island"; x: 70; y: 17; width: 14; height: 6; radius: 3; color: preview.color }
         // Single centered island attached to the screen edge
-        Rectangle { visible: card.styleId === "island_attached"; x: 26; y: 0; width: 68; height: 18; radius: 9; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 9; bottomRightRadius: 9 }
-        Rectangle { visible: card.styleId === "island_attached"; x: 34; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
-        Rectangle { visible: card.styleId === "island_attached"; x: 52; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
-        Rectangle { visible: card.styleId === "island_attached"; x: 70; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island_attached"; x: 26; y: 0; width: 68; height: 16; radius: 8; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 8; bottomRightRadius: 8 }
+        Rectangle { visible: card.styleId === "island_attached"; x: 34; y: 5; width: 14; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island_attached"; x: 52; y: 5; width: 14; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island_attached"; x: 70; y: 5; width: 14; height: 6; radius: 3; color: preview.color }
     }
     Text {
         anchors.bottom: parent.bottom
