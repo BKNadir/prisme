@@ -243,7 +243,10 @@ Dans l'autre sens, Remmina (RDP, VNC et SSH) est proposé à l'installation. Une
 
 ### Le son
 
-Des **canaux virtuels** regroupent les applications (média, navigateur, discussion, jeux…). Chaque canal a deux volumes : ce que tu entends, et ce que les autres entendent dans le mix, par exemple pour un direct.
+Les **canaux virtuels** sont désactivés par défaut ; active-les dans Réglages → Son. Ils sont rangés en deux catégories, façon Wave Link :
+
+- **Lecture** : chaque canal (Système, Jeux, Discussion, Navigateur, Média…) est un périphérique de sortie audio pour tes applications. Règle ce que tu entends et, pour chaque canal d'enregistrement, le niveau envoyé dans son mix.
+- **Enregistrement** : chaque canal est un micro virtuel (« Stream » par défaut) et son propre périphérique de lecture. Dans OBS ou Discord, choisis « Stream » comme micro ; tu peux ajouter d'autres canaux d'enregistrement et leur donner des entrées micro.
 
 Une **réduction de bruit** du micro (menu Son, sous le micro) enlève le bruit autour de toi et ce que joue le PC, pour toutes les applications qui utilisent le micro habituel. Elle est éteinte au départ.
 

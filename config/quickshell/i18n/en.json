@@ -247,7 +247,7 @@
   "CHANGE": "Change",
   "CHANGE_BTN": "Change…",
   "CHANNELS": "Channels",
-  "CHANNELS_HINT": "Group your apps by channel and set two volumes: what you hear, and what others hear in the mix.",
+  "CHANNELS_HINT": "Group your apps in playback channels and create virtual microphones such as Stream. Off by default; switch them on here.",
   "CHANNELS_OFF_HINT": "Off: all the sound goes to the usual output. Your channels are kept.",
   "CHANNELS_START": "Create the first channels",
   "CHANNELS_VIRTUAL": "Virtual channels",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Send all traffic through this network",
   "ZT_SERVICE": "ZeroTier service",
   "ZT_USE_DNS": "Use this network's DNS",
-  "ZT_WAITING_APPROVAL": "Waiting: authorize this PC in the network's admin page"
+  "ZT_WAITING_APPROVAL": "Waiting: authorize this PC in the network's admin page",
+  "CHANNELS_PLAYBACK": "Playback",
+  "CHANNELS_RECORDING": "Recording",
+  "CHANNELS_PLAYBACK_HINT": "Each playback channel is an audio output device for your apps: choose it in the app, or place the app here.",
+  "CHANNELS_RECORDING_HINT": "Each recording channel is a virtual microphone (and its own playback device): choose « Stream » in OBS, Discord…",
+  "RECORDING_X": "Recording %1",
+  "MIX_DELETE_HINT": "Its virtual microphone disappears; its inputs return to the usual microphone."
 }

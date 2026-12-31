@@ -247,7 +247,7 @@
   "CHANGE": "Changer",
   "CHANGE_BTN": "Changer…",
   "CHANNELS": "Canaux",
-  "CHANNELS_HINT": "Regroupe tes applications par canal et règle deux volumes : ce que tu entends, et ce que les autres entendent dans le mix.",
+  "CHANNELS_HINT": "Regroupe tes applications dans des canaux de lecture et crée des micros virtuels comme Stream. Désactivés par défaut ; active-les ici.",
   "CHANNELS_OFF_HINT": "Désactivés : tout le son va sur la sortie habituelle. Tes canaux sont gardés.",
   "CHANNELS_START": "Créer les premiers canaux",
   "CHANNELS_VIRTUAL": "Canaux virtuels",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Faire passer tout le trafic par ce réseau",
   "ZT_SERVICE": "Service ZeroTier",
   "ZT_USE_DNS": "Utiliser le DNS de ce réseau",
-  "ZT_WAITING_APPROVAL": "En attente : autorise ce PC dans l'administration du réseau"
+  "ZT_WAITING_APPROVAL": "En attente : autorise ce PC dans l'administration du réseau",
+  "CHANNELS_PLAYBACK": "Lecture",
+  "CHANNELS_RECORDING": "Enregistrement",
+  "CHANNELS_PLAYBACK_HINT": "Chaque canal de lecture est un périphérique de sortie audio pour tes applications : choisis-le dans l'application, ou place l'application ici.",
+  "CHANNELS_RECORDING_HINT": "Chaque canal d'enregistrement est un micro virtuel (et son propre périphérique de lecture) : choisis « Stream » dans OBS, Discord…",
+  "RECORDING_X": "Enregistrement %1",
+  "MIX_DELETE_HINT": "Son micro virtuel disparaît ; ses entrées reviennent sur le micro habituel."
 }

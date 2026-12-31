@@ -247,7 +247,7 @@
   "CHANGE": "更改",
   "CHANGE_BTN": "更改…",
   "CHANNELS": "声道分组",
-  "CHANNELS_HINT": "将应用按分组归类，并设置两种音量：你听到的，以及别人在混音中听到的。",
+  "CHANNELS_HINT": "将应用分组到播放通道，并创建 Stream 等虚拟麦克风。默认关闭；在此启用。",
   "CHANNELS_OFF_HINT": "已关闭：所有声音走常用输出，你的分组会保留。",
   "CHANNELS_START": "创建第一批分组",
   "CHANNELS_VIRTUAL": "虚拟分组",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "通过此网络发送所有流量",
   "ZT_SERVICE": "ZeroTier 服务",
   "ZT_USE_DNS": "使用此网络的 DNS",
-  "ZT_WAITING_APPROVAL": "等待中：请在网络管理页面授权这台电脑"
+  "ZT_WAITING_APPROVAL": "等待中：请在网络管理页面授权这台电脑",
+  "CHANNELS_PLAYBACK": "播放",
+  "CHANNELS_RECORDING": "录音",
+  "CHANNELS_PLAYBACK_HINT": "每个播放通道都是应用的音频输出设备：在应用中选择它，或在此放置应用。",
+  "CHANNELS_RECORDING_HINT": "每个录音通道都是虚拟麦克风（以及它自己的播放设备）：在 OBS、Discord… 中选择 «Stream»。",
+  "RECORDING_X": "录音 %1",
+  "MIX_DELETE_HINT": "它的虚拟麦克风会消失；输入会回到常用麦克风。"
 }

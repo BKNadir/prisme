@@ -247,7 +247,7 @@
   "CHANGE": "Değiştir",
   "CHANGE_BTN": "Değiştir…",
   "CHANNELS": "Kanallar",
-  "CHANNELS_HINT": "Uygulamalarını kanallara ayır ve iki ses düzeyi ayarla: senin duyduğun ve başkalarının mikste duyduğu.",
+  "CHANNELS_HINT": "Uygulamalarını oynatma kanallarında grupla ve Stream gibi sanal mikrofonlar oluştur. Varsayılan olarak kapalı; buradan aç.",
   "CHANNELS_OFF_HINT": "Kapalı: tüm ses normal çıkışa gider. Kanalların saklanır.",
   "CHANNELS_START": "İlk kanalları oluştur",
   "CHANNELS_VIRTUAL": "Sanal kanallar",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Tüm trafiği bu ağ üzerinden gönder",
   "ZT_SERVICE": "ZeroTier hizmeti",
   "ZT_USE_DNS": "Bu ağın DNS'ini kullan",
-  "ZT_WAITING_APPROVAL": "Bekleniyor: ağın yönetim sayfasında bu bilgisayara izin ver"
+  "ZT_WAITING_APPROVAL": "Bekleniyor: ağın yönetim sayfasında bu bilgisayara izin ver",
+  "CHANNELS_PLAYBACK": "Oynatma",
+  "CHANNELS_RECORDING": "Kayıt",
+  "CHANNELS_PLAYBACK_HINT": "Her oynatma kanalı uygulamaların için bir ses çıkış aygıtıdır: uygulamada seç ya da uygulamayı buraya yerleştir.",
+  "CHANNELS_RECORDING_HINT": "Her kayıt kanalı bir sanal mikrofondur (ve kendi oynatma aygıtıdır): OBS, Discord… içinde «Stream» seçeneğini seç.",
+  "RECORDING_X": "Kayıt %1",
+  "MIX_DELETE_HINT": "Sanal mikrofonu kaybolur; girişler olağan mikrofona geri döner."
 }

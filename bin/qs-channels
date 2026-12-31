@@ -12,12 +12,16 @@ that OBS or Discord can use as a microphone.
 A channel is a PipeWire client of its own: adding one does not cut the sound of the others, and they go
 on if the interface restarts. WirePlumber keeps their volumes.
 
-  app(s) -> channel -+-> <id>.listen -> the PC's output, or the outputs chosen
-                     +-> <id>.stream -> mix -> "mix" microphone
-  input(s) --------------^   (never to the outputs: a microphone near the speakers would howl)
+  app(s) -> playback channel -+-> <id>.listen -> the PC's output, or the outputs chosen
+                              +-> <id>.stream -> each recording channel -> its microphone source
+  input(s) -------------------> recording channel bus (never to the outputs: a microphone near the speakers would howl)
 
-No input chosen in any channel: the PC's microphone goes in the mix, through one channel only ("mic"),
-and only while something records the mix.
+Channels have a type: "playback" (the playback devices of the apps) or "recording" (virtual microphones;
+the default one is called "Stream"). Older files without a type are playback channels, and get a "Stream"
+recording channel on load.
+
+No input chosen in a recording channel: the PC's microphone goes in the first recording channel, only while
+something records it.
 
 "micFilter" in the settings, with or without channels: WirePlumber puts a filter between the usual
 microphone and the apps that listen to it. It takes away the noise, and what the PC plays on its usual
@@ -49,10 +53,21 @@ def settings():
             c = json.load(f)
     except (OSError, ValueError):
         c = {}
-    c["media"] = {x.get("id") for x in c.get("channels", []) if "media" in (x.get("auto"), x.get("kind"))}
+    channels = [x for x in c.get("channels", []) if re.fullmatch(r"[a-z0-9]+", x.get("id", "")) and x["id"] != VOICE]
+    for x in channels:
+        x["type"] = "recording" if x.get("type") == "recording" else "playback"
+    if channels and not any(x["type"] == "recording" for x in channels):
+        legacy = []
+        for x in channels:
+            for name in x.get("inputs", []):
+                if name not in legacy:
+                    legacy.append(name)
+            x.pop("inputs", None)
+        channels.append({"id": "mix", "name": "Stream", "icon": "󰐻", "type": "recording", "inputs": legacy})
+    c["channels"] = channels
+    c["media"] = {x.get("id") for x in channels if x["type"] == "playback" and "media" in (x.get("auto"), x.get("kind"))}
     if c.get("off"):        # switched off: they keep their settings, nothing runs
         c["channels"] = []
-    c["channels"] = [x for x in c.get("channels", []) if re.fullmatch(r"[a-z0-9]+", x.get("id", "")) and x["id"] not in ("mix", VOICE)]
     return c
 
 
@@ -63,9 +78,40 @@ def loopback(name, capture, playback):
         "node.description": name, "capture.props": {**same, **capture}, "playback.props": {**same, **playback}}}
 
 
-def to_mix(node):
-    # Never to the speakers while the mix is not there
-    return {"node.name": NODE + node, "application.id": NODE + node, "target.object": NODE + "mix",
+def is_recording(ch):
+    return ch.get("type") == "recording"
+
+
+def playback(c):
+    return [x for x in c["channels"] if not is_recording(x)]
+
+
+def recordings(c):
+    return [x for x in c["channels"] if is_recording(x)]
+
+
+def rec_nodes(rid):
+    """(the playback bus of a recording channel, its microphone source)"""
+    if rid == "mix":
+        return NODE + "mix", NODE + "mix.source"
+    return f"{NODE}mix.{rid}", f"{NODE}mix.{rid}.source"
+
+
+def rec_unit(rid):
+    return "mix" if rid == "mix" else "mix_" + rid
+
+
+def capture_node(pid, rid):
+    return f"{NODE}{pid}.capture" if rid == "mix" else f"{NODE}{pid}.capture.{rid}"
+
+
+def stream_node(pid, rid):
+    return f"{NODE}{pid}.stream" if rid == "mix" else f"{NODE}{pid}.stream.{rid}"
+
+
+def to_rec(node, sink):
+    # Never to the speakers while the recording channel is not there
+    return {"node.name": node, "application.id": node, "target.object": sink,
             "node.dont-fallback": True, "node.linger": True, "node.passive": True}
 
 
@@ -86,17 +132,27 @@ def wanted(c):
     units = {VOICE: [voice(c.get("micFilterName") or "Voice")]} if c.get("micFilter") else {}
     if not c["channels"]:
         return units
-    label = c.get("mixName") or "Mix"
-    units |= {"mix": [loopback(label,
-        {"node.name": NODE + "mix", "media.class": "Audio/Sink", "node.description": label, "priority.session": 1},
-        {"node.name": NODE + "mix.source", "media.class": "Audio/Source", "node.description": label, "priority.session": 1})]}
-    for ch in c["channels"]:
+    recs = recordings(c)
+    for rec in recs:
+        rid = rec["id"]
+        label = rec.get("name") or "Stream"
+        sink, source = rec_nodes(rid)
+        units[rec_unit(rid)] = [loopback(label,
+            {"node.name": sink, "media.class": "Audio/Sink", "node.description": label, "priority.session": 1},
+            {"node.name": source, "media.class": "Audio/Source", "node.description": label, "priority.session": 1})]
+    for ch in playback(c):
         i, name = ch["id"], ch.get("name") or ch["id"]
-        units[i] = [
-            loopback(name, {"node.name": NODE + i, "media.class": "Audio/Sink", "node.description": name, "priority.session": 1},
-                     {"node.name": f"{NODE}{i}.listen", "application.id": f"{NODE}{i}.listen", "state.restore-target": False, "node.passive": True}),
-            loopback(name, {"node.name": f"{NODE}{i}.capture", "target.object": NODE + i, "stream.capture.sink": True,
-                            "node.dont-fallback": True, "node.linger": True, "node.passive": True}, to_mix(i + ".stream"))]
+        loops = [loopback(name,
+            {"node.name": NODE + i, "media.class": "Audio/Sink", "node.description": name, "priority.session": 1},
+            {"node.name": f"{NODE}{i}.listen", "application.id": f"{NODE}{i}.listen", "state.restore-target": False, "node.passive": True})]
+        for rec in recs:
+            rid = rec["id"]
+            sink, _ = rec_nodes(rid)
+            loops.append(loopback(name,
+                {"node.name": capture_node(i, rid), "target.object": NODE + i, "stream.capture.sink": True,
+                 "node.dont-fallback": True, "node.linger": True, "node.passive": True},
+                to_rec(stream_node(i, rid), sink)))
+        units[i] = loops
     return units
 
 
@@ -328,7 +384,8 @@ class Graph:
 
 def route(auto):
     c = settings()
-    ids = {ch["id"] for ch in c["channels"]}
+    play, recs = playback(c), recordings(c)
+    ids = {ch["id"] for ch in play}
     by_kind = {k: v for k, v in auto.get("auto", {}).items() if v in ids}
     os.makedirs(RUN, exist_ok=True)
     with open(os.path.join(RUN, UNIT + ".lock"), "w") as lock:
@@ -343,27 +400,31 @@ def route(auto):
             app, kind = place_of(p, apps, auto.get("apps", []))
             alone = by_kind.get(kind or "system") if app is None else None
             to = apps[app].get("channels", []) if app else [alone]
-            g.send(i, [g.named[NODE + ch["id"]] for ch in c["channels"] if ch["id"] in to and NODE + ch["id"] in g.named], ours)
+            g.send(i, [g.named[NODE + ch["id"]] for ch in play if ch["id"] in to and NODE + ch["id"] in g.named], ours)
             playing.append({"key": key(p), "names": sorted(set().union(*names_of(p))), "auto": alone or ""})
         every = {str(g.nodes[i].get("object.serial")) for i in sinks}
         microphones = g.microphones()
-        chosen = {ch["id"]: {g.named[n] for n in ch.get("inputs", []) if g.named.get(n) in microphones} for ch in c["channels"]}
-        if auto.get("mic") in chosen and not any(chosen.values()) and g.recorded(NODE + "mix.source"):
+        chosen = {ch["id"]: {g.named[n] for n in ch.get("inputs", []) if g.named.get(n) in microphones} for ch in recs}
+        mic_id = auto.get("mic") if auto.get("mic") in chosen else (recs[0]["id"] if recs else None)
+        if mic_id is not None and not any(chosen.values()) and g.recorded(rec_nodes(mic_id)[1]):
             filtered = g.named.get(NODE + VOICE)
-            chosen[auto["mic"]] = {g.usual_microphone() if filtered is None else filtered} - {None}
-            microphones |= chosen[auto["mic"]]
+            chosen[mic_id] = {g.usual_microphone() if filtered is None else filtered} - {None}
+            microphones |= chosen[mic_id]
         speakers = [i for i in [g.named.get(auto.get("speakers"))] if i in sinks - g.unplugged]
-        for ch in c["channels"]:
-            listen, capture = g.named.get(f"{NODE}{ch['id']}.listen"), g.named.get(f"{NODE}{ch['id']}.capture")
+        for ch in play:
+            listen = g.named.get(f"{NODE}{ch['id']}.listen")
             if listen is not None:      # a device unplugged is left out; none left: the speakers. None chosen: the usual output
                 there = [g.named[n] for n in ch.get("outputs", []) if g.named.get(n) in sinks - g.unplugged]
                 g.send(listen, there or (speakers if ch.get("outputs") else []), every)
-            if capture is not None:
-                wanted_in = chosen[ch["id"]]
-                for i in microphones | {a for _, a, _, b, _, tag in g.links if tag and b == capture}:
-                    others = [b for _, a, _, b, _, tag in g.links if a == i and tag and b != capture]
-                    g.link(i, set(others) | ({capture} if i in wanted_in else set()))
-                    g.links = [x for x in g.links if not (x[1] == i and x[3] == capture and x[5])] if i not in wanted_in else g.links
+        rec_sinks = {ch["id"]: g.named.get(rec_nodes(ch["id"])[0]) for ch in recs}
+        rec_sinks = {k: v for k, v in rec_sinks.items() if v is not None}
+        linked = {a for _, a, _, b, _, tag in g.links if tag and b in rec_sinks.values()}
+        routing = microphones | linked | {i for nodes in chosen.values() for i in nodes}
+        for i in routing:
+            if i not in g.nodes:
+                continue
+            targets = {rec_sinks[rid] for rid in rec_sinks if i in chosen.get(rid, set())}
+            g.link(i, targets)
     print(json.dumps(playing))
 
 

@@ -4,14 +4,22 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 
-// Sound channels: which exist and which app goes where. bin/qs-channels makes them.
+// Sound channels: playback channels (virtual outputs for the apps) and recording channels (virtual
+// microphones, "Stream" by default), and which app goes where. bin/qs-channels makes them.
 Singleton {
     id: root
 
     readonly property string helper: Quickshell.env("HOME") + "/.local/bin/qs-channels"
-    property var conf: ({})             // { channels: [{ id, name, icon, kind, auto, outputs, inputs }], apps: { id: { name, match, channels } }, mixName, off, micFilter }
-    // "System" comes first, and always stays: it takes what has no other place
-    readonly property var list: (conf.channels ?? []).slice().sort((a, b) => (autoOf(b) === "system") - (autoOf(a) === "system"))
+    // { channels: [{ id, name, icon, type: playback|recording, kind, auto, outputs, inputs }],
+    //   apps: { id: { name, match, channels } }, mixName, off, micFilter }
+    property var conf: ({})
+    readonly property var allChannels: conf.channels ?? []
+    function isRecording(ch: var): bool { return ch?.type === "recording"; }
+    function autoOf(ch: var): string { return isRecording(ch) ? "" : ch.kind === "system" ? "system" : kinds[ch.auto] ? ch.auto : ""; }
+    // "System" comes first among playback channels, and always stays: it takes what has no other place
+    readonly property var playback: allChannels.filter(c => !isRecording(c)).slice().sort((a, b) => (autoOf(b) === "system") - (autoOf(a) === "system"))
+    readonly property var recording: allChannels.filter(c => isRecording(c))
+    readonly property var list: playback.concat(recording)
     function isSystem(ch: var): bool { return ch.id === autoChannels.system; }
     readonly property var apps: conf.apps ?? {}
     readonly property bool on: list.length > 0 && !conf.off
@@ -19,6 +27,11 @@ Singleton {
     // Noise reduction of the microphone: apart from the channels, it works without them
     readonly property bool micFilter: conf.micFilter ?? false
     function filterMic(on: bool): void { save({ micFilter: on, micFilterName: I18n.t("MIC_NOISE") }); }
+
+    // Node names made by bin/qs-channels. The default recording channel keeps its old "mix" names.
+    function recBus(rid: string): string { return rid === "mix" ? "mix" : "mix." + rid; }
+    function recSource(rid: string): string { return rid === "mix" ? "mix.source" : "mix." + rid + ".source"; }
+    function streamNode(pid: string, rid: string): string { return rid === "mix" ? pid + ".stream" : pid + ".stream." + rid; }
 
     // The nodes the channels are made of: never shown among the outputs, microphones and apps.
     // The old simple-arch.* prefix is kept for channels started before the rename that may still live until logout.
@@ -67,34 +80,66 @@ Singleton {
             : has("InstantMessaging", "Chat", "IRCClient", "VideoConference", "Telephony") ? "messaging"
             : has("AudioVideo", "Audio", "Video", "Music", "Player", "TV") ? "media" : "";
     }
+    function defaults(): var {
+        return {
+            off: true,
+            mixName: "Stream",
+            channels: Object.keys(kinds).map(k => ({ id: "c" + k, name: I18n.t(kinds[k].name), icon: kinds[k].icon, kind: k, auto: k, type: "playback" }))
+                .concat([{ id: "mix", name: "Stream", icon: "󰐻", type: "recording", inputs: [] }]),
+            apps: {},
+            micFilter: false,
+            micFilterName: I18n.t("MIC_NOISE")
+        };
+    }
+    // Older files have no type: their channels are playback channels; a recording "Stream" is added.
+    function normalize(raw: var): var {
+        const conf = (raw && typeof raw === "object" && !Array.isArray(raw)) ? Object.assign({}, raw) : {};
+        let chs = Array.isArray(conf.channels) ? conf.channels.filter(c => c && typeof c === "object") : [];
+        chs = chs.map(c => Object.assign({}, c, { type: c.type === "recording" ? "recording" : "playback" }));
+        if (chs.length === 0) {
+            const d = defaults();
+            chs = d.channels;
+            conf.off = true;
+        } else if (!chs.some(c => c.type === "recording")) {
+            const legacy = [];
+            for (const c of chs) {
+                for (const s of (c.inputs ?? [])) if (!legacy.includes(s)) legacy.push(s);
+                delete c.inputs;
+            }
+            chs.push({ id: "mix", name: "Stream", icon: "󰐻", type: "recording", inputs: legacy });
+        }
+        conf.channels = chs;
+        if (conf.off === undefined) conf.off = false;    // a file with channels: keep them running as before
+        if (conf.mixName === undefined) conf.mixName = "Stream";
+        return conf;
+    }
     function addKinds(names: var): void { add(names.map(k => ({ name: I18n.t(kinds[k].name), icon: kinds[k].icon, kind: k, auto: k }))); }
-    function autoOf(ch: var): string { return ch.kind === "system" ? "system" : kinds[ch.auto] ? ch.auto : ""; }
     readonly property var autoChannels: {
         const by = {};
-        for (const ch of list) {
+        for (const ch of playback) {
             const k = autoOf(ch);
             if (k !== "" && !by[k]) by[k] = ch.id;
         }
         return by;
     }
-    // No input chosen anywhere: the usual microphone goes in the mix, once, through this channel
-    readonly property string micChannel: autoChannels.system ?? list[0]?.id ?? ""
+    // No input chosen anywhere: the usual microphone goes in the first recording channel, once, and only while recorded
+    readonly property string micChannel: recording[0]?.id ?? ""
     readonly property string usualMic: {
         const mic = Pipewire.defaultAudioSource;
         return mic && !own(mic) ? mic.name : "";
     }
-    readonly property bool mixRecorded: Pipewire.linkGroups.values.some(l => l.source?.name === "prisme.mix.source")
+    readonly property bool mixRecorded: Pipewire.linkGroups.values.some(l => recording.some(r => l.source?.name === "prisme." + recSource(r.id)))
     onUsualMicChanged: if (on) route.restart()
     readonly property string unplugged: Outputs.unavailable.join()
     onUnpluggedChanged: if (on) route.restart()
     onMixRecordedChanged: if (on) route.restart()
     readonly property string auto: JSON.stringify({ mic: micChannel, speakers: Outputs.speakers, auto: autoChannels, apps: installed.map(a => ({ match: a.match, kind: a.kind })) })
-    // Where an app goes: by hand first, or by its kind
+    // Where an app goes: by hand first, or by its kind (playback channels only)
     function placeOf(app: string, kind: string): var { return apps[app]?.channels ?? [autoChannels[kind || "system"]].filter(c => c); }
 
     readonly property var installed: DesktopEntries.applications.values.filter(e => !e.noDisplay && !e.runInTerminal)
         .map(e => ({ id: e.id, name: e.name, match: names(e), kind: kindOf(e.categories ?? []), sound: (e.categories ?? []).some(c => soundKinds.includes(c)) }))
-    function plays(match: var): bool { return playing.some(p => match.some(m => p.names.includes(m.toLowerCase()))); }
+    function plays(match: var): bool { return playing.some(p => match.some(m => p.names.includes(m.toLowerCase()))) }
 
     // An app that plays without being in the menu
     function unlisted(p: var): var {
@@ -132,12 +177,16 @@ Singleton {
     }
     function newId(): string { return "c" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
     function add(entries: var): void {
-        save({ mixName: root.conf.mixName ?? I18n.t("MIX_NAME"), channels: list.concat(entries.map(e => Object.assign({ id: newId() }, e))) });
+        save({ mixName: root.conf.mixName ?? "Stream", channels: list.concat(entries.map(e => Object.assign({ id: newId(), type: "playback" }, e))) });
+    }
+    function addRecording(): void {
+        save({ channels: list.concat([{ id: newId(), name: I18n.t("RECORDING_X", [recording.length + 1]), icon: "󰐻", type: "recording", inputs: [] }]) });
     }
     function edit(id: string, change: var): void {
         save({ channels: list.map(c => c.id === id ? Object.assign({}, c, change) : c) });
     }
     function put(app: var, id: string): void {
+        if (!playback.some(c => c.id === id)) return;
         const a = Object.assign({}, apps);
         // It stays in its other channels, but leaves "system" if it was there only for want of a kind
         const before = apps[app.id] || app.kind !== "" ? placeOf(app.id, app.kind) : [];
@@ -159,15 +208,35 @@ Singleton {
         a[app] = { name: from.name, match: from.match, channels: (from.channels ?? []).filter(c => c !== id) };
         save({ apps: a });
     }
-    function remove(id: string): void { if (id !== autoChannels.system) save({ channels: list.filter(c => c.id !== id), apps: without(id, "") }); }
+    function remove(id: string): void {
+        if (id === autoChannels.system) return;
+        const ch = list.find(c => c.id === id);
+        if (ch && isRecording(ch) && recording.length <= 1) return;
+        save({ channels: list.filter(c => c.id !== id), apps: without(id, "") });
+    }
 
     FileView {
         id: file
         path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/prisme/channels.json"
         printErrors: false
         onLoaded: {
-            try { root.conf = JSON.parse(text()); } catch (e) { return; }
-            if (root.list.length > 0 || root.micFilter) apply.restart();
+            let raw;
+            try { raw = JSON.parse(text()); } catch (e) {
+                root.conf = root.defaults();
+                file.setText(JSON.stringify(root.conf, null, 2) + "\n");
+                apply.restart();
+                return;
+            }
+            const norm = root.normalize(raw);
+            root.conf = norm;
+            if (JSON.stringify(norm) !== JSON.stringify(raw)) file.setText(JSON.stringify(norm, null, 2) + "\n");
+            apply.restart();
+        }
+        onLoadFailed: {
+            // First start: channels are there, ready to switch on, but off by default
+            root.conf = root.defaults();
+            file.setText(JSON.stringify(root.conf, null, 2) + "\n");
+            apply.restart();
         }
     }
     // Apps leave a channel before it stops

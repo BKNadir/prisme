@@ -247,7 +247,7 @@
   "CHANGE": "Ändern",
   "CHANGE_BTN": "Ändern…",
   "CHANNELS": "Kanäle",
-  "CHANNELS_HINT": "Gruppiere deine Apps in Kanälen und stelle zwei Lautstärken ein: was du hörst und was andere im Mix hören.",
+  "CHANNELS_HINT": "Gruppiere deine Apps in Wiedergabekanälen und erstelle virtuelle Mikrofone wie Stream. Standardmäßig aus; schalte sie hier ein.",
   "CHANNELS_OFF_HINT": "Aus: Der ganze Ton geht an die übliche Ausgabe. Deine Kanäle bleiben erhalten.",
   "CHANNELS_START": "Erste Kanäle erstellen",
   "CHANNELS_VIRTUAL": "Virtuelle Kanäle",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Gesamten Verkehr über dieses Netzwerk leiten",
   "ZT_SERVICE": "ZeroTier-Dienst",
   "ZT_USE_DNS": "DNS dieses Netzwerks verwenden",
-  "ZT_WAITING_APPROVAL": "Warten: diesen PC auf der Verwaltungsseite des Netzwerks zulassen"
+  "ZT_WAITING_APPROVAL": "Warten: diesen PC auf der Verwaltungsseite des Netzwerks zulassen",
+  "CHANNELS_PLAYBACK": "Wiedergabe",
+  "CHANNELS_RECORDING": "Aufnahme",
+  "CHANNELS_PLAYBACK_HINT": "Jeder Wiedergabekanal ist ein Audioausgabegerät für deine Apps: Wähle ihn in der App oder ordne die App hier zu.",
+  "CHANNELS_RECORDING_HINT": "Jeder Aufnahmekanal ist ein virtuelles Mikrofon (und sein eigenes Wiedergabegerät): Wähle „Stream“ in OBS, Discord…",
+  "RECORDING_X": "Aufnahme %1",
+  "MIX_DELETE_HINT": "Sein virtuelles Mikrofon verschwindet; seine Eingänge fallen auf das übliche Mikrofon zurück."
 }

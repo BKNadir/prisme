@@ -247,7 +247,7 @@
   "CHANGE": "Změnit",
   "CHANGE_BTN": "Změnit…",
   "CHANNELS": "Kanály",
-  "CHANNELS_HINT": "Seskup aplikace do kanálů a nastav dvě hlasitosti: co slyšíš ty a co slyší ostatní v mixu.",
+  "CHANNELS_HINT": "Seskup své aplikace do přehrávacích kanálů a vytvářej virtuální mikrofony jako Stream. Ve výchozím nastavení vypnuto; zapni je zde.",
   "CHANNELS_OFF_HINT": "Vypnuto: veškerý zvuk jde na obvyklý výstup. Tvé kanály zůstanou uložené.",
   "CHANNELS_START": "Vytvořit první kanály",
   "CHANNELS_VIRTUAL": "Virtuální kanály",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Posílat veškerý provoz přes tuto síť",
   "ZT_SERVICE": "Služba ZeroTier",
   "ZT_USE_DNS": "Používat DNS této sítě",
-  "ZT_WAITING_APPROVAL": "Čeká se: povol tento počítač na stránce správy sítě"
+  "ZT_WAITING_APPROVAL": "Čeká se: povol tento počítač na stránce správy sítě",
+  "CHANNELS_PLAYBACK": "Přehrávání",
+  "CHANNELS_RECORDING": "Nahrávání",
+  "CHANNELS_PLAYBACK_HINT": "Každý přehrávací kanál je zvukové výstupní zařízení pro tvé aplikace: vyber ho v aplikaci nebo sem aplikaci přiřaď.",
+  "CHANNELS_RECORDING_HINT": "Každý nahrávací kanál je virtuální mikrofon (a jeho vlastní přehrávací zařízení): vyber „Stream“ v OBS, Discordu…",
+  "RECORDING_X": "Nahrávání %1",
+  "MIX_DELETE_HINT": "Jeho virtuální mikrofon zmizí; vstupy se vrátí ke běžnému mikrofonu."
 }

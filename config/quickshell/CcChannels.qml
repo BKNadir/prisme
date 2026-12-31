@@ -2,7 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
 
-// Sound channels: each has its apps, and two volumes (what is heard here, what goes out in the mix).
+// Sound channels: playback channels for the apps, recording channels (virtual microphones) and their
+// volumes. Wave Link-like: one strip per channel, app chips, per-channel routing and levels.
 Column {
     id: root
     property bool pageActive: true
@@ -18,12 +19,12 @@ Column {
             hint: [a.rank === 0 ? I18n.t("PLAYING_NOW") : ""].concat(Channels.placeOf(a.id, a.kind).map(c => Channels.list.find(x => x.id === c)?.name ?? "")).filter(t => t !== "").join(" · ") })),
             "", id => Channels.put(all.find(a => a.id === id), ch.id));
     }
-    // The kinds that have no channel yet, or one of one's own
+    // The playback kinds that have no channel yet, or a custom playback channel
     function addChannel(): void {
-        const left = Object.keys(Channels.kinds).filter(k => !Channels.list.some(c => c.kind === k));
-        const own = () => Channels.add([{ name: I18n.t("CHANNEL_X", [Channels.list.length + 1]), icon: "󰕾" }]);
+        const left = Object.keys(Channels.kinds).filter(k => !Channels.playback.some(c => c.kind === k));
+        const own = () => Channels.add([{ name: I18n.t("CHANNEL_X", [Channels.playback.length + 1]), icon: "󰕾" }]);
         if (left.length === 0) { own(); return; }
-        ShellState.askPick(I18n.t("CHANNELS"), left.map(k => ({ value: k, label: I18n.t(Channels.kinds[k].name), hint: I18n.t("AUTO") })).concat([{ value: "", label: I18n.t("CHANNEL_CUSTOM") }]), "-",
+        ShellState.askPick(I18n.t("CHANNELS_PLAYBACK"), left.map(k => ({ value: k, label: I18n.t(Channels.kinds[k].name), hint: I18n.t("AUTO") })).concat([{ value: "", label: I18n.t("CHANNEL_CUSTOM") }]), "-",
             k => k === "" ? own() : Channels.addKinds([k]));
     }
     function switchAuto(ch: var): void {
@@ -55,6 +56,30 @@ Column {
         opacity: enabled ? 1 : 0.35
         Rectangle { anchors.fill: parent; radius: 13; color: round.containsMouse ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi }
         Text { anchors.centerIn: parent; text: round.icon; color: round.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg; font.family: Theme.iconFont; font.pixelSize: 15 }
+    }
+
+    // A Wave Link-like strip: a rounded card inside the category card
+    component ChannelBox: Item {
+        id: box
+        default property alias rows: inner.data
+        width: parent.width
+        implicitHeight: inner.implicitHeight + 34
+        height: implicitHeight
+        Rectangle {
+            width: parent.width
+            height: inner.implicitHeight + 24
+            radius: 14
+            color: Theme.surfaceHi
+            border.width: 1
+            border.color: Theme.border
+        }
+        Column {
+            id: inner
+            x: 12
+            y: 12
+            width: parent.width - 24
+            spacing: 2
+        }
     }
 
     // A list with a minus on each and a plus at the end
@@ -95,7 +120,7 @@ Column {
                     width: Math.min(chipText.implicitWidth, 240) + 42
                     height: 26
                     radius: 13
-                    color: Theme.surfaceHi
+                    color: Theme.surface
                     opacity: modelData.missing ? 0.5 : 1
                     Text {
                         id: chipText
@@ -167,43 +192,35 @@ Column {
         }
     }
 
+    // Master switch, always there: virtual channels start off on a new PC
     CcCard {
         width: root.width
         title: I18n.t("CHANNELS")
         hint: I18n.t("CHANNELS_HINT") + (Channels.on ? "\n" + I18n.t("CHANNEL_AUTO_HINT_X", [I18n.t("SYSTEM")]) + "\n" + I18n.t("CHANNEL_INPUTS_HINT") : "")
-
         CcRow {
-            visible: Channels.list.length === 0
-            icon: "󰺢"
-            label: I18n.t("CHANNELS_START")
-            hint: Object.keys(Channels.kinds).map(k => I18n.t(Channels.kinds[k].name)).join(" · ")
-            separator: false
-            CcButton {
-                primary: true
-                text: I18n.t("CREATE")
-                onClicked: Channels.addKinds(Object.keys(Channels.kinds))
-            }
-        }
-
-        CcRow {
-            visible: Channels.list.length > 0
             icon: "󰺢"
             label: I18n.t("CHANNELS_VIRTUAL")
             hint: Channels.on ? "" : I18n.t("CHANNELS_OFF_HINT")
-            separator: Channels.on
+            separator: false
             Toggle { checked: Channels.on; onToggled: Channels.turn(!Channels.on) }
         }
+    }
+
+    // ---- Playback: virtual outputs for the applications
+    CcCard {
+        width: root.width
+        visible: Channels.on
+        title: I18n.t("CHANNELS_PLAYBACK")
+        hint: I18n.t("CHANNELS_PLAYBACK_HINT")
 
         Repeater {
-            model: Channels.on ? Channels.list : []
-            delegate: Column {
+            model: Channels.playback
+            delegate: ChannelBox {
                 id: channel
                 required property var modelData
                 readonly property var ch: modelData
                 readonly property bool naming: root.renaming === ch.id
                 width: parent.width
-                topPadding: 6
-                bottomPadding: 8
 
                 Item {
                     width: parent.width
@@ -257,7 +274,7 @@ Column {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: root.switchAuto(channel.ch)
-                        Rectangle { anchors.fill: parent; radius: 13; color: autoChip.kind !== "" ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi; opacity: autoChip.containsMouse ? 0.8 : 1 }
+                        Rectangle { anchors.fill: parent; radius: 13; color: autoChip.kind !== "" ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surface; opacity: autoChip.containsMouse ? 0.8 : 1 }
                         Text {
                             id: autoText
                             anchors.centerIn: parent
@@ -281,8 +298,8 @@ Column {
                     width: parent.width
                     height: 4
                     radius: 2
-                    color: Theme.surfaceHi
-                    PwNodePeakMonitor { id: peak; node: Channels.node(channel.modelData.id); enabled: root.pageActive && node !== null }
+                    color: Theme.surface
+                    PwNodePeakMonitor { id: peak; node: Channels.node(channel.ch.id); enabled: root.pageActive && node !== null }
                     Rectangle {
                         height: parent.height
                         width: parent.width * Math.min(1, peak.peak ?? 0)
@@ -307,23 +324,21 @@ Column {
                     onAdd: root.addDevice(channel.ch, "outputs")
                     onTake: key => Channels.edit(channel.ch.id, { outputs: channel.ch.outputs.filter(n => n !== key) })
                 }
-                Picks {
-                    icon: "󰍬"
-                    label: I18n.t("CHANNEL_INPUTS")
-                    none: channel.ch.id === Channels.micChannel && !root.inputs.some(n => Channels.list.some(c => (c.inputs ?? []).includes(n.name))) ? I18n.t("CHANNEL_USUAL_INPUT") : ""
-                    items: root.devices(channel.ch, "inputs")
-                    more: root.inputs.some(n => !(channel.ch.inputs ?? []).includes(n.name))
-                    onAdd: root.addDevice(channel.ch, "inputs")
-                    onTake: key => Channels.edit(channel.ch.id, { inputs: channel.ch.inputs.filter(n => n !== key) })
+                Volume { node: Channels.node(channel.ch.id + ".listen"); icon: "󰋋"; label: I18n.t("CHANNEL_HEARD") }
+                // One level per recording channel (Stream, ...), like the mixes of Wave Link
+                Repeater {
+                    model: Channels.recording
+                    delegate: Volume {
+                        required property var modelData
+                        node: Channels.node(Channels.streamNode(channel.ch.id, modelData.id))
+                        icon: modelData.icon ?? "󰐻"
+                        label: modelData.name
+                    }
                 }
-                Volume { node: Channels.node(channel.modelData.id + ".listen"); icon: "󰋋"; label: I18n.t("CHANNEL_HEARD") }
-                Volume { node: Channels.node(channel.modelData.id + ".stream"); icon: "󰐻"; label: Channels.conf.mixName ?? "Mix" }
-                Rectangle { width: parent.width; height: 1; color: Theme.border }
             }
         }
 
         Item {
-            visible: Channels.on
             width: parent.width
             height: 46
             Round {
@@ -335,9 +350,99 @@ Column {
         }
     }
 
+    // ---- Recording: virtual microphones (Stream by default) and the playback bus of their mix
     CcCard {
         width: root.width
         visible: Channels.on
-        CcRow { icon: "󰐻"; label: Channels.conf.mixName ?? "Mix"; hint: I18n.t("MIX_HINT_X", [label]); separator: false }
+        title: I18n.t("CHANNELS_RECORDING")
+        hint: I18n.t("CHANNELS_RECORDING_HINT")
+
+        Repeater {
+            model: Channels.recording
+            delegate: ChannelBox {
+                id: recording
+                required property var modelData
+                readonly property var ch: modelData
+                readonly property bool naming: root.renaming === ch.id
+                width: parent.width
+
+                Item {
+                    width: parent.width
+                    height: 44
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: recording.ch.icon ?? "󰐻"; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); font.family: Theme.iconFont; font.pixelSize: 19 }
+                    Text {
+                        id: recName
+                        x: 40
+                        visible: !recording.naming
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.min(implicitWidth, parent.width - 78)
+                        text: recording.ch.name
+                        elide: Text.ElideRight
+                        color: Theme.fg
+                        font.family: Theme.font
+                        font.pixelSize: Theme.fontSize + 1
+                        font.weight: Font.DemiBold
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.IBeamCursor; onClicked: root.renaming = recording.ch.id }
+                    }
+                    CcField {
+                        x: 28
+                        visible: recording.naming
+                        anchors.verticalCenter: parent.verticalCenter
+                        onVisibleChanged: if (visible) { text = recording.ch.name; input.forceActiveFocus(); input.selectAll(); }
+                        onAccepted: t => { root.renaming = ""; if (t.trim() !== "" && t.trim() !== recording.ch.name) Channels.edit(recording.ch.id, { name: t.trim() }); }
+                    }
+                    Round {
+                        visible: Channels.recording.length > 1
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        icon: "󰍴"
+                        onClicked: ShellState.askConfirm(I18n.t("CHANNEL_DELETE_ASK_X", [recording.ch.name]), I18n.t("MIX_DELETE_HINT"), I18n.t("DELETE"), () => Channels.remove(recording.ch.id))
+                    }
+                }
+                Rectangle {
+                    width: parent.width
+                    height: 4
+                    radius: 2
+                    color: Theme.surface
+                    PwNodePeakMonitor { id: recPeak; node: Channels.node(Channels.recBus(recording.ch.id)); enabled: root.pageActive && node !== null }
+                    Rectangle {
+                        height: parent.height
+                        width: parent.width * Math.min(1, recPeak.peak ?? 0)
+                        radius: 2
+                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
+                        Behavior on width { NumberAnimation { duration: 80 } }
+                    }
+                }
+                Picks {
+                    icon: "󰍬"
+                    label: I18n.t("CHANNEL_INPUTS")
+                    none: recording.ch.id === Channels.micChannel && !root.inputs.some(n => Channels.recording.some(c => (c.inputs ?? []).includes(n.name))) ? I18n.t("CHANNEL_USUAL_INPUT") : ""
+                    items: root.devices(recording.ch, "inputs")
+                    more: root.inputs.some(n => !(recording.ch.inputs ?? []).includes(n.name))
+                    onAdd: root.addDevice(recording.ch, "inputs")
+                    onTake: key => Channels.edit(recording.ch.id, { inputs: recording.ch.inputs.filter(n => n !== key) })
+                }
+                Text {
+                    width: parent.width
+                    topPadding: 4
+                    wrapMode: Text.WordWrap
+                    text: I18n.t("MIX_HINT_X", [recording.ch.name])
+                    color: Theme.fgDim
+                    font.family: Theme.font
+                    font.pixelSize: Theme.fontSize - 2
+                }
+            }
+        }
+
+        Item {
+            width: parent.width
+            height: 46
+            Round {
+                anchors.centerIn: parent
+                width: 60
+                icon: "󰐕"
+                onClicked: Channels.addRecording()
+            }
+        }
     }
 }

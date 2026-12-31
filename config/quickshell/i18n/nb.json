@@ -247,7 +247,7 @@
   "CHANGE": "Endre",
   "CHANGE_BTN": "Endre…",
   "CHANNELS": "Kanaler",
-  "CHANNELS_HINT": "Grupper appene dine i kanaler og still inn to volumer: det du hører, og det andre hører i miksen.",
+  "CHANNELS_HINT": "Grupper appene dine i avspillingskanaler og lag virtuelle mikrofoner som Stream. Av som standard; slå dem på her.",
   "CHANNELS_OFF_HINT": "Av: all lyd går til den vanlige utgangen. Kanalene dine beholdes.",
   "CHANNELS_START": "Opprett de første kanalene",
   "CHANNELS_VIRTUAL": "Virtuelle kanaler",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Send all trafikk gjennom dette nettverket",
   "ZT_SERVICE": "ZeroTier-tjeneste",
   "ZT_USE_DNS": "Bruk DNS fra dette nettverket",
-  "ZT_WAITING_APPROVAL": "Venter: godkjenn denne PC-en på administrasjonssiden for nettverket"
+  "ZT_WAITING_APPROVAL": "Venter: godkjenn denne PC-en på administrasjonssiden for nettverket",
+  "CHANNELS_PLAYBACK": "Avspilling",
+  "CHANNELS_RECORDING": "Opptak",
+  "CHANNELS_PLAYBACK_HINT": "Hver avspillingskanal er en lydutgangsenhet for appene dine: velg den i appen, eller plasser appen her.",
+  "CHANNELS_RECORDING_HINT": "Hver opptakskanal er en virtuell mikrofon (og sin egen avspillingsenhet): velg «Stream» i OBS, Discord…",
+  "RECORDING_X": "Opptak %1",
+  "MIX_DELETE_HINT": "Den virtuelle mikrofonen forsvinner; inngangene går tilbake til den vanlige mikrofonen."
 }

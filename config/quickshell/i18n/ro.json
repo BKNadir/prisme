@@ -247,7 +247,7 @@
   "CHANGE": "Schimbă",
   "CHANGE_BTN": "Schimbă…",
   "CHANNELS": "Canale",
-  "CHANNELS_HINT": "Grupează aplicațiile pe canale și reglează două volume: ce auzi tu și ce aud ceilalți în mix.",
+  "CHANNELS_HINT": "Grupează aplicațiile în canale de redare și creează microfoane virtuale precum Stream. Dezactivate implicit; activează-le aici.",
   "CHANNELS_OFF_HINT": "Oprite: tot sunetul merge la ieșirea obișnuită. Canalele tale sunt păstrate.",
   "CHANNELS_START": "Creează primele canale",
   "CHANNELS_VIRTUAL": "Canale virtuale",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Trimite tot traficul prin această rețea",
   "ZT_SERVICE": "Serviciul ZeroTier",
   "ZT_USE_DNS": "Folosește DNS-ul acestei rețele",
-  "ZT_WAITING_APPROVAL": "În așteptare: autorizează acest PC în pagina de administrare a rețelei"
+  "ZT_WAITING_APPROVAL": "În așteptare: autorizează acest PC în pagina de administrare a rețelei",
+  "CHANNELS_PLAYBACK": "Redare",
+  "CHANNELS_RECORDING": "Înregistrare",
+  "CHANNELS_PLAYBACK_HINT": "Fiecare canal de redare este un dispozitiv de ieșire audio pentru aplicațiile tale: alege-l în aplicație sau plasează aplicația aici.",
+  "CHANNELS_RECORDING_HINT": "Fiecare canal de înregistrare este un microfon virtual (și propriul dispozitiv de redare): alege „Stream” în OBS, Discord…",
+  "RECORDING_X": "Înregistrare %1",
+  "MIX_DELETE_HINT": "Microfonul său virtual dispare; intrările revin la microfonul obișnuit."
 }

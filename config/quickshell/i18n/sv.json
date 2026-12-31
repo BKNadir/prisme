@@ -247,7 +247,7 @@
   "CHANGE": "Ändra",
   "CHANGE_BTN": "Ändra…",
   "CHANNELS": "Kanaler",
-  "CHANNELS_HINT": "Gruppera dina appar i kanaler och ställ in två volymer: vad du hör och vad andra hör i mixen.",
+  "CHANNELS_HINT": "Gruppera dina appar i uppspelningskanaler och skapa virtuella mikrofoner som Stream. Av som standard; slå dem på här.",
   "CHANNELS_OFF_HINT": "Av: allt ljud går till den vanliga utgången. Dina kanaler sparas.",
   "CHANNELS_START": "Skapa de första kanalerna",
   "CHANNELS_VIRTUAL": "Virtuella kanaler",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Skicka all trafik genom det här nätverket",
   "ZT_SERVICE": "ZeroTier-tjänst",
   "ZT_USE_DNS": "Använd det här nätverkets DNS",
-  "ZT_WAITING_APPROVAL": "Väntar: godkänn den här datorn på nätverkets administrationssida"
+  "ZT_WAITING_APPROVAL": "Väntar: godkänn den här datorn på nätverkets administrationssida",
+  "CHANNELS_PLAYBACK": "Uppspelning",
+  "CHANNELS_RECORDING": "Inspelning",
+  "CHANNELS_PLAYBACK_HINT": "Varje uppspelningskanal är en ljudutgångsenhet för dina appar: välj den i appen eller placera appen här.",
+  "CHANNELS_RECORDING_HINT": "Varje inspelningskanal är en virtuell mikrofon (och sin egen uppspelningsenhet): välj ”Stream” i OBS, Discord…",
+  "RECORDING_X": "Inspelning %1",
+  "MIX_DELETE_HINT": "Dess virtuella mikrofon försvinner; ingångarna går tillbaka till den vanliga mikrofonen."
 }

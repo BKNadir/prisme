@@ -247,7 +247,7 @@
   "CHANGE": "Wijzigen",
   "CHANGE_BTN": "Wijzigen…",
   "CHANNELS": "Kanalen",
-  "CHANNELS_HINT": "Groepeer je apps per kanaal en stel twee volumes in: wat jij hoort en wat anderen in de mix horen.",
+  "CHANNELS_HINT": "Groepeer je apps in afspeelkanalen en maak virtuele microfoons zoals Stream. Standaard uit; schakel ze hier in.",
   "CHANNELS_OFF_HINT": "Uit: al het geluid gaat naar de gebruikelijke uitvoer. Je kanalen blijven bewaard.",
   "CHANNELS_START": "De eerste kanalen maken",
   "CHANNELS_VIRTUAL": "Virtuele kanalen",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Al het verkeer via dit netwerk sturen",
   "ZT_SERVICE": "ZeroTier-dienst",
   "ZT_USE_DNS": "DNS van dit netwerk gebruiken",
-  "ZT_WAITING_APPROVAL": "Wachten: sta deze pc toe op de beheerpagina van het netwerk"
+  "ZT_WAITING_APPROVAL": "Wachten: sta deze pc toe op de beheerpagina van het netwerk",
+  "CHANNELS_PLAYBACK": "Afspelen",
+  "CHANNELS_RECORDING": "Opnemen",
+  "CHANNELS_PLAYBACK_HINT": "Elk afspeelkanaal is een audio-uitgangsapparaat voor je apps: kies het in de app of plaats de app hier.",
+  "CHANNELS_RECORDING_HINT": "Elk opnamekanaal is een virtuele microfoon (en zijn eigen afspeelapparaat): kies « Stream » in OBS, Discord…",
+  "RECORDING_X": "Opname %1",
+  "MIX_DELETE_HINT": "Zijn virtuele microfoon verdwijnt; de ingangen vallen terug op de gebruikelijke microfoon."
 }

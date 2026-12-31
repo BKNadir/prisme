@@ -247,7 +247,7 @@
   "CHANGE": "Módosítás",
   "CHANGE_BTN": "Módosítás…",
   "CHANNELS": "Csatornák",
-  "CHANNELS_HINT": "Csoportosítsd az alkalmazásaidat csatornákba, és állíts be két hangerőt: amit te hallasz, és amit mások hallanak a keverésben.",
+  "CHANNELS_HINT": "Csoportosítsd az alkalmazásaidat lejátszási csatornákba, és hozz létre virtuális mikrofonokat, például a Streamet. Alapértelmezésben ki; itt kapcsold be őket.",
   "CHANNELS_OFF_HINT": "Kikapcsolva: minden hang a szokásos kimenetre megy. A csatornáid megmaradnak.",
   "CHANNELS_START": "Az első csatornák létrehozása",
   "CHANNELS_VIRTUAL": "Virtuális csatornák",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Minden forgalom küldése ezen a hálózaton át",
   "ZT_SERVICE": "ZeroTier szolgáltatás",
   "ZT_USE_DNS": "E hálózat DNS-ének használata",
-  "ZT_WAITING_APPROVAL": "Várakozás: engedélyezd ezt a PC-t a hálózat adminisztrációs oldalán"
+  "ZT_WAITING_APPROVAL": "Várakozás: engedélyezd ezt a PC-t a hálózat adminisztrációs oldalán",
+  "CHANNELS_PLAYBACK": "Lejátszás",
+  "CHANNELS_RECORDING": "Felvétel",
+  "CHANNELS_PLAYBACK_HINT": "Minden lejátszási csatorna audio kimeneti eszköz az alkalmazásaid számára: válaszd ki az alkalmazásban, vagy helyezd ide az alkalmazást.",
+  "CHANNELS_RECORDING_HINT": "Minden felvételi csatorna virtuális mikrofon (és saját lejátszási eszköze): válaszd a „Stream” elemet az OBS-ben, Discordon…",
+  "RECORDING_X": "Felvétel %1",
+  "MIX_DELETE_HINT": "A virtuális mikrofon eltűnik; a bemenetek visszatérnek a szokásos mikrofonhoz."
 }

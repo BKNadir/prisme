@@ -247,7 +247,7 @@
   "CHANGE": "Vaihda",
   "CHANGE_BTN": "Muuta…",
   "CHANNELS": "Kanavat",
-  "CHANNELS_HINT": "Ryhmittele sovellukset kanaviin ja säädä kaksi äänenvoimakkuutta: mitä itse kuulet ja mitä muut kuulevat miksauksessa.",
+  "CHANNELS_HINT": "Ryhmittele sovelluksesi toistokanaviin ja luo virtuaalisia mikrofoneja, kuten Stream. Oletuksena pois; ota ne käyttöön täältä.",
   "CHANNELS_OFF_HINT": "Pois: kaikki ääni menee tavalliseen lähtöön. Kanavasi säilyvät.",
   "CHANNELS_START": "Luo ensimmäiset kanavat",
   "CHANNELS_VIRTUAL": "Virtuaalikanavat",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Lähetä kaikki liikenne tämän verkon kautta",
   "ZT_SERVICE": "ZeroTier-palvelu",
   "ZT_USE_DNS": "Käytä tämän verkon DNS:ää",
-  "ZT_WAITING_APPROVAL": "Odotetaan: hyväksy tämä tietokone verkon hallintasivulla"
+  "ZT_WAITING_APPROVAL": "Odotetaan: hyväksy tämä tietokone verkon hallintasivulla",
+  "CHANNELS_PLAYBACK": "Toisto",
+  "CHANNELS_RECORDING": "Tallennus",
+  "CHANNELS_PLAYBACK_HINT": "Jokainen toistokanava on äänilähtölaite sovelluksillesi: valitse se sovelluksessa tai sijoita sovellus tähän.",
+  "CHANNELS_RECORDING_HINT": "Jokainen tallennuskanava on virtuaalinen mikrofoni (ja oma toistolaite): valitse ”Stream” OBS:ssä, Discordissa…",
+  "RECORDING_X": "Tallennus %1",
+  "MIX_DELETE_HINT": "Sen virtuaalinen mikrofoni katoaa; sisääntulot palaavat tavalliseen mikrofoniin."
 }

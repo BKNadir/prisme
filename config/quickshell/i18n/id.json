@@ -247,7 +247,7 @@
   "CHANGE": "Ubah",
   "CHANGE_BTN": "Ubah…",
   "CHANNELS": "Kanal",
-  "CHANNELS_HINT": "Kelompokkan aplikasi per kanal dan atur dua volume: yang kamu dengar dan yang didengar orang lain dalam mix.",
+  "CHANNELS_HINT": "Kelompokkan aplikasi ke saluran pemutaran dan buat mikrofon virtual seperti Stream. Nonaktif secara bawaan; aktifkan di sini.",
   "CHANNELS_OFF_HINT": "Mati: semua suara menuju keluaran biasa. Kanal Anda tetap disimpan.",
   "CHANNELS_START": "Buat kanal pertama",
   "CHANNELS_VIRTUAL": "Kanal virtual",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Kirim semua lalu lintas melalui jaringan ini",
   "ZT_SERVICE": "Layanan ZeroTier",
   "ZT_USE_DNS": "Gunakan DNS jaringan ini",
-  "ZT_WAITING_APPROVAL": "Menunggu: izinkan PC ini di halaman admin jaringan"
+  "ZT_WAITING_APPROVAL": "Menunggu: izinkan PC ini di halaman admin jaringan",
+  "CHANNELS_PLAYBACK": "Pemutaran",
+  "CHANNELS_RECORDING": "Perekaman",
+  "CHANNELS_PLAYBACK_HINT": "Setiap saluran pemutaran adalah perangkat keluaran audio untuk aplikasi Anda: pilih di aplikasi atau letakkan aplikasi di sini.",
+  "CHANNELS_RECORDING_HINT": "Setiap saluran perekaman adalah mikrofon virtual (dan perangkat pemutarannya sendiri): pilih «Stream» di OBS, Discord…",
+  "RECORDING_X": "Perekaman %1",
+  "MIX_DELETE_HINT": "Mikrofon virtualnya hilang; input kembali ke mikrofon biasa."
 }

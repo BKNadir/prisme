@@ -247,7 +247,7 @@
   "CHANGE": "Alterar",
   "CHANGE_BTN": "Alterar…",
   "CHANNELS": "Canais",
-  "CHANNELS_HINT": "Agrupa as tuas aplicações por canal e ajusta dois volumes: o que ouves e o que os outros ouvem na mistura.",
+  "CHANNELS_HINT": "Agrupa as tuas aplicações em canais de reprodução e cria microfones virtuais como Stream. Desativados por predefinição; ativa-os aqui.",
   "CHANNELS_OFF_HINT": "Desligados: todo o som vai para a saída habitual. Os teus canais são guardados.",
   "CHANNELS_START": "Criar os primeiros canais",
   "CHANNELS_VIRTUAL": "Canais virtuais",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Enviar todo o tráfego por esta rede",
   "ZT_SERVICE": "Serviço ZeroTier",
   "ZT_USE_DNS": "Usar o DNS desta rede",
-  "ZT_WAITING_APPROVAL": "Em espera: autoriza este PC na página de administração da rede"
+  "ZT_WAITING_APPROVAL": "Em espera: autoriza este PC na página de administração da rede",
+  "CHANNELS_PLAYBACK": "Reprodução",
+  "CHANNELS_RECORDING": "Gravação",
+  "CHANNELS_PLAYBACK_HINT": "Cada canal de reprodução é um dispositivo de saída de áudio para as tuas aplicações: escolhe-o na aplicação ou coloca-a aqui.",
+  "CHANNELS_RECORDING_HINT": "Cada canal de gravação é um microfone virtual (e o seu próprio dispositivo de reprodução): escolhe « Stream » no OBS, Discord…",
+  "RECORDING_X": "Gravação %1",
+  "MIX_DELETE_HINT": "O seu microfone virtual desaparece; as entradas voltam ao microfone habitual."
 }

@@ -247,7 +247,7 @@
   "CHANGE": "Skift",
   "CHANGE_BTN": "Skift…",
   "CHANNELS": "Kanaler",
-  "CHANNELS_HINT": "Gruppér dine apps i kanaler, og indstil to lydstyrker: det du hører, og det andre hører i mixet.",
+  "CHANNELS_HINT": "Gruppér dine apps i afspilningskanaler, og opret virtuelle mikrofoner som Stream. Slået fra som standard; aktiver dem her.",
   "CHANNELS_OFF_HINT": "Fra: al lyd går til den sædvanlige udgang. Dine kanaler bevares.",
   "CHANNELS_START": "Opret de første kanaler",
   "CHANNELS_VIRTUAL": "Virtuelle kanaler",
@@ -1320,5 +1320,11 @@
   "ZT_ROUTE_ALL": "Send al trafik gennem dette netværk",
   "ZT_SERVICE": "ZeroTier-tjeneste",
   "ZT_USE_DNS": "Brug dette netværks DNS",
-  "ZT_WAITING_APPROVAL": "Venter: godkend denne pc på netværkets administrationsside"
+  "ZT_WAITING_APPROVAL": "Venter: godkend denne pc på netværkets administrationsside",
+  "CHANNELS_PLAYBACK": "Afspilning",
+  "CHANNELS_RECORDING": "Optagelse",
+  "CHANNELS_PLAYBACK_HINT": "Hver afspilningskanal er en lydudgangsenhed til dine apps: vælg den i appen, eller placér appen her.",
+  "CHANNELS_RECORDING_HINT": "Hver optagelseskanal er en virtuel mikrofon (og sin egen afspilningsenhed): vælg »Stream« i OBS, Discord…",
+  "RECORDING_X": "Optagelse %1",
+  "MIX_DELETE_HINT": "Dens virtuelle mikrofon forsvinder; dens indgange vender tilbage til den sædvanlige mikrofon."
 }
