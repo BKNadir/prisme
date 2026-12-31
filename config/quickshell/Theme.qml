@@ -8,6 +8,8 @@ import Quickshell
 Singleton {
     readonly property var s: Settings.data
     readonly property bool oled: Settings.anyOled
+    readonly property bool barBottom: s.barPosition === "bottom"
+    readonly property bool barUnified: s.barMode === "unified"
     readonly property var pair: Settings.accentPair
     // On an OLED screen the accent loses its color: grey, as on a black surface.
     function accentOn(screenName: string): color { return pairOn(screenName)[0] }

@@ -83,7 +83,7 @@
   "BALANCED": "Balansert",
   "BAR": "Panel",
   "BAR_AWAKE": "Hvilemodus eller hold våken",
-  "BAR_HINT": "Informasjon vist i toppanelet.",
+  "BAR_HINT": "Informasjon og plassering av linjen.",
   "BAR_ICONS": "Ikoner til høyre",
   "BAR_ICONS_DEFAULT": "Standard rekkefølge og ikoner",
   "BAR_ICONS_HINT": "Dra en rad for å endre rekkefølgen: den øverste er lengst til venstre. Noen ikoner vises bare når de er nyttige, som oppdateringer og varsler.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Hver avspillingskanal er en lydutgangsenhet for appene dine: velg den i appen, eller plasser appen her.",
   "CHANNELS_RECORDING_HINT": "Hver opptakskanal er en virtuell mikrofon (og sin egen avspillingsenhet): velg «Stream» i OBS, Discord…",
   "RECORDING_X": "Opptak %1",
-  "MIX_DELETE_HINT": "Den virtuelle mikrofonen forsvinner; inngangene går tilbake til den vanlige mikrofonen."
+  "MIX_DELETE_HINT": "Den virtuelle mikrofonen forsvinner; inngangene går tilbake til den vanlige mikrofonen.",
+  "BAR_SINGLE": "Én lang linje",
+  "BAR_SINGLE_HINT": "Én sammenhengende linje over hele bredden eller separate øyer som før.",
+  "BAR_TOP": "Øverst",
+  "BAR_BOTTOM": "Nederst"
 }

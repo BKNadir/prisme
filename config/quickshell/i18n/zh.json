@@ -83,7 +83,7 @@
   "BALANCED": "均衡",
   "BAR": "顶栏",
   "BAR_AWAKE": "睡眠或保持唤醒",
-  "BAR_HINT": "显示在顶栏中的信息。",
+  "BAR_HINT": "栏的信息与布局。",
   "BAR_ICONS": "右侧图标",
   "BAR_ICONS_DEFAULT": "默认顺序和图标",
   "BAR_ICONS_HINT": "拖动一行可更改顺序：最上面的位于最左侧。有些图标仅在需要时显示，例如更新和通知。",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "每个播放通道都是应用的音频输出设备：在应用中选择它，或在此放置应用。",
   "CHANNELS_RECORDING_HINT": "每个录音通道都是虚拟麦克风（以及它自己的播放设备）：在 OBS、Discord… 中选择 «Stream»。",
   "RECORDING_X": "录音 %1",
-  "MIX_DELETE_HINT": "它的虚拟麦克风会消失；输入会回到常用麦克风。"
+  "MIX_DELETE_HINT": "它的虚拟麦克风会消失；输入会回到常用麦克风。",
+  "BAR_SINGLE": "单条长栏",
+  "BAR_SINGLE_HINT": "横跨整个宽度的一条连续栏，或像以前一样分开的岛。",
+  "BAR_TOP": "顶部",
+  "BAR_BOTTOM": "底部"
 }

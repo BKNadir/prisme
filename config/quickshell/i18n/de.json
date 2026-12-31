@@ -83,7 +83,7 @@
   "BALANCED": "Ausgewogen",
   "BAR": "Leiste",
   "BAR_AWAKE": "Ruhezustand oder wach bleiben",
-  "BAR_HINT": "In der oberen Leiste angezeigte Informationen.",
+  "BAR_HINT": "Informationen und Anordnung der Leiste.",
   "BAR_ICONS": "Symbole rechts",
   "BAR_ICONS_DEFAULT": "Standardreihenfolge und -symbole",
   "BAR_ICONS_HINT": "Eine Zeile ziehen, um die Reihenfolge zu ändern: Die oberste steht ganz links. Manche Symbole erscheinen nur bei Bedarf, etwa Updates und Benachrichtigungen.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Jeder Wiedergabekanal ist ein Audioausgabegerät für deine Apps: Wähle ihn in der App oder ordne die App hier zu.",
   "CHANNELS_RECORDING_HINT": "Jeder Aufnahmekanal ist ein virtuelles Mikrofon (und sein eigenes Wiedergabegerät): Wähle „Stream“ in OBS, Discord…",
   "RECORDING_X": "Aufnahme %1",
-  "MIX_DELETE_HINT": "Sein virtuelles Mikrofon verschwindet; seine Eingänge fallen auf das übliche Mikrofon zurück."
+  "MIX_DELETE_HINT": "Sein virtuelles Mikrofon verschwindet; seine Eingänge fallen auf das übliche Mikrofon zurück.",
+  "BAR_SINGLE": "Eine lange Leiste",
+  "BAR_SINGLE_HINT": "Eine durchgehende Leiste über die ganze Breite oder getrennte Inseln wie bisher.",
+  "BAR_TOP": "Oben",
+  "BAR_BOTTOM": "Unten"
 }

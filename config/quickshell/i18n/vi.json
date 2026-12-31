@@ -83,7 +83,7 @@
   "BALANCED": "Cân bằng",
   "BAR": "Thanh",
   "BAR_AWAKE": "Ngủ hoặc luôn thức",
-  "BAR_HINT": "Thông tin hiển thị trên thanh trên cùng.",
+  "BAR_HINT": "Thông tin và bố cục thanh.",
   "BAR_ICONS": "Biểu tượng bên phải",
   "BAR_ICONS_DEFAULT": "Thứ tự và biểu tượng mặc định",
   "BAR_ICONS_HINT": "Kéo một hàng để đổi thứ tự: hàng trên cùng nằm ngoài cùng bên trái. Một số biểu tượng chỉ hiện khi cần, như bản cập nhật và thông báo.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Mỗi kênh phát lại là thiết bị đầu ra âm thanh cho ứng dụng: chọn nó trong ứng dụng hoặc đặt ứng dụng tại đây.",
   "CHANNELS_RECORDING_HINT": "Mỗi kênh ghi âm là micrô ảo (và thiết bị phát lại riêng): chọn «Stream» trong OBS, Discord…",
   "RECORDING_X": "Ghi âm %1",
-  "MIX_DELETE_HINT": "Micrô ảo của nó biến mất; các đầu vào quay lại micrô thường."
+  "MIX_DELETE_HINT": "Micrô ảo của nó biến mất; các đầu vào quay lại micrô thường.",
+  "BAR_SINGLE": "Một thanh dài",
+  "BAR_SINGLE_HINT": "Một thanh liền mạch trên toàn bộ chiều rộng hoặc các đảo riêng như trước.",
+  "BAR_TOP": "Trên",
+  "BAR_BOTTOM": "Dưới"
 }

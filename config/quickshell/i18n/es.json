@@ -83,7 +83,7 @@
   "BALANCED": "Equilibrado",
   "BAR": "Barra",
   "BAR_AWAKE": "Suspender o seguir activo",
-  "BAR_HINT": "Información mostrada en la barra superior.",
+  "BAR_HINT": "Información y disposición de la barra.",
   "BAR_ICONS": "Iconos de la derecha",
   "BAR_ICONS_DEFAULT": "Orden e iconos predeterminados",
   "BAR_ICONS_HINT": "Arrastra una fila para cambiar el orden: la de arriba es la de más a la izquierda. Algunos iconos solo aparecen cuando son útiles, como las actualizaciones y las notificaciones.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Cada canal de reproducción es un dispositivo de salida de audio para tus aplicaciones: elígelo en la aplicación o colócala aquí.",
   "CHANNELS_RECORDING_HINT": "Cada canal de grabación es un micrófono virtual (y su propio dispositivo de reproducción): elige « Stream » en OBS, Discord…",
   "RECORDING_X": "Grabación %1",
-  "MIX_DELETE_HINT": "Su micrófono virtual desaparece; sus entradas vuelven al micrófono habitual."
+  "MIX_DELETE_HINT": "Su micrófono virtual desaparece; sus entradas vuelven al micrófono habitual.",
+  "BAR_SINGLE": "Una sola barra larga",
+  "BAR_SINGLE_HINT": "Una barra continua en todo el ancho o islas separadas como antes.",
+  "BAR_TOP": "Arriba",
+  "BAR_BOTTOM": "Abajo"
 }

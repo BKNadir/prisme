@@ -83,7 +83,7 @@
   "BALANCED": "Seimbang",
   "BAR": "Bilah",
   "BAR_AWAKE": "Tidur atau tetap aktif",
-  "BAR_HINT": "Informasi yang ditampilkan di bilah atas.",
+  "BAR_HINT": "Informasi dan tata letak bilah.",
   "BAR_ICONS": "Ikon di kanan",
   "BAR_ICONS_DEFAULT": "Urutan dan ikon bawaan",
   "BAR_ICONS_HINT": "Seret baris untuk mengubah urutan: yang teratas berada paling kiri. Beberapa ikon hanya muncul saat berguna, seperti pembaruan dan notifikasi.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Setiap saluran pemutaran adalah perangkat keluaran audio untuk aplikasi Anda: pilih di aplikasi atau letakkan aplikasi di sini.",
   "CHANNELS_RECORDING_HINT": "Setiap saluran perekaman adalah mikrofon virtual (dan perangkat pemutarannya sendiri): pilih «Stream» di OBS, Discord…",
   "RECORDING_X": "Perekaman %1",
-  "MIX_DELETE_HINT": "Mikrofon virtualnya hilang; input kembali ke mikrofon biasa."
+  "MIX_DELETE_HINT": "Mikrofon virtualnya hilang; input kembali ke mikrofon biasa.",
+  "BAR_SINGLE": "Satu bilah panjang",
+  "BAR_SINGLE_HINT": "Satu bilah menyambung selebar layar atau pulau terpisah seperti sebelumnya.",
+  "BAR_TOP": "Atas",
+  "BAR_BOTTOM": "Bawah"
 }

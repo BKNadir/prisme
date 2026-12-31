@@ -83,7 +83,7 @@
   "BALANCED": "Echilibrat",
   "BAR": "Bară",
   "BAR_AWAKE": "Repaus sau menținere activ",
-  "BAR_HINT": "Informații afișate în bara de sus.",
+  "BAR_HINT": "Informații și aspectul barei.",
   "BAR_ICONS": "Pictogramele din dreapta",
   "BAR_ICONS_DEFAULT": "Ordinea și pictogramele implicite",
   "BAR_ICONS_HINT": "Trage un rând pentru a schimba ordinea: cel de sus este cel mai la stânga. Unele pictograme apar doar când sunt utile, precum actualizările și notificările.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Fiecare canal de redare este un dispozitiv de ieșire audio pentru aplicațiile tale: alege-l în aplicație sau plasează aplicația aici.",
   "CHANNELS_RECORDING_HINT": "Fiecare canal de înregistrare este un microfon virtual (și propriul dispozitiv de redare): alege „Stream” în OBS, Discord…",
   "RECORDING_X": "Înregistrare %1",
-  "MIX_DELETE_HINT": "Microfonul său virtual dispare; intrările revin la microfonul obișnuit."
+  "MIX_DELETE_HINT": "Microfonul său virtual dispare; intrările revin la microfonul obișnuit.",
+  "BAR_SINGLE": "O singură bară lungă",
+  "BAR_SINGLE_HINT": "O bară continuă pe toată lățimea sau insule separate ca înainte.",
+  "BAR_TOP": "Sus",
+  "BAR_BOTTOM": "Jos"
 }

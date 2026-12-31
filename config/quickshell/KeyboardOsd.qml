@@ -30,7 +30,7 @@ Scope {
             height: 52
             radius: 26
             anchors.horizontalCenter: parent.horizontalCenter
-            y: root.shown ? parent.height - height - 60 : parent.height
+            y: root.shown ? parent.height - height - 60 - (Theme.barBottom ? Theme.barHeight + Theme.gap : 0) : parent.height
             opacity: root.shown ? 1 : 0
             Behavior on y {
                 enabled: Theme.animOn

@@ -83,7 +83,7 @@
   "BALANCED": "Kiegyensúlyozott",
   "BAR": "Sáv",
   "BAR_AWAKE": "Alvás vagy ébren tartás",
-  "BAR_HINT": "A felső sávban megjelenő információk.",
+  "BAR_HINT": "A sáv adatai és elrendezése.",
   "BAR_ICONS": "Jobb oldali ikonok",
   "BAR_ICONS_DEFAULT": "Alapértelmezett sorrend és ikonok",
   "BAR_ICONS_HINT": "Húzzon egy sort a sorrend módosításához: a legfelső kerül a bal szélre. Egyes ikonok csak szükség esetén jelennek meg, például a frissítések és az értesítések.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Minden lejátszási csatorna audio kimeneti eszköz az alkalmazásaid számára: válaszd ki az alkalmazásban, vagy helyezd ide az alkalmazást.",
   "CHANNELS_RECORDING_HINT": "Minden felvételi csatorna virtuális mikrofon (és saját lejátszási eszköze): válaszd a „Stream” elemet az OBS-ben, Discordon…",
   "RECORDING_X": "Felvétel %1",
-  "MIX_DELETE_HINT": "A virtuális mikrofon eltűnik; a bemenetek visszatérnek a szokásos mikrofonhoz."
+  "MIX_DELETE_HINT": "A virtuális mikrofon eltűnik; a bemenetek visszatérnek a szokásos mikrofonhoz.",
+  "BAR_SINGLE": "Egy hosszú sáv",
+  "BAR_SINGLE_HINT": "Egy folyamatos sáv a teljes szélességben, vagy külön szigetek, mint eddig.",
+  "BAR_TOP": "Felül",
+  "BAR_BOTTOM": "Alul"
 }

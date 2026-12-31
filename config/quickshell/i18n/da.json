@@ -83,7 +83,7 @@
   "BALANCED": "Balanceret",
   "BAR": "Panel",
   "BAR_AWAKE": "Dvale eller hold vågen",
-  "BAR_HINT": "Oplysninger viset i toppanelet.",
+  "BAR_HINT": "Oplysninger og placering af bjælken.",
   "BAR_ICONS": "Ikoner til højre",
   "BAR_ICONS_DEFAULT": "Standardrækkefølge og -ikoner",
   "BAR_ICONS_HINT": "Træk en række for at ændre rækkefølgen: den øverste er længst til venstre. Nogle ikoner vises kun, når de er nyttige, f.eks. opdateringer og notifikationer.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Hver afspilningskanal er en lydudgangsenhed til dine apps: vælg den i appen, eller placér appen her.",
   "CHANNELS_RECORDING_HINT": "Hver optagelseskanal er en virtuel mikrofon (og sin egen afspilningsenhed): vælg »Stream« i OBS, Discord…",
   "RECORDING_X": "Optagelse %1",
-  "MIX_DELETE_HINT": "Dens virtuelle mikrofon forsvinder; dens indgange vender tilbage til den sædvanlige mikrofon."
+  "MIX_DELETE_HINT": "Dens virtuelle mikrofon forsvinder; dens indgange vender tilbage til den sædvanlige mikrofon.",
+  "BAR_SINGLE": "Én lang bjælke",
+  "BAR_SINGLE_HINT": "Én sammenhængende bjælke over hele bredden eller adskilte øer som før.",
+  "BAR_TOP": "Øverst",
+  "BAR_BOTTOM": "Nederst"
 }

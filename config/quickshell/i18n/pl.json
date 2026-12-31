@@ -83,7 +83,7 @@
   "BALANCED": "Zrównoważony",
   "BAR": "Pasek",
   "BAR_AWAKE": "Uśpienie lub czuwanie",
-  "BAR_HINT": "Informacje wyświetlane na górnym pasku.",
+  "BAR_HINT": "Informacje i układ paska.",
   "BAR_ICONS": "Ikony po prawej",
   "BAR_ICONS_DEFAULT": "Domyślna kolejność i ikony",
   "BAR_ICONS_HINT": "Przeciągnij wiersz, aby zmienić kolejność: górny jest najbardziej po lewej. Niektóre ikony pojawiają się tylko wtedy, gdy są przydatne, np. aktualizacje i powiadomienia.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Każdy kanał odtwarzania to urządzenie wyjściowe audio dla twoich aplikacji: wybierz go w aplikacji lub przypisz aplikację tutaj.",
   "CHANNELS_RECORDING_HINT": "Każdy kanał nagrywania to wirtualny mikrofon (i własne urządzenie odtwarzające): wybierz „Stream” w OBS, Discord…",
   "RECORDING_X": "Nagrywanie %1",
-  "MIX_DELETE_HINT": "Jego wirtualny mikrofon znika; wejścia wracają do zwykłego mikrofonu."
+  "MIX_DELETE_HINT": "Jego wirtualny mikrofon znika; wejścia wracają do zwykłego mikrofonu.",
+  "BAR_SINGLE": "Jeden długi pasek",
+  "BAR_SINGLE_HINT": "Jeden ciągły pasek na całą szerokość lub osobne wyspy jak wcześniej.",
+  "BAR_TOP": "U góry",
+  "BAR_BOTTOM": "U dołu"
 }

@@ -14,7 +14,9 @@ import Quickshell.Bluetooth
 PanelWindow {
     id: bar
 
-    anchors { top: true; left: true; right: true }
+    readonly property bool atBottom: Theme.barBottom
+    readonly property bool unified: Theme.barUnified
+    anchors { left: true; right: true; top: !bar.atBottom; bottom: bar.atBottom }
     // The compositor adds the same gap under the reserved zone; the window is a little taller for the pixel shift.
     implicitHeight: Theme.barHeight + Theme.gap + 4
     exclusiveZone: Theme.barHeight + Theme.gap
@@ -46,12 +48,32 @@ PanelWindow {
     // Seuls les îlots captent la souris ; les espaces entre eux laissent passer les clics.
     // The whole bar while a tray icon is dragged: it would be let go as soon as the pointer leaves the island.
     property bool trayDragging: false
-    mask: covered ? noMask : trayDragging ? null : islandsMask
+    mask: covered ? noMask : trayDragging ? null : (bar.unified ? singleMask : islandsMask)
+    Region { id: singleMask; Region { item: singleBar } }
     Region {
         id: islandsMask
         Region { item: leftIsland }
         Region { item: centerIsland }
         Region { item: rightIsland }
+    }
+
+    // One long bar: the same content in a single full-width surface (the islands become bare inside it)
+    Glass {
+        id: singleBar
+        visible: bar.unified
+        anchors {
+            left: parent.left
+            right: parent.right
+            top: bar.atBottom ? undefined : parent.top
+            bottom: bar.atBottom ? parent.bottom : undefined
+            leftMargin: Theme.gap
+            rightMargin: Theme.gap
+            topMargin: bar.atBottom ? 0 : Theme.gap
+            bottomMargin: bar.atBottom ? Theme.gap : 0
+        }
+        height: Theme.barHeight
+        radius: height / 2
+        transform: Translate { x: bar.shiftX; y: bar.shiftY }
     }
 
     // =================================================================
@@ -77,11 +99,14 @@ PanelWindow {
                 ShellState.leftIslandShot = null;
             }
         }
+        bare: bar.unified
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         anchors.left: parent.left
-        anchors.top: parent.top
+        anchors.top: bar.atBottom ? undefined : parent.top
+        anchors.bottom: bar.atBottom ? parent.bottom : undefined
         anchors.leftMargin: Theme.gap
-        anchors.topMargin: Theme.gap
+        anchors.topMargin: bar.atBottom ? 0 : Theme.gap
+        anchors.bottomMargin: bar.atBottom ? Theme.gap : 0
         height: Theme.barHeight
         width: leftRow.implicitWidth + 14
         radius: height / 2
@@ -285,10 +310,13 @@ PanelWindow {
                 ShellState.centerIslandShot = null;
             }
         }
+        bare: bar.unified
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: parent.top
-        anchors.topMargin: Theme.gap
+        anchors.top: bar.atBottom ? undefined : parent.top
+        anchors.bottom: bar.atBottom ? parent.bottom : undefined
+        anchors.topMargin: bar.atBottom ? 0 : Theme.gap
+        anchors.bottomMargin: bar.atBottom ? Theme.gap : 0
         height: Theme.barHeight
         width: centerRow.implicitWidth + 32
         radius: height / 2
@@ -461,11 +489,14 @@ PanelWindow {
     Glass {
         id: rightIsland
         opacity: rightRow.implicitWidth > 0 ? 1 : 0     // nothing left of it when every icon is hidden
+        bare: bar.unified
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         anchors.right: parent.right
-        anchors.top: parent.top
+        anchors.top: bar.atBottom ? undefined : parent.top
+        anchors.bottom: bar.atBottom ? parent.bottom : undefined
         anchors.rightMargin: Theme.gap
-        anchors.topMargin: Theme.gap
+        anchors.topMargin: bar.atBottom ? 0 : Theme.gap
+        anchors.bottomMargin: bar.atBottom ? Theme.gap : 0
         height: Theme.barHeight
         width: rightRow.implicitWidth + 12
         radius: height / 2

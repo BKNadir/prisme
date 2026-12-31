@@ -15,6 +15,7 @@ PanelWindow {
     visible: open || slide.y < panel.height - 1
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
     anchors { bottom: true; left: true; right: true }
+    margins { bottom: Theme.barBottom ? Theme.barHeight + Theme.gap : 0 }
     implicitHeight: panel.height + 8
     exclusiveZone: open ? implicitHeight : 0
     color: "transparent"

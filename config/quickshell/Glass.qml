@@ -10,6 +10,7 @@ Rectangle {
     property bool highlighted: false
     // Fills a window of the compositor, which already draws its outline and rounds its corners.
     property bool framed: false
+    property bool bare: false           // no background or border: drawn by a parent bar
     property string styleOverride: ""     // preview cards in the settings
 
     readonly property string screenName: QsWindow.window?.screen?.name ?? ""
@@ -21,6 +22,7 @@ Rectangle {
 
     radius: framed ? 0 : (style === "retro" ? Math.min(6, Theme.radiusLg) : Theme.radiusLg)
     color: {
+        if (root.bare) return "transparent";
         if (black) return "#000000";
         switch (style) {
             case "solid":   return Theme.tinted(Math.min(0.97, baseAlpha + 0.34));
@@ -31,7 +33,7 @@ Rectangle {
             default:        return Theme.glassOn(black, strong);
         }
     }
-    border.width: framed ? 0 : (style === "retro" ? 2 : style === "neon" ? 1.5 : 1)
+    border.width: root.bare || framed ? 0 : (style === "retro" ? 2 : style === "neon" ? 1.5 : 1)
     border.color: {
         if (highlighted) return Theme.borderHi;
         switch (style) {
@@ -48,7 +50,7 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         radius: root.radius
-        visible: root.style === "aurora" && !root.black
+        visible: !root.bare && root.style === "aurora" && !root.black
         gradient: Gradient {
             orientation: Gradient.Horizontal
             GradientStop { position: 0.0; color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.22) }
@@ -62,7 +64,7 @@ Rectangle {
         anchors.margins: root.style === "retro" ? 4 : 3
         radius: Math.max(0, root.radius - (root.style === "retro" ? 4 : 3))
         color: "transparent"
-        visible: root.style === "neon" || root.style === "retro"
+        visible: !root.bare && (root.style === "neon" || root.style === "retro")
         border.width: 1
         border.color: root.style === "retro"
             ? Qt.rgba(root.accent2.r, root.accent2.g, root.accent2.b, 0.55)
@@ -74,7 +76,7 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: root.border.width
         radius: Math.max(0, root.radius - 1)
-        visible: root.style !== "solid" && root.style !== "retro" && root.style !== "minimal"
+        visible: !root.bare && root.style !== "solid" && root.style !== "retro" && root.style !== "minimal"
         gradient: Gradient {
             GradientStop {
                 position: 0.0

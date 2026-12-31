@@ -83,7 +83,7 @@
   "BALANCED": "Dengeli",
   "BAR": "Çubuk",
   "BAR_AWAKE": "Uyku veya uyanık kal",
-  "BAR_HINT": "Üst çubukta gösterilen bilgiler.",
+  "BAR_HINT": "Çubuğun bilgileri ve yerleşimi.",
   "BAR_ICONS": "Sağdaki simgeler",
   "BAR_ICONS_DEFAULT": "Varsayılan sıra ve simgeler",
   "BAR_ICONS_HINT": "Sırayı değiştirmek için bir satırı sürükleyin: en üstteki en soldadır. Güncellemeler ve bildirimler gibi bazı simgeler yalnızca gerektiğinde görünür.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Her oynatma kanalı uygulamaların için bir ses çıkış aygıtıdır: uygulamada seç ya da uygulamayı buraya yerleştir.",
   "CHANNELS_RECORDING_HINT": "Her kayıt kanalı bir sanal mikrofondur (ve kendi oynatma aygıtıdır): OBS, Discord… içinde «Stream» seçeneğini seç.",
   "RECORDING_X": "Kayıt %1",
-  "MIX_DELETE_HINT": "Sanal mikrofonu kaybolur; girişler olağan mikrofona geri döner."
+  "MIX_DELETE_HINT": "Sanal mikrofonu kaybolur; girişler olağan mikrofona geri döner.",
+  "BAR_SINGLE": "Tek uzun çubuk",
+  "BAR_SINGLE_HINT": "Tüm genişlikte tek kesintisiz çubuk veya önceki gibi ayrı adalar.",
+  "BAR_TOP": "Üst",
+  "BAR_BOTTOM": "Alt"
 }

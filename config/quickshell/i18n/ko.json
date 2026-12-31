@@ -83,7 +83,7 @@
   "BALANCED": "균형",
   "BAR": "바",
   "BAR_AWAKE": "절전 또는 켜진 상태 유지",
-  "BAR_HINT": "상단 바에 표시되는 정보입니다.",
+  "BAR_HINT": "바 정보 및 배치.",
   "BAR_ICONS": "오른쪽 아이콘",
   "BAR_ICONS_DEFAULT": "기본 순서 및 아이콘",
   "BAR_ICONS_HINT": "행을 끌어 순서를 바꿉니다. 맨 위가 가장 왼쪽입니다. 업데이트나 알림처럼 필요할 때만 나타나는 아이콘도 있습니다.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "각 재생 채널은 앱을 위한 오디오 출력 장치입니다. 앱에서 선택하거나 여기에 앱을 배치하세요.",
   "CHANNELS_RECORDING_HINT": "각 녹음 채널은 가상 마이크(및 자체 재생 장치)입니다. OBS, Discord…에서 «Stream»을 선택하세요.",
   "RECORDING_X": "녹음 %1",
-  "MIX_DELETE_HINT": "가상 마이크가 사라지고 입력은 평소 마이크로 돌아갑니다."
+  "MIX_DELETE_HINT": "가상 마이크가 사라지고 입력은 평소 마이크로 돌아갑니다.",
+  "BAR_SINGLE": "하나의 긴 바",
+  "BAR_SINGLE_HINT": "전체 너비를 채우는 하나의 연속 바 또는 이전처럼 분리된 섬.",
+  "BAR_TOP": "위",
+  "BAR_BOTTOM": "아래"
 }

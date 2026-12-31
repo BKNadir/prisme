@@ -83,7 +83,7 @@
   "BALANCED": "Vyvážené",
   "BAR": "Panel",
   "BAR_AWAKE": "Uspat nebo nechat vzhůru",
-  "BAR_HINT": "Informace zobrazované na horním panelu.",
+  "BAR_HINT": "Informace a uspořádání lišty.",
   "BAR_ICONS": "Ikony vpravo",
   "BAR_ICONS_DEFAULT": "Výchozí pořadí a ikony",
   "BAR_ICONS_HINT": "Pořadí změníte přetažením řádku: horní je nejvíce vlevo. Některé ikony se zobrazí, jen když jsou užitečné, například aktualizace a oznámení.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Každý přehrávací kanál je zvukové výstupní zařízení pro tvé aplikace: vyber ho v aplikaci nebo sem aplikaci přiřaď.",
   "CHANNELS_RECORDING_HINT": "Každý nahrávací kanál je virtuální mikrofon (a jeho vlastní přehrávací zařízení): vyber „Stream“ v OBS, Discordu…",
   "RECORDING_X": "Nahrávání %1",
-  "MIX_DELETE_HINT": "Jeho virtuální mikrofon zmizí; vstupy se vrátí ke běžnému mikrofonu."
+  "MIX_DELETE_HINT": "Jeho virtuální mikrofon zmizí; vstupy se vrátí ke běžnému mikrofonu.",
+  "BAR_SINGLE": "Jedna dlouhá lišta",
+  "BAR_SINGLE_HINT": "Jedna souvislá lišta přes celou šířku nebo oddělené ostrovy jako dřív.",
+  "BAR_TOP": "Nahoře",
+  "BAR_BOTTOM": "Dole"
 }

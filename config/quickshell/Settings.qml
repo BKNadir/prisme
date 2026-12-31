@@ -148,6 +148,8 @@ Singleton {
             property int gaps: 8
 
             // Barre
+            property string barMode: "islands"     // islands (separate) | unified (one long bar)
+            property string barPosition: "top"     // top | bottom
             property bool showMedia: true
             property bool clockSeconds: false
             property bool showWeather: true
@@ -385,6 +387,8 @@ Singleton {
         adapter.glassBlur = true;
         adapter.wobble = false;
         adapter.gaps = 8;
+        adapter.barMode = "islands";
+        adapter.barPosition = "top";
         adapter.showMedia = true;
         adapter.clockSeconds = false;
         adapter.showWeather = true;

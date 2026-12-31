@@ -15,7 +15,7 @@ Singleton {
         // Appearance
         { group: "CUSTOMIZATION", id: "apparence", icon: "󰏘", label: "APPEARANCE", file: "CcAppearance", kws: ["KW_APPEARANCE", "KW_WALLPAPER", "KW_ANIMATIONS", "KW_WIN"] },
         { group: "CUSTOMIZATION", id: "notifications", icon: "󰂚", label: "NOTIFS", file: "CcNotifications", kw: "KW_NOTIFICATIONS" },
-        { group: "CUSTOMIZATION", id: "barre", icon: "󰍜", label: "BAR", file: "CcBar", kw: "KW_BAR" },
+        { group: "CUSTOMIZATION", id: "barre", icon: "󱔓", label: "BAR", file: "CcBar", kw: "KW_BAR" },
         // Hardware
         { group: "HARDWARE", id: "son", icon: "󰕾", label: "SOUND", file: "CcSound", kw: "KW_SOUND" },
         { group: "HARDWARE", id: "ecran", icon: "󰍹", label: "SCREEN", file: "CcDisplay", kw: "KW_SCREEN", more: "KW_OLED" },

@@ -44,12 +44,13 @@ Variants {
 
         Item {
             id: area
-            readonly property real topEdge: Theme.barHeight + 2 * Theme.gap
-            readonly property real room: win.height - topEdge - Theme.gap
+            readonly property real topEdge: Theme.barBottom ? Theme.gap : Theme.barHeight + 2 * Theme.gap
+            readonly property real bottomEdge: Theme.barBottom ? Theme.barHeight + 2 * Theme.gap : Theme.gap
+            readonly property real room: win.height - topEdge - bottomEdge
             x: Theme.gap
             width: win.width - 2 * Theme.gap
             height: Math.min(cards.height, room)
-            y: win.up ? topEdge : win.down ? win.height - Theme.gap - height : Math.max(topEdge, (win.height - height) / 2)
+            y: win.up ? topEdge : win.down ? win.height - bottomEdge - height : Math.max(topEdge, (win.height - height) / 2)
             Behavior on y { enabled: win.settled; NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
 
             Flickable {

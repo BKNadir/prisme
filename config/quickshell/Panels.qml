@@ -42,9 +42,9 @@ PanelWindow {
     }
 
     screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
-    anchors { top: true; left: true; right: true }
+    anchors { top: !Theme.barBottom; bottom: Theme.barBottom; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore   // ne pas réserver d'espace : les fenêtres restent collées à la barre
-    margins { top: Theme.gap }
+    margins { top: Theme.barBottom ? 0 : Theme.gap; bottom: Theme.barBottom ? Theme.gap : 0 }
     implicitHeight: 720
     color: "transparent"
     mask: !open ? emptyMask : (win.current === "media" ? mediaMask : sideMask)
@@ -52,9 +52,9 @@ PanelWindow {
     Region {
         id: sideMask
         x: (win.screen ? win.screen.width : 1920) - 470
-        y: Theme.barHeight + Theme.gap
+        y: Theme.barBottom ? 0 : Theme.barHeight + Theme.gap
         width: 470
-        height: 720
+        height: Theme.barBottom ? win.height - Theme.barHeight - Theme.gap : 720
     }
     Region { id: mediaMask; Region { item: mediaCard } }
     WlrLayershell.layer: WlrLayer.Top
@@ -119,7 +119,7 @@ PanelWindow {
         width: active ? finalW : islandW
         height: active ? finalH : 0
         x: win.width - Theme.gap - width
-        y: islandH + Theme.gap
+        y: Theme.barBottom ? win.height - islandH - Theme.gap - height : islandH + Theme.gap
         radius: Theme.radiusLg
 
         Behavior on width {
@@ -338,7 +338,7 @@ PanelWindow {
         width: active ? finalW : islandW
         height: active ? finalH : islandH
         x: (win.width - width) / 2
-        y: 0
+        y: Theme.barBottom ? win.height - height : 0
         radius: active ? Theme.radiusLg : islandH / 2
 
         Behavior on width {

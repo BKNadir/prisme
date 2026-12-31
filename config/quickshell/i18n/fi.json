@@ -83,7 +83,7 @@
   "BALANCED": "Tasapainotettu",
   "BAR": "Palkki",
   "BAR_AWAKE": "Lepotila tai pysy hereillä",
-  "BAR_HINT": "Näytettävät tiedot yläpalkissa.",
+  "BAR_HINT": "Palkin tiedot ja asettelu.",
   "BAR_ICONS": "Oikean reunan kuvakkeet",
   "BAR_ICONS_DEFAULT": "Oletusjärjestys ja -kuvakkeet",
   "BAR_ICONS_HINT": "Vaihda järjestystä vetämällä riviä: ylin on vasemmanpuoleisin. Jotkin kuvakkeet näkyvät vain tarvittaessa, kuten päivitykset ja ilmoitukset.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Jokainen toistokanava on äänilähtölaite sovelluksillesi: valitse se sovelluksessa tai sijoita sovellus tähän.",
   "CHANNELS_RECORDING_HINT": "Jokainen tallennuskanava on virtuaalinen mikrofoni (ja oma toistolaite): valitse ”Stream” OBS:ssä, Discordissa…",
   "RECORDING_X": "Tallennus %1",
-  "MIX_DELETE_HINT": "Sen virtuaalinen mikrofoni katoaa; sisääntulot palaavat tavalliseen mikrofoniin."
+  "MIX_DELETE_HINT": "Sen virtuaalinen mikrofoni katoaa; sisääntulot palaavat tavalliseen mikrofoniin.",
+  "BAR_SINGLE": "Yksi pitkä palkki",
+  "BAR_SINGLE_HINT": "Yksi yhtenäinen palkki koko leveydeltä tai erilliset saarekkeet kuten ennen.",
+  "BAR_TOP": "Ylhäällä",
+  "BAR_BOTTOM": "Alhaalla"
 }

@@ -83,7 +83,7 @@
   "BALANCED": "Balanserat",
   "BAR": "Panel",
   "BAR_AWAKE": "Viloläge eller håll vaken",
-  "BAR_HINT": "Information som visas i toppanelen.",
+  "BAR_HINT": "Information och placering av fältet.",
   "BAR_ICONS": "Ikoner till höger",
   "BAR_ICONS_DEFAULT": "Standardordning och -ikoner",
   "BAR_ICONS_HINT": "Dra en rad för att ändra ordningen: den översta är längst till vänster. Vissa ikoner visas bara när de behövs, som uppdateringar och aviseringar.",
@@ -1326,5 +1326,9 @@
   "CHANNELS_PLAYBACK_HINT": "Varje uppspelningskanal är en ljudutgångsenhet för dina appar: välj den i appen eller placera appen här.",
   "CHANNELS_RECORDING_HINT": "Varje inspelningskanal är en virtuell mikrofon (och sin egen uppspelningsenhet): välj ”Stream” i OBS, Discord…",
   "RECORDING_X": "Inspelning %1",
-  "MIX_DELETE_HINT": "Dess virtuella mikrofon försvinner; ingångarna går tillbaka till den vanliga mikrofonen."
+  "MIX_DELETE_HINT": "Dess virtuella mikrofon försvinner; ingångarna går tillbaka till den vanliga mikrofonen.",
+  "BAR_SINGLE": "En lång rad",
+  "BAR_SINGLE_HINT": "En sammanhängande rad över hela bredden eller separata öar som förut.",
+  "BAR_TOP": "Överst",
+  "BAR_BOTTOM": "Nederst"
 }

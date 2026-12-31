@@ -115,15 +115,18 @@ PanelWindow {
         readonly property real finalH: win.clipMode ? fullH
             : Math.max(remover.entry ? 400 : 0, Math.min(fullH, 60 + 32 + (win.searching ? results.wanted : home.wanted + 28)))
         readonly property real finalX: (win.width - finalW) / 2
-        // Clavier tactile ouvert : le lanceur se place en haut, sous la barre, au-dessus du clavier
-        readonly property real finalY: ShellState.oskOpen ? Theme.barHeight + 2 * Theme.gap : (win.height - fullH) / 2
+        // Clavier tactile ouvert : le lanceur se place de l'autre côté de la barre, au-dessus du clavier
+        readonly property real finalY: ShellState.oskOpen
+            ? (Theme.barBottom ? win.height - Theme.barHeight - 2 * Theme.gap - fullH : Theme.barHeight + 2 * Theme.gap)
+            : (win.height - fullH) / 2
+        readonly property real edgeY: Theme.barBottom ? win.height - Theme.gap - islandH : Theme.gap
         readonly property real islandW: ShellState.barLeftWidth > 1 ? ShellState.barLeftWidth : 130
         readonly property real islandH: Theme.barHeight
         property real cardProgress: open ? 1 : 0
         visible: open || win.closing
 
         x: open ? finalX : Theme.gap
-        y: open ? finalY : Theme.gap
+        y: open ? finalY : edgeY
         width: open ? finalW : islandW
         height: open ? finalH : islandH
         radius: open ? Theme.radiusLg : islandH / 2

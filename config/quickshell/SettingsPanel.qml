@@ -259,7 +259,7 @@ Column {
     // La catégorie Tablette n'apparaît que si le PC a un accéléromètre ou un écran repliable / clavier détachable
     readonly property var allTabs: [
         { id: "apparence",  icon: "󰏘", label: I18n.t("APPEARANCE"), page: pageTheme },
-        { id: "barre",      icon: "󰍜", label: I18n.t("BAR"),       page: pageBar },
+        { id: "barre",      icon: "󱔓", label: I18n.t("BAR"),       page: pageBar },
         { id: "oled",       icon: "󰹑", label: "OLED",              page: pageOled },
         { id: "tablette",   icon: "󰓶", label: I18n.t("TABLET"),    page: pageTablet }
     ]
@@ -490,6 +490,19 @@ Column {
             width: root.width
             spacing: 10
             PageHint { text: I18n.t("BAR_HINT") }
+            Segmented {
+                width: root.width
+                options: [{ icon: "󱔓", label: I18n.t("BAR_TOP") }, { icon: "󱂩", label: I18n.t("BAR_BOTTOM") }]
+                currentIndex: root.s.barPosition === "bottom" ? 1 : 0
+                onSelected: i => root.s.barPosition = i === 0 ? "top" : "bottom"
+            }
+            SwitchRow {
+                icon: "󰕮"
+                label: I18n.t("BAR_SINGLE")
+                hint: I18n.t("BAR_SINGLE_HINT")
+                checked: root.s.barMode === "unified"
+                onToggled: root.s.barMode = root.s.barMode === "unified" ? "islands" : "unified"
+            }
             SwitchRow {
                 icon: "󰎈"
                 label: I18n.t("NOW_PLAYING")
