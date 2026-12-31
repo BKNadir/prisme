@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Shapes
 import Quickshell
 
 // A card choosing one of the bar styles in Réglages → Barre.
@@ -9,7 +10,7 @@ Item {
     property bool selected: false
     signal picked()
     width: 180
-    height: 84
+    height: 96
     readonly property string screen: (QsWindow.window && QsWindow.window.screen && QsWindow.window.screen.name) ? QsWindow.window.screen.name : ""
     readonly property color ink: card.selected ? Theme.accentOn(card.screen) : Theme.fgDim
 
@@ -23,41 +24,51 @@ Item {
     Rectangle {
         id: preview
         anchors.top: parent.top
-        anchors.topMargin: 10
+        anchors.topMargin: 12
         anchors.horizontalCenter: parent.horizontalCenter
-        width: 78
-        height: 30
-        radius: 7
+        width: 120
+        height: 40
+        radius: 10
         color: Theme.surfaceHi
-        clip: true
 
         // Islands: separate pills at the left, center and right
-        Rectangle { visible: card.styleId === "islands"; x: 2; y: 8; width: 20; height: 14; radius: 7; color: card.ink }
-        Rectangle { visible: card.styleId === "islands"; x: 29; y: 8; width: 20; height: 14; radius: 7; color: card.ink }
-        Rectangle { visible: card.styleId === "islands"; x: 56; y: 8; width: 20; height: 14; radius: 7; color: card.ink }
+        Rectangle { visible: card.styleId === "islands"; x: 3; y: 12; width: 28; height: 16; radius: 8; color: card.ink }
+        Rectangle { visible: card.styleId === "islands"; x: 46; y: 12; width: 28; height: 16; radius: 8; color: card.ink }
+        Rectangle { visible: card.styleId === "islands"; x: 89; y: 12; width: 28; height: 16; radius: 8; color: card.ink }
         // One long floating bar
-        Rectangle { visible: card.styleId === "unified"; x: 3; y: 8; width: 72; height: 14; radius: 7; color: card.ink }
+        Rectangle { visible: card.styleId === "unified"; x: 4; y: 12; width: 112; height: 16; radius: 8; color: card.ink }
         // One single centered island
-        Rectangle { visible: card.styleId === "island"; x: 14; y: 8; width: 50; height: 14; radius: 7; color: card.ink }
-        Rectangle { visible: card.styleId === "island"; x: 22; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
-        Rectangle { visible: card.styleId === "island"; x: 34; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
-        Rectangle { visible: card.styleId === "island"; x: 46; y: 12; width: 10; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island"; x: 26; y: 12; width: 68; height: 16; radius: 8; color: card.ink }
+        Rectangle { visible: card.styleId === "island"; x: 34; y: 17; width: 14; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island"; x: 52; y: 17; width: 14; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island"; x: 70; y: 17; width: 14; height: 6; radius: 3; color: preview.color }
         // Single centered island attached to the screen edge
-        Rectangle { visible: card.styleId === "island_attached"; x: 14; y: 0; width: 50; height: 15; radius: 7; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 7; bottomRightRadius: 7 }
-        Rectangle { visible: card.styleId === "island_attached"; x: 22; y: 5; width: 10; height: 6; radius: 3; color: preview.color }
-        Rectangle { visible: card.styleId === "island_attached"; x: 34; y: 5; width: 10; height: 6; radius: 3; color: preview.color }
-        Rectangle { visible: card.styleId === "island_attached"; x: 46; y: 5; width: 10; height: 6; radius: 3; color: preview.color }
-        // Edge bar attached to the screen edge
-        Rectangle { visible: card.styleId === "edge"; x: 0; y: 0; width: 78; height: 15; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 6; bottomRightRadius: 6 }
-        // Convex: one thin bridge with three rounded lobes attached to the screen edge
-        Rectangle { visible: card.styleId === "convex"; x: 0; y: 0; width: 78; height: 4; radius: 0; color: card.ink }
-        Rectangle { visible: card.styleId === "convex"; x: 0; y: 0; width: 25; height: 15; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 0; bottomRightRadius: 6 }
-        Rectangle { visible: card.styleId === "convex"; x: 28; y: 0; width: 22; height: 22; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 6; bottomRightRadius: 6 }
-        Rectangle { visible: card.styleId === "convex"; x: 53; y: 0; width: 25; height: 15; radius: 6; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 6; bottomRightRadius: 0 }
+        Rectangle { visible: card.styleId === "island_attached"; x: 26; y: 0; width: 68; height: 18; radius: 9; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 9; bottomRightRadius: 9 }
+        Rectangle { visible: card.styleId === "island_attached"; x: 34; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island_attached"; x: 52; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
+        Rectangle { visible: card.styleId === "island_attached"; x: 70; y: 6; width: 14; height: 6; radius: 3; color: preview.color }
+        // Edge: full-width bar attached to the screen edge, straight sides, curved feet below
+        Shape {
+            visible: card.styleId === "edge"
+            width: preview.width
+            height: preview.height
+            preferredRendererType: Shape.CurveRenderer
+            ShapePath {
+                fillColor: card.ink
+                strokeColor: "transparent"
+                strokeWidth: 0
+                PathSvg { path: "M 0 0 L 120 0 L 120 20 C 120 17.2, 115.5 15, 111 15 L 9 15 C 4.5 15, 0 17.2, 0 20 Z" }
+            }
+        }
+        // Convex: thin bridge with three rounded lobes attached to the screen edge
+        Rectangle { visible: card.styleId === "convex"; x: 0; y: 0; width: 120; height: 4; radius: 0; color: card.ink }
+        Rectangle { visible: card.styleId === "convex"; x: 0; y: 0; width: 38; height: 20; radius: 8; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 8; bottomRightRadius: 8 }
+        Rectangle { visible: card.styleId === "convex"; x: 43; y: 0; width: 34; height: 20; radius: 8; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 8; bottomRightRadius: 8 }
+        Rectangle { visible: card.styleId === "convex"; x: 82; y: 0; width: 38; height: 20; radius: 8; color: card.ink; topLeftRadius: 0; topRightRadius: 0; bottomLeftRadius: 8; bottomRightRadius: 8 }
     }
     Text {
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 8
+        anchors.bottomMargin: 9
         anchors.horizontalCenter: parent.horizontalCenter
         text: card.label
         color: card.selected ? Theme.fg : Theme.fgDim
