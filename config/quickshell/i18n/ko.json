@@ -1341,5 +1341,7 @@
   "WIN_ANIM_CLOSE": "닫기",
   "WIN_ANIM_POP": "팝",
   "WIN_ANIM_SLIDE": "슬라이드",
-  "WIN_ANIM_GNOME": "GNOME"
+  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_ZOOM": "줌",
+  "WIN_ANIM_FADE": "페이드"
 }

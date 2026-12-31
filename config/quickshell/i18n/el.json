@@ -1341,5 +1341,7 @@
   "WIN_ANIM_CLOSE": "Κλείσιμο",
   "WIN_ANIM_POP": "Pop",
   "WIN_ANIM_SLIDE": "Ολίσθηση",
-  "WIN_ANIM_GNOME": "GNOME"
+  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_ZOOM": "Ζουμ",
+  "WIN_ANIM_FADE": "Σβήσιμο"
 }

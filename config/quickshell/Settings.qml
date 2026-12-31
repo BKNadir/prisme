@@ -118,8 +118,8 @@ Singleton {
         onFileChanged: reload()
         onLoaded: {
             if (!["islands", "unified", "island", "island_attached"].includes(adapter.barMode)) adapter.barMode = "islands";
-            if (!["popin", "slide", "gnome", "none"].includes(adapter.winOpenAnim)) adapter.winOpenAnim = "popin";
-            if (!["popin", "slide", "gnome", "none"].includes(adapter.winCloseAnim)) adapter.winCloseAnim = "popin";
+            if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(adapter.winOpenAnim)) adapter.winOpenAnim = "popin";
+            if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(adapter.winCloseAnim)) adapter.winCloseAnim = "popin";
             hyprExport.restart();
         }
         onAdapterUpdated: {
@@ -146,8 +146,8 @@ Singleton {
 
             // Effets
             property string animations: "liquide"  // liquide | rapide | aucune
-            property string winOpenAnim: "popin"   // popin | slide | gnome | none
-            property string winCloseAnim: "popin"  // popin | slide | gnome | none
+            property string winOpenAnim: "popin"   // popin | zoom | fade | slide | gnome | none
+            property string winCloseAnim: "popin"  // popin | zoom | fade | slide | gnome | none
             property bool glassBlur: true          // flou « verre » (réfraction) de Hyprland
             property bool wobble: false            // fenêtres élastiques
 
@@ -352,7 +352,7 @@ Singleton {
                 return;
             }
             if (key === "winOpenAnim" || key === "winCloseAnim") {
-                if (!["popin", "slide", "gnome", "none"].includes(v)) return;
+                if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(v)) return;
             }
             adapter[key] = v;
         }

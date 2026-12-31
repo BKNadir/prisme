@@ -366,7 +366,9 @@ local function apply_win_anim(leaf, kind, speed, curve, fallback)
         return
     end
     local style = fallback
-    if value == "slide" then style = "slide"
+    if value == "zoom" then style = kind == "open" and "popin 55%" or "popin 65%"
+    elseif value == "fade" then style = "popin 100%"
+    elseif value == "slide" then style = "slide"
     elseif value == "gnome" then style = "gnomed" end
     local anim = { leaf = leaf, enabled = true, speed = speed, style = style }
     anim[curve[1]] = curve[2]

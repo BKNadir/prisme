@@ -1341,5 +1341,7 @@
   "WIN_ANIM_CLOSE": "閉じる",
   "WIN_ANIM_POP": "ポップ",
   "WIN_ANIM_SLIDE": "スライド",
-  "WIN_ANIM_GNOME": "GNOME"
+  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_ZOOM": "ズーム",
+  "WIN_ANIM_FADE": "フェード"
 }

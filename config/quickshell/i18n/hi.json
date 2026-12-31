@@ -1341,5 +1341,7 @@
   "WIN_ANIM_CLOSE": "बंद होना",
   "WIN_ANIM_POP": "Pop",
   "WIN_ANIM_SLIDE": "स्लाइड",
-  "WIN_ANIM_GNOME": "GNOME"
+  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_ZOOM": "ज़ूम",
+  "WIN_ANIM_FADE": "फ़ेड"
 }

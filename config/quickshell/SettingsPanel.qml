@@ -464,10 +464,12 @@ Column {
             }
             Segmented {
                 width: root.width
-                readonly property var modes: ["popin", "slide", "gnome", "none"]
+                readonly property var modes: ["popin", "zoom", "fade", "slide", "gnome", "none"]
                 opacity: root.s.animations === "aucune" ? 0.4 : 1
                 options: [
                     { icon: "", label: I18n.t("WIN_ANIM_POP") },
+                    { icon: "", label: I18n.t("WIN_ANIM_ZOOM") },
+                    { icon: "", label: I18n.t("WIN_ANIM_FADE") },
                     { icon: "", label: I18n.t("WIN_ANIM_SLIDE") },
                     { icon: "", label: I18n.t("WIN_ANIM_GNOME") },
                     { icon: "", label: I18n.t("NONE") }
@@ -487,10 +489,12 @@ Column {
             }
             Segmented {
                 width: root.width
-                readonly property var modes: ["popin", "slide", "gnome", "none"]
+                readonly property var modes: ["popin", "zoom", "fade", "slide", "gnome", "none"]
                 opacity: root.s.animations === "aucune" ? 0.4 : 1
                 options: [
                     { icon: "", label: I18n.t("WIN_ANIM_POP") },
+                    { icon: "", label: I18n.t("WIN_ANIM_ZOOM") },
+                    { icon: "", label: I18n.t("WIN_ANIM_FADE") },
                     { icon: "", label: I18n.t("WIN_ANIM_SLIDE") },
                     { icon: "", label: I18n.t("WIN_ANIM_GNOME") },
                     { icon: "", label: I18n.t("NONE") }

@@ -1341,5 +1341,7 @@
   "WIN_ANIM_CLOSE": "Schließen",
   "WIN_ANIM_POP": "Pop",
   "WIN_ANIM_SLIDE": "Gleiten",
-  "WIN_ANIM_GNOME": "GNOME"
+  "WIN_ANIM_GNOME": "GNOME",
+  "WIN_ANIM_ZOOM": "Zoom",
+  "WIN_ANIM_FADE": "Überblenden"
 }

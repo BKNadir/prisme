@@ -39,9 +39,12 @@ Item {
             anchors.centerIn: parent
             width: 184
             height: 104
-            scale: 1
             opacity: 0
-            transform: Translate { id: slide; x: 0; y: 0 }
+            transform: [
+                Scale { id: scaleX; origin.x: holder.width / 2; origin.y: holder.height / 2; xScale: 1; yScale: 1 },
+                Scale { id: scaleY; origin.x: holder.width / 2; origin.y: holder.height / 2; xScale: 1; yScale: 1 },
+                Translate { id: slide; x: 0; y: 0 }
+            ]
 
             Rectangle {
                 anchors.fill: parent
@@ -63,43 +66,61 @@ Item {
     function specOf(kind: string, opening: bool): var {
         if (kind === "slide") {
             return opening
-                ? { dur: 430, sx: [1, 1], se: Easing.OutCubic, op: [1, 1], oe: Easing.OutCubic, x: [0, 0], y: [88, 0], ye: Easing.OutCubic }
-                : { dur: 300, sx: [1, 1], se: Easing.InCubic, op: [1, 1], oe: Easing.InCubic, x: [0, 0], y: [0, 88], ye: Easing.InCubic };
+                ? { dur: 430, sx: [1, 1], se: Easing.Linear, sy: [1, 1], sye: Easing.Linear, op: [0, 1], oe: Easing.OutCubic, x: [0, 0], y: [88, 0], ye: Easing.OutCubic }
+                : { dur: 300, sx: [1, 1], se: Easing.Linear, sy: [1, 1], sye: Easing.Linear, op: [1, 0], oe: Easing.InCubic, x: [0, 0], y: [0, 88], ye: Easing.InCubic };
         }
         if (kind === "gnome") {
+            // Hyprland's gnomed style unfolds the window vertically from its centre, with a fade
             return opening
-                ? { dur: 440, sx: [0.88, 1], se: Easing.OutCubic, op: [0, 1], oe: Easing.OutCubic, x: [0, 0], y: [0, 0], ye: Easing.OutCubic }
-                : { dur: 300, sx: [1, 0.9], se: Easing.InCubic, op: [1, 0], oe: Easing.InCubic, x: [0, 0], y: [0, 0], ye: Easing.InCubic };
+                ? { dur: 460, sx: [1, 1], se: Easing.Linear, sy: [0, 1], sye: Easing.OutCubic, op: [0, 1], oe: Easing.OutCubic, x: [0, 0], y: [0, 0], ye: Easing.Linear }
+                : { dur: 320, sx: [1, 1], se: Easing.Linear, sy: [1, 0], sye: Easing.InCubic, op: [1, 0], oe: Easing.InCubic, x: [0, 0], y: [0, 0], ye: Easing.Linear };
+        }
+        if (kind === "fade") {
+            // popin 100%: no size change, only the alpha fade
+            return opening
+                ? { dur: 360, sx: [1, 1], se: Easing.Linear, sy: [1, 1], sye: Easing.Linear, op: [0, 1], oe: Easing.OutCubic, x: [0, 0], y: [0, 0], ye: Easing.Linear }
+                : { dur: 260, sx: [1, 1], se: Easing.Linear, sy: [1, 1], sye: Easing.Linear, op: [1, 0], oe: Easing.InCubic, x: [0, 0], y: [0, 0], ye: Easing.Linear };
+        }
+        if (kind === "zoom") {
+            // popin 55/65%: stronger zoom than Pop, without the overshoot
+            return opening
+                ? { dur: 420, sx: [0.55, 1], se: Easing.OutCubic, sy: [0.55, 1], sye: Easing.OutCubic, op: [0, 1], oe: Easing.OutCubic, x: [0, 0], y: [0, 0], ye: Easing.Linear }
+                : { dur: 280, sx: [1, 0.65], se: Easing.InCubic, sy: [1, 0.65], sye: Easing.InCubic, op: [1, 0], oe: Easing.InCubic, x: [0, 0], y: [0, 0], ye: Easing.Linear };
         }
         if (kind === "none") {
             return opening
-                ? { dur: 0, sx: [1, 1], se: Easing.Linear, op: [1, 1], oe: Easing.Linear, x: [0, 0], y: [0, 0], ye: Easing.Linear }
-                : { dur: 0, sx: [1, 1], se: Easing.Linear, op: [0, 0], oe: Easing.Linear, x: [0, 0], y: [0, 0], ye: Easing.Linear };
+                ? { dur: 0, sx: [1, 1], se: Easing.Linear, sy: [1, 1], sye: Easing.Linear, op: [1, 1], oe: Easing.Linear, x: [0, 0], y: [0, 0], ye: Easing.Linear }
+                : { dur: 0, sx: [1, 1], se: Easing.Linear, sy: [1, 1], sye: Easing.Linear, op: [0, 0], oe: Easing.Linear, x: [0, 0], y: [0, 0], ye: Easing.Linear };
         }
+        // Pop: popin 80/85% with a springy overshoot on the way in
         return opening
-            ? { dur: 520, sx: [0.8, 1], se: Easing.OutBack, op: [0, 1], oe: Easing.OutCubic, x: [0, 0], y: [0, 0], ye: Easing.OutCubic }
-            : { dur: 300, sx: [1, 0.85], se: Easing.InCubic, op: [1, 0], oe: Easing.InCubic, x: [0, 0], y: [0, 0], ye: Easing.InCubic };
+            ? { dur: 520, sx: [0.8, 1], se: Easing.OutBack, sy: [0.8, 1], sye: Easing.OutBack, op: [0, 1], oe: Easing.OutCubic, x: [0, 0], y: [0, 0], ye: Easing.Linear }
+            : { dur: 300, sx: [1, 0.85], se: Easing.InCubic, sy: [1, 0.85], sye: Easing.InCubic, op: [1, 0], oe: Easing.InCubic, x: [0, 0], y: [0, 0], ye: Easing.Linear };
+    }
+
+    function setState(sx: real, sy: real, opacity: real, x: real, y: real): void {
+        scaleX.xScale = sx;
+        scaleY.yScale = sy;
+        holder.opacity = opacity;
+        slide.x = x;
+        slide.y = y;
     }
 
     function runStyle(kind: string, opening: bool, next): void {
         root.done = null;
         anim.stop();
         const sp = specOf(kind, opening);
-        holder.scale = sp.sx[0];
-        holder.opacity = sp.op[0];
-        slide.x = sp.x[0];
-        slide.y = sp.y[0];
+        setState(sp.sx[0], sp.sy[0], sp.op[0], sp.x[0], sp.y[0]);
         if (sp.dur <= 0) {
-            holder.scale = sp.sx[1];
-            holder.opacity = sp.op[1];
-            slide.x = sp.x[1];
-            slide.y = sp.y[1];
+            setState(sp.sx[1], sp.sy[1], sp.op[1], sp.x[1], sp.y[1]);
             next();
             return;
         }
         root.done = next;
-        scaleAnim.from = sp.sx[0]; scaleAnim.to = sp.sx[1]; scaleAnim.duration = sp.dur;
-        scaleAnim.easing.type = sp.se; scaleAnim.easing.overshoot = 1.35;
+        sxAnim.from = sp.sx[0]; sxAnim.to = sp.sx[1]; sxAnim.duration = sp.dur;
+        sxAnim.easing.type = sp.se; sxAnim.easing.overshoot = 1.35;
+        syAnim.from = sp.sy[0]; syAnim.to = sp.sy[1]; syAnim.duration = sp.dur;
+        syAnim.easing.type = sp.sye; syAnim.easing.overshoot = 1.35;
         opAnim.from = sp.op[0]; opAnim.to = sp.op[1]; opAnim.duration = sp.dur; opAnim.easing.type = sp.oe;
         xAnim.from = sp.x[0]; xAnim.to = sp.x[1]; xAnim.duration = sp.dur; xAnim.easing.type = sp.ye;
         yAnim.from = sp.y[0]; yAnim.to = sp.y[1]; yAnim.duration = sp.dur; yAnim.easing.type = sp.ye;
@@ -108,10 +129,7 @@ Item {
 
     function showStatic(): void {
         stopAll();
-        holder.scale = 1;
-        holder.opacity = root.active ? 1 : 0.55;
-        slide.x = 0;
-        slide.y = 0;
+        setState(1, 1, root.active ? 1 : 0.55, 0, 0);
     }
 
     function stopAll(): void {
@@ -125,16 +143,14 @@ Item {
     function play(): void {
         stopAll();
         if (!root.active) { showStatic(); return; }
-        holder.scale = 0.8;
-        holder.opacity = 0;
-        slide.x = 0;
-        slide.y = 0;
+        setState(0.8, 0.8, 0, 0, 0);
         openWait.restart();
     }
 
     ParallelAnimation {
         id: anim
-        PropertyAnimation { id: scaleAnim; target: holder; property: "scale" }
+        PropertyAnimation { id: sxAnim; target: scaleX; property: "xScale" }
+        PropertyAnimation { id: syAnim; target: scaleY; property: "yScale" }
         PropertyAnimation { id: opAnim; target: holder; property: "opacity" }
         PropertyAnimation { id: xAnim; target: slide; property: "x" }
         PropertyAnimation { id: yAnim; target: slide; property: "y" }
