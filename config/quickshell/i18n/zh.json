@@ -1332,9 +1332,9 @@
   "BAR_TOP": "顶部",
   "BAR_BOTTOM": "底部",
   "BAR_STYLE_ISLANDS": "岛屿",
-  "BAR_STYLE_UNIFIED": "长栏",
+  "BAR_STYLE_UNIFIED": "全尺寸岛",
   "BAR_STYLE_ISLAND": "居中岛",
-  "BAR_STYLE_ISLAND_ATTACHED": "贴边岛",
+  "BAR_STYLE_ISLAND_ATTACHED": "贴边居中岛",
   "WINDOW_ANIMATIONS": "窗口动画",
   "WINDOW_ANIMATIONS_HINT": "窗口打开和关闭时的动画样式。",
   "WIN_ANIM_OPEN": "打开",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "展开",
   "WIN_ANIM_ZOOM": "缩放",
   "WIN_ANIM_FADE": "淡入淡出",
-  "BAR_STYLE_FULL": "全宽栏",
-  "BAR_STYLE_SIDE_ISLANDS": "侧边岛"
+  "BAR_STYLE_FULL": "贴边全尺寸岛",
+  "BAR_STYLE_SIDE_ISLANDS": "贴边岛群"
 }

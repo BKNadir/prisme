@@ -1332,9 +1332,9 @@
   "BAR_TOP": "أعلى",
   "BAR_BOTTOM": "أسفل",
   "BAR_STYLE_ISLANDS": "جزر",
-  "BAR_STYLE_UNIFIED": "شريط طويل",
+  "BAR_STYLE_UNIFIED": "جزيرة كاملة الحجم",
   "BAR_STYLE_ISLAND": "جزيرة مركزية",
-  "BAR_STYLE_ISLAND_ATTACHED": "جزيرة مثبتة",
+  "BAR_STYLE_ISLAND_ATTACHED": "جزيرة مركزية مثبتة",
   "WINDOW_ANIMATIONS": "حركات النوافذ",
   "WINDOW_ANIMATIONS_HINT": "نمط الحركة عند فتح النوافذ وإغلاقها.",
   "WIN_ANIM_OPEN": "الفتح",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "طي",
   "WIN_ANIM_ZOOM": "تكبير",
   "WIN_ANIM_FADE": "تلاشي",
-  "BAR_STYLE_FULL": "شريط كامل",
-  "BAR_STYLE_SIDE_ISLANDS": "جزر جانبية"
+  "BAR_STYLE_FULL": "جزيرة كاملة الحجم مثبتة",
+  "BAR_STYLE_SIDE_ISLANDS": "جزر مثبتة"
 }

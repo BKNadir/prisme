@@ -168,9 +168,9 @@ Column {
         { id: "islands", label: I18n.t("BAR_STYLE_ISLANDS") },
         { id: "unified", label: I18n.t("BAR_STYLE_UNIFIED") },
         { id: "island",  label: I18n.t("BAR_STYLE_ISLAND") },
-        { id: "island_attached", label: I18n.t("BAR_STYLE_ISLAND_ATTACHED") },
+        { id: "side_islands", label: I18n.t("BAR_STYLE_SIDE_ISLANDS") },
         { id: "full", label: I18n.t("BAR_STYLE_FULL") },
-        { id: "side_islands", label: I18n.t("BAR_STYLE_SIDE_ISLANDS") }
+        { id: "island_attached", label: I18n.t("BAR_STYLE_ISLAND_ATTACHED") }
     ]
 
     component Swatch: Item {

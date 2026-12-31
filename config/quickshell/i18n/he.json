@@ -1332,9 +1332,9 @@
   "BAR_TOP": "למעלה",
   "BAR_BOTTOM": "למטה",
   "BAR_STYLE_ISLANDS": "איים",
-  "BAR_STYLE_UNIFIED": "פס ארוך",
+  "BAR_STYLE_UNIFIED": "אי בגודל מלא",
   "BAR_STYLE_ISLAND": "אי ממורכז",
-  "BAR_STYLE_ISLAND_ATTACHED": "אי מוצמד",
+  "BAR_STYLE_ISLAND_ATTACHED": "אי ממורכז מוצמד",
   "WINDOW_ANIMATIONS": "אנימציות חלונות",
   "WINDOW_ANIMATIONS_HINT": "סגנון האנימציה בפתיחה ובסגירה של חלונות.",
   "WIN_ANIM_OPEN": "פתיחה",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "פרישה",
   "WIN_ANIM_ZOOM": "זום",
   "WIN_ANIM_FADE": "דהייה",
-  "BAR_STYLE_FULL": "סרגל מלא",
-  "BAR_STYLE_SIDE_ISLANDS": "איים צדדיים"
+  "BAR_STYLE_FULL": "אי מוצמד בגודל מלא",
+  "BAR_STYLE_SIDE_ISLANDS": "איים מוצמדים"
 }

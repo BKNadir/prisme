@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Överst",
   "BAR_BOTTOM": "Nederst",
   "BAR_STYLE_ISLANDS": "Öar",
-  "BAR_STYLE_UNIFIED": "Lång rad",
+  "BAR_STYLE_UNIFIED": "Ö i full storlek",
   "BAR_STYLE_ISLAND": "Centrerad ö",
-  "BAR_STYLE_ISLAND_ATTACHED": "Fäst ö",
+  "BAR_STYLE_ISLAND_ATTACHED": "Fäst centrerad ö",
   "WINDOW_ANIMATIONS": "Fönsteranimationer",
   "WINDOW_ANIMATIONS_HINT": "Animationsstil när fönster öppnas och stängs.",
   "WIN_ANIM_OPEN": "Öppning",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Utfällning",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Toning",
-  "BAR_STYLE_FULL": "Full rad",
-  "BAR_STYLE_SIDE_ISLANDS": "Sidöar"
+  "BAR_STYLE_FULL": "Fäst ö i full storlek",
+  "BAR_STYLE_SIDE_ISLANDS": "Fästa öar"
 }

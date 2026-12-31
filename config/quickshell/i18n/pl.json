@@ -1332,9 +1332,9 @@
   "BAR_TOP": "U góry",
   "BAR_BOTTOM": "U dołu",
   "BAR_STYLE_ISLANDS": "Wyspy",
-  "BAR_STYLE_UNIFIED": "Długi pasek",
+  "BAR_STYLE_UNIFIED": "Wyspa pełnego rozmiaru",
   "BAR_STYLE_ISLAND": "Wyśrodkowana wyspa",
-  "BAR_STYLE_ISLAND_ATTACHED": "Przypięta wyspa",
+  "BAR_STYLE_ISLAND_ATTACHED": "Przypięta wyśrodkowana wyspa",
   "WINDOW_ANIMATIONS": "Animacje okien",
   "WINDOW_ANIMATIONS_HINT": "Styl animacji przy otwieraniu i zamykaniu okien.",
   "WIN_ANIM_OPEN": "Otwieranie",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Rozwijanie",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Przenikanie",
-  "BAR_STYLE_FULL": "Pełny pasek",
-  "BAR_STYLE_SIDE_ISLANDS": "Wyspy boczne"
+  "BAR_STYLE_FULL": "Przypięta wyspa pełnego rozmiaru",
+  "BAR_STYLE_SIDE_ISLANDS": "Przypięte wyspy"
 }

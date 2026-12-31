@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Sus",
   "BAR_BOTTOM": "Jos",
   "BAR_STYLE_ISLANDS": "Insule",
-  "BAR_STYLE_UNIFIED": "Bară lungă",
+  "BAR_STYLE_UNIFIED": "Insulă de dimensiune completă",
   "BAR_STYLE_ISLAND": "Insulă centrată",
-  "BAR_STYLE_ISLAND_ATTACHED": "Insulă atașată",
+  "BAR_STYLE_ISLAND_ATTACHED": "Insulă centrată atașată",
   "WINDOW_ANIMATIONS": "Animații ferestre",
   "WINDOW_ANIMATIONS_HINT": "Stilul animației la deschiderea și închiderea ferestrelor.",
   "WIN_ANIM_OPEN": "Deschidere",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Desfășurare",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Estompare",
-  "BAR_STYLE_FULL": "Bară completă",
-  "BAR_STYLE_SIDE_ISLANDS": "Insule laterale"
+  "BAR_STYLE_FULL": "Insulă atașată de dimensiune completă",
+  "BAR_STYLE_SIDE_ISLANDS": "Insule atașate"
 }

@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Felül",
   "BAR_BOTTOM": "Alul",
   "BAR_STYLE_ISLANDS": "Szigetek",
-  "BAR_STYLE_UNIFIED": "Hosszú sáv",
+  "BAR_STYLE_UNIFIED": "Teljes méretű sziget",
   "BAR_STYLE_ISLAND": "Középre igazított sziget",
-  "BAR_STYLE_ISLAND_ATTACHED": "Rögzített sziget",
+  "BAR_STYLE_ISLAND_ATTACHED": "Rögzített középre igazított sziget",
   "WINDOW_ANIMATIONS": "Ablakanimációk",
   "WINDOW_ANIMATIONS_HINT": "Az animáció stílusa ablakok megnyitásakor és bezárásakor.",
   "WIN_ANIM_OPEN": "Megnyitás",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Kihajtás",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Áttűnés",
-  "BAR_STYLE_FULL": "Teljes sáv",
-  "BAR_STYLE_SIDE_ISLANDS": "Oldali szigetek"
+  "BAR_STYLE_FULL": "Rögzített teljes méretű sziget",
+  "BAR_STYLE_SIDE_ISLANDS": "Rögzített szigetek"
 }

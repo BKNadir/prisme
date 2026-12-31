@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Зверху",
   "BAR_BOTTOM": "Знизу",
   "BAR_STYLE_ISLANDS": "Острівці",
-  "BAR_STYLE_UNIFIED": "Довга панель",
+  "BAR_STYLE_UNIFIED": "Острів повного розміру",
   "BAR_STYLE_ISLAND": "Центральний острів",
-  "BAR_STYLE_ISLAND_ATTACHED": "Закріплений острів",
+  "BAR_STYLE_ISLAND_ATTACHED": "Закріплений центральний острів",
   "WINDOW_ANIMATIONS": "Анімації вікон",
   "WINDOW_ANIMATIONS_HINT": "Стиль анімації під час відкриття та закриття вікон.",
   "WIN_ANIM_OPEN": "Відкриття",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Розгортання",
   "WIN_ANIM_ZOOM": "Зум",
   "WIN_ANIM_FADE": "Згасання",
-  "BAR_STYLE_FULL": "Повна панель",
-  "BAR_STYLE_SIDE_ISLANDS": "Бічні острови"
+  "BAR_STYLE_FULL": "Закріплений острів повного розміру",
+  "BAR_STYLE_SIDE_ISLANDS": "Закріплені острівці"
 }

@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Atas",
   "BAR_BOTTOM": "Bawah",
   "BAR_STYLE_ISLANDS": "Pulau",
-  "BAR_STYLE_UNIFIED": "Bilah panjang",
+  "BAR_STYLE_UNIFIED": "Pulau ukuran penuh",
   "BAR_STYLE_ISLAND": "Pulau tengah",
-  "BAR_STYLE_ISLAND_ATTACHED": "Pulau menempel",
+  "BAR_STYLE_ISLAND_ATTACHED": "Pulau tengah menempel",
   "WINDOW_ANIMATIONS": "Animasi jendela",
   "WINDOW_ANIMATIONS_HINT": "Gaya animasi saat jendela dibuka dan ditutup.",
   "WIN_ANIM_OPEN": "Membuka",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Terbentang",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Pudar",
-  "BAR_STYLE_FULL": "Bilah penuh",
-  "BAR_STYLE_SIDE_ISLANDS": "Pulau samping"
+  "BAR_STYLE_FULL": "Pulau menempel ukuran penuh",
+  "BAR_STYLE_SIDE_ISLANDS": "Pulau menempel"
 }

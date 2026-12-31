@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Trên",
   "BAR_BOTTOM": "Dưới",
   "BAR_STYLE_ISLANDS": "Các đảo",
-  "BAR_STYLE_UNIFIED": "Thanh dài",
+  "BAR_STYLE_UNIFIED": "Đảo kích thước đầy đủ",
   "BAR_STYLE_ISLAND": "Đảo giữa",
-  "BAR_STYLE_ISLAND_ATTACHED": "Đảo gắn cạnh",
+  "BAR_STYLE_ISLAND_ATTACHED": "Đảo giữa gắn cạnh",
   "WINDOW_ANIMATIONS": "Hoạt ảnh cửa sổ",
   "WINDOW_ANIMATIONS_HINT": "Kiểu hoạt ảnh khi mở và đóng cửa sổ.",
   "WIN_ANIM_OPEN": "Mở",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Trải ra",
   "WIN_ANIM_ZOOM": "Thu phóng",
   "WIN_ANIM_FADE": "Mờ dần",
-  "BAR_STYLE_FULL": "Thanh đầy đủ",
-  "BAR_STYLE_SIDE_ISLANDS": "Đảo hai bên"
+  "BAR_STYLE_FULL": "Đảo gắn cạnh kích thước đầy đủ",
+  "BAR_STYLE_SIDE_ISLANDS": "Các đảo gắn cạnh"
 }

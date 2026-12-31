@@ -1332,9 +1332,9 @@
   "BAR_TOP": "En haut",
   "BAR_BOTTOM": "En bas",
   "BAR_STYLE_ISLANDS": "Îlots",
-  "BAR_STYLE_UNIFIED": "Barre longue",
+  "BAR_STYLE_UNIFIED": "Îlot pleine taille",
   "BAR_STYLE_ISLAND": "Îlot centré",
-  "BAR_STYLE_ISLAND_ATTACHED": "Îlot attaché",
+  "BAR_STYLE_ISLAND_ATTACHED": "Îlot centré rattaché",
   "WINDOW_ANIMATIONS": "Animations des fenêtres",
   "WINDOW_ANIMATIONS_HINT": "Style de l’animation à l’ouverture et à la fermeture des fenêtres.",
   "WIN_ANIM_OPEN": "Ouverture",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Dépliage",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Fondu",
-  "BAR_STYLE_FULL": "Barre pleine",
-  "BAR_STYLE_SIDE_ISLANDS": "Îlots latéraux"
+  "BAR_STYLE_FULL": "Îlot pleine taille rattaché",
+  "BAR_STYLE_SIDE_ISLANDS": "Îlots rattachés"
 }

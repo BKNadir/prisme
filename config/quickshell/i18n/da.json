@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Øverst",
   "BAR_BOTTOM": "Nederst",
   "BAR_STYLE_ISLANDS": "Øer",
-  "BAR_STYLE_UNIFIED": "Lang bjælke",
+  "BAR_STYLE_UNIFIED": "Fuld størrelse ø",
   "BAR_STYLE_ISLAND": "Centreret ø",
-  "BAR_STYLE_ISLAND_ATTACHED": "Fastgjort ø",
+  "BAR_STYLE_ISLAND_ATTACHED": "Fastgjort centreret ø",
   "WINDOW_ANIMATIONS": "Vinduesanimationer",
   "WINDOW_ANIMATIONS_HINT": "Animationsstil når vinduer åbner og lukker.",
   "WIN_ANIM_OPEN": "Åbning",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Udfold",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Toning",
-  "BAR_STYLE_FULL": "Fuld bjælke",
-  "BAR_STYLE_SIDE_ISLANDS": "Sideøer"
+  "BAR_STYLE_FULL": "Fastgjort ø i fuld størrelse",
+  "BAR_STYLE_SIDE_ISLANDS": "Fastgjorte øer"
 }

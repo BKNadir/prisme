@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Top",
   "BAR_BOTTOM": "Bottom",
   "BAR_STYLE_ISLANDS": "Islands",
-  "BAR_STYLE_UNIFIED": "Long bar",
+  "BAR_STYLE_UNIFIED": "Full size island",
   "BAR_STYLE_ISLAND": "Centered island",
-  "BAR_STYLE_ISLAND_ATTACHED": "Attached island",
+  "BAR_STYLE_ISLAND_ATTACHED": "Attached centered island",
   "WINDOW_ANIMATIONS": "Window animations",
   "WINDOW_ANIMATIONS_HINT": "Style of the animation when windows open and close.",
   "WIN_ANIM_OPEN": "Opening",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Unfold",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Fade",
-  "BAR_STYLE_FULL": "Full bar",
-  "BAR_STYLE_SIDE_ISLANDS": "Side islands"
+  "BAR_STYLE_FULL": "Attached full size island",
+  "BAR_STYLE_SIDE_ISLANDS": "Attached islands"
 }

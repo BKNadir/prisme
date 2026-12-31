@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Boven",
   "BAR_BOTTOM": "Onder",
   "BAR_STYLE_ISLANDS": "Eilanden",
-  "BAR_STYLE_UNIFIED": "Lange balk",
+  "BAR_STYLE_UNIFIED": "Eiland op volledige grootte",
   "BAR_STYLE_ISLAND": "Gecentreerd eiland",
-  "BAR_STYLE_ISLAND_ATTACHED": "Vastgezet eiland",
+  "BAR_STYLE_ISLAND_ATTACHED": "Vastgezet gecentreerd eiland",
   "WINDOW_ANIMATIONS": "Vensteranimaties",
   "WINDOW_ANIMATIONS_HINT": "Animatiestijl wanneer vensters openen en sluiten.",
   "WIN_ANIM_OPEN": "Openen",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Ontvouwen",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Vervagen",
-  "BAR_STYLE_FULL": "Volle balk",
-  "BAR_STYLE_SIDE_ISLANDS": "Zij-eilanden"
+  "BAR_STYLE_FULL": "Vastgezet eiland op volledige grootte",
+  "BAR_STYLE_SIDE_ISLANDS": "Vastgezette eilanden"
 }

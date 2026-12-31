@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Üst",
   "BAR_BOTTOM": "Alt",
   "BAR_STYLE_ISLANDS": "Adalar",
-  "BAR_STYLE_UNIFIED": "Uzun çubuk",
+  "BAR_STYLE_UNIFIED": "Tam boyutlu ada",
   "BAR_STYLE_ISLAND": "Ortalanmış ada",
-  "BAR_STYLE_ISLAND_ATTACHED": "Sabit ada",
+  "BAR_STYLE_ISLAND_ATTACHED": "Sabit ortalanmış ada",
   "WINDOW_ANIMATIONS": "Pencere animasyonları",
   "WINDOW_ANIMATIONS_HINT": "Pencereler açılırken ve kapanırken kullanılan animasyon stili.",
   "WIN_ANIM_OPEN": "Açılış",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Yayılma",
   "WIN_ANIM_ZOOM": "Yakınlaştır",
   "WIN_ANIM_FADE": "Solma",
-  "BAR_STYLE_FULL": "Tam çubuk",
-  "BAR_STYLE_SIDE_ISLANDS": "Yan adalar"
+  "BAR_STYLE_FULL": "Sabit tam boyutlu ada",
+  "BAR_STYLE_SIDE_ISLANDS": "Sabit adalar"
 }

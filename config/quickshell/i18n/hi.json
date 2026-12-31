@@ -1332,9 +1332,9 @@
   "BAR_TOP": "ऊपर",
   "BAR_BOTTOM": "नीचे",
   "BAR_STYLE_ISLANDS": "द्वीप",
-  "BAR_STYLE_UNIFIED": "लंबा बार",
+  "BAR_STYLE_UNIFIED": "पूर्ण आकार का द्वीप",
   "BAR_STYLE_ISLAND": "केंद्रित द्वीप",
-  "BAR_STYLE_ISLAND_ATTACHED": "जुड़ा हुआ द्वीप",
+  "BAR_STYLE_ISLAND_ATTACHED": "जुड़ा हुआ केंद्रित द्वीप",
   "WINDOW_ANIMATIONS": "विंडो एनिमेशन",
   "WINDOW_ANIMATIONS_HINT": "विंडो खुलने और बंद होने पर एनिमेशन का स्टाइल।",
   "WIN_ANIM_OPEN": "खुलना",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "फैलाव",
   "WIN_ANIM_ZOOM": "ज़ूम",
   "WIN_ANIM_FADE": "फ़ेड",
-  "BAR_STYLE_FULL": "पूरी बार",
-  "BAR_STYLE_SIDE_ISLANDS": "साइड आइलैंड"
+  "BAR_STYLE_FULL": "जुड़ा हुआ पूर्ण आकार का द्वीप",
+  "BAR_STYLE_SIDE_ISLANDS": "जुड़े हुए द्वीप"
 }

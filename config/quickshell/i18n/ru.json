@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Сверху",
   "BAR_BOTTOM": "Снизу",
   "BAR_STYLE_ISLANDS": "Островки",
-  "BAR_STYLE_UNIFIED": "Длинная панель",
+  "BAR_STYLE_UNIFIED": "Остров полного размера",
   "BAR_STYLE_ISLAND": "Центральный остров",
-  "BAR_STYLE_ISLAND_ATTACHED": "Закреплённый остров",
+  "BAR_STYLE_ISLAND_ATTACHED": "Закреплённый центральный остров",
   "WINDOW_ANIMATIONS": "Анимации окон",
   "WINDOW_ANIMATIONS_HINT": "Стиль анимации при открытии и закрытии окон.",
   "WIN_ANIM_OPEN": "Открытие",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Раскрытие",
   "WIN_ANIM_ZOOM": "Зум",
   "WIN_ANIM_FADE": "Затухание",
-  "BAR_STYLE_FULL": "Полная панель",
-  "BAR_STYLE_SIDE_ISLANDS": "Боковые острова"
+  "BAR_STYLE_FULL": "Закреплённый остров полного размера",
+  "BAR_STYLE_SIDE_ISLANDS": "Закреплённые островки"
 }

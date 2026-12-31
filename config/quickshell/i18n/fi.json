@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Ylhäällä",
   "BAR_BOTTOM": "Alhaalla",
   "BAR_STYLE_ISLANDS": "Saarekkeet",
-  "BAR_STYLE_UNIFIED": "Pitkä palkki",
+  "BAR_STYLE_UNIFIED": "Täysikokoinen saareke",
   "BAR_STYLE_ISLAND": "Keskitetty saareke",
-  "BAR_STYLE_ISLAND_ATTACHED": "Kiinnitetty saareke",
+  "BAR_STYLE_ISLAND_ATTACHED": "Kiinnitetty keskitetty saareke",
   "WINDOW_ANIMATIONS": "Ikkuna-animaatiot",
   "WINDOW_ANIMATIONS_HINT": "Animaatiotyyli, kun ikkunat avautuvat ja sulkeutuvat.",
   "WIN_ANIM_OPEN": "Avautuminen",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Avautuminen",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Häivytys",
-  "BAR_STYLE_FULL": "Koko palkki",
-  "BAR_STYLE_SIDE_ISLANDS": "Sivusaaret"
+  "BAR_STYLE_FULL": "Kiinnitetty täysikokoinen saareke",
+  "BAR_STYLE_SIDE_ISLANDS": "Kiinnitetyt saarekkeet"
 }

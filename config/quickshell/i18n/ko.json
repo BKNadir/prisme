@@ -1332,9 +1332,9 @@
   "BAR_TOP": "위",
   "BAR_BOTTOM": "아래",
   "BAR_STYLE_ISLANDS": "섬",
-  "BAR_STYLE_UNIFIED": "긴 바",
+  "BAR_STYLE_UNIFIED": "전체 크기 섬",
   "BAR_STYLE_ISLAND": "중앙 섬",
-  "BAR_STYLE_ISLAND_ATTACHED": "고정된 섬",
+  "BAR_STYLE_ISLAND_ATTACHED": "고정된 중앙 섬",
   "WINDOW_ANIMATIONS": "창 애니메이션",
   "WINDOW_ANIMATIONS_HINT": "창을 열고 닫을 때의 애니메이션 스타일입니다.",
   "WIN_ANIM_OPEN": "열기",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "펼치기",
   "WIN_ANIM_ZOOM": "줌",
   "WIN_ANIM_FADE": "페이드",
-  "BAR_STYLE_FULL": "전체 바",
-  "BAR_STYLE_SIDE_ISLANDS": "측면 아일랜드"
+  "BAR_STYLE_FULL": "고정된 전체 크기 섬",
+  "BAR_STYLE_SIDE_ISLANDS": "고정된 섬들"
 }

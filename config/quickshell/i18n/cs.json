@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Nahoře",
   "BAR_BOTTOM": "Dole",
   "BAR_STYLE_ISLANDS": "Ostrovy",
-  "BAR_STYLE_UNIFIED": "Dlouhá lišta",
+  "BAR_STYLE_UNIFIED": "Ostrov plné velikosti",
   "BAR_STYLE_ISLAND": "Středový ostrov",
-  "BAR_STYLE_ISLAND_ATTACHED": "Připnutý ostrov",
+  "BAR_STYLE_ISLAND_ATTACHED": "Připnutý středový ostrov",
   "WINDOW_ANIMATIONS": "Animace oken",
   "WINDOW_ANIMATIONS_HINT": "Styl animace při otevírání a zavírání oken.",
   "WIN_ANIM_OPEN": "Otevírání",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Rozbalení",
   "WIN_ANIM_ZOOM": "Přiblížení",
   "WIN_ANIM_FADE": "Prolnutí",
-  "BAR_STYLE_FULL": "Celá lišta",
-  "BAR_STYLE_SIDE_ISLANDS": "Boční ostrovy"
+  "BAR_STYLE_FULL": "Připnutý ostrov plné velikosti",
+  "BAR_STYLE_SIDE_ISLANDS": "Připnuté ostrovy"
 }

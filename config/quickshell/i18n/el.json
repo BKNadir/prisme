@@ -1332,9 +1332,9 @@
   "BAR_TOP": "Πάνω",
   "BAR_BOTTOM": "Κάτω",
   "BAR_STYLE_ISLANDS": "Νησιά",
-  "BAR_STYLE_UNIFIED": "Μακριά γραμμή",
+  "BAR_STYLE_UNIFIED": "Νησί πλήρους μεγέθους",
   "BAR_STYLE_ISLAND": "Κεντρικό νησί",
-  "BAR_STYLE_ISLAND_ATTACHED": "Στερεωμένο νησί",
+  "BAR_STYLE_ISLAND_ATTACHED": "Στερεωμένο κεντρικό νησί",
   "WINDOW_ANIMATIONS": "Κινήσεις παραθύρων",
   "WINDOW_ANIMATIONS_HINT": "Στυλ κίνησης όταν ανοίγουν και κλείνουν τα παράθυρα.",
   "WIN_ANIM_OPEN": "Άνοιγμα",
@@ -1344,6 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Ξεδίπλωμα",
   "WIN_ANIM_ZOOM": "Ζουμ",
   "WIN_ANIM_FADE": "Σβήσιμο",
-  "BAR_STYLE_FULL": "Πλήρης γραμμή",
-  "BAR_STYLE_SIDE_ISLANDS": "Πλευρικά νησιά"
+  "BAR_STYLE_FULL": "Στερεωμένο νησί πλήρους μεγέθους",
+  "BAR_STYLE_SIDE_ISLANDS": "Στερεωμένα νησιά"
 }
