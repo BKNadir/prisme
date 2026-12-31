@@ -61,16 +61,8 @@ PanelWindow {
     Glass {
         id: singleBar
         visible: bar.unified
-        anchors {
-            left: parent.left
-            right: parent.right
-            top: bar.atBottom ? undefined : parent.top
-            bottom: bar.atBottom ? parent.bottom : undefined
-            leftMargin: Theme.gap
-            rightMargin: Theme.gap
-            topMargin: bar.atBottom ? 0 : Theme.gap
-            bottomMargin: bar.atBottom ? Theme.gap : 0
-        }
+        anchors { left: parent.left; right: parent.right; leftMargin: Theme.gap; rightMargin: Theme.gap }
+        y: bar.atBottom ? bar.height - Theme.gap - Theme.barHeight : Theme.gap
         height: Theme.barHeight
         radius: height / 2
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
@@ -102,11 +94,8 @@ PanelWindow {
         bare: bar.unified
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         anchors.left: parent.left
-        anchors.top: bar.atBottom ? undefined : parent.top
-        anchors.bottom: bar.atBottom ? parent.bottom : undefined
         anchors.leftMargin: Theme.gap
-        anchors.topMargin: bar.atBottom ? 0 : Theme.gap
-        anchors.bottomMargin: bar.atBottom ? Theme.gap : 0
+        y: bar.atBottom ? bar.height - Theme.gap - Theme.barHeight : Theme.gap
         height: Theme.barHeight
         width: leftRow.implicitWidth + 14
         radius: height / 2
@@ -313,10 +302,7 @@ PanelWindow {
         bare: bar.unified
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: bar.atBottom ? undefined : parent.top
-        anchors.bottom: bar.atBottom ? parent.bottom : undefined
-        anchors.topMargin: bar.atBottom ? 0 : Theme.gap
-        anchors.bottomMargin: bar.atBottom ? Theme.gap : 0
+        y: bar.atBottom ? bar.height - Theme.gap - Theme.barHeight : Theme.gap
         height: Theme.barHeight
         width: centerRow.implicitWidth + 32
         radius: height / 2
@@ -492,11 +478,8 @@ PanelWindow {
         bare: bar.unified
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
         anchors.right: parent.right
-        anchors.top: bar.atBottom ? undefined : parent.top
-        anchors.bottom: bar.atBottom ? parent.bottom : undefined
         anchors.rightMargin: Theme.gap
-        anchors.topMargin: bar.atBottom ? 0 : Theme.gap
-        anchors.bottomMargin: bar.atBottom ? Theme.gap : 0
+        y: bar.atBottom ? bar.height - Theme.gap - Theme.barHeight : Theme.gap
         height: Theme.barHeight
         width: rightRow.implicitWidth + 12
         radius: height / 2
