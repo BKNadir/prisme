@@ -190,7 +190,7 @@ Elles arrivent sur l'écran que vous utilisez, à l'endroit choisi : un coin ou 
 
 ### Les réglages
 
-Tout se règle dans une seule fenêtre : réseau et VPN, Bluetooth, imprimantes, écrans, son, énergie et limite de charge, clavier, souris, applications par défaut et au démarrage, comptes, stockage, accessibilité, raccourcis…
+Tout se règle dans une seule fenêtre : réseau et VPN, Bluetooth, imprimantes, écrans, son, énergie et limite de charge, clavier, souris, applications par défaut et au démarrage, comptes, stockage, accessibilité, raccourcis… Apparence regroupe les six styles de fenêtres, les palettes d’accentuation, les animations d’ouverture et de fermeture des fenêtres (Pop, Zoom, Fondu, Glissement, Dépliage, Aucune) avec un aperçu en direct, et les six styles de barre.
 
 ![Réglages](docs/screenshots/settings-appearance.webp)
 
@@ -246,8 +246,10 @@ Dans l'autre sens, Remmina (RDP, VNC et SSH) est proposé à l'installation. Une
 
 Les **canaux virtuels** sont désactivés par défaut ; active-les dans Réglages → Son. Ils sont rangés en deux catégories, façon Wave Link :
 
-- **Lecture** : chaque canal (Système, Jeux, Discussion, Navigateur, Média…) est un périphérique de sortie audio pour tes applications. Règle ce que tu entends et, pour chaque canal d'enregistrement, le niveau envoyé dans son mix. Le bouton Applications indique combien d'applications utilisent le canal ; un clic ouvre la fenêtre Applications pour les voir et en ajouter ou en retirer. Un canal d'enregistrement peut aussi être choisi parmi les sorties d'un canal : son son y arrive alors comme sur un périphérique.
+- **Lecture** : chaque canal (Système, Jeux, Discussion, Navigateur, Média…) est un périphérique de sortie audio pour tes applications. Règle ce que tu entends et, pour chaque canal d'enregistrement, le niveau envoyé dans son mix. Un canal d'enregistrement peut aussi être choisi parmi les sorties d'un canal de lecture : son son y arrive alors comme sur un périphérique.
 - **Enregistrement** : chaque canal est un micro virtuel (« Stream » par défaut) et son propre périphérique de lecture. Dans OBS ou Discord, choisis « Stream » comme micro ; tu peux ajouter d'autres canaux d'enregistrement et leur donner des entrées micro.
+
+Le bouton **Applications** de chaque canal de lecture indique combien d'applications l'utilisent. Un clic ouvre la fenêtre Applications : les applications du canal (avec celles qui jouent en ce moment), un bouton pour retirer chacune, et une recherche pour en ajouter d'autres à la liste.
 
 Une **réduction de bruit** du micro (menu Son, sous le micro) enlève le bruit autour de toi et ce que joue le PC, pour toutes les applications qui utilisent le micro habituel. Elle est éteinte au départ.
 

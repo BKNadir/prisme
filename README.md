@@ -188,7 +188,7 @@ They come on the screen you are using, at the place you choose: a corner, or the
 
 ### Settings
 
-Everything is set in a single window: network and VPN, Bluetooth, printers, screens, sound, power and charge limit, keyboard, mouse, default and startup applications, accounts, storage, accessibility, shortcuts…
+Everything is set in a single window: network and VPN, Bluetooth, printers, screens, sound, power and charge limit, keyboard, mouse, default and startup applications, accounts, storage, accessibility, shortcuts… Appearance includes the six window styles, accent palettes, window opening/closing animations (Pop, Zoom, Fade, Slide, Unfold, None) with a live preview, and the six bar styles.
 
 ![Settings](docs/screenshots/settings-appearance.webp)
 
@@ -244,8 +244,10 @@ To go the other way, Remmina (RDP, VNC and SSH) is offered at installation. Once
 
 **Virtual channels** are off by default; switch them on in Settings → Sound. They are grouped in two categories, Wave Link style:
 
-- **Playback**: each channel (System, Games, Chat, Browser, Media…) is an audio output device for your apps. Set what you hear and, for each recording channel, how much is sent into its mix. The Applications row button shows how many apps use the channel; clicking it opens the Applications window to see them and add or remove others. A recording channel can also be chosen among a channel's outputs: its sound then goes to that recording channel like to a device.
+- **Playback**: each channel (System, Games, Chat, Browser, Media…) is an audio output device for your apps. Set what you hear and, for each recording channel, how much is sent into its mix. A recording channel can also be chosen among the outputs of a playback channel: its sound then goes to that recording channel like to a device.
 - **Recording**: each channel is a virtual microphone ("Stream" by default) and its own playback device. In OBS or Discord, choose "Stream" as the microphone; you can add more recording channels and give them microphone inputs.
+
+The **Applications** button of each playback channel shows how many apps use it. Click it to open the Applications window: the apps in the channel (with those playing now), a button to remove each, and a search to add other apps to the list.
 
 A microphone **noise reduction** (Sound menu, under the microphone) removes the noise around you and what the PC plays, for every app that uses the usual microphone. It is off at first.
 
