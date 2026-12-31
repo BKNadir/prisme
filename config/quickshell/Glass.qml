@@ -11,6 +11,15 @@ Rectangle {
     // Fills a window of the compositor, which already draws its outline and rounds its corners.
     property bool framed: false
     property bool bare: false           // no background or border: drawn by a parent bar
+    // Optional per-corner radii (-1 keeps the common radius)
+    property real cornerTopLeft: -1
+    property real cornerTopRight: -1
+    property real cornerBottomRight: -1
+    property real cornerBottomLeft: -1
+    readonly property real rTL: cornerTopLeft >= 0 ? cornerTopLeft : radius
+    readonly property real rTR: cornerTopRight >= 0 ? cornerTopRight : radius
+    readonly property real rBR: cornerBottomRight >= 0 ? cornerBottomRight : radius
+    readonly property real rBL: cornerBottomLeft >= 0 ? cornerBottomLeft : radius
     property string styleOverride: ""     // preview cards in the settings
 
     readonly property string screenName: QsWindow.window?.screen?.name ?? ""
@@ -21,6 +30,10 @@ Rectangle {
     readonly property real baseAlpha: (Settings.data.transparency ?? 0.58) + (strong ? 0.22 : 0)
 
     radius: framed ? 0 : (style === "retro" ? Math.min(6, Theme.radiusLg) : Theme.radiusLg)
+    topLeftRadius: rTL
+    topRightRadius: rTR
+    bottomLeftRadius: rBL
+    bottomRightRadius: rBR
     color: {
         if (root.bare) return "transparent";
         if (black) return "#000000";
@@ -49,7 +62,10 @@ Rectangle {
     // Aurore : voile dégradé aux deux couleurs d'accent
     Rectangle {
         anchors.fill: parent
-        radius: root.radius
+        topLeftRadius: root.rTL
+        topRightRadius: root.rTR
+        bottomLeftRadius: root.rBL
+        bottomRightRadius: root.rBR
         visible: !root.bare && root.style === "aurora" && !root.black
         gradient: Gradient {
             orientation: Gradient.Horizontal
@@ -62,7 +78,11 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         anchors.margins: root.style === "retro" ? 4 : 3
-        radius: Math.max(0, root.radius - (root.style === "retro" ? 4 : 3))
+        readonly property real inset: root.style === "retro" ? 4 : 3
+        topLeftRadius: Math.max(0, root.rTL - inset)
+        topRightRadius: Math.max(0, root.rTR - inset)
+        bottomLeftRadius: Math.max(0, root.rBL - inset)
+        bottomRightRadius: Math.max(0, root.rBR - inset)
         color: "transparent"
         visible: !root.bare && (root.style === "neon" || root.style === "retro")
         border.width: 1
@@ -75,7 +95,10 @@ Rectangle {
     Rectangle {
         anchors.fill: parent
         anchors.margins: root.border.width
-        radius: Math.max(0, root.radius - 1)
+        topLeftRadius: Math.max(0, root.rTL - 1)
+        topRightRadius: Math.max(0, root.rTR - 1)
+        bottomLeftRadius: Math.max(0, root.rBL - 1)
+        bottomRightRadius: Math.max(0, root.rBR - 1)
         visible: !root.bare && root.style !== "solid" && root.style !== "retro" && root.style !== "minimal"
         gradient: Gradient {
             GradientStop {

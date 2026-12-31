@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Một thanh dài",
   "BAR_SINGLE_HINT": "Một thanh liền mạch trên toàn bộ chiều rộng hoặc các đảo riêng như trước.",
   "BAR_TOP": "Trên",
-  "BAR_BOTTOM": "Dưới"
+  "BAR_BOTTOM": "Dưới",
+  "BAR_STYLE_ISLANDS": "Các đảo",
+  "BAR_STYLE_UNIFIED": "Thanh dài",
+  "BAR_STYLE_ISLAND": "Đảo giữa",
+  "BAR_STYLE_EDGE": "Mép",
+  "BAR_STYLE_CONVEX": "Lồi"
 }

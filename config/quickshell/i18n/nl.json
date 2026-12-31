@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Eén lange balk",
   "BAR_SINGLE_HINT": "Eén doorlopende balk over de hele breedte of aparte eilanden zoals vroeger.",
   "BAR_TOP": "Boven",
-  "BAR_BOTTOM": "Onder"
+  "BAR_BOTTOM": "Onder",
+  "BAR_STYLE_ISLANDS": "Eilanden",
+  "BAR_STYLE_UNIFIED": "Lange balk",
+  "BAR_STYLE_ISLAND": "Gecentreerd eiland",
+  "BAR_STYLE_EDGE": "Rand",
+  "BAR_STYLE_CONVEX": "Convex"
 }

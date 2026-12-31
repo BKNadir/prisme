@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "하나의 긴 바",
   "BAR_SINGLE_HINT": "전체 너비를 채우는 하나의 연속 바 또는 이전처럼 분리된 섬.",
   "BAR_TOP": "위",
-  "BAR_BOTTOM": "아래"
+  "BAR_BOTTOM": "아래",
+  "BAR_STYLE_ISLANDS": "섬",
+  "BAR_STYLE_UNIFIED": "긴 바",
+  "BAR_STYLE_ISLAND": "중앙 섬",
+  "BAR_STYLE_EDGE": "가장자리",
+  "BAR_STYLE_CONVEX": "볼록"
 }

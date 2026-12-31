@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Eine lange Leiste",
   "BAR_SINGLE_HINT": "Eine durchgehende Leiste über die ganze Breite oder getrennte Inseln wie bisher.",
   "BAR_TOP": "Oben",
-  "BAR_BOTTOM": "Unten"
+  "BAR_BOTTOM": "Unten",
+  "BAR_STYLE_ISLANDS": "Inseln",
+  "BAR_STYLE_UNIFIED": "Lange Leiste",
+  "BAR_STYLE_ISLAND": "Zentrierte Insel",
+  "BAR_STYLE_EDGE": "Rand",
+  "BAR_STYLE_CONVEX": "Konvex"
 }

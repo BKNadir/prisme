@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "פס ארוך אחד",
   "BAR_SINGLE_HINT": "פס רציף אחד לאורך כל הרוחב או איים נפרדים כמו קודם.",
   "BAR_TOP": "למעלה",
-  "BAR_BOTTOM": "למטה"
+  "BAR_BOTTOM": "למטה",
+  "BAR_STYLE_ISLANDS": "איים",
+  "BAR_STYLE_UNIFIED": "פס ארוך",
+  "BAR_STYLE_ISLAND": "אי ממורכז",
+  "BAR_STYLE_EDGE": "קצה",
+  "BAR_STYLE_CONVEX": "קמור"
 }

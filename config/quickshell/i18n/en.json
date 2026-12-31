@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Single long bar",
   "BAR_SINGLE_HINT": "One continuous bar across the width, or separate islands as before.",
   "BAR_TOP": "Top",
-  "BAR_BOTTOM": "Bottom"
+  "BAR_BOTTOM": "Bottom",
+  "BAR_STYLE_ISLANDS": "Islands",
+  "BAR_STYLE_UNIFIED": "Long bar",
+  "BAR_STYLE_ISLAND": "Centered island",
+  "BAR_STYLE_EDGE": "Edge",
+  "BAR_STYLE_CONVEX": "Convex"
 }

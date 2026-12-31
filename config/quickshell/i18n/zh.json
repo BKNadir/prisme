@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "单条长栏",
   "BAR_SINGLE_HINT": "横跨整个宽度的一条连续栏，或像以前一样分开的岛。",
   "BAR_TOP": "顶部",
-  "BAR_BOTTOM": "底部"
+  "BAR_BOTTOM": "底部",
+  "BAR_STYLE_ISLANDS": "岛屿",
+  "BAR_STYLE_UNIFIED": "长栏",
+  "BAR_STYLE_ISLAND": "居中岛",
+  "BAR_STYLE_EDGE": "边缘",
+  "BAR_STYLE_CONVEX": "凸形"
 }

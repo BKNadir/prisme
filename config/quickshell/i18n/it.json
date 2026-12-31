@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Una sola barra lunga",
   "BAR_SINGLE_HINT": "Una barra continua su tutta la larghezza o isole separate come prima.",
   "BAR_TOP": "In alto",
-  "BAR_BOTTOM": "In basso"
+  "BAR_BOTTOM": "In basso",
+  "BAR_STYLE_ISLANDS": "Isole",
+  "BAR_STYLE_UNIFIED": "Barra lunga",
+  "BAR_STYLE_ISLAND": "Isola centrale",
+  "BAR_STYLE_EDGE": "Bordo",
+  "BAR_STYLE_CONVEX": "Convesso"
 }

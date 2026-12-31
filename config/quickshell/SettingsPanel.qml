@@ -164,6 +164,13 @@ Column {
         { id: "minimal", label: I18n.t("STYLE_MINIMAL") },
         { id: "aurora",  label: I18n.t("STYLE_AURORA") }
     ]
+    readonly property var barStyleChoices: [
+        { id: "islands", label: I18n.t("BAR_STYLE_ISLANDS") },
+        { id: "unified", label: I18n.t("BAR_STYLE_UNIFIED") },
+        { id: "island",  label: I18n.t("BAR_STYLE_ISLAND") },
+        { id: "edge",    label: I18n.t("BAR_STYLE_EDGE") },
+        { id: "convex",  label: I18n.t("BAR_STYLE_CONVEX") }
+    ]
 
     component Swatch: Item {
         id: sw
@@ -496,12 +503,20 @@ Column {
                 currentIndex: root.s.barPosition === "bottom" ? 1 : 0
                 onSelected: i => root.s.barPosition = i === 0 ? "top" : "bottom"
             }
-            SwitchRow {
-                icon: "󰕮"
-                label: I18n.t("BAR_SINGLE")
-                hint: I18n.t("BAR_SINGLE_HINT")
-                checked: root.s.barMode === "unified"
-                onToggled: root.s.barMode = root.s.barMode === "unified" ? "islands" : "unified"
+            Flow {
+                width: root.width
+                spacing: 8
+                Repeater {
+                    model: root.barStyleChoices
+                    delegate: BarStyleCard {
+                        required property var modelData
+                        width: (root.width - 16) / 3
+                        styleId: modelData.id
+                        label: modelData.label
+                        selected: (root.s.barMode ?? "islands") === modelData.id
+                        onPicked: root.s.barMode = modelData.id
+                    }
+                }
             }
             SwitchRow {
                 icon: "󰎈"

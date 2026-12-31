@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Én lang bjælke",
   "BAR_SINGLE_HINT": "Én sammenhængende bjælke over hele bredden eller adskilte øer som før.",
   "BAR_TOP": "Øverst",
-  "BAR_BOTTOM": "Nederst"
+  "BAR_BOTTOM": "Nederst",
+  "BAR_STYLE_ISLANDS": "Øer",
+  "BAR_STYLE_UNIFIED": "Lang bjælke",
+  "BAR_STYLE_ISLAND": "Centreret ø",
+  "BAR_STYLE_EDGE": "Kant",
+  "BAR_STYLE_CONVEX": "Konveks"
 }

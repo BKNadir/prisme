@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "एक लंबा बार",
   "BAR_SINGLE_HINT": "पूरी चौड़ाई में एक सतत बार या पहले जैसे अलग द्वीप।",
   "BAR_TOP": "ऊपर",
-  "BAR_BOTTOM": "नीचे"
+  "BAR_BOTTOM": "नीचे",
+  "BAR_STYLE_ISLANDS": "द्वीप",
+  "BAR_STYLE_UNIFIED": "लंबा बार",
+  "BAR_STYLE_ISLAND": "केंद्रित द्वीप",
+  "BAR_STYLE_EDGE": "किनारा",
+  "BAR_STYLE_CONVEX": "उत्तल"
 }

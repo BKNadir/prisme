@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Yksi pitkä palkki",
   "BAR_SINGLE_HINT": "Yksi yhtenäinen palkki koko leveydeltä tai erilliset saarekkeet kuten ennen.",
   "BAR_TOP": "Ylhäällä",
-  "BAR_BOTTOM": "Alhaalla"
+  "BAR_BOTTOM": "Alhaalla",
+  "BAR_STYLE_ISLANDS": "Saarekkeet",
+  "BAR_STYLE_UNIFIED": "Pitkä palkki",
+  "BAR_STYLE_ISLAND": "Keskitetty saareke",
+  "BAR_STYLE_EDGE": "Reuna",
+  "BAR_STYLE_CONVEX": "Kupera"
 }

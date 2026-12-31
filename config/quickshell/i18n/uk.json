@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Одна довга панель",
   "BAR_SINGLE_HINT": "Одна суцільна панель на всю ширину або окремі острівці, як раніше.",
   "BAR_TOP": "Зверху",
-  "BAR_BOTTOM": "Знизу"
+  "BAR_BOTTOM": "Знизу",
+  "BAR_STYLE_ISLANDS": "Острівці",
+  "BAR_STYLE_UNIFIED": "Довга панель",
+  "BAR_STYLE_ISLAND": "Центральний острів",
+  "BAR_STYLE_EDGE": "Край",
+  "BAR_STYLE_CONVEX": "Опуклий"
 }

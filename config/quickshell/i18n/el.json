@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Μία μακριά γραμμή",
   "BAR_SINGLE_HINT": "Μία συνεχόμενη γραμμή σε όλο το πλάτος ή ξεχωριστά νησιά όπως πριν.",
   "BAR_TOP": "Πάνω",
-  "BAR_BOTTOM": "Κάτω"
+  "BAR_BOTTOM": "Κάτω",
+  "BAR_STYLE_ISLANDS": "Νησιά",
+  "BAR_STYLE_UNIFIED": "Μακριά γραμμή",
+  "BAR_STYLE_ISLAND": "Κεντρικό νησί",
+  "BAR_STYLE_EDGE": "Άκρη",
+  "BAR_STYLE_CONVEX": "Κυρτό"
 }

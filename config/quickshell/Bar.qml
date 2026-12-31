@@ -15,7 +15,18 @@ PanelWindow {
     id: bar
 
     readonly property bool atBottom: Theme.barBottom
+    readonly property string mode: Theme.barMode
     readonly property bool unified: Theme.barUnified
+    readonly property bool edge: Theme.barEdge
+    readonly property bool convex: Theme.barConvex
+    readonly property bool grouped: Theme.barGrouped
+    readonly property bool longSurface: bar.unified || bar.edge
+    readonly property bool flush: bar.edge || bar.convex
+    readonly property int surfaceH: flush ? Theme.barHeight + Theme.gap : Theme.barHeight
+    readonly property int surfaceY: atBottom
+        ? (flush ? height - surfaceH : height - Theme.gap - Theme.barHeight)
+        : (flush ? 0 : Theme.gap)
+    readonly property int contentY: surfaceY + Math.round((surfaceH - Theme.barHeight) / 2)
     anchors { left: true; right: true; top: !bar.atBottom; bottom: bar.atBottom }
     // The compositor adds the same gap under the reserved zone; the window is a little taller for the pixel shift.
     implicitHeight: Theme.barHeight + Theme.gap + 4
@@ -48,7 +59,7 @@ PanelWindow {
     // Seuls les îlots captent la souris ; les espaces entre eux laissent passer les clics.
     // The whole bar while a tray icon is dragged: it would be let go as soon as the pointer leaves the island.
     property bool trayDragging: false
-    mask: covered ? noMask : trayDragging ? null : (bar.unified ? singleMask : islandsMask)
+    mask: covered ? noMask : trayDragging ? null : (bar.longSurface ? singleMask : islandsMask)
     Region { id: singleMask; Region { item: singleBar } }
     Region {
         id: islandsMask
@@ -57,14 +68,20 @@ PanelWindow {
         Region { item: rightIsland }
     }
 
-    // One long bar: the same content in a single full-width surface (the islands become bare inside it)
+    // One long surface (floating capsule, or flush bar attached to the screen edge)
     Glass {
         id: singleBar
-        visible: bar.unified
-        anchors { left: parent.left; right: parent.right; leftMargin: Theme.gap; rightMargin: Theme.gap }
-        y: bar.atBottom ? bar.height - Theme.gap - Theme.barHeight : Theme.gap
-        height: Theme.barHeight
-        radius: height / 2
+        visible: bar.longSurface
+        strong: bar.edge
+        x: bar.edge ? 0 : Theme.gap
+        width: bar.edge ? bar.width : bar.width - 2 * Theme.gap
+        y: bar.edge ? bar.surfaceY : bar.contentY
+        height: bar.edge ? bar.surfaceH : Theme.barHeight
+        radius: bar.edge ? Theme.radiusLg : height / 2
+        cornerTopLeft: bar.edge ? (bar.atBottom ? radius : 0) : -1
+        cornerTopRight: bar.edge ? (bar.atBottom ? radius : 0) : -1
+        cornerBottomLeft: bar.edge ? (bar.atBottom ? 0 : radius) : -1
+        cornerBottomRight: bar.edge ? (bar.atBottom ? 0 : radius) : -1
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
     }
 
@@ -91,14 +108,18 @@ PanelWindow {
                 ShellState.leftIslandShot = null;
             }
         }
-        bare: bar.unified
+        bare: bar.longSurface
+        strong: bar.convex || bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        anchors.left: parent.left
-        anchors.leftMargin: Theme.gap
-        y: bar.atBottom ? bar.height - Theme.gap - Theme.barHeight : Theme.gap
-        height: Theme.barHeight
-        width: leftRow.implicitWidth + 14
+        x: bar.grouped ? Math.max(Theme.gap, centerIsland.x - width - 10) : (bar.convex ? 0 : Theme.gap)
+        y: bar.convex ? bar.surfaceY : bar.contentY
+        height: bar.convex ? bar.surfaceH : Theme.barHeight
+        width: leftRow.implicitWidth + (bar.convex ? Theme.gap + 14 : 14)
         radius: height / 2
+        cornerTopLeft: bar.convex ? 0 : -1
+        cornerTopRight: bar.convex ? (bar.atBottom ? Theme.radiusLg : 0) : -1
+        cornerBottomLeft: bar.convex ? 0 : -1
+        cornerBottomRight: bar.convex ? (bar.atBottom ? 0 : Theme.radiusLg) : -1
         Behavior on width {
             enabled: Theme.animOn
             SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
@@ -109,7 +130,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
-            anchors.leftMargin: 4       // the launcher has its own room around it, the badge has none
+            anchors.leftMargin: bar.convex ? Theme.gap + 4 : 4       // the launcher has its own room around it, the badge has none
             spacing: 6
 
             BarItem {
@@ -299,13 +320,18 @@ PanelWindow {
                 ShellState.centerIslandShot = null;
             }
         }
-        bare: bar.unified
+        bare: bar.longSurface
+        strong: bar.convex || bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: bar.atBottom ? bar.height - Theme.gap - Theme.barHeight : Theme.gap
-        height: Theme.barHeight
+        x: (bar.width - width) / 2
+        y: bar.convex ? bar.surfaceY : bar.contentY
+        height: bar.convex ? bar.surfaceH : Theme.barHeight
         width: centerRow.implicitWidth + 32
         radius: height / 2
+        cornerTopLeft: bar.convex ? (bar.atBottom ? Theme.radiusLg : 0) : -1
+        cornerTopRight: bar.convex ? (bar.atBottom ? Theme.radiusLg : 0) : -1
+        cornerBottomLeft: bar.convex ? (bar.atBottom ? 0 : Theme.radiusLg) : -1
+        cornerBottomRight: bar.convex ? (bar.atBottom ? 0 : Theme.radiusLg) : -1
         Behavior on width {
             enabled: Theme.animOn
             SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
@@ -475,14 +501,18 @@ PanelWindow {
     Glass {
         id: rightIsland
         opacity: rightRow.implicitWidth > 0 ? 1 : 0     // nothing left of it when every icon is hidden
-        bare: bar.unified
+        bare: bar.longSurface
+        strong: bar.convex || bar.grouped
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        anchors.right: parent.right
-        anchors.rightMargin: Theme.gap
-        y: bar.atBottom ? bar.height - Theme.gap - Theme.barHeight : Theme.gap
-        height: Theme.barHeight
-        width: rightRow.implicitWidth + 12
+        x: bar.grouped ? Math.min(bar.width - width - Theme.gap, centerIsland.x + centerIsland.width + 10) : (bar.convex ? bar.width - width : bar.width - width - Theme.gap)
+        y: bar.convex ? bar.surfaceY : bar.contentY
+        height: bar.convex ? bar.surfaceH : Theme.barHeight
+        width: rightRow.implicitWidth + (bar.convex ? Theme.gap + 12 : 12)
         radius: height / 2
+        cornerTopLeft: bar.convex ? (bar.atBottom ? Theme.radiusLg : 0) : -1
+        cornerTopRight: bar.convex ? 0 : -1
+        cornerBottomLeft: bar.convex ? (bar.atBottom ? 0 : Theme.radiusLg) : -1
+        cornerBottomRight: bar.convex ? 0 : -1
         Behavior on width {
             enabled: Theme.animOn
             SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
@@ -493,7 +523,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            anchors.rightMargin: 6
+            anchors.rightMargin: bar.convex ? Theme.gap + 6 : 6
             barWindow: bar
         }
     }

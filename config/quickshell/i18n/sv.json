@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "En lång rad",
   "BAR_SINGLE_HINT": "En sammanhängande rad över hela bredden eller separata öar som förut.",
   "BAR_TOP": "Överst",
-  "BAR_BOTTOM": "Nederst"
+  "BAR_BOTTOM": "Nederst",
+  "BAR_STYLE_ISLANDS": "Öar",
+  "BAR_STYLE_UNIFIED": "Lång rad",
+  "BAR_STYLE_ISLAND": "Centrerad ö",
+  "BAR_STYLE_EDGE": "Kant",
+  "BAR_STYLE_CONVEX": "Konvex"
 }

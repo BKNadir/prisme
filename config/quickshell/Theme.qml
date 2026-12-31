@@ -9,7 +9,11 @@ Singleton {
     readonly property var s: Settings.data
     readonly property bool oled: Settings.anyOled
     readonly property bool barBottom: s.barPosition === "bottom"
-    readonly property bool barUnified: s.barMode === "unified"
+    readonly property string barMode: s.barMode ?? "islands"
+    readonly property bool barUnified: barMode === "unified"
+    readonly property bool barEdge: barMode === "edge"
+    readonly property bool barConvex: barMode === "convex"
+    readonly property bool barGrouped: barMode === "island"
     readonly property var pair: Settings.accentPair
     // On an OLED screen the accent loses its color: grey, as on a black surface.
     function accentOn(screenName: string): color { return pairOn(screenName)[0] }

@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "شريط واحد طويل",
   "BAR_SINGLE_HINT": "شريط متصل واحد بعرض الشاشة أو جزر منفصلة كما قبل.",
   "BAR_TOP": "أعلى",
-  "BAR_BOTTOM": "أسفل"
+  "BAR_BOTTOM": "أسفل",
+  "BAR_STYLE_ISLANDS": "جزر",
+  "BAR_STYLE_UNIFIED": "شريط طويل",
+  "BAR_STYLE_ISLAND": "جزيرة مركزية",
+  "BAR_STYLE_EDGE": "حافة",
+  "BAR_STYLE_CONVEX": "محدّب"
 }

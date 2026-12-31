@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Egy hosszú sáv",
   "BAR_SINGLE_HINT": "Egy folyamatos sáv a teljes szélességben, vagy külön szigetek, mint eddig.",
   "BAR_TOP": "Felül",
-  "BAR_BOTTOM": "Alul"
+  "BAR_BOTTOM": "Alul",
+  "BAR_STYLE_ISLANDS": "Szigetek",
+  "BAR_STYLE_UNIFIED": "Hosszú sáv",
+  "BAR_STYLE_ISLAND": "Középre igazított sziget",
+  "BAR_STYLE_EDGE": "Szél",
+  "BAR_STYLE_CONVEX": "Domború"
 }

@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Én lang linje",
   "BAR_SINGLE_HINT": "Én sammenhengende linje over hele bredden eller separate øyer som før.",
   "BAR_TOP": "Øverst",
-  "BAR_BOTTOM": "Nederst"
+  "BAR_BOTTOM": "Nederst",
+  "BAR_STYLE_ISLANDS": "Øyer",
+  "BAR_STYLE_UNIFIED": "Lang linje",
+  "BAR_STYLE_ISLAND": "Sentrert øy",
+  "BAR_STYLE_EDGE": "Kant",
+  "BAR_STYLE_CONVEX": "Konveks"
 }

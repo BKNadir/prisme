@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Jeden długi pasek",
   "BAR_SINGLE_HINT": "Jeden ciągły pasek na całą szerokość lub osobne wyspy jak wcześniej.",
   "BAR_TOP": "U góry",
-  "BAR_BOTTOM": "U dołu"
+  "BAR_BOTTOM": "U dołu",
+  "BAR_STYLE_ISLANDS": "Wyspy",
+  "BAR_STYLE_UNIFIED": "Długi pasek",
+  "BAR_STYLE_ISLAND": "Wyśrodkowana wyspa",
+  "BAR_STYLE_EDGE": "Krawędź",
+  "BAR_STYLE_CONVEX": "Wypukły"
 }

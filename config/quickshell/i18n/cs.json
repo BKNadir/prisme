@@ -1330,5 +1330,10 @@
   "BAR_SINGLE": "Jedna dlouhá lišta",
   "BAR_SINGLE_HINT": "Jedna souvislá lišta přes celou šířku nebo oddělené ostrovy jako dřív.",
   "BAR_TOP": "Nahoře",
-  "BAR_BOTTOM": "Dole"
+  "BAR_BOTTOM": "Dole",
+  "BAR_STYLE_ISLANDS": "Ostrovy",
+  "BAR_STYLE_UNIFIED": "Dlouhá lišta",
+  "BAR_STYLE_ISLAND": "Středový ostrov",
+  "BAR_STYLE_EDGE": "Okraj",
+  "BAR_STYLE_CONVEX": "Konvexní"
 }
