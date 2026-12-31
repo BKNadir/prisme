@@ -151,7 +151,7 @@ Column {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: 270; height: 270
                     property real progress: root.b.last.progress ?? 0
-                    Behavior on progress { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+                    Behavior on progress { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
 
                     Rectangle { id: hole; anchors.centerIn: parent; width: 244; height: 244; radius: 122; color: Theme.surfaceHi }
                     Text {
@@ -334,7 +334,7 @@ Column {
                     height: 6; radius: 3
                     width: parent.width * (root.b.last.progress ?? 0)
                     color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
-                    Behavior on width { NumberAnimation { duration: Theme.med } }
+                    Behavior on width { NumberAnimation { duration: Animations.med } }
                 }
             }
             CcButton { anchors.horizontalCenter: parent.horizontalCenter; text: I18n.t("CANCEL"); onClicked: root.b.stop() }

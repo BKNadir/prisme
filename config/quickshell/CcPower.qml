@@ -81,7 +81,7 @@ Column {
                     height: parent.height
                     radius: 7
                     color: root.pct <= 15 ? Theme.bad : root.pct <= 30 ? Theme.warn : Theme.good
-                    Behavior on width { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutCubic } }
+                    Behavior on width { NumberAnimation { duration: Animations.slow; easing.type: Easing.OutCubic } }
                 }
             }
         }
@@ -191,7 +191,7 @@ Column {
                     GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
                     GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
                 }
-                Behavior on width { NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
+                Behavior on width { NumberAnimation { duration: Animations.fast; easing.type: Easing.OutCubic } }
             }
 
             // Petit indicateur (poignée)
@@ -206,12 +206,12 @@ Column {
                 border.color: Theme.border
                 scale: area.pressed ? 1.25 : area.containsMouse ? 1.1 : 1
                 Behavior on x {
-                    enabled: Theme.animOn
-                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.35 * Theme.dk); epsilon: 0.001 }
+                    enabled: Animations.animOn
+                    SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.35 * Animations.dk); epsilon: 0.001 }
                 }
                 Behavior on scale {
-                    enabled: Theme.animOn
-                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                    enabled: Animations.animOn
+                    SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
                 }
             }
 

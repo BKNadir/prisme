@@ -135,7 +135,7 @@ PanelWindow {
         anchors.fill: parent
         color: "#000000"
         opacity: win.open ? 0.5 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.slow; easing.type: Easing.OutCubic } }
     }
 
     MouseArea {
@@ -154,8 +154,8 @@ PanelWindow {
         anchors.centerIn: parent
         originY: height / 2
         Behavior on height {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
 
         // Absorbe les clics pour ne pas fermer la fenêtre en cliquant dans la carte
@@ -221,7 +221,7 @@ PanelWindow {
                     color: Theme.surface
                     border.width: 1
                     border.color: search.activeFocus ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
-                    Behavior on border.color { ColorAnimation { duration: Theme.med } }
+                    Behavior on border.color { ColorAnimation { duration: Animations.med } }
 
                     Text {
                         id: searchIcon
@@ -303,8 +303,8 @@ PanelWindow {
                                     property real appear: win.open ? 1 : 0
                                     Behavior on appear {
                                         SequentialAnimation {
-                                            PauseAnimation { duration: win.open ? (col.index * 60 + group.index * 70) * Theme.tk : 0 }
-                                            NumberAnimation { duration: 480 * Theme.tk; easing.type: Easing.OutBack; easing.overshoot: 1.6 }
+                                            PauseAnimation { duration: win.open ? (col.index * 60 + group.index * 70) * Animations.tk : 0 }
+                                            NumberAnimation { duration: 480 * Animations.tk; easing.type: Easing.OutBack; easing.overshoot: 1.6 }
                                         }
                                     }
                                     opacity: appear

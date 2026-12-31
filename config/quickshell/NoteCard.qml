@@ -43,7 +43,7 @@ MouseArea {
         color: root.containsMouse ? Theme.surfaceHi : Theme.surface
         border.width: root.critical ? 1 : 0
         border.color: Theme.bad
-        Behavior on color { ColorAnimation { duration: Theme.fast } }
+        Behavior on color { ColorAnimation { duration: Animations.fast } }
     }
 
     // The picture of who writes, with the icon of the application in its corner; otherwise the icon alone

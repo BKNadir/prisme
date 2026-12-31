@@ -581,7 +581,7 @@ Column {
             color: chip.selected ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
             border.width: 1
             border.color: chip.selected ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
-            Behavior on color { ColorAnimation { duration: Theme.fast } }
+            Behavior on color { ColorAnimation { duration: Animations.fast } }
         }
         Text {
             id: lbl

@@ -25,8 +25,8 @@ Rectangle {
         id: pill
         property real l: root.targetL
         property real r: root.targetL + root.cellW
-        Behavior on l { NumberAnimation { duration: root.goingRight ? 420 * Theme.tk : 220 * Theme.tk; easing.type: Easing.OutCubic } }
-        Behavior on r { NumberAnimation { duration: root.goingRight ? 220 * Theme.tk : 420 * Theme.tk; easing.type: Easing.OutCubic } }
+        Behavior on l { NumberAnimation { duration: root.goingRight ? 420 * Animations.tk : 220 * Animations.tk; easing.type: Easing.OutCubic } }
+        Behavior on r { NumberAnimation { duration: root.goingRight ? 220 * Animations.tk : 420 * Animations.tk; easing.type: Easing.OutCubic } }
 
         x: l
         y: 4
@@ -68,7 +68,7 @@ Rectangle {
                         color: seg.isCurrent ? Theme.accentInk : Theme.fg
                         font.family: Theme.iconFont
                         font.pixelSize: 15
-                        Behavior on color { ColorAnimation { duration: Theme.med } }
+                        Behavior on color { ColorAnimation { duration: Animations.med } }
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -77,7 +77,7 @@ Rectangle {
                         font.family: Theme.font
                         font.pixelSize: Theme.fontSize - 3
                         font.weight: seg.isCurrent ? Font.DemiBold : Font.Normal
-                        Behavior on color { ColorAnimation { duration: Theme.med } }
+                        Behavior on color { ColorAnimation { duration: Animations.med } }
                     }
                 }
             }

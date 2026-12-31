@@ -14,7 +14,7 @@ Item {
 
     visible: opacity > 0.01
     opacity: entry ? 1 : 0
-    Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+    Behavior on opacity { NumberAnimation { duration: Animations.fast } }
 
     function open(e: var): void { what = null; yes = false; entry = e; look.run([tool, "about", idOf(e)]); }
     function idOf(e: var): string { return e.id.endsWith(".desktop") ? e.id : e.id + ".desktop"; }

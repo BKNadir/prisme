@@ -20,8 +20,8 @@ PanelWindow {
     property real ring: goal
     property bool gliding: false
     Behavior on ring {
-        enabled: win.gliding && Theme.tk > 0
-        SmoothedAnimation { velocity: -1; duration: Theme.slow }
+        enabled: win.gliding && Animations.tk > 0
+        SmoothedAnimation { velocity: -1; duration: Animations.slow }
     }
 
     // Everything follows the height of the screen
@@ -104,7 +104,7 @@ PanelWindow {
         id: stage
         anchors.fill: parent
         opacity: win.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med } }
 
         // Above or below the cards: done. Between two of them, a click that missed.
         MouseArea {

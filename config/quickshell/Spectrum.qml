@@ -51,7 +51,7 @@ Item {
         to: Math.PI * 2
         duration: 2600
         loops: Animation.Infinite
-        running: root.running && !root.heard && root.visible && Theme.tk > 0
+        running: root.running && !root.heard && root.visible && Animations.tk > 0
     }
 
     Row {

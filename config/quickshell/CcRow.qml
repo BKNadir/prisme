@@ -24,7 +24,7 @@ Item {
         radius: Theme.radius - 6
         color: Theme.surfaceHi
         opacity: root.clickable && area.containsMouse ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+        Behavior on opacity { NumberAnimation { duration: Animations.fast } }
     }
     MouseArea {
         id: area

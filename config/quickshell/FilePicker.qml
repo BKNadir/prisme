@@ -98,7 +98,7 @@ PanelWindow {
         anchors.fill: parent
         color: "#000000"
         opacity: win.open ? 0.45 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med } }
         MouseArea { anchors.fill: parent; enabled: win.open; onClicked: win.cancel() }
     }
 
@@ -110,8 +110,8 @@ PanelWindow {
         height: Math.min(parent.height - 80, 620)
         opacity: win.open ? 1 : 0
         scale: win.open ? 1 : 0.96
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
-        Behavior on scale { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         LayoutMirroring.enabled: I18n.rtl
         LayoutMirroring.childrenInherit: true
 
@@ -179,7 +179,7 @@ PanelWindow {
                         color: chip.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : chip.containsMouse ? Theme.surfaceHi : Theme.surface
                         border.width: 1
                         border.color: chip.current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
-                        Behavior on color { ColorAnimation { duration: Theme.fast } }
+                        Behavior on color { ColorAnimation { duration: Animations.fast } }
                     }
                     Text {
                         id: chipText

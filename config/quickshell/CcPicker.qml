@@ -33,7 +33,7 @@ Item {
         radius: Theme.radiusLg
         color: Qt.rgba(0, 0, 0, 0.45)
         opacity: root.req ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         MouseArea { anchors.fill: parent; onClicked: root.close() }
     }
 
@@ -46,10 +46,10 @@ Item {
         radius: Theme.radiusLg
         opacity: root.req ? 1 : 0
         scale: root.req ? 1 : 0.92
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         Behavior on scale {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.005 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4.5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk); epsilon: 0.005 }
         }
         MouseArea { anchors.fill: parent }
 

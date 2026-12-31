@@ -69,7 +69,7 @@ Item {
             color: root.muted ? Theme.fgDim : (root.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg)
             font.family: Theme.iconFont
             font.pixelSize: 17
-            Behavior on color { ColorAnimation { duration: Theme.med } }
+            Behavior on color { ColorAnimation { duration: Animations.med } }
         }
 
         Text {

@@ -61,7 +61,7 @@ FloatingWindow {
         LayoutMirroring.enabled: I18n.rtl
         LayoutMirroring.childrenInherit: true
         opacity: win.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         Keys.onEscapePressed: win.close()
 
         // ---- En-tête
@@ -170,8 +170,8 @@ FloatingWindow {
                         onClicked: WallpaperState.set(modelData)
                         scale: pressed ? 0.96 : containsMouse ? 1.03 : 1
                         Behavior on scale {
-                            enabled: Theme.animOn
-                            SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                            enabled: Animations.animOn
+                            SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
                         }
 
                         Rectangle {

@@ -14,12 +14,12 @@ Item {
     visible: Terminal.open || opacity > 0.01
     enabled: Terminal.open
     opacity: Terminal.open ? 1 : 0
-    Behavior on opacity { NumberAnimation { duration: Terminal.open ? Theme.med : Theme.fast; easing.type: Easing.OutCubic } }
+    Behavior on opacity { NumberAnimation { duration: Terminal.open ? Animations.med : Animations.fast; easing.type: Easing.OutCubic } }
     transform: Translate {
         y: Terminal.open ? 0 : root.height + 20
         Behavior on y {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
     }
 

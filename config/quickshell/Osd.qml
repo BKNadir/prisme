@@ -50,13 +50,13 @@ Scope {
             opacity: root.shown ? 1 : 0
             scale: root.shown ? 1 : 0.8
             Behavior on y {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 3.5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
             }
-            Behavior on opacity { NumberAnimation { duration: Theme.med } }
+            Behavior on opacity { NumberAnimation { duration: Animations.med } }
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
             }
 
             Rectangle {
@@ -68,7 +68,7 @@ Scope {
                 height: 36
                 radius: 18
                 color: root.muted ? Theme.surfaceHi : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
-                Behavior on color { ColorAnimation { duration: Theme.med } }
+                Behavior on color { ColorAnimation { duration: Animations.med } }
 
                 Text {
                     anchors.centerIn: parent

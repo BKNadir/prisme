@@ -282,10 +282,10 @@ Item {
             border.color: key.pressed || key.toggled ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
             scale: key.pressed ? 0.9 : 1
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
             }
-            Behavior on color { ColorAnimation { duration: Theme.fast } }
+            Behavior on color { ColorAnimation { duration: Animations.fast } }
 
             gradient: key.accent ? accentGradient : null
             Gradient {
@@ -305,8 +305,8 @@ Item {
             font.weight: key.isText ? Font.Normal : Font.DemiBold
             scale: key.pressed ? 1.25 : 1
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
             }
         }
         // Second caractère (Maj), en petit dans le coin haut-gauche

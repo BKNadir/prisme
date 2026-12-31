@@ -182,7 +182,7 @@ PanelWindow {
         anchors.fill: parent
         color: "#000000"
         opacity: win.open ? 0.5 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med } }
         MouseArea { anchors.fill: parent; enabled: win.open; onClicked: win.cancel() }
     }
 
@@ -194,8 +194,8 @@ PanelWindow {
         height: Math.min(parent.height - 72, 700)
         opacity: win.open ? 1 : 0
         scale: win.open ? 1 : 0.97
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
-        Behavior on scale { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         LayoutMirroring.enabled: I18n.rtl
         LayoutMirroring.childrenInherit: true
         MouseArea { anchors.fill: parent }

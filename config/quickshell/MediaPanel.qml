@@ -49,7 +49,7 @@ Column {
                 fillMode: Image.PreserveAspectCrop
                 visible: status === Image.Ready
                 opacity: visible ? 1 : 0
-                Behavior on opacity { NumberAnimation { duration: Theme.slow } }
+                Behavior on opacity { NumberAnimation { duration: Animations.slow } }
             }
             Text {
                 anchors.centerIn: parent
@@ -63,8 +63,8 @@ Column {
             // Pulsation douce de la pochette pendant la lecture
             scale: Media.playing ? 1 : 0.94
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 3 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 3 * Animations.sk; damping: Math.min(1, 0.25 * Animations.dk) }
             }
         }
 
@@ -227,8 +227,8 @@ Column {
                 gradient: c.big ? grad : null
                 scale: c.pressed ? 0.88 : c.containsMouse ? 1.08 : 1
                 Behavior on scale {
-                    enabled: Theme.animOn
-                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+                    enabled: Animations.animOn
+                    SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.25 * Animations.dk) }
                 }
                 Gradient {
                     id: grad
@@ -326,7 +326,7 @@ Column {
                     color: chip.current ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
                     border.width: 1
                     border.color: chip.current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
-                    Behavior on color { ColorAnimation { duration: Theme.med } }
+                    Behavior on color { ColorAnimation { duration: Animations.med } }
                 }
                 Text {
                     id: chipText

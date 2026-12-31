@@ -280,7 +280,7 @@ Scope {
                         color: Theme.oled ? "#0b0b12" : Qt.rgba(1, 1, 1, 0.06)
                         border.width: field.activeFocus ? 2 : 1
                         border.color: root.status !== "" ? Theme.bad : field.activeFocus ? Theme.accent : Theme.border
-                        Behavior on border.color { ColorAnimation { duration: Theme.fast } }
+                        Behavior on border.color { ColorAnimation { duration: Animations.fast } }
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
@@ -410,8 +410,8 @@ Scope {
                         opacity: root.busy ? 0.82 : 1
                         scale: loginArea.pressed ? 0.97 : loginArea.containsMouse ? 1.02 : 1
                         Behavior on scale {
-                            enabled: Theme.animOn
-                            SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                            enabled: Animations.animOn
+                            SpringAnimation { spring: 4.5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
                         }
                         gradient: Gradient {
                             orientation: Gradient.Horizontal

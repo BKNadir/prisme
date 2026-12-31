@@ -10,7 +10,7 @@ Canvas {
     property bool colorful: Settings.data.weatherColor
     property bool still: !colorful || !Settings.data.weatherAnimated
     property int pace: 80              // milliseconds between two pictures
-    readonly property bool moving: visible && !still && Theme.tk > 0 && !ShellState.locked
+    readonly property bool moving: visible && !still && Animations.tk > 0 && !ShellState.locked
     property real t: 1.7               // seconds; also the pose when nothing moves
 
     readonly property color sun: !colorful ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "#ffc84a"

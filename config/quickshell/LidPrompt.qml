@@ -29,7 +29,7 @@ Variants {
         property bool shown: false
         Component.onCompleted: shown = true
         readonly property bool on: shown && Lid.asking
-        readonly property bool moving: Theme.tk > 0
+        readonly property bool moving: Animations.tk > 0
         property real left: 1               // of the time to answer
         // Green, then orange half way, then red: plain colours, the pale ones of the theme do not warn
         readonly property color hot: left > 0.5 ? blend("#ff9f1c", "#3ddc84", left * 2 - 1) : blend("#ff3b30", "#ff9f1c", left * 2)
@@ -57,7 +57,7 @@ Variants {
             // A key held down since before the lid was closed is no answer
             Keys.onPressed: event => { event.accepted = true; if (!event.isAutoRepeat) Lid.keep(); }
             opacity: win.on ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: Theme.med } }
+            Behavior on opacity { NumberAnimation { duration: Animations.med } }
 
             Rectangle { anchors.fill: parent; color: "#000000"; opacity: 0.55 }
 
@@ -90,7 +90,7 @@ Variants {
                 border.width: 3
                 border.color: win.hot
                 scale: win.on ? 1 + 0.025 * win.pulse : 0.7
-                Behavior on scale { enabled: !win.on || win.pulse === 0; NumberAnimation { duration: Theme.med; easing.type: Easing.OutBack } }
+                Behavior on scale { enabled: !win.on || win.pulse === 0; NumberAnimation { duration: Animations.med; easing.type: Easing.OutBack } }
 
                 Column {
                     id: body

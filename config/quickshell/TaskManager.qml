@@ -45,7 +45,7 @@ FloatingWindow {
             }
         }
     }
-    Timer { id: again; interval: Theme.med + 100; onTriggered: win.open = true }
+    Timer { id: again; interval: Animations.med + 100; onTriggered: win.open = true }
 
     readonly property string helper: Quickshell.env("HOME") + "/.local/bin/qs-tasks"
     property var now: ({})
@@ -201,7 +201,7 @@ FloatingWindow {
         LayoutMirroring.enabled: I18n.rtl
         LayoutMirroring.childrenInherit: true
         opacity: win.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         Keys.onPressed: event => {
             event.accepted = true;
             if (event.key === Qt.Key_Escape) { if (win.shownCard) win.detail = ""; else win.open = false; }

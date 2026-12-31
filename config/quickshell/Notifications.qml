@@ -51,7 +51,7 @@ Variants {
             width: win.width - 2 * Theme.gap
             height: Math.min(cards.height, room)
             y: win.up ? topEdge : win.down ? win.height - bottomEdge - height : Math.max(topEdge, (win.height - height) / 2)
-            Behavior on y { enabled: win.settled; NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+            Behavior on y { enabled: win.settled; NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
 
             Flickable {
                 id: flick
@@ -64,7 +64,7 @@ Variants {
                     id: cards
                     width: area.width
                     spacing: Theme.gap
-                    move: Transition { NumberAnimation { property: "y"; duration: Theme.med; easing.type: Easing.OutCubic } }
+                    move: Transition { NumberAnimation { property: "y"; duration: Animations.med; easing.type: Easing.OutCubic } }
 
                     Repeater {
                         id: stacks

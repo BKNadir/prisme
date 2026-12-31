@@ -15,7 +15,7 @@ Item {
     onCountChanged: if (count < 2) open = false
 
     implicitHeight: column.height + (open ? 0 : Math.min(count - 1, 2) * 6)
-    Behavior on implicitHeight { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+    Behavior on implicitHeight { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
 
     // It leaves first, and what comes next is done after: a timer does it, animations stop while the screen is off
     property var after: null
@@ -46,7 +46,7 @@ Item {
     layer.effect: NoteShader { by: motion }
     property real dragged: 1
     opacity: motion.shown * dragged
-    SpringAnimation { id: back; target: motion; property: "push"; to: 0; spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk) }
+    SpringAnimation { id: back; target: motion; property: "push"; to: 0; spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk) }
 
     HoverHandler { id: hover }
     DragHandler {
@@ -63,7 +63,7 @@ Item {
         onActiveChanged: {
             if (active) { motion.stop(); back.stop(); gone = 0; }
             else if (gone > 90) root.closeAll();
-            else { root.dragged = 1; if (Theme.animOn) back.start(); else motion.push = 0; }
+            else { root.dragged = 1; if (Animations.animOn) back.start(); else motion.push = 0; }
         }
     }
 
@@ -99,7 +99,7 @@ Item {
         id: column
         width: root.width
         spacing: 6
-        move: Transition { NumberAnimation { property: "y"; duration: Theme.med; easing.type: Easing.OutCubic } }
+        move: Transition { NumberAnimation { property: "y"; duration: Animations.med; easing.type: Easing.OutCubic } }
 
         // Unfolded: the name, folding again, closing them all
         Item {
@@ -139,7 +139,7 @@ Item {
                     else appear.start();
                 }
                 property real faint: 1
-                NumberAnimation { id: appear; target: card; property: "faint"; from: 0.3; to: 1; duration: Theme.med }
+                NumberAnimation { id: appear; target: card; property: "faint"; from: 0.3; to: 1; duration: Animations.med }
                 NoteMotion { id: own; card: card; side: root.side }
                 transform: own.parts
                 layer.enabled: own.shaded

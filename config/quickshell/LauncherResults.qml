@@ -55,10 +55,10 @@ Item {
             border.width: 1
             border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             Behavior on y {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 4.5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk); epsilon: 0.3 }
             }
-            Behavior on height { NumberAnimation { duration: Theme.fast } }
+            Behavior on height { NumberAnimation { duration: Animations.fast } }
         }
 
         delegate: Item {
@@ -70,7 +70,7 @@ Item {
             width: ListView.view.width
             height: root.heightOf(modelData)
 
-            NumberAnimation on opacity { from: 0; to: 1; duration: Theme.med; easing.type: Easing.OutCubic }
+            NumberAnimation on opacity { from: 0; to: 1; duration: Animations.med; easing.type: Easing.OutCubic }
 
             Text {
                 visible: text !== ""
@@ -108,8 +108,8 @@ Item {
                     height: width
                     scale: row.current ? 1.08 : 1
                     Behavior on scale {
-                        enabled: Theme.animOn
-                        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                        enabled: Animations.animOn
+                        SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
                     }
                     IconImage {
                         visible: (row.modelData.icon ?? "") !== ""
@@ -169,7 +169,7 @@ Item {
                     color: Theme.fgDim
                     font.family: Theme.iconFont
                     font.pixelSize: 15
-                    Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+                    Behavior on opacity { NumberAnimation { duration: Animations.fast } }
                 }
             }
         }

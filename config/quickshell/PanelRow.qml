@@ -28,10 +28,10 @@ MouseArea {
         border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
         opacity: root.active || root.containsMouse ? 1 : 0
         scale: root.pressed ? 0.97 : 1
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         Behavior on scale {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
         }
     }
 
@@ -45,7 +45,7 @@ MouseArea {
         height: 30
         radius: 15
         color: root.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.surface
-        Behavior on color { ColorAnimation { duration: Theme.med } }
+        Behavior on color { ColorAnimation { duration: Animations.med } }
 
         // Centred on what is drawn: the font leaves uneven room around its icons.
         TextMetrics {
@@ -61,7 +61,7 @@ MouseArea {
             color: root.active ? Theme.accentInk : Theme.fg
             font.family: Theme.iconFont
             font.pixelSize: 15
-            Behavior on color { ColorAnimation { duration: Theme.med } }
+            Behavior on color { ColorAnimation { duration: Animations.med } }
         }
 
         // Anneau pulsé pendant une connexion
@@ -129,10 +129,10 @@ MouseArea {
             radius: height / 2
             color: trash.containsMouse || trash.pressed ? Qt.rgba(1, 0.56, 0.64, 0.18) : "transparent"
             scale: trash.pressed ? 0.88 : 1
-            Behavior on color { ColorAnimation { duration: Theme.fast } }
+            Behavior on color { ColorAnimation { duration: Animations.fast } }
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
             }
         }
         Text {
@@ -141,7 +141,7 @@ MouseArea {
             color: trash.containsMouse || trash.pressed ? Theme.bad : Theme.fgDim
             font.family: Theme.iconFont
             font.pixelSize: 15
-            Behavior on color { ColorAnimation { duration: Theme.fast } }
+            Behavior on color { ColorAnimation { duration: Animations.fast } }
         }
     }
 

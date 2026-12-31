@@ -136,25 +136,25 @@ PanelWindow {
         clip: true
 
         Behavior on x {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 3.5 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on y {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 3.5 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on width {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on height {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
-        Behavior on radius { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on radius { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         Behavior on cardProgress {
             NumberAnimation {
-                duration: card.open ? Math.round(Theme.slow * 0.85) : Theme.med
+                duration: card.open ? Math.round(Animations.slow * 0.85) : Animations.med
                 easing.type: card.open ? Easing.OutCubic : Easing.InCubic
             }
         }
@@ -194,7 +194,7 @@ PanelWindow {
                 color: Theme.surface
                 border.width: 1
                 border.color: search.activeFocus ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
-                Behavior on border.color { ColorAnimation { duration: Theme.med } }
+                Behavior on border.color { ColorAnimation { duration: Animations.med } }
 
                 Text {
                     id: searchIcon
@@ -283,7 +283,7 @@ PanelWindow {
                     opacity: !win.clipMode && !win.searching ? 1 : 0
                     visible: opacity > 0.01 && !win.clipMode
                     scale: 0.97 + 0.03 * opacity
-                    Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+                    Behavior on opacity { NumberAnimation { duration: Animations.fast } }
                     onLaunch: entry => win.launch(entry)
                     onAsk: entry => remover.open(entry)
                 }

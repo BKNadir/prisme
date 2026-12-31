@@ -29,12 +29,12 @@ Item {
             x: toLeft ? 18 : parent.width - width - 18
             y: root.place.startsWith("top") ? 20 : root.place.startsWith("bottom") ? parent.height - height - 12 : (parent.height - height) / 2
             Behavior on x {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk) }
             }
             Behavior on y {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk) }
             }
         }
     }
@@ -59,8 +59,8 @@ Item {
                 border.width: 2
                 border.color: point.chosen || point.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
                 Behavior on width {
-                    enabled: Theme.animOn
-                    SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                    enabled: Animations.animOn
+                    SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
                 }
             }
         }

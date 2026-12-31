@@ -70,7 +70,7 @@ Item {
             border.width: 1
             border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
             opacity: tile.current ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+            Behavior on opacity { NumberAnimation { duration: Animations.fast } }
         }
         Column {
             anchors.centerIn: parent
@@ -83,8 +83,8 @@ Item {
                 source: Quickshell.iconPath(tile.modelData.icon, "application-x-executable")
                 scale: tile.pressed ? 0.92 : tile.current ? 1.1 : 1
                 Behavior on scale {
-                    enabled: Theme.animOn
-                    SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                    enabled: Animations.animOn
+                    SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
                 }
             }
             Text {
@@ -115,7 +115,7 @@ Item {
         clip: true
         contentHeight: column.height
         boundsBehavior: Flickable.StopAtBounds
-        Behavior on contentY { enabled: !flick.moving; NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on contentY { enabled: !flick.moving; NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
 
         Column {
             id: column

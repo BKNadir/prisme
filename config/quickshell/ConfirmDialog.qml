@@ -32,7 +32,7 @@ Item {
         radius: Theme.radiusLg
         color: Qt.rgba(0, 0, 0, 0.6)
         opacity: root.req ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         MouseArea { anchors.fill: parent; onClicked: root.cancel() }
     }
 
@@ -48,10 +48,10 @@ Item {
         focus: true
         opacity: root.req ? 1 : 0
         scale: root.req ? 1 : 0.9
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         Behavior on scale {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.005 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4.5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk); epsilon: 0.005 }
         }
         Keys.onReturnPressed: root.accept()
         Keys.onEnterPressed: root.accept()
@@ -127,8 +127,8 @@ Item {
                             opacity: btn.modelData.danger && !btn.containsMouse ? 0.88 : 1
                             scale: btn.pressed ? 0.95 : 1
                             Behavior on scale {
-                                enabled: Theme.animOn
-                                SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                                enabled: Animations.animOn
+                                SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
                             }
                         }
                         Text {

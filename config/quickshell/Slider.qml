@@ -18,8 +18,8 @@ Item {
 
     property real shown: clamp(value)
     Behavior on shown {
-        enabled: !area.pressed && Theme.animOn
-        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.4 * Theme.dk); epsilon: 0.001 }
+        enabled: !area.pressed && Animations.animOn
+        SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.4 * Animations.dk); epsilon: 0.001 }
     }
 
     Rectangle {
@@ -30,8 +30,8 @@ Item {
         radius: height / 2
         color: Theme.surfaceHi
         Behavior on height {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
         }
 
         Rectangle {
@@ -44,7 +44,7 @@ Item {
                 GradientStop { position: 0; color: Theme.accentOn(QsWindow.window?.screen?.name ?? "") }
                 GradientStop { position: 1; color: Theme.accent2On(QsWindow.window?.screen?.name ?? "") }
             }
-            Behavior on opacity { NumberAnimation { duration: Theme.med } }
+            Behavior on opacity { NumberAnimation { duration: Animations.med } }
         }
     }
 
@@ -69,8 +69,8 @@ Item {
         color: Theme.fg
         scale: area.pressed ? 1.25 : area.containsMouse ? 1 : 0
         Behavior on scale {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
         }
     }
 

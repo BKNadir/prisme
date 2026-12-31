@@ -21,7 +21,7 @@ Rectangle {
     color: Theme.surface
     border.width: 1
     border.color: input.activeFocus ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border
-    Behavior on border.color { ColorAnimation { duration: Theme.fast } }
+    Behavior on border.color { ColorAnimation { duration: Animations.fast } }
 
     TextInput {
         id: input
@@ -73,7 +73,7 @@ Rectangle {
             height: 26
             radius: 13
             color: eyeArea.containsMouse ? Theme.surfaceHi : "transparent"
-            Behavior on color { ColorAnimation { duration: Theme.fast } }
+            Behavior on color { ColorAnimation { duration: Animations.fast } }
         }
         Text {
             anchors.centerIn: parent

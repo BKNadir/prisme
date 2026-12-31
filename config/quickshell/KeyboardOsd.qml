@@ -33,10 +33,10 @@ Scope {
             y: root.shown ? parent.height - height - 60 - (Theme.barBottom ? Theme.barExtent + Theme.gap : 0) : parent.height
             opacity: root.shown ? 1 : 0
             Behavior on y {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 3.5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 3.5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
             }
-            Behavior on opacity { NumberAnimation { duration: Theme.med } }
+            Behavior on opacity { NumberAnimation { duration: Animations.med } }
             Row {
                 id: names
                 anchors.centerIn: parent
@@ -51,7 +51,7 @@ Scope {
                         height: 36
                         radius: 18
                         color: on ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "transparent"
-                        Behavior on color { ColorAnimation { duration: Theme.med } }
+                        Behavior on color { ColorAnimation { duration: Animations.med } }
                         Text {
                             id: name
                             anchors.centerIn: parent

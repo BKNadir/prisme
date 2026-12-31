@@ -14,5 +14,5 @@ Rectangle {
     color: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
     border.width: 1
     border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
-    Behavior on x { enabled: tray.dragActive; NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
+    Behavior on x { enabled: tray.dragActive; NumberAnimation { duration: Animations.fast; easing.type: Easing.OutCubic } }
 }

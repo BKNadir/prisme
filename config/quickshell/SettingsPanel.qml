@@ -45,7 +45,7 @@ Column {
         width: root.width
         height: hint !== "" ? 46 : 36
         opacity: enabled ? 1 : 0.4
-        Behavior on opacity { NumberAnimation { duration: Theme.med } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med } }
 
         Text {
             id: swIcon
@@ -301,7 +301,7 @@ Column {
                 // In the control center the page already has the common animation
                 if (root.fixedTab !== "") return;
                 const dir = root.tabIndex >= root.previousIndex ? 1 : -1;
-                if (Theme.animOn) {
+                if (Animations.animOn) {
                     item.opacity = 0;
                     item.x = dir * 36;
                     slideIn.restart();
@@ -314,8 +314,8 @@ Column {
 
         ParallelAnimation {
             id: slideIn
-            NumberAnimation { target: page.item; property: "opacity"; to: 1; duration: Theme.med; easing.type: Easing.OutCubic }
-            SpringAnimation { target: page.item; property: "x"; to: 0; spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 }
+            NumberAnimation { target: page.item; property: "opacity"; to: 1; duration: Animations.med; easing.type: Easing.OutCubic }
+            SpringAnimation { target: page.item; property: "x"; to: 0; spring: 4 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk); epsilon: 0.3 }
         }
     }
 
@@ -460,12 +460,12 @@ Column {
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 1
                 font.weight: Font.DemiBold
-                opacity: root.s.animations === "aucune" ? 0.4 : 1
+                opacity: !Animations.animOn ? 0.4 : 1
             }
             Segmented {
                 width: root.width
-                readonly property var modes: ["popin", "zoom", "fade", "slide", "gnome", "none"]
-                opacity: root.s.animations === "aucune" ? 0.4 : 1
+                readonly property var modes: Animations.windowKinds
+                opacity: !Animations.animOn ? 0.4 : 1
                 options: [
                     { icon: "", label: I18n.t("WIN_ANIM_POP") },
                     { icon: "", label: I18n.t("WIN_ANIM_ZOOM") },
@@ -475,7 +475,7 @@ Column {
                     { icon: "", label: I18n.t("NONE") }
                 ]
                 currentIndex: Math.max(0, modes.indexOf(root.s.winOpenAnim))
-                onSelected: i => { if (root.s.animations !== "aucune") root.s.winOpenAnim = modes[i]; }
+                onSelected: i => { if (Animations.animOn) root.s.winOpenAnim = modes[i]; }
             }
             Text {
                 width: root.width
@@ -485,12 +485,12 @@ Column {
                 font.family: Theme.font
                 font.pixelSize: Theme.fontSize - 1
                 font.weight: Font.DemiBold
-                opacity: root.s.animations === "aucune" ? 0.4 : 1
+                opacity: !Animations.animOn ? 0.4 : 1
             }
             Segmented {
                 width: root.width
-                readonly property var modes: ["popin", "zoom", "fade", "slide", "gnome", "none"]
-                opacity: root.s.animations === "aucune" ? 0.4 : 1
+                readonly property var modes: Animations.windowKinds
+                opacity: !Animations.animOn ? 0.4 : 1
                 options: [
                     { icon: "", label: I18n.t("WIN_ANIM_POP") },
                     { icon: "", label: I18n.t("WIN_ANIM_ZOOM") },
@@ -500,14 +500,14 @@ Column {
                     { icon: "", label: I18n.t("NONE") }
                 ]
                 currentIndex: Math.max(0, modes.indexOf(root.s.winCloseAnim))
-                onSelected: i => { if (root.s.animations !== "aucune") root.s.winCloseAnim = modes[i]; }
+                onSelected: i => { if (Animations.animOn) root.s.winCloseAnim = modes[i]; }
             }
             Section { text: I18n.t("PREVIEW") }
             WinAnimPreview {
                 width: root.width
                 openKind: root.s.winOpenAnim
                 closeKind: root.s.winCloseAnim
-                active: root.s.animations !== "aucune"
+                active: Animations.animOn
             }
 
             SwitchRow {
@@ -744,10 +744,10 @@ Column {
                     border.width: 1
                     border.color: calibBtn.containsMouse ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                     scale: calibBtn.pressed ? 0.97 : 1
-                    Behavior on color { ColorAnimation { duration: Theme.med } }
+                    Behavior on color { ColorAnimation { duration: Animations.med } }
                     Behavior on scale {
-                        enabled: Theme.animOn
-                        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                        enabled: Animations.animOn
+                        SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
                     }
                 }
                 Row {
@@ -826,8 +826,8 @@ Column {
             opacity: allSettings.containsMouse ? 1 : 0.85
             scale: allSettings.pressed ? 0.96 : 1
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
             }
         }
         Text {
@@ -867,10 +867,10 @@ Column {
                     border.width: 1
                     border.color: act.containsMouse ? Theme.borderHi : Theme.border
                     scale: act.pressed ? 0.95 : 1
-                    Behavior on color { ColorAnimation { duration: Theme.med } }
+                    Behavior on color { ColorAnimation { duration: Animations.med } }
                     Behavior on scale {
-                        enabled: Theme.animOn
-                        SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                        enabled: Animations.animOn
+                        SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
                     }
                 }
                 Text {

@@ -25,10 +25,10 @@ MouseArea {
         opacity: (root.primary || root.danger) && !root.containsMouse ? 0.9 : 1
         scale: root.pressed ? 0.95 : 1
         Behavior on scale {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
         }
-        Behavior on color { ColorAnimation { duration: Theme.fast } }
+        Behavior on color { ColorAnimation { duration: Animations.fast } }
     }
     Row {
         id: row

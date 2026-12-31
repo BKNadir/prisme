@@ -84,8 +84,8 @@ PanelWindow {
         property bool collapsing: false
         property int sideSlot: 0
         property string sideShown: ""
-        readonly property int slideOutMs: Math.round(Theme.slow * 0.75)
-        readonly property int slideInMs: Math.round(Theme.slow * 0.9)
+        readonly property int slideOutMs: Math.round(Animations.slow * 0.75)
+        readonly property int slideInMs: Math.round(Animations.slow * 0.9)
         // Progression d'ouverture/fermeture de la carte (0 = îlot, 1 = menu déployé)
         property real cardProgress: active ? 1 : 0
 
@@ -111,7 +111,7 @@ PanelWindow {
         }
         Behavior on cardProgress {
             NumberAnimation {
-                duration: sideCard.active ? Math.round(Theme.slow * 0.85) : Theme.med
+                duration: sideCard.active ? Math.round(Animations.slow * 0.85) : Animations.med
                 easing.type: sideCard.active ? Easing.OutCubic : Easing.InCubic
             }
         }
@@ -123,12 +123,12 @@ PanelWindow {
         radius: Theme.radiusLg
 
         Behavior on width {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on height {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
 
         function sideComponentFor(key: string): Component {
@@ -330,7 +330,7 @@ PanelWindow {
         }
         Behavior on cardProgress {
             NumberAnimation {
-                duration: mediaCard.active ? Math.round(Theme.slow * 0.85) : Theme.med
+                duration: mediaCard.active ? Math.round(Animations.slow * 0.85) : Animations.med
                 easing.type: mediaCard.active ? Easing.OutCubic : Easing.InCubic
             }
         }
@@ -342,14 +342,14 @@ PanelWindow {
         radius: active ? Theme.radiusLg : islandH / 2
 
         Behavior on width {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on height {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
-        Behavior on radius { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on radius { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
 
         // Ancien contenu de l'îlot : glisse vers le haut à l'intérieur de la carte.
         Image {

@@ -64,7 +64,7 @@ FloatingWindow {
         LayoutMirroring.childrenInherit: true
 
         opacity: win.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
 
         Keys.onEscapePressed: win.close()
 
@@ -165,7 +165,7 @@ FloatingWindow {
                         border.width: item.current ? 1 : 0
                         border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                         opacity: item.current || item.containsMouse ? 1 : 0
-                        Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+                        Behavior on opacity { NumberAnimation { duration: Animations.fast } }
                     }
                     Text {
                         id: navIcon
@@ -299,7 +299,7 @@ FloatingWindow {
                             pageWrap.opacity = 0;
                             pageWrap.slide = 10;
                             pageWrap.flipAngle = -90;
-                            if (Theme.animOn) {
+                            if (Animations.animOn) {
                                 appear.restart();
                                 flipAnim.restart();
                             } else {
@@ -314,8 +314,8 @@ FloatingWindow {
                 // and a spring still holding the old item crashes the shell
                 ParallelAnimation {
                     id: appear
-                    NumberAnimation { target: pageWrap; property: "opacity"; to: 1; duration: Theme.med; easing.type: Easing.OutCubic }
-                    SpringAnimation { target: pageWrap; property: "slide"; to: 0; spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 }
+                    NumberAnimation { target: pageWrap; property: "opacity"; to: 1; duration: Animations.med; easing.type: Easing.OutCubic }
+                    SpringAnimation { target: pageWrap; property: "slide"; to: 0; spring: 4 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk); epsilon: 0.3 }
                 }
                 NumberAnimation {
                     id: flipAnim
@@ -323,7 +323,7 @@ FloatingWindow {
                     property: "flipAngle"
                     from: -90
                     to: 0
-                    duration: Math.round(Theme.slow * 0.9)
+                    duration: Math.round(Animations.slow * 0.9)
                     easing.type: Easing.OutCubic
                 }
             }

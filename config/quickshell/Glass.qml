@@ -58,7 +58,7 @@ Rectangle {
             default:        return Theme.border;
         }
     }
-    Behavior on border.color { ColorAnimation { duration: Theme.med } }
+    Behavior on border.color { ColorAnimation { duration: Animations.med } }
 
     // Aurore : voile dégradé aux deux couleurs d'accent
     Rectangle {

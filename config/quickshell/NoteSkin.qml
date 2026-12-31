@@ -50,7 +50,7 @@ Item {
                 opacity: 0.5
                 SequentialAnimation on opacity {
                     loops: Animation.Infinite
-                    running: Theme.tk > 0
+                    running: Animations.tk > 0
                     NumberAnimation { from: 0.25; to: 0.75; duration: 1300; easing.type: Easing.InOutSine }
                     NumberAnimation { from: 0.75; to: 0.25; duration: 1300; easing.type: Easing.InOutSine }
                 }
@@ -89,7 +89,7 @@ Item {
                 color: root.hue
                 border.width: 3
                 border.color: "#0b0b10"
-                Behavior on x { NumberAnimation { duration: Theme.fast } }
+                Behavior on x { NumberAnimation { duration: Animations.fast } }
             }
         }
     }
@@ -173,7 +173,7 @@ Item {
                 }
                 SequentialAnimation on t {
                     loops: Animation.Infinite
-                    running: Theme.tk > 0
+                    running: Animations.tk > 0
                     NumberAnimation { from: 0.25; to: 0.75; duration: 3200; easing.type: Easing.InOutSine }
                     NumberAnimation { from: 0.75; to: 0.25; duration: 3200; easing.type: Easing.InOutSine }
                 }

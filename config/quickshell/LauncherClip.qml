@@ -25,8 +25,8 @@ ListView {
         border.width: 1
         border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
         Behavior on y {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk); epsilon: 0.3 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4.5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk); epsilon: 0.3 }
         }
     }
 
@@ -36,7 +36,7 @@ ListView {
         SequentialAnimation {
             PropertyAction { property: "opacity"; value: 0 }
             PauseAnimation { duration: Math.min(pop.ViewTransition.index, 10) * 18 }
-            NumberAnimation { property: "opacity"; to: 1; duration: Theme.med; easing.type: Easing.OutCubic }
+            NumberAnimation { property: "opacity"; to: 1; duration: Animations.med; easing.type: Easing.OutCubic }
         }
     }
 

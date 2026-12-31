@@ -31,7 +31,7 @@ PanelWindow {
         anchors.fill: parent
         color: "#000000"
         opacity: win.open ? 0.55 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.slow; easing.type: Easing.OutCubic } }
     }
 
     MouseArea {
@@ -78,8 +78,8 @@ PanelWindow {
                 property real appear: win.open ? 1 : 0
                 Behavior on appear {
                     SequentialAnimation {
-                        PauseAnimation { duration: win.open ? btn.index * 45 * Theme.tk : 0 }
-                        NumberAnimation { duration: win.open ? 520 * Theme.tk : 140 * Theme.tk; easing.type: win.open ? Easing.OutBack : Easing.InCubic; easing.overshoot: 2.2 }
+                        PauseAnimation { duration: win.open ? btn.index * 45 * Animations.tk : 0 }
+                        NumberAnimation { duration: win.open ? 520 * Animations.tk : 140 * Animations.tk; easing.type: win.open ? Easing.OutBack : Easing.InCubic; easing.overshoot: 2.2 }
                     }
                 }
                 opacity: appear
@@ -92,8 +92,8 @@ PanelWindow {
                     radius: Theme.radiusLg
                     scale: btn.pressed ? 0.94 : btn.containsMouse ? 1.06 : 1
                     Behavior on scale {
-                        enabled: Theme.animOn
-                        SpringAnimation { spring: 4.5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+                        enabled: Animations.animOn
+                        SpringAnimation { spring: 4.5 * Animations.sk; damping: Math.min(1, 0.25 * Animations.dk) }
                     }
                 }
 
@@ -107,7 +107,7 @@ PanelWindow {
                         height: 56
                         radius: 28
                         color: btn.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.surface
-                        Behavior on color { ColorAnimation { duration: Theme.med } }
+                        Behavior on color { ColorAnimation { duration: Animations.med } }
 
                         Text {
                             anchors.centerIn: parent
@@ -115,7 +115,7 @@ PanelWindow {
                             color: btn.containsMouse ? Theme.accentInk : Theme.fg
                             font.family: Theme.iconFont
                             font.pixelSize: 26
-                            Behavior on color { ColorAnimation { duration: Theme.med } }
+                            Behavior on color { ColorAnimation { duration: Animations.med } }
                         }
                     }
                     Text {

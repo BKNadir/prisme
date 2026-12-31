@@ -70,7 +70,7 @@ Row {
                 color: layoutChip.containsMouse ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
                 border.width: 1
                 border.color: layoutChip.containsMouse ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.borderHi
-                Behavior on color { ColorAnimation { duration: Theme.med } }
+                Behavior on color { ColorAnimation { duration: Animations.med } }
                 Text {
                     id: chipText
                     anchors.centerIn: parent

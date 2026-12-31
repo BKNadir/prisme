@@ -20,7 +20,7 @@ Item {
         to: Math.PI * 2
         duration: 1200
         loops: Animation.Infinite
-        running: root.running && root.visible && Theme.tk > 0
+        running: root.running && root.visible && Animations.tk > 0
     }
 
     Row {
@@ -39,8 +39,8 @@ Item {
 
                 property real h: target
                 Behavior on h {
-                    enabled: Theme.animOn
-                    SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.35 * Theme.dk) }
+                    enabled: Animations.animOn
+                    SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.35 * Animations.dk) }
                 }
 
                 anchors.verticalCenter: parent.verticalCenter

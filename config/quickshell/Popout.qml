@@ -15,7 +15,7 @@ Item {
 
     opacity: open ? 1 : 0
     Behavior on opacity {
-        NumberAnimation { duration: root.open ? Theme.med : Theme.fast; easing.type: Easing.OutCubic }
+        NumberAnimation { duration: root.open ? Animations.med : Animations.fast; easing.type: Easing.OutCubic }
     }
 
     transform: [
@@ -26,19 +26,19 @@ Item {
             xScale: root.open ? 1 : 0.86
             yScale: root.open ? 1 : 0.55
             Behavior on xScale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: Theme.spring; damping: Theme.damping; mass: Theme.mass; epsilon: 0.002 }
+                enabled: Animations.animOn
+                SpringAnimation { spring: Animations.spring; damping: Animations.damping; mass: Animations.mass; epsilon: 0.002 }
             }
             Behavior on yScale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: Theme.spring * 0.85; damping: Theme.damping; mass: Theme.mass; epsilon: 0.002 }
+                enabled: Animations.animOn
+                SpringAnimation { spring: Animations.spring * 0.85; damping: Animations.damping; mass: Animations.mass; epsilon: 0.002 }
             }
         },
         Translate {
             y: root.open ? 0 : -10
             Behavior on y {
-                enabled: Theme.animOn
-                SpringAnimation { spring: Theme.spring; damping: Math.min(1, 0.35 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: Animations.spring; damping: Math.min(1, 0.35 * Animations.dk) }
             }
         }
     ]

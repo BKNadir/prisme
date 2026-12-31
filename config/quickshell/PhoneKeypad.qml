@@ -29,7 +29,7 @@ Column {
                 radius: parent.radius
                 color: Theme.fg
                 opacity: key.pressed ? 0.18 : key.hovered ? 0.08 : 0
-                Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+                Behavior on opacity { NumberAnimation { duration: Animations.fast } }
             }
         }
         contentItem: Text {

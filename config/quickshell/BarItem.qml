@@ -23,12 +23,12 @@ MouseArea {
         color: root.active ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
         opacity: root.containsMouse || root.active ? 1 : 0
         scale: root.containsMouse || root.active ? 1 : 0.7
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         Behavior on scale {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
         }
-        Behavior on color { ColorAnimation { duration: Theme.med } }
+        Behavior on color { ColorAnimation { duration: Animations.med } }
     }
 
     Row {
@@ -55,10 +55,10 @@ MouseArea {
             font.pixelSize: Theme.fontSize + 3
             scale: root.pressed ? 0.85 : root.containsMouse ? 1.12 : 1
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.25 * Animations.dk) }
             }
-            Behavior on color { ColorAnimation { duration: Theme.med } }
+            Behavior on color { ColorAnimation { duration: Animations.med } }
         }
 
         Text {

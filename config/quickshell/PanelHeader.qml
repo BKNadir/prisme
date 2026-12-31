@@ -59,8 +59,8 @@ Item {
             color: more.containsMouse ? Theme.surfaceHi : "transparent"
             scale: more.pressed ? 0.9 : 1
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
             }
         }
         Text {

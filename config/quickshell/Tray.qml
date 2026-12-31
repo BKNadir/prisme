@@ -208,19 +208,19 @@ Row {
             anchors.horizontalCenterOffset: ti.dx
             transform: Translate {
                 x: ti.dragging ? 0 : root.shiftOf(ti.inDrawer, ti.index)
-                Behavior on x { enabled: root.dragActive && !ti.dragging; NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
+                Behavior on x { enabled: root.dragActive && !ti.dragging; NumberAnimation { duration: Animations.fast; easing.type: Easing.OutCubic } }
             }
             implicitSize: Math.round(16 * Theme.ts)
             source: ti.modelData.icon
             scale: ti.dragging ? 1.3 : ti.containsMouse ? 1.15 : 1
             opacity: ti.dragging ? 0.85 : 1
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.25 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.25 * Animations.dk) }
             }
             Behavior on anchors.horizontalCenterOffset {
-                enabled: !ti.dragging && Theme.animOn
-                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                enabled: !ti.dragging && Animations.animOn
+                SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
             }
         }
     }
@@ -242,8 +242,8 @@ Row {
         width: root.expanded ? fullWidth : 0
         clip: !root.dragActive
         Behavior on width {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk); epsilon: 0.5 }
         }
 
         HoverHandler {
@@ -271,7 +271,7 @@ Row {
             readonly property real room: visible ? implicitWidth + 12 : 0
             x: drawer.width - room
             opacity: root.expanded ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: Theme.med } }
+            Behavior on opacity { NumberAnimation { duration: Animations.med } }
             anchors.verticalCenter: parent.verticalCenter
             leftPadding: 6
             text: root.dragActive ? I18n.t("TRAY_DROP_TO_HIDE") : I18n.t("NO_HIDDEN_ICON")
@@ -284,7 +284,7 @@ Row {
             height: parent.height
             enabled: root.expanded
             opacity: root.expanded ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: Theme.med } }
+            Behavior on opacity { NumberAnimation { duration: Animations.med } }
             TrayLanding { tray: root; inDrawer: true }
             Row {
                 anchors.verticalCenter: parent.verticalCenter
@@ -334,11 +334,11 @@ Row {
             border.width: 1.5
             border.color: root.hiding ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
             scale: toggle.containsMouse ? 1.08 : 1
-            Behavior on color { ColorAnimation { duration: Theme.fast } }
-            Behavior on width { NumberAnimation { duration: Theme.fast } }
+            Behavior on color { ColorAnimation { duration: Animations.fast } }
+            Behavior on width { NumberAnimation { duration: Animations.fast } }
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
             }
 
             Text {
@@ -350,7 +350,7 @@ Row {
                 font.family: Theme.font
                 font.pixelSize: Math.round(11 * Theme.ts)
                 font.weight: Font.Bold
-                Behavior on color { ColorAnimation { duration: Theme.fast } }
+                Behavior on color { ColorAnimation { duration: Animations.fast } }
             }
         }
     }
@@ -361,7 +361,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         height: root.cell
         width: root.rowWidth(false)
-        Behavior on width { enabled: root.dragActive; NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
+        Behavior on width { enabled: root.dragActive; NumberAnimation { duration: Animations.fast; easing.type: Easing.OutCubic } }
         TrayLanding { tray: root }
         Row {
             anchors.verticalCenter: parent.verticalCenter

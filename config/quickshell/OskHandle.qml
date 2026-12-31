@@ -60,11 +60,11 @@ PanelWindow {
         radius: 3
         color: area.pressed ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fg
         opacity: win.shown ? (area.pressed ? 1 : 0.55) : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med } }
         Behavior on width {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
         }
-        Behavior on color { ColorAnimation { duration: Theme.fast } }
+        Behavior on color { ColorAnimation { duration: Animations.fast } }
     }
 }

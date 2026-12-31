@@ -40,7 +40,7 @@ Item {
                 radius: Theme.radius
                 color: app.open ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : Theme.surfaceHi
                 opacity: app.containsMouse || app.open ? 1 : 0
-                Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+                Behavior on opacity { NumberAnimation { duration: Animations.fast } }
             }
             PhonePicture {
                 id: picture

@@ -23,7 +23,7 @@ GridView {
             icon: "󰋩"
             source: photo.modelData.image ?? ""
             opacity: root.fetching === photo.modelData.id ? 0.4 : area.containsMouse ? 0.85 : 1
-            Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+            Behavior on opacity { NumberAnimation { duration: Animations.fast } }
         }
         MouseArea {
             id: area

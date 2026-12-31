@@ -26,7 +26,7 @@ PanelWindow {
     Item {
         anchors.fill: parent
         opacity: win.black ? 0 : 1
-        Behavior on opacity { NumberAnimation { duration: 600 * Theme.tk; easing.type: Easing.InOutCubic } }
+        Behavior on opacity { NumberAnimation { duration: 600 * Animations.tk; easing.type: Easing.InOutCubic } }
 
         Image {
             id: imgA
@@ -37,7 +37,7 @@ PanelWindow {
             sourceSize.width: win.width
             sourceSize.height: win.height
             opacity: win.frontIsA ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 800 * Theme.tk; easing.type: Easing.InOutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 800 * Animations.tk; easing.type: Easing.InOutCubic } }
             onStatusChanged: if (status === Image.Ready && !win.frontIsA) win.frontIsA = true
         }
 
@@ -50,7 +50,7 @@ PanelWindow {
             sourceSize.width: win.width
             sourceSize.height: win.height
             opacity: win.frontIsA ? 0 : 1
-            Behavior on opacity { NumberAnimation { duration: 800 * Theme.tk; easing.type: Easing.InOutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 800 * Animations.tk; easing.type: Easing.InOutCubic } }
             onStatusChanged: if (status === Image.Ready && win.frontIsA && source != "") win.frontIsA = false
         }
     }

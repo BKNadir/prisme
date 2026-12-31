@@ -32,7 +32,7 @@ Row {
                                     : (chip.containsMouse ? Theme.surfaceHi : Theme.surface)
                 border.width: 1
                 border.color: chip.current ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
-                Behavior on color { ColorAnimation { duration: Theme.med } }
+                Behavior on color { ColorAnimation { duration: Animations.med } }
             }
             Row {
                 anchors.centerIn: parent

@@ -84,17 +84,4 @@ Singleton {
     // One gap everywhere: screen edge, bar, menus and tiles follow the windows' spacing setting.
     readonly property int gap: Math.max(4, s.gaps)
 
-    // Animations : multiplicateurs appliqués à toutes les durées (tk) et à tous les ressorts (sk, dk)
-    readonly property string animMode: s.animations
-    readonly property bool animOn: animMode !== "aucune"      // no motion at all: behaviors are disabled
-    readonly property real tk: animMode === "aucune" ? 0 : animMode === "rapide" ? 0.6 : 1
-    readonly property real sk: animMode === "rapide" ? 2 : 1
-    readonly property real dk: animMode === "rapide" ? 2 : 1
-
-    readonly property int fast: Math.round(140 * tk)
-    readonly property int med: Math.round(260 * tk)
-    readonly property int slow: Math.round(420 * tk)
-    readonly property real spring: 3.6 * sk
-    readonly property real damping: Math.min(1, 0.26 * dk)
-    readonly property real mass: 1.0
 }

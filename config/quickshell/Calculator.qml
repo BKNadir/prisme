@@ -26,7 +26,7 @@ FloatingWindow {
         function open(): void { if (win.open) { win.open = false; again.restart(); } else win.open = true; }      // from another desktop too
         function close(): void { win.open = false; }
     }
-    Timer { id: again; interval: Theme.med + 100; onTriggered: win.open = true }
+    Timer { id: again; interval: Animations.med + 100; onTriggered: win.open = true }
 
     // ---- What is kept from one time to the next
     property string page: "calc"
@@ -173,7 +173,7 @@ FloatingWindow {
         framed: true
         focus: true
         opacity: win.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med } }
         Keys.onEscapePressed: win.open = false
 
         Row {
@@ -316,7 +316,7 @@ FloatingWindow {
                         onClicked: win.press(modelData)
                         onPressAndHold: if (modelData.act === "erase") { entry.text = ""; }
                         scale: pressed ? 0.94 : 1
-                        Behavior on scale { NumberAnimation { duration: Theme.fast } }
+                        Behavior on scale { NumberAnimation { duration: Animations.fast } }
                         Rectangle {
                             anchors.fill: parent
                             radius: Math.min(height / 2, Theme.radius)

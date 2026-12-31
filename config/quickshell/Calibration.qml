@@ -263,7 +263,7 @@ PanelWindow {
         anchors.fill: parent
         color: "#000000"
         opacity: win.open ? 0.6 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.slow; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.slow; easing.type: Easing.OutCubic } }
     }
     MouseArea { anchors.fill: parent }
 
@@ -309,8 +309,8 @@ PanelWindow {
             gradient: btn.primary ? grad : null
             scale: btn.pressed ? 0.94 : 1
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
             }
             Gradient {
                 id: grad
@@ -363,7 +363,7 @@ PanelWindow {
                 SequentialAnimation on angle {
                     running: win.open && (win.phase === "fold" || win.phase === "unfold")
                     loops: Animation.Infinite
-                    NumberAnimation { from: win.phase === "fold" ? 80 : 180; to: win.phase === "fold" ? 180 : 80; duration: 1400 * Math.max(0.3, Theme.tk); easing.type: Easing.InOutCubic }
+                    NumberAnimation { from: win.phase === "fold" ? 80 : 180; to: win.phase === "fold" ? 180 : 80; duration: 1400 * Math.max(0.3, Animations.tk); easing.type: Easing.InOutCubic }
                     PauseAnimation { duration: 700 }
                 }
             }
@@ -390,8 +390,8 @@ PanelWindow {
                 border.color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
                 rotation: win.steps[Math.min(win.step, 3)].turn
                 Behavior on rotation {
-                    enabled: Theme.animOn
-                    SpringAnimation { spring: 2.5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                    enabled: Animations.animOn
+                    SpringAnimation { spring: 2.5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
                 }
                 Rectangle { width: 8; height: 8; radius: 4; color: Theme.accentOn(QsWindow.window?.screen?.name ?? ""); anchors.horizontalCenter: parent.horizontalCenter; y: 5 }
                 Text {
@@ -438,8 +438,8 @@ PanelWindow {
         height: body.implicitHeight + 56
         originY: height / 2
         Behavior on height {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.34 * Theme.dk); epsilon: 0.5 }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
 
         Column {
@@ -555,11 +555,11 @@ PanelWindow {
                         x: 60 - 9 + Math.max(-1, Math.min(1, Tablet.gx / win.g)) * 48
                         y: 60 - 9 - Math.max(-1, Math.min(1, Tablet.gy / win.g)) * 48
                         Behavior on x {
-                            enabled: Theme.animOn
+                            enabled: Animations.animOn
                             SpringAnimation { spring: 4; damping: 0.4 }
                         }
                         Behavior on y {
-                            enabled: Theme.animOn
+                            enabled: Animations.animOn
                             SpringAnimation { spring: 4; damping: 0.4 }
                         }
                     }

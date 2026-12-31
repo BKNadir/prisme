@@ -24,7 +24,7 @@ MouseArea {
         radius: Theme.radius
         color: Theme.surfaceHi
         opacity: root.containsMouse ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+        Behavior on opacity { NumberAnimation { duration: Animations.fast } }
     }
     PhonePicture {
         id: picture

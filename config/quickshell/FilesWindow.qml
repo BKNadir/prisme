@@ -602,10 +602,10 @@ FloatingWindow {
             border.width: 1
             border.color: tb.primary ? "transparent" : (tb.active ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border)
             scale: tb.pressed ? 0.95 : 1
-            Behavior on color { ColorAnimation { duration: Theme.fast } }
+            Behavior on color { ColorAnimation { duration: Animations.fast } }
             Behavior on scale {
-                enabled: Theme.animOn
-                SpringAnimation { spring: 5 * Theme.sk; damping: Math.min(1, 0.3 * Theme.dk) }
+                enabled: Animations.animOn
+                SpringAnimation { spring: 5 * Animations.sk; damping: Math.min(1, 0.3 * Animations.dk) }
             }
         }
         Row {
@@ -1015,7 +1015,7 @@ FloatingWindow {
         anchors.fill: parent
         focus: true
         opacity: win.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.med; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
         Keys.onPressed: event => win.handleKey(event)
 
         // ---- En-tête
@@ -1096,7 +1096,7 @@ FloatingWindow {
                         radius: 4
                         width: win.opTotal > 0 ? Math.max(0, Math.min(1, win.opDone / win.opTotal)) * parent.width : 0
                         color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
-                        Behavior on width { NumberAnimation { duration: Theme.fast } }
+                        Behavior on width { NumberAnimation { duration: Animations.fast } }
                     }
                 }
                 Text {
@@ -1507,7 +1507,7 @@ FloatingWindow {
                     height: edge.pressed ? 72 : 48
                     radius: 2
                     color: edge.pressed || edge.containsMouse ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.borderHi
-                    Behavior on height { NumberAnimation { duration: Theme.fast } }
+                    Behavior on height { NumberAnimation { duration: Animations.fast } }
                 }
             }
         }

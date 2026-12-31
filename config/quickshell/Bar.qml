@@ -123,8 +123,8 @@ PanelWindow {
         width: leftRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : 14)
         radius: height / 2
         Behavior on width {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
         }
 
         Row {
@@ -165,8 +165,8 @@ PanelWindow {
                     id: blob
                     property real l: wsBox.targetL
                     property real r: wsBox.targetR
-                    Behavior on l { NumberAnimation { duration: wsBox.goingRight ? 420 * Theme.tk : 200 * Theme.tk; easing.type: Easing.OutCubic } }
-                    Behavior on r { NumberAnimation { duration: wsBox.goingRight ? 200 * Theme.tk : 420 * Theme.tk; easing.type: Easing.OutCubic } }
+                    Behavior on l { NumberAnimation { duration: wsBox.goingRight ? 420 * Animations.tk : 200 * Animations.tk; easing.type: Easing.OutCubic } }
+                    Behavior on r { NumberAnimation { duration: wsBox.goingRight ? 200 * Animations.tk : 420 * Animations.tk; easing.type: Easing.OutCubic } }
 
                     x: l
                     width: Math.max(wsBox.cell, r - l)
@@ -201,7 +201,7 @@ PanelWindow {
                                 radius: height / 2
                                 color: ws.modelData.urgent ? Theme.bad : Theme.surfaceHi
                                 opacity: !ws.isFocused && (ws.containsMouse || ws.modelData.urgent) ? 1 : 0
-                                Behavior on opacity { NumberAnimation { duration: Theme.med } }
+                                Behavior on opacity { NumberAnimation { duration: Animations.med } }
                             }
 
                             Text {
@@ -212,7 +212,7 @@ PanelWindow {
                                 font.family: Theme.font
                                 font.pixelSize: Math.round(11 * Theme.ts)
                                 font.weight: ws.isFocused ? Font.Bold : Font.Medium
-                                Behavior on color { ColorAnimation { duration: Theme.med } }
+                                Behavior on color { ColorAnimation { duration: Animations.med } }
                             }
                         }
                     }
@@ -251,8 +251,8 @@ PanelWindow {
                         onClicked: MinimizedState.restore(minWin.modelData)
                         scale: pressed ? 0.88 : containsMouse ? 1.1 : 1
                         Behavior on scale {
-                            enabled: Theme.animOn
-                            SpringAnimation { spring: 6 * Theme.sk; damping: Math.min(1, 0.28 * Theme.dk) }
+                            enabled: Animations.animOn
+                            SpringAnimation { spring: 6 * Animations.sk; damping: Math.min(1, 0.28 * Animations.dk) }
                         }
 
                         Rectangle {
@@ -261,7 +261,7 @@ PanelWindow {
                             color: minWin.containsMouse ? Theme.surfaceHi : Theme.surface
                             border.width: 1
                             border.color: minWin.containsMouse ? Theme.borderHi : Theme.border
-                            Behavior on color { ColorAnimation { duration: Theme.med } }
+                            Behavior on color { ColorAnimation { duration: Animations.med } }
                         }
 
                         Image {
@@ -330,8 +330,8 @@ PanelWindow {
         width: centerRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : 32)
         radius: height / 2
         Behavior on width {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
         }
 
         highlighted: ShellState.panel === "media"
@@ -412,10 +412,10 @@ PanelWindow {
                 opacity: bar.showMedia ? 1 : 0
                 width: bar.showMedia ? implicitWidth : 0
                 visible: width > 1
-                Behavior on opacity { NumberAnimation { duration: Theme.med } }
+                Behavior on opacity { NumberAnimation { duration: Animations.med } }
                 Behavior on width {
-                    enabled: Theme.animOn
-                    SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+                    enabled: Animations.animOn
+                    SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
                 }
 
                 Rectangle { width: 1; height: 14; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
@@ -486,7 +486,7 @@ PanelWindow {
                     color: Media.playing || Media.fallbackActive ? Theme.fg : Theme.fgDim
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 1
-                    Behavior on color { ColorAnimation { duration: Theme.med } }
+                    Behavior on color { ColorAnimation { duration: Animations.med } }
                 }
             }
         }
@@ -506,8 +506,8 @@ PanelWindow {
         width: rightRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : 12)
         radius: height / 2
         Behavior on width {
-            enabled: Theme.animOn
-            SpringAnimation { spring: 4 * Theme.sk; damping: Math.min(1, 0.32 * Theme.dk) }
+            enabled: Animations.animOn
+            SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
         }
 
         RightIslandContent {

@@ -33,7 +33,7 @@ CcCard {
                 height: root.step
                 y: held ? Math.max(0, Math.min((BarIcons.order.length - 1) * root.step, index * root.step + pulled)) : (index + aside) * root.step
                 z: held ? 2 : 0
-                Behavior on y { enabled: root.from >= 0 && !line.held; NumberAnimation { duration: Theme.fast; easing.type: Easing.OutCubic } }
+                Behavior on y { enabled: root.from >= 0 && !line.held; NumberAnimation { duration: Animations.fast; easing.type: Easing.OutCubic } }
 
                 Rectangle {
                     anchors.fill: parent
@@ -44,7 +44,7 @@ CcCard {
                     border.width: line.held ? 1 : 0
                     border.color: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
                     opacity: line.held || grip.containsMouse ? 1 : 0
-                    Behavior on opacity { NumberAnimation { duration: Theme.fast } }
+                    Behavior on opacity { NumberAnimation { duration: Animations.fast } }
                 }
                 Row {
                     anchors.verticalCenter: parent.verticalCenter
