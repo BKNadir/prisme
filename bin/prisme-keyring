@@ -11,6 +11,7 @@
 # Passwords are passed on stdin (one per line) so they never show up in the process list.
 import os
 import sys
+import time
 
 import gi
 gi.require_version("Gio", "2.0")
@@ -142,18 +143,31 @@ def cmd_auto(conn):
     path = key_path()
     if not os.path.isfile(path):
         return
-    if login_locked(conn) is not True:
-        return  # already unlocked (PAM, previous call) or service unavailable
     try:
         pw = open(path).read().rstrip("\r\n")
-        if pw == "":
-            return
-        session = open_session(conn)
-        conn.call_sync(DEST, OBJ, IFACE, "UnlockWithMasterPassword",
-                       GLib.Variant("(o(oayays))", (LOGIN, secret(session, pw))),
-                       None, Gio.DBusCallFlags.NONE, TIMEOUT, None)
-    except (OSError, GLib.Error) as e:
-        sys.stderr.write("keyring auto-unlock failed: %s\n" % e)
+    except OSError:
+        return
+    if pw == "":
+        return
+    # The secrets service (gnome-keyring) may still be starting at session start: retry for a while.
+    last_error = None
+    for attempt in range(30):
+        locked = login_locked(conn)
+        if locked is False:
+            return  # already unlocked by PAM or an earlier try
+        if locked is True:
+            try:
+                session = open_session(conn)
+                conn.call_sync(DEST, OBJ, IFACE, "UnlockWithMasterPassword",
+                               GLib.Variant("(o(oayays))", (LOGIN, secret(session, pw))),
+                               None, Gio.DBusCallFlags.NONE, TIMEOUT, None)
+                if login_locked(conn) is False:
+                    return
+            except (OSError, GLib.Error) as e:
+                last_error = e
+        time.sleep(0.5)
+    if last_error is not None:
+        sys.stderr.write("keyring auto-unlock failed: %s\n" % last_error)
 
 
 def main():
