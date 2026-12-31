@@ -22,7 +22,6 @@ PanelWindow {
     readonly property bool convex: Theme.barConvex
     readonly property bool grouped: Theme.barGrouped
     readonly property bool attachedIsland: Theme.barIslandAttached
-    readonly property bool islandsMode: bar.mode === "islands"
     readonly property bool pillMode: bar.grouped || bar.attachedIsland
     readonly property bool longSurface: bar.unified || bar.edge || bar.pillMode
     readonly property bool flush: bar.edge || bar.convex || bar.attachedIsland
@@ -43,34 +42,7 @@ PanelWindow {
     readonly property int edgeSide: 6
     readonly property int edgeFoot: Theme.barEdgeFoot
     readonly property int edgeFootW: Math.max(7, Math.round(edgeFoot * 1.5))
-    readonly property int islandPad: 10
-    readonly property int islandInnerPad: 14
-    readonly property int islandR: Math.max(6, Math.min(14, Math.round((bar.surfaceH - edgeFoot) / 2)))
-    readonly property int edgeContentOffset: (bar.edge || bar.islandsMode) ? (bar.atBottom ? Math.round(edgeFoot / 2) : -Math.round(edgeFoot / 2)) : 0
-    function leftIslandPath(w, h, f, fw, r) {
-        if (w <= 0 || h <= 0) return "";
-        const mid = h - f, c = 0.5523, rr = Math.min(r, mid / 2, w / 2);
-        let p = "M 0 0 ";
-        p += "L " + (w - rr) + " 0 ";
-        p += "Q " + w + " 0, " + w + " " + rr + " ";
-        p += "L " + w + " " + (mid - rr) + " ";
-        p += "Q " + w + " " + mid + ", " + (w - rr) + " " + mid + " ";
-        p += "L " + fw + " " + mid + " ";
-        p += "C " + ((1 - c) * fw) + " " + mid + ", 0 " + (h - c * f) + ", 0 " + h + " Z";
-        return p;
-    }
-    function rightIslandPath(w, h, f, fw, r) {
-        if (w <= 0 || h <= 0) return "";
-        const mid = h - f, c = 0.5523, rr = Math.min(r, mid / 2, w / 2);
-        let p = "M " + w + " 0 ";
-        p += "L " + rr + " 0 ";
-        p += "Q 0 0, 0 " + rr + " ";
-        p += "L 0 " + (mid - rr) + " ";
-        p += "Q 0 " + mid + ", " + rr + " " + mid + " ";
-        p += "L " + (w - fw) + " " + mid + " ";
-        p += "C " + (w - (1 - c) * fw) + " " + mid + ", " + w + " " + (h - c * f) + ", " + w + " " + h + " Z";
-        return p;
-    }
+    readonly property int edgeContentOffset: bar.edge ? (bar.atBottom ? Math.round(edgeFoot / 2) : -Math.round(edgeFoot / 2)) : 0
     function edgePath(w, h, f, fw) {
         if (w <= 0 || h <= 0) return "";
         const mid = h - f;
@@ -201,58 +173,6 @@ PanelWindow {
         }
     }
 
-    // Islands: outer edges of the left and right islands follow the screen sides like Edge
-    Item {
-        id: islandBgL
-        visible: bar.islandsMode
-        x: 0
-        y: bar.surfaceY
-        width: leftIsland.width
-        height: bar.surfaceH
-        transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        Item {
-            width: parent.width
-            height: parent.height
-            transform: Scale { origin.x: width / 2; origin.y: height / 2; yScale: bar.atBottom ? -1 : 1 }
-            Shape {
-                width: parent.width
-                height: parent.height
-                preferredRendererType: Shape.CurveRenderer
-                ShapePath {
-                    fillColor: Theme.glassOn(Settings.oledOn(bar.screen?.name ?? ""), false)
-                    strokeColor: Theme.border
-                    strokeWidth: 1
-                    PathSvg { path: bar.leftIslandPath(width, height, bar.edgeFoot, bar.edgeFootW, bar.islandR) }
-                }
-            }
-        }
-    }
-    Item {
-        id: islandBgR
-        visible: bar.islandsMode
-        x: bar.width - rightIsland.width
-        y: bar.surfaceY
-        width: rightIsland.width
-        height: bar.surfaceH
-        transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        Item {
-            width: parent.width
-            height: parent.height
-            transform: Scale { origin.x: width / 2; origin.y: height / 2; yScale: bar.atBottom ? -1 : 1 }
-            Shape {
-                width: parent.width
-                height: parent.height
-                preferredRendererType: Shape.CurveRenderer
-                ShapePath {
-                    fillColor: Theme.glassOn(Settings.oledOn(bar.screen?.name ?? ""), false)
-                    strokeColor: Theme.border
-                    strokeWidth: 1
-                    PathSvg { path: bar.rightIslandPath(width, height, bar.edgeFoot, bar.edgeFootW, bar.islandR) }
-                }
-            }
-        }
-    }
-
     // Convex: a clean connected surface drawn as one path over the screen edge
     Item {
         id: convexBg
@@ -309,12 +229,12 @@ PanelWindow {
                 ShellState.leftIslandShot = null;
             }
         }
-        bare: bar.longSurface || bar.convex || bar.islandsMode
+        bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.convex ? 0 : bar.edge ? bar.edgeSide : bar.islandsMode ? 0 : bar.pillMode ? bar.groupedX : Theme.gap
+        x: bar.convex ? 0 : bar.edge ? bar.edgeSide : bar.pillMode ? bar.groupedX : Theme.gap
         y: bar.surfaceY + bar.edgeContentOffset
         height: bar.surfaceH
-        width: leftRow.implicitWidth + (bar.islandsMode ? bar.islandPad + bar.islandInnerPad : bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 14)
+        width: leftRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 14)
         radius: height / 2
         Behavior on width {
             enabled: Theme.animOn
@@ -326,7 +246,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
-            anchors.leftMargin: bar.islandsMode ? bar.islandPad : bar.pillMode ? bar.groupedPad : bar.convex ? bar.convexPad : 4       // the launcher has its own room around it, the badge has none
+            anchors.leftMargin: bar.pillMode ? bar.groupedPad : bar.convex ? bar.convexPad : 4       // the launcher has its own room around it, the badge has none
             spacing: 6
 
             BarItem {
@@ -692,12 +612,12 @@ PanelWindow {
     Glass {
         id: rightIsland
         opacity: rightRow.implicitWidth > 0 ? 1 : 0     // nothing left of it when every icon is hidden
-        bare: bar.longSurface || bar.convex || bar.islandsMode
+        bare: bar.longSurface || bar.convex
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - bar.edgeSide : bar.islandsMode ? bar.width - width : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
+        x: bar.convex ? bar.width - width : bar.edge ? bar.width - width - bar.edgeSide : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
         y: bar.surfaceY + bar.edgeContentOffset
         height: bar.surfaceH
-        width: rightRow.implicitWidth + (bar.islandsMode ? bar.islandPad + bar.islandInnerPad : bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 12)
+        width: rightRow.implicitWidth + (bar.pillMode ? 2 * bar.groupedPad : bar.convex ? 2 * bar.convexPad : 12)
         radius: height / 2
         Behavior on width {
             enabled: Theme.animOn
@@ -709,7 +629,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            anchors.rightMargin: bar.islandsMode ? bar.islandPad : bar.pillMode ? bar.groupedPad : bar.convex ? bar.convexPad : bar.edge ? 4 : 6
+            anchors.rightMargin: bar.pillMode ? bar.groupedPad : bar.convex ? bar.convexPad : bar.edge ? 4 : 6
             barWindow: bar
         }
     }
