@@ -128,10 +128,14 @@ PanelWindow {
         cornerBottomLeft: bar.sideIslands ? 0 : -1
         cornerTopRight: bar.sideIslands ? (bar.atBottom ? radius : 0) : -1
         cornerBottomRight: bar.sideIslands ? (bar.atBottom ? 0 : radius) : -1
+        flareTopRight: bar.sideIslands && !bar.atBottom
+        flareBottomRight: bar.sideIslands && bar.atBottom
+        flareRadius: bar.sideIslands ? bar.surfaceH / 2 : 0
         Behavior on width {
             enabled: Animations.animOn
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
         }
+
 
         Row {
             id: leftRow
@@ -339,10 +343,16 @@ PanelWindow {
         cornerTopRight: bar.sideIslands ? (bar.atBottom ? radius : 0) : -1
         cornerBottomLeft: bar.sideIslands ? (bar.atBottom ? 0 : radius) : -1
         cornerBottomRight: bar.sideIslands ? (bar.atBottom ? 0 : radius) : -1
+        flareTopLeft: bar.sideIslands && !bar.atBottom
+        flareTopRight: bar.sideIslands && !bar.atBottom
+        flareBottomLeft: bar.sideIslands && bar.atBottom
+        flareBottomRight: bar.sideIslands && bar.atBottom
+        flareRadius: bar.sideIslands ? bar.surfaceH / 2 : 0
         Behavior on width {
             enabled: Animations.animOn
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
         }
+
 
         highlighted: ShellState.panel === "media"
 
@@ -519,10 +529,14 @@ PanelWindow {
         cornerBottomRight: bar.sideIslands ? 0 : -1
         cornerTopLeft: bar.sideIslands ? (bar.atBottom ? radius : 0) : -1
         cornerBottomLeft: bar.sideIslands ? (bar.atBottom ? 0 : radius) : -1
+        flareTopLeft: bar.sideIslands && !bar.atBottom
+        flareBottomLeft: bar.sideIslands && bar.atBottom
+        flareRadius: bar.sideIslands ? bar.surfaceH / 2 : 0
         Behavior on width {
             enabled: Animations.animOn
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
         }
+
 
         RightIslandContent {
             id: rightRow
