@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Rozbalení",
   "WIN_ANIM_ZOOM": "Přiblížení",
   "WIN_ANIM_FADE": "Prolnutí",
-  "BAR_STYLE_FULL": "Celá lišta"
+  "BAR_STYLE_FULL": "Celá lišta",
+  "BAR_STYLE_SIDE_ISLANDS": "Boční ostrovy"
 }

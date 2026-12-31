@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "展开",
   "WIN_ANIM_ZOOM": "缩放",
   "WIN_ANIM_FADE": "淡入淡出",
-  "BAR_STYLE_FULL": "全宽栏"
+  "BAR_STYLE_FULL": "全宽栏",
+  "BAR_STYLE_SIDE_ISLANDS": "侧边岛"
 }

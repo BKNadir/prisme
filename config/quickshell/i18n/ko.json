@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "펼치기",
   "WIN_ANIM_ZOOM": "줌",
   "WIN_ANIM_FADE": "페이드",
-  "BAR_STYLE_FULL": "전체 바"
+  "BAR_STYLE_FULL": "전체 바",
+  "BAR_STYLE_SIDE_ISLANDS": "측면 아일랜드"
 }

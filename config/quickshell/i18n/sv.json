@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Utfällning",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Toning",
-  "BAR_STYLE_FULL": "Full rad"
+  "BAR_STYLE_FULL": "Full rad",
+  "BAR_STYLE_SIDE_ISLANDS": "Sidöar"
 }

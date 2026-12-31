@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "طي",
   "WIN_ANIM_ZOOM": "تكبير",
   "WIN_ANIM_FADE": "تلاشي",
-  "BAR_STYLE_FULL": "شريط كامل"
+  "BAR_STYLE_FULL": "شريط كامل",
+  "BAR_STYLE_SIDE_ISLANDS": "جزر جانبية"
 }

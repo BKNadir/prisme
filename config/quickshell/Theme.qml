@@ -9,11 +9,12 @@ Singleton {
     readonly property var s: Settings.data
     readonly property bool oled: Settings.anyOled
     readonly property bool barBottom: s.barPosition === "bottom"
-    readonly property string barMode: ["islands", "unified", "island", "island_attached", "full"].includes(s.barMode) ? s.barMode : "islands"
+    readonly property string barMode: ["islands", "unified", "island", "island_attached", "full", "side_islands"].includes(s.barMode) ? s.barMode : "islands"
     readonly property bool barUnified: barMode === "unified"
     readonly property bool barGrouped: barMode === "island"
     readonly property bool barIslandAttached: barMode === "island_attached"
     readonly property bool barFull: barMode === "full"
+    readonly property bool barSideIslands: barMode === "side_islands"
     readonly property bool barPill: barGrouped || barIslandAttached
     readonly property bool barFlush: barIslandAttached || barFull
     readonly property var pair: Settings.accentPair

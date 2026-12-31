@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Terbentang",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Pudar",
-  "BAR_STYLE_FULL": "Bilah penuh"
+  "BAR_STYLE_FULL": "Bilah penuh",
+  "BAR_STYLE_SIDE_ISLANDS": "Pulau samping"
 }

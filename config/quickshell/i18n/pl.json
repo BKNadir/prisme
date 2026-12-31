@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Rozwijanie",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Przenikanie",
-  "BAR_STYLE_FULL": "Pełny pasek"
+  "BAR_STYLE_FULL": "Pełny pasek",
+  "BAR_STYLE_SIDE_ISLANDS": "Wyspy boczne"
 }

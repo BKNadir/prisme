@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Розгортання",
   "WIN_ANIM_ZOOM": "Зум",
   "WIN_ANIM_FADE": "Згасання",
-  "BAR_STYLE_FULL": "Повна панель"
+  "BAR_STYLE_FULL": "Повна панель",
+  "BAR_STYLE_SIDE_ISLANDS": "Бічні острови"
 }

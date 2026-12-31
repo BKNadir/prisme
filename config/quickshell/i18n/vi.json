@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Trải ra",
   "WIN_ANIM_ZOOM": "Thu phóng",
   "WIN_ANIM_FADE": "Mờ dần",
-  "BAR_STYLE_FULL": "Thanh đầy đủ"
+  "BAR_STYLE_FULL": "Thanh đầy đủ",
+  "BAR_STYLE_SIDE_ISLANDS": "Đảo hai bên"
 }

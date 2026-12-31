@@ -20,6 +20,7 @@ PanelWindow {
     readonly property bool grouped: Theme.barGrouped
     readonly property bool attachedIsland: Theme.barIslandAttached
     readonly property bool full: Theme.barFull
+    readonly property bool sideIslands: Theme.barSideIslands
     readonly property bool pillMode: bar.grouped || bar.attachedIsland
     readonly property bool longSurface: bar.unified || bar.full || bar.pillMode
     readonly property bool flush: bar.attachedIsland || bar.full
@@ -118,11 +119,13 @@ PanelWindow {
         }
         bare: bar.longSurface
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.full ? 0 : bar.pillMode ? bar.groupedX : Theme.gap
+        x: bar.full || bar.sideIslands ? 0 : bar.pillMode ? bar.groupedX : Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
-        width: leftRow.implicitWidth + (bar.pillMode || bar.full ? 2 * bar.groupedPad : 14)
+        width: leftRow.implicitWidth + (bar.pillMode || bar.full || bar.sideIslands ? 2 * bar.groupedPad : 14)
         radius: height / 2
+        cornerTopLeft: bar.sideIslands ? 0 : -1
+        cornerBottomLeft: bar.sideIslands ? 0 : -1
         Behavior on width {
             enabled: Animations.animOn
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
@@ -133,7 +136,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
-            anchors.leftMargin: bar.pillMode || bar.full ? bar.groupedPad : 4       // the launcher has its own room around it, the badge has none
+            anchors.leftMargin: bar.pillMode || bar.full || bar.sideIslands ? bar.groupedPad : 4       // the launcher has its own room around it, the badge has none
             spacing: 6
 
             BarItem {
@@ -501,11 +504,13 @@ PanelWindow {
         opacity: rightRow.implicitWidth > 0 ? 1 : 0     // nothing left of it when every icon is hidden
         bare: bar.longSurface
         transform: Translate { x: bar.shiftX; y: bar.shiftY }
-        x: bar.full ? bar.width - width : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
+        x: bar.full || bar.sideIslands ? bar.width - width : bar.pillMode ? bar.groupedX + leftIsland.width + bar.groupedGap + centerIsland.width + bar.groupedGap : bar.width - width - Theme.gap
         y: bar.surfaceY
         height: bar.surfaceH
-        width: rightRow.implicitWidth + (bar.pillMode || bar.full ? 2 * bar.groupedPad : 12)
+        width: rightRow.implicitWidth + (bar.pillMode || bar.full || bar.sideIslands ? 2 * bar.groupedPad : 12)
         radius: height / 2
+        cornerTopRight: bar.sideIslands ? 0 : -1
+        cornerBottomRight: bar.sideIslands ? 0 : -1
         Behavior on width {
             enabled: Animations.animOn
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.32 * Animations.dk) }
@@ -516,7 +521,7 @@ PanelWindow {
             width: implicitWidth
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            anchors.rightMargin: bar.pillMode || bar.full ? bar.groupedPad : 6
+            anchors.rightMargin: bar.pillMode || bar.full || bar.sideIslands ? bar.groupedPad : 6
             barWindow: bar
         }
     }

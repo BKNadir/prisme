@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "展開",
   "WIN_ANIM_ZOOM": "ズーム",
   "WIN_ANIM_FADE": "フェード",
-  "BAR_STYLE_FULL": "フルバー"
+  "BAR_STYLE_FULL": "フルバー",
+  "BAR_STYLE_SIDE_ISLANDS": "サイドアイランド"
 }

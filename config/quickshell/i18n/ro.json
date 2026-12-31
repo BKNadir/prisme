@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Desfășurare",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Estompare",
-  "BAR_STYLE_FULL": "Bară completă"
+  "BAR_STYLE_FULL": "Bară completă",
+  "BAR_STYLE_SIDE_ISLANDS": "Insule laterale"
 }

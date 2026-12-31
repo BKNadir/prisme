@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Dépliage",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Fondu",
-  "BAR_STYLE_FULL": "Barre pleine"
+  "BAR_STYLE_FULL": "Barre pleine",
+  "BAR_STYLE_SIDE_ISLANDS": "Îlots latéraux"
 }

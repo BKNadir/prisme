@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Unfold",
   "WIN_ANIM_ZOOM": "Zoom",
   "WIN_ANIM_FADE": "Fade",
-  "BAR_STYLE_FULL": "Full bar"
+  "BAR_STYLE_FULL": "Full bar",
+  "BAR_STYLE_SIDE_ISLANDS": "Side islands"
 }

@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Yayılma",
   "WIN_ANIM_ZOOM": "Yakınlaştır",
   "WIN_ANIM_FADE": "Solma",
-  "BAR_STYLE_FULL": "Tam çubuk"
+  "BAR_STYLE_FULL": "Tam çubuk",
+  "BAR_STYLE_SIDE_ISLANDS": "Yan adalar"
 }

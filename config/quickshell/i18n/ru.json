@@ -1344,5 +1344,6 @@
   "WIN_ANIM_UNFOLD": "Раскрытие",
   "WIN_ANIM_ZOOM": "Зум",
   "WIN_ANIM_FADE": "Затухание",
-  "BAR_STYLE_FULL": "Полная панель"
+  "BAR_STYLE_FULL": "Полная панель",
+  "BAR_STYLE_SIDE_ISLANDS": "Боковые острова"
 }
