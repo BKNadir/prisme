@@ -26,7 +26,7 @@ PanelWindow {
     readonly property bool longSurface: bar.unified || bar.edge || bar.pillMode
     readonly property bool flush: bar.edge || bar.convex || bar.attachedIsland
     readonly property int surfaceH: Theme.barVisual
-    readonly property int surfaceY: atBottom ? height - Theme.barExtent : (flush ? 0 : Theme.gap)
+    readonly property int surfaceY: atBottom ? (flush ? height - surfaceH : height - Theme.gap - surfaceH) : (flush ? 0 : Theme.gap)
     readonly property int contentY: surfaceY
 
     // Compact single pill, or convex shape: one top bridge with three rounded lobes on the screen edge
@@ -40,7 +40,7 @@ PanelWindow {
     readonly property int convexFh: 10
     readonly property int convexBr: Math.min(14, Math.round(Theme.radiusLg * 0.65))
     readonly property int edgeSide: 6
-    readonly property int edgeFoot: Math.max(5, Math.min(9, Math.round(Theme.barVisual * 0.22)))
+    readonly property int edgeFoot: Theme.barEdgeFoot
     readonly property int edgeFootW: Math.max(7, Math.round(edgeFoot * 1.5))
     readonly property int edgeContentOffset: bar.edge ? (bar.atBottom ? Math.round(edgeFoot / 2) : -Math.round(edgeFoot / 2)) : 0
     function edgePath(w, h, f, fw) {
@@ -84,7 +84,7 @@ PanelWindow {
     }
     anchors { left: true; right: true; top: !bar.atBottom; bottom: bar.atBottom }
     // The compositor adds the same gap under the reserved zone; the window is a little taller for the pixel shift.
-    implicitHeight: Theme.barExtent + 4
+    implicitHeight: Math.max(Theme.barExtent, Theme.barVisual) + 4
     exclusiveZone: Theme.barExtent
     color: "transparent"
     WlrLayershell.namespace: "qs-bar"
