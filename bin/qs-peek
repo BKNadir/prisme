@@ -2,8 +2,10 @@
 """What a file looks like, for the preview of the file manager. JSON on stdout.
 
   qs-peek <uri> [page]
+  qs-peek --clear-cache
 { uri, asked, ok, kind: image | text | list | none, image, animated, text, mono, more, entries, page, pages, play, facts: [text...] }
 Only with what the desktop installs anyway; what it cannot read has no picture and no text (kind: none).
+Pictures and answers are cached in ~/.cache/prisme/peek (XDG_CACHE_HOME), keyed by path, size, modified time and page.
 """
 import hashlib
 import html
@@ -23,7 +25,12 @@ gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import GdkPixbuf, Gio, GLib
 
 RUNTIME = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
-CACHE = os.path.join(RUNTIME, "prisme-peek")
+CACHE_BASE = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
+PEAK_BASE = os.path.join(CACHE_BASE, "prisme", "peek")
+CACHE = os.path.join(PEAK_BASE, "images")
+RESULTS = os.path.join(PEAK_BASE, "results")
+CACHE_LIMIT = 256 << 20             # oldest previews go once the cache is larger
+CACHE_KEEP = 60 * 24 * 3600         # unused previews are dropped after 60 days
 FAR = (os.path.join(RUNTIME, "my-phone", ""), os.path.join(RUNTIME, "gvfs", ""))
 FAR_MOST = 30 << 20                 # looking inside a file of the phone or of a share downloads it
 TEXT_MOST = 20000
@@ -37,14 +44,138 @@ def run(args, timeout=12, **more):
     return subprocess.run(args, capture_output=True, timeout=timeout, **{"stdin": subprocess.DEVNULL, **more})
 
 
+def cache_key(path, st, page):
+    return hashlib.sha256(f"{path}\0{st.st_mtime_ns}\0{st.st_size}\0{page}".encode("utf-8", "surrogateescape")).hexdigest()[:24]
+
+
 def picture_file(path, st, page, end):
     os.makedirs(CACHE, mode=0o700, exist_ok=True)
-    old = time.time() - 600
-    for f in os.scandir(CACHE):
-        if f.stat().st_mtime < old:
-            os.unlink(f.path)
-    key = hashlib.sha256(f"{path}\0{st.st_mtime_ns}\0{st.st_size}\0{page}".encode("utf-8", "surrogateescape")).hexdigest()[:24]
-    return os.path.join(CACHE, key + end)
+    result = os.path.join(CACHE, cache_key(path, st, page) + end)
+    if os.path.isfile(result):
+        try:
+            os.utime(result, None)
+        except OSError:
+            pass
+    return result
+
+
+def prune_cache(now=None):
+    now = time.time() if now is None else now
+    entries = []
+    for folder in (CACHE, RESULTS):
+        try:
+            scan = os.scandir(folder)
+        except OSError:
+            continue
+        try:
+            for f in scan:
+                if f.name.startswith(".") or not f.is_file():
+                    continue
+                try:
+                    st = f.stat()
+                except OSError:
+                    continue
+                if now - st.st_mtime > CACHE_KEEP:
+                    try:
+                        os.unlink(f.path)
+                    except OSError:
+                        pass
+                    continue
+                entries.append((st.st_mtime, st.st_size, f.path))
+        finally:
+            scan.close()
+    total = sum(size for _, size, _ in entries)
+    if total > CACHE_LIMIT:
+        entries.sort(key=lambda item: item[0])
+        for _, size, path in entries:
+            if total <= int(CACHE_LIMIT * 0.8):
+                break
+            try:
+                os.unlink(path)
+                total -= size
+            except OSError:
+                pass
+
+
+def maybe_prune():
+    os.makedirs(PEAK_BASE, mode=0o700, exist_ok=True)
+    stamp = os.path.join(PEAK_BASE, ".pruned")
+    now = time.time()
+    try:
+        if now - os.path.getmtime(stamp) < 1800:
+            return
+    except OSError:
+        pass
+    prune_cache(now)
+    try:
+        with open(stamp, "w"):
+            pass
+        os.utime(stamp, None)
+    except OSError:
+        pass
+
+
+def load_result(path, st, page):
+    result_file = os.path.join(RESULTS, cache_key(path, st, page) + ".json")
+    try:
+        with open(result_file, "r", encoding="utf-8") as f:
+            res = json.load(f)
+    except Exception:
+        return None
+    if not isinstance(res, dict):
+        return None
+    image = res.get("image")
+    if image and not os.path.isfile(image):
+        try:
+            os.unlink(result_file)
+        except OSError:
+            pass
+        return None
+    try:
+        os.utime(result_file, None)
+    except OSError:
+        pass
+    if image:
+        try:
+            os.utime(image, None)
+        except OSError:
+            pass
+    return res
+
+
+def save_result(path, st, page, res):
+    temp = None
+    try:
+        os.makedirs(RESULTS, mode=0o700, exist_ok=True)
+        result_file = os.path.join(RESULTS, cache_key(path, st, page) + ".json")
+        temp = result_file + f".{os.getpid()}.tmp"
+        with open(temp, "w", encoding="utf-8") as f:
+            json.dump(res, f, ensure_ascii=False)
+        os.replace(temp, result_file)
+    except Exception:
+        if temp:
+            try:
+                os.unlink(temp)
+            except OSError:
+                pass
+    maybe_prune()
+
+
+def clear_cache():
+    for folder in (CACHE, RESULTS):
+        try:
+            scan = os.scandir(folder)
+        except OSError:
+            continue
+        try:
+            for f in scan:
+                if f.is_file():
+                    try:
+                        os.unlink(f.path)
+                    except OSError:
+                        pass
+        finally:
+            scan.close()
 
 
 def filled(path):
@@ -316,12 +447,35 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
+    if sys.argv[1] == "--clear-cache":
+        clear_cache()
+        print(json.dumps({"ok": True}))
+        return 0
+    page = 1
     try:
         page = int(sys.argv[2]) if len(sys.argv) > 2 else 1
-        res = look(sys.argv[1], page)
-    except Exception as e:                 # a broken file is shown without its content
-        res = {"ok": False, "kind": "none", "facts": [], "error": str(e)}
-    res.update(uri=sys.argv[1], asked=page)
+    except ValueError:
+        pass
+    uri = sys.argv[1]
+    path = None
+    st = None
+    try:
+        f = Gio.File.new_for_uri(uri) if "://" in uri else Gio.File.new_for_path(uri)
+        path = f.get_path()
+        if path and os.path.exists(path):
+            st = os.stat(path)
+    except Exception:
+        path = None
+        st = None
+    res = load_result(path, st, page) if st is not None else None
+    if res is None:
+        try:
+            res = look(uri, page)
+        except Exception as e:             # a broken file is shown without its content
+            res = {"ok": False, "kind": "none", "facts": [], "error": str(e)}
+        if st is not None and isinstance(res, dict) and res.get("ok", True):
+            save_result(path, st, page, res)
+    res.update(uri=uri, asked=page)
     print(json.dumps(res, ensure_ascii=False))
     return 0
 

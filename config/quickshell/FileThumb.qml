@@ -14,7 +14,8 @@ Item {
     readonly property string mime: entry ? (entry.mime ?? "") : ""
     readonly property bool image: !!entry && !entry.isDir && mime.startsWith("image/")
     readonly property bool video: !!entry && !entry.isDir && mime.startsWith("video/")
-    readonly property string peekUrl: (image || video) ? Thumbs.urlFor(entry) : ""
+    readonly property var peek: (image || video) ? PreviewCache.resultFor(entry, 1) : null
+    readonly property string peekUrl: peek && peek.ok && peek.kind === "image" && peek.image ? PreviewCache.fileUrl(peek.image) : ""
     property bool tried: false
     // Common pictures are decoded by Qt itself; the others and videos go through qs-peek.
     readonly property bool direct: image && !tried && (entry?.size ?? 0) < 80e6
@@ -27,9 +28,9 @@ Item {
 
     onEntryChanged: {
         tried = false;
-        if (video || (image && !direct)) Thumbs.ask(entry);
+        if (video || (image && !direct)) PreviewCache.ask(entry, 1);
     }
-    Component.onCompleted: if (video || (image && !direct)) Thumbs.ask(entry)
+    Component.onCompleted: if (video || (image && !direct)) PreviewCache.ask(entry, 1)
 
     Text {
         anchors.centerIn: parent
@@ -52,7 +53,7 @@ Item {
         sourceSize.width: 256
         sourceSize.height: 256
         fillMode: Image.PreserveAspectFit
-        onStatusChanged: if (status === Image.Error && !root.tried) { root.tried = true; Thumbs.ask(root.entry); }
+        onStatusChanged: if (status === Image.Error && !root.tried) { root.tried = true; PreviewCache.ask(root.entry, 1); }
     }
     Rectangle {
         visible: picture.visible && root.video && root.width >= 36

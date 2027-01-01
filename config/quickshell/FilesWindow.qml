@@ -971,6 +971,10 @@ FloatingWindow {
                 anchors.fill: parent
                 clip: true
                 contentWidth: Math.max(width, pane.tableWidth)
+                function selectAll(): void { fileList.selectAll(); }
+                function moveTo(i: int, mods: int): void { fileList.moveTo(i, mods); }
+                function key(k: int, mods: int): bool { return fileList.key(k, mods); }
+                function toggle(i: int): void { fileList.toggle(i); }
                 contentHeight: height
                 flickableDirection: Flickable.HorizontalFlick
                 boundsBehavior: Flickable.StopAtBounds

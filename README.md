@@ -262,7 +262,7 @@ Their windows have buttons to minimize to the bar (`Super + X`) and for full scr
 - **Files**: tabs, two panes, drag and drop, network shares (SMB, NFS, SFTP, FTP, WebDAV) and the phone's storage.
   - **Views**: one view menu for the detailed list (columns chosen among size, extension, type, MIME type, permissions, mode, owner, group, user/group ID, links, modified, created, accessed, changed dates, link target and inode), small icons and large icons; pictures and videos show as thumbnails when a preview can be made.
   - **Trash**: delete an item permanently or empty the whole trash from the file manager.
-  - **Preview**: one click on a file shows what it holds beside the list: pictures, videos, music, PDF, text and code, Word, Excel, PowerPoint, OpenDocument, e-books, fonts, archives. Drag its edge to change its width; `F3` hides or shows it.
+  - **Preview**: one click on a file shows what it holds beside the list: pictures, videos, music, PDF, text and code, Word, Excel, PowerPoint, OpenDocument, e-books, fonts, archives. Drag its edge to change its width; `F3` hides or shows it. Previews and thumbnails are cached in memory and in `~/.cache/prisme/peek` (up to 256 MB), so they appear immediately next time.
   - **Archives**: opens zip, 7z, rar, tar.* and others, creates zip, 7z and tar.gz, with a password if wanted.
   - **Copy, move and delete**: a progress bar appears at the top of the window, with a cancel button after confirmation.
   - **Save As / Open**: applications going through the desktop portal use the chooser derived from Files instead of the GTK one.

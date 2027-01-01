@@ -15,9 +15,9 @@ Rectangle {
 
     readonly property string uri: entry ? entry.target || entry.uri : ""      // in the trash, the real place
     property int page: 1
-    property var res: null
+    readonly property var res: on && entry ? PreviewCache.resultFor(entry, page) : null
     readonly property string kind: res?.kind ?? "none"
-    readonly property string picture: kind === "image" && res?.image ? "file://" + res.image.split("/").map(encodeURIComponent).join("/") : ""
+    readonly property string picture: kind === "image" && res?.image ? PreviewCache.fileUrl(res.image) : ""
 
     radius: Theme.radius
     color: Theme.surface
@@ -29,21 +29,12 @@ Rectangle {
     readonly property string key: on && entry ? uri + "|" + entry.mtime + "|" + entry.size : ""
     onKeyChanged: {
         player.running = false;
-        res = null;
         page = 1;
         wait.restart();
     }
-    function look(): void { if (key !== "") reader.run([Quickshell.env("HOME") + "/.local/bin/qs-peek", uri, String(page)]); }
+    function look(): void { if (key !== "") PreviewCache.ask(entry, page); }
     function turn(by: int): void { page = Math.max(1, Math.min(res?.pages ?? 1, page + by)); look(); }
     Timer { id: wait; interval: 120; onTriggered: root.look() }      // the arrows may be held
-    Cmd {
-        id: reader
-        onDone: out => {
-            let r = null;
-            try { r = JSON.parse(out); } catch (e) { return; }
-            if (r.uri === root.uri && r.asked === root.page) root.res = r;
-        }
-    }
     Process {
         id: player
         command: ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", "-protocol_whitelist", "file", "file:" + decodeURIComponent(root.uri.replace(/^file:\/\//, ""))]
