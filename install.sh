@@ -878,11 +878,19 @@ install_my_phone() {
     [ -d "$old/debug" ] || rm -rf "$old"
 }
 
-# One per color of the theme, beside the wallpapers of the user: "wallpaper" in their pictures folder
+# The bundled wallpapers, beside the wallpapers of the user: "wallpaper" in their pictures folder.
+# Bundled defaults are refreshed in place; anything else already there is left alone.
 install_wallpapers() {
-    local wall file; wall="$("$DOT/bin/wallpaper-thumbs" --dir)"
+    local wall file name; wall="$("$DOT/bin/wallpaper-thumbs" --dir)"
     mkdir -p "$wall"
-    for file; do [ -e "$wall/${file##*/}" ] || cp "$file" "$wall/"; done
+    for file; do
+        name="${file##*/}"
+        if [ ! -e "$wall/$name" ]; then
+            cp "$file" "$wall/$name"
+        elif [ "${name#prisme-}" != "$name" ]; then
+            cp "$file" "$wall/$name"
+        fi
+    done
 }
 
 # Nerd Fonts for the interface icons and the terminal (Arch packages have them; Debian/Ubuntu do not)
