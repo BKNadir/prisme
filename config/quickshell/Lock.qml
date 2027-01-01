@@ -284,14 +284,6 @@ Scope {
 
                         readonly property int maskFontSize: Math.round(20 * Theme.ts)
                         readonly property real maskLetterSpacing: Math.round(20 * Theme.ts * 0.32)
-                        readonly property int maskCursor: Math.max(0, Math.min(field.cursorPosition, field.text.length))
-                        readonly property string maskChars: root.showPassword ? "" : PasswordMask.mask(field.text)
-                        readonly property string maskPrefix: root.showPassword
-                            ? "" : PasswordMask.mask(field.text.slice(0, maskCursor))
-                        // Follow the hidden TextInput's own horizontal scroll so shapes stay aligned with the caret.
-                        readonly property real maskScroll: root.showPassword ? 0
-                            : Math.max(0, lockMaskMetrics.advanceWidth + maskLetterSpacing * maskCursor
-                                - field.cursorRectangle.x)
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
@@ -302,30 +294,18 @@ Scope {
                             font.family: Theme.iconFont
                             font.pixelSize: 18
                         }
-                        TextMetrics {
-                            id: lockMaskMetrics
-                            font.family: Theme.iconFont
-                            font.pixelSize: passBox.maskFontSize
-                            text: passBox.maskPrefix
-                        }
-                        Item {
+                        MaskText {
                             x: field.x
                             y: field.y
                             width: field.width
                             height: field.height
                             clip: true
-                            visible: !root.showPassword && field.text !== ""
-                            Text {
-                                id: fieldMask
-                                x: -passBox.maskScroll
-                                height: parent.height
-                                text: passBox.maskChars
-                                verticalAlignment: Text.AlignVCenter
-                                color: Theme.fg
-                                font.family: Theme.iconFont
-                                font.pixelSize: passBox.maskFontSize
-                                font.letterSpacing: passBox.maskLetterSpacing
-                            }
+                            visible: !root.showPassword
+                            sourceText: field.text
+                            cursorPosition: field.cursorPosition
+                            cursorX: field.cursorRectangle.x
+                            fontPixelSize: passBox.maskFontSize
+                            letterSpacing: passBox.maskLetterSpacing
                         }
                         TextInput {
                             id: field

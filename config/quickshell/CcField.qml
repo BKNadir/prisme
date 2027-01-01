@@ -17,14 +17,6 @@ Rectangle {
     readonly property bool masked: root.password && !root.revealed
     readonly property int maskFontSize: Theme.fontSize + 2
     readonly property real maskLetterSpacing: Math.round(Theme.fontSize * 0.32)
-    readonly property int maskCursor: Math.max(0, Math.min(input.cursorPosition, input.text.length))
-    readonly property string maskChars: root.masked ? PasswordMask.mask(input.text) : ""
-    readonly property string maskPrefix: root.masked
-        ? PasswordMask.mask(input.text.slice(0, maskCursor)) : ""
-    // Follow the hidden TextInput's own horizontal scroll so shapes stay aligned with the caret.
-    readonly property real maskScroll: root.masked
-        ? Math.max(0, maskMetrics.advanceWidth + maskLetterSpacing * maskCursor - input.cursorRectangle.x)
-        : 0
     signal accepted(string text)
 
     implicitWidth: 260
@@ -37,31 +29,19 @@ Rectangle {
     Behavior on border.color { ColorAnimation { duration: Animations.fast } }
 
     // Masked shapes sit behind a transparent TextInput so the real text, caret and
-    // selection still work; monospace keeps one shape per character aligned with the caret.
-    // The viewport scrolls the shapes left when the password outgrows the field.
-    TextMetrics {
-        id: maskMetrics
-        font.family: Theme.iconFont
-        font.pixelSize: root.maskFontSize
-        text: root.maskPrefix
-    }
-    Item {
+    // selection still work; each shape pops in and out when a character is typed or removed.
+    MaskText {
         x: input.x
         y: input.y
         width: input.width
         height: input.height
         clip: true
-        visible: root.masked && input.text !== ""
-        Text {
-            x: -root.maskScroll
-            height: parent.height
-            text: root.maskChars
-            verticalAlignment: Text.AlignVCenter
-            color: Theme.fg
-            font.family: Theme.iconFont
-            font.pixelSize: root.maskFontSize
-            font.letterSpacing: root.maskLetterSpacing
-        }
+        visible: root.masked
+        sourceText: input.text
+        cursorPosition: input.cursorPosition
+        cursorX: input.cursorRectangle.x
+        fontPixelSize: root.maskFontSize
+        letterSpacing: root.maskLetterSpacing
     }
     TextInput {
         id: input
