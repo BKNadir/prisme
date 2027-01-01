@@ -8,6 +8,7 @@ MouseArea {
 
     property string icon: ""
     property string label: ""
+    property string badge: ""
     property color iconColor: Theme.fg
     property bool active: false
 
@@ -69,6 +70,31 @@ MouseArea {
             font.family: Theme.font
             font.pixelSize: Theme.fontSize
             font.weight: Font.Medium
+        }
+    }
+
+    // Small Wi-Fi generation/band number at the lower right of the icon, like a smartphone badge.
+    Rectangle {
+        id: badgeBg
+        visible: root.badge !== ""
+        readonly property real badgeFont: Math.max(8, Math.round(Theme.fontSize * 0.62))
+        width: Math.max(9, badgeText.implicitWidth + 4)
+        height: badgeText.implicitHeight + 1
+        radius: height / 2
+        z: 3
+        color: Theme.oled ? "#000000" : Theme.surface
+        border.width: 1
+        border.color: root.active ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
+        x: row.x + glyph.x + glyph.width / 2 + ink.tightBoundingRect.width / 2 - width * 0.45 + 1
+        y: row.y + glyph.y + glyph.height / 2 + ink.tightBoundingRect.height / 2 - height * 0.45
+        Text {
+            id: badgeText
+            anchors.centerIn: parent
+            text: root.badge
+            color: root.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : root.iconColor
+            font.family: Theme.font
+            font.pixelSize: badgeBg.badgeFont
+            font.weight: Font.Bold
         }
     }
 }
