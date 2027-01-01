@@ -132,7 +132,7 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 - **Icônes à droite de la barre** : chacune peut être masquée, et glissée à une autre place. Dans *Réglages → Barre*.
 - **Démarrage automatique** : les applications qui gèrent leur propre autostart (Steam, Discord…) y figurent aussi, et une fenêtre réduite dans la barre y est encore à la connexion suivante. Steam et Discord démarrent en arrière-plan, icône dans la barre.
 - **Mémoire compressée** (zram), de 0 à la mémoire du PC : les applications ne sont plus fermées quand elle vient à manquer. Dans *Réglages → Stockage*.
-- **Terminal** : bandeau d'accueil fastfetch et invite à bulles oh-my-posh aux couleurs du thème, logo de la distribution ; proposé à l'installation, sauvegarde de l'ancien `~/.zshrc`.
+- **Terminal** : bandeau d'accueil fastfetch et invite à bulles oh-my-posh aux couleurs du thème, avec un logo ASCII détaillé, carré et multicolore pour chaque distribution (Arch garde son propre art Prisme) ; proposé à l'installation, sauvegarde de l'ancien `~/.zshrc`.
 - Interface traduite en **27 langues**.
 - Polices du système au choix (interface, icônes, terminal), et aperçus dans les listes de thèmes d'icônes et de curseurs.
 - **Météo** dans l'îlot central, avec une icône animée qui suit le temps qu'il fait dehors, et les cinq prochains jours dans son menu. Ville, unité, couleur ou monochrome, animée ou non : au choix.

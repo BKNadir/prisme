@@ -3,6 +3,7 @@
 fastfetch (~/.config/prisme/terminal/prisme-ff.jsonc + logo ASCII) et oh-my-posh
 (~/.config/prisme/terminal/prisme.omp.json).
 Usage: qs-kitty-theme [accent_hex accent2_hex transparency oled [font]]  (sans args : lit settings.json)."""
+import copy
 import json
 import os
 import subprocess
@@ -60,6 +61,88 @@ def os_id():
     return "linux"
 
 
+# Arch keeps its own detailed Prisme art; other distributions use their detailed
+# fastfetch ASCII/Unicode logo, recoloured in the same multicolour Prisme palette.
+ARCH_IDS = ("arch", "archarm", "archlinux")
+FASTFETCH_LOGOS = {
+    "cachyos": "CachyOS", "debian": "Debian", "raspbian": "raspbian", "devuan": "Devuan",
+    "ubuntu": "ubuntu", "pop": "pop", "linuxmint": "linuxmint", "elementary": "Elementary",
+    "zorin": "Zorin", "nixos": "NixOS", "fedora": "Fedora", "nobara": "nobara",
+    "opensuse": "opensuse", "opensuse-tumbleweed": "opensuse-tumbleweed",
+    "opensuse-leap": "opensuse-leap", "suse": "suse", "manjaro": "manjaro",
+    "endeavouros": "EndeavourOS", "garuda": "Garuda", "artix": "artix",
+    "gentoo": "Gentoo", "alpine": "Alpine", "void": "void", "kali": "Kali",
+    "mx": "MX", "parrot": "Parrot", "slackware": "Slackware", "freebsd": "Freebsd",
+    "linux": "Linux",
+}
+
+
+def builtin_logo(name):
+    """Fetch a built-in fastfetch logo as plain text (no ANSI colours)."""
+    if not name:
+        return None
+    try:
+        r = subprocess.run(["fastfetch", "--pipe", "true", "--logo", name, "--logo-type", "builtin",
+                            "-s", "none"], capture_output=True, text=True, timeout=5)
+    except Exception:
+        return None
+    if r.returncode != 0:
+        return None
+    lines = r.stdout.replace("\r", "").splitlines()
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
+    if not lines:
+        return None
+    indents = [len(l) - len(l.lstrip(" ")) for l in lines if l.strip()]
+    cut = min(indents) if indents else 0
+    lines = [(l[cut:] if len(l) >= cut else "").rstrip() for l in lines]
+    return "\n".join(lines)
+
+
+def _gradient(stops, t):
+    t = max(0.0, min(1.0, t))
+    for i in range(len(stops) - 1):
+        p0, c0 = stops[i]
+        p1, c1 = stops[i + 1]
+        if p0 <= t <= p1:
+            f = (t - p0) / (p1 - p0) if p1 > p0 else 0.0
+            return mix(c1, c0, f)
+    return stops[-1][1]
+
+
+def colorize_logo(art, accent, accent2, cyan, bright):
+    """Multicolour Prisme gradient, char by char, like the Arch art."""
+    stops = [(0.0, accent), (0.26, accent2), (0.48, cyan), (0.64, bright),
+             (0.82, accent2), (1.0, accent)]
+    lines = art.splitlines()
+
+    def seq(hx):
+        r, g, b = hex_rgb(hx)
+        return f"\x1b[38;2;{r};{g};{b}m"
+
+    cache = {}
+    out = []
+    thin = set(".,:;'`-_/\\|()[]{}<>+~=*^\"")
+    for y, line in enumerate(lines):
+        buf = []
+        for x, ch in enumerate(line):
+            if ch == " ":
+                buf.append(" ")
+            else:
+                # diagonal ribbons of the four Prisme colours; fine strokes lean cyan/bright
+                t = ((x + y * 0.62) / 6.5) % 1.0
+                if ch in thin:
+                    t = (t + 0.38) % 1.0
+                c = _gradient(stops, t)
+                if c not in cache:
+                    cache[c] = seq(c)
+                buf.append(cache[c] + ch)
+        out.append("".join(buf) + "\x1b[0m")
+    return "\n".join(out) + "\n"
+
+
 def write_terminal_theme(accent, accent2, bg, fg, transparency, black, oled, font):
     """fastfetch + oh-my-posh, aux mêmes couleurs que le thème du DE."""
     base = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "prisme", "terminal")
@@ -71,7 +154,8 @@ def write_terminal_theme(accent, accent2, bg, fg, transparency, black, oled, fon
 
     # --- fastfetch : logo ASCII multicolore + config ---
     logo_path = os.path.join(base, "prisme-logo.txt")
-    if os_id() in ("arch", "archarm", "archlinux", "cachyos", "manjaro", "endeavouros", "garuda", "artix"):
+    oid = os_id()
+    if oid in ARCH_IDS:
         def seq(h):
             r, g, b = hex_rgb(h)
             return f"\x1b[38;2;{r};{g};{b}m"
@@ -93,7 +177,15 @@ def write_terminal_theme(accent, accent2, bg, fg, transparency, black, oled, fon
         write_if_changed(logo_path, logo)
         logo_cfg = {"type": "file", "source": logo_path, "padding": {"top": 1, "right": 2}}
     else:
-        logo_cfg = {"type": "small", "color": {"1": "blue", "2": "magenta"}, "padding": {"top": 1}}
+        art = builtin_logo(FASTFETCH_LOGOS.get(oid, oid))
+        if art is None and oid != "linux":
+            art = builtin_logo("Linux")
+        if art:
+            write_if_changed(logo_path, colorize_logo(art, accent, accent2, cyan, bright))
+            # file-raw keeps the art verbatim ($ signs, Unicode, ANSI colours)
+            logo_cfg = {"type": "file-raw", "source": logo_path, "padding": {"top": 1, "right": 2}}
+        else:
+            logo_cfg = {"type": "small", "color": {"1": "blue", "2": "magenta"}, "padding": {"top": 1}}
     modules = [
         {"key": "{#35}╭─ Prisme ──{#35}╮", "type": "custom"},
         {"key": "{#34}│ 󰀄 {#keys}user    │", "type": "title", "format": "{user-name}"},
@@ -115,7 +207,6 @@ def write_terminal_theme(accent, accent2, bg, fg, transparency, black, oled, fon
           "logo": logo_cfg, "display": {"separator": " "}, "modules": modules}
     write_if_changed(os.path.join(base, "prisme-ff.jsonc"), json.dumps(ff, indent=2, ensure_ascii=False) + "\n")
     # Narrow window: shorter CPU line so every row fits without wrapping
-    import copy
     narrow = copy.deepcopy(modules)
     for m in narrow:
         if m.get("type") == "cpu":

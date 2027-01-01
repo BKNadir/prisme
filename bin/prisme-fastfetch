@@ -13,7 +13,14 @@ fi
 extra=()
 if [[ "$cols" =~ ^[0-9]+$ ]]; then
     # Logo à gauche seulement si la ligne la plus longue (CPU) tient à côté
-    [ "$cols" -lt 112 ] && extra+=(--logo-position top)
+    logo="${cfg%/*}/prisme-logo.txt"
+    logo_w=37
+    if [ -r "$logo" ]; then
+        w=$(sed -E $'s/\x1b\\[[0-9;]*m//g' "$logo" | wc -L)
+        w=${w// /}
+        [[ "$w" =~ ^[0-9]+$ ]] && logo_w=$w
+    fi
+    [ "$cols" -lt $((logo_w + 75)) ] && extra+=(--logo-position top)
     # Fenêtre très étroite : ligne CPU raccourcie pour que rien ne se coupe
     if [ "$cols" -lt 78 ]; then
         narrow="${cfg%/*}/prisme-ff-narrow.jsonc"
