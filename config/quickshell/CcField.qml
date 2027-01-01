@@ -15,6 +15,16 @@ Rectangle {
     readonly property bool revealed: root.password && root.revealable
         && (root.pinnedReveal || eyeArea.containsMouse)
     readonly property bool masked: root.password && !root.revealed
+    readonly property int maskFontSize: Theme.fontSize + 2
+    readonly property real maskLetterSpacing: Math.round(Theme.fontSize * 0.32)
+    readonly property int maskCursor: Math.max(0, Math.min(input.cursorPosition, input.text.length))
+    readonly property string maskChars: root.masked ? PasswordMask.mask(input.text) : ""
+    readonly property string maskPrefix: root.masked
+        ? PasswordMask.mask(input.text.slice(0, maskCursor)) : ""
+    // Follow the hidden TextInput's own horizontal scroll so shapes stay aligned with the caret.
+    readonly property real maskScroll: root.masked
+        ? Math.max(0, maskMetrics.advanceWidth + maskLetterSpacing * maskCursor - input.cursorRectangle.x)
+        : 0
     signal accepted(string text)
 
     implicitWidth: 260
@@ -28,19 +38,30 @@ Rectangle {
 
     // Masked shapes sit behind a transparent TextInput so the real text, caret and
     // selection still work; monospace keeps one shape per character aligned with the caret.
-    Text {
+    // The viewport scrolls the shapes left when the password outgrows the field.
+    TextMetrics {
+        id: maskMetrics
+        font.family: Theme.iconFont
+        font.pixelSize: root.maskFontSize
+        text: root.maskPrefix
+    }
+    Item {
         x: input.x
         y: input.y
         width: input.width
         height: input.height
-        visible: root.masked && input.text !== ""
-        text: root.masked ? PasswordMask.mask(input.text) : ""
-        verticalAlignment: Text.AlignVCenter
-        color: Theme.fg
-        font.family: root.masked ? Theme.iconFont : Theme.font
-        font.pixelSize: root.masked ? Theme.fontSize + 2 : Theme.fontSize
-        font.letterSpacing: root.masked ? Math.round(Theme.fontSize * 0.32) : 0
         clip: true
+        visible: root.masked && input.text !== ""
+        Text {
+            x: -root.maskScroll
+            height: parent.height
+            text: root.maskChars
+            verticalAlignment: Text.AlignVCenter
+            color: Theme.fg
+            font.family: Theme.iconFont
+            font.pixelSize: root.maskFontSize
+            font.letterSpacing: root.maskLetterSpacing
+        }
     }
     TextInput {
         id: input
@@ -55,8 +76,8 @@ Rectangle {
         inputMethodHints: root.masked
             ? (Qt.ImhHiddenText | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData) : Qt.ImhNone
         font.family: root.masked ? Theme.iconFont : Theme.font
-        font.pixelSize: root.masked ? Theme.fontSize + 2 : Theme.fontSize
-        font.letterSpacing: root.masked ? Math.round(Theme.fontSize * 0.32) : 0
+        font.pixelSize: root.masked ? root.maskFontSize : Theme.fontSize
+        font.letterSpacing: root.masked ? root.maskLetterSpacing : 0
         clip: true
         cursorDelegate: Rectangle {
             width: 2

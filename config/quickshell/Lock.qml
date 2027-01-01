@@ -282,6 +282,17 @@ Scope {
                         border.color: root.status !== "" ? Theme.bad : field.activeFocus ? Theme.accent : Theme.border
                         Behavior on border.color { ColorAnimation { duration: Animations.fast } }
 
+                        readonly property int maskFontSize: Math.round(20 * Theme.ts)
+                        readonly property real maskLetterSpacing: Math.round(20 * Theme.ts * 0.32)
+                        readonly property int maskCursor: Math.max(0, Math.min(field.cursorPosition, field.text.length))
+                        readonly property string maskChars: root.showPassword ? "" : PasswordMask.mask(field.text)
+                        readonly property string maskPrefix: root.showPassword
+                            ? "" : PasswordMask.mask(field.text.slice(0, maskCursor))
+                        // Follow the hidden TextInput's own horizontal scroll so shapes stay aligned with the caret.
+                        readonly property real maskScroll: root.showPassword ? 0
+                            : Math.max(0, lockMaskMetrics.advanceWidth + maskLetterSpacing * maskCursor
+                                - field.cursorRectangle.x)
+
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.left: parent.left
@@ -291,20 +302,30 @@ Scope {
                             font.family: Theme.iconFont
                             font.pixelSize: 18
                         }
-                        Text {
-                            id: fieldMask
+                        TextMetrics {
+                            id: lockMaskMetrics
+                            font.family: Theme.iconFont
+                            font.pixelSize: passBox.maskFontSize
+                            text: passBox.maskPrefix
+                        }
+                        Item {
                             x: field.x
                             y: field.y
                             width: field.width
                             height: field.height
-                            visible: !root.showPassword && field.text !== ""
-                            text: !root.showPassword ? PasswordMask.mask(field.text) : ""
-                            verticalAlignment: Text.AlignVCenter
-                            color: Theme.fg
-                            font.family: Theme.iconFont
-                            font.pixelSize: Math.round(20 * Theme.ts)
-                            font.letterSpacing: Math.round(20 * Theme.ts * 0.32)
                             clip: true
+                            visible: !root.showPassword && field.text !== ""
+                            Text {
+                                id: fieldMask
+                                x: -passBox.maskScroll
+                                height: parent.height
+                                text: passBox.maskChars
+                                verticalAlignment: Text.AlignVCenter
+                                color: Theme.fg
+                                font.family: Theme.iconFont
+                                font.pixelSize: passBox.maskFontSize
+                                font.letterSpacing: passBox.maskLetterSpacing
+                            }
                         }
                         TextInput {
                             id: field
@@ -320,7 +341,7 @@ Scope {
                                 : (Qt.ImhHiddenText | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData)
                             font.family: root.showPassword ? Theme.font : Theme.iconFont
                             font.pixelSize: Math.round((root.showPassword ? 17 : 20) * Theme.ts)
-                            font.letterSpacing: root.showPassword ? 0 : Math.round(20 * Theme.ts * 0.32)
+                            font.letterSpacing: root.showPassword ? 0 : passBox.maskLetterSpacing
                             clip: true
                             cursorDelegate: Rectangle {
                                 width: 2
