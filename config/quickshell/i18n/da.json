@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Ingen applikation fundet.",
   "CHANNEL_APPS_ALL_ADDED": "Alle applikationer er allerede i denne kanal.",
   "CHANNEL_APPS_SUB_ONE": "1 applikation bruger denne kanal",
-  "CHANNEL_APPS_SUB_X": "%1 applikationer bruger denne kanal"
+  "CHANNEL_APPS_SUB_X": "%1 applikationer bruger denne kanal",
+  "COLUMNS": "Kolonner",
+  "EMPTY_TRASH": "Tøm papirkurv",
+  "ERR_INVALID_PATH": "Ugyldig sti",
+  "TRASH_EMPTIED": "Papirkurv tømt",
+  "TYPE_ARCHIVE": "Arkiv",
+  "TYPE_AUDIO": "Lyd",
+  "TYPE_CODE": "Kildekode",
+  "TYPE_FOLDER": "Mappe",
+  "TYPE_IMAGE": "Billede",
+  "TYPE_PDF": "PDF-dokument",
+  "TYPE_SCRIPT": "Script",
+  "TYPE_TEXT": "Tekstdokument",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Visning",
+  "VIEW_DETAILS": "Detaljeret liste",
+  "VIEW_LARGE": "Store ikoner",
+  "VIEW_SMALL": "Små ikoner"
 }

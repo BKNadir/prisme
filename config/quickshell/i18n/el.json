@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Δεν βρέθηκε εφαρμογή.",
   "CHANNEL_APPS_ALL_ADDED": "Όλες οι εφαρμογές είναι ήδη σε αυτό το κανάλι.",
   "CHANNEL_APPS_SUB_ONE": "1 εφαρμογή χρησιμοποιεί αυτό το κανάλι",
-  "CHANNEL_APPS_SUB_X": "%1 εφαρμογές χρησιμοποιούν αυτό το κανάλι"
+  "CHANNEL_APPS_SUB_X": "%1 εφαρμογές χρησιμοποιούν αυτό το κανάλι",
+  "COLUMNS": "Στήλες",
+  "EMPTY_TRASH": "Άδειασμα κάδου",
+  "ERR_INVALID_PATH": "Μη έγκυρη διαδρομή",
+  "TRASH_EMPTIED": "Ο κάδος άδειασε",
+  "TYPE_ARCHIVE": "Αρχείο συμπίεσης",
+  "TYPE_AUDIO": "Ήχος",
+  "TYPE_CODE": "Πηγαίος κώδικας",
+  "TYPE_FOLDER": "Φάκελος",
+  "TYPE_IMAGE": "Εικόνα",
+  "TYPE_PDF": "Έγγραφο PDF",
+  "TYPE_SCRIPT": "Σενάριο",
+  "TYPE_TEXT": "Έγγραφο κειμένου",
+  "TYPE_VIDEO": "Βίντεο",
+  "VIEW": "Προβολή",
+  "VIEW_DETAILS": "Αναλυτική λίστα",
+  "VIEW_LARGE": "Μεγάλα εικονίδια",
+  "VIEW_SMALL": "Μικρά εικονίδια"
 }

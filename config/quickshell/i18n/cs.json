@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Žádná aplikace nebyla nalezena.",
   "CHANNEL_APPS_ALL_ADDED": "Všechny aplikace už jsou v tomto kanálu.",
   "CHANNEL_APPS_SUB_ONE": "1 aplikace používá tento kanál",
-  "CHANNEL_APPS_SUB_X": "%1 aplikací používá tento kanál"
+  "CHANNEL_APPS_SUB_X": "%1 aplikací používá tento kanál",
+  "COLUMNS": "Sloupce",
+  "EMPTY_TRASH": "Vysypat koš",
+  "ERR_INVALID_PATH": "Neplatná cesta",
+  "TRASH_EMPTIED": "Koš vysypán",
+  "TYPE_ARCHIVE": "Archiv",
+  "TYPE_AUDIO": "Zvuk",
+  "TYPE_CODE": "Zdrojový kód",
+  "TYPE_FOLDER": "Složka",
+  "TYPE_IMAGE": "Obrázek",
+  "TYPE_PDF": "Dokument PDF",
+  "TYPE_SCRIPT": "Skript",
+  "TYPE_TEXT": "Textový dokument",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Zobrazení",
+  "VIEW_DETAILS": "Podrobný seznam",
+  "VIEW_LARGE": "Velké ikony",
+  "VIEW_SMALL": "Malé ikony"
 }

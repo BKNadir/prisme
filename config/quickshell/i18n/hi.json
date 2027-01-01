@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "कोई ऐप नहीं मिला।",
   "CHANNEL_APPS_ALL_ADDED": "सभी ऐप्स पहले से इस चैनल में हैं।",
   "CHANNEL_APPS_SUB_ONE": "1 ऐप इस चैनल का उपयोग करता है",
-  "CHANNEL_APPS_SUB_X": "%1 ऐप्स इस चैनल का उपयोग करते हैं"
+  "CHANNEL_APPS_SUB_X": "%1 ऐप्स इस चैनल का उपयोग करते हैं",
+  "COLUMNS": "स्तंभ",
+  "EMPTY_TRASH": "कचरा खाली करें",
+  "ERR_INVALID_PATH": "अमान्य पथ",
+  "TRASH_EMPTIED": "कचरा खाली हो गया",
+  "TYPE_ARCHIVE": "संग्रह",
+  "TYPE_AUDIO": "ऑडियो",
+  "TYPE_CODE": "स्रोत कोड",
+  "TYPE_FOLDER": "फ़ोल्डर",
+  "TYPE_IMAGE": "छवि",
+  "TYPE_PDF": "PDF दस्तावेज़",
+  "TYPE_SCRIPT": "स्क्रिप्ट",
+  "TYPE_TEXT": "पाठ दस्तावेज़",
+  "TYPE_VIDEO": "वीडियो",
+  "VIEW": "दृश्य",
+  "VIEW_DETAILS": "विस्तृत सूची",
+  "VIEW_LARGE": "बड़े आइकन",
+  "VIEW_SMALL": "छोटे आइकन"
 }

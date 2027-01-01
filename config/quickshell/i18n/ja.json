@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "アプリが見つかりません。",
   "CHANNEL_APPS_ALL_ADDED": "すべてのアプリはすでにこのチャンネルにあります。",
   "CHANNEL_APPS_SUB_ONE": "1 個のアプリがこのチャンネルを使用中",
-  "CHANNEL_APPS_SUB_X": "%1 個のアプリがこのチャンネルを使用中"
+  "CHANNEL_APPS_SUB_X": "%1 個のアプリがこのチャンネルを使用中",
+  "COLUMNS": "列",
+  "EMPTY_TRASH": "ゴミ箱を空にする",
+  "ERR_INVALID_PATH": "無効なパス",
+  "TRASH_EMPTIED": "ゴミ箱を空にしました",
+  "TYPE_ARCHIVE": "アーカイブ",
+  "TYPE_AUDIO": "音声",
+  "TYPE_CODE": "ソースコード",
+  "TYPE_FOLDER": "フォルダー",
+  "TYPE_IMAGE": "画像",
+  "TYPE_PDF": "PDF ドキュメント",
+  "TYPE_SCRIPT": "スクリプト",
+  "TYPE_TEXT": "テキスト文書",
+  "TYPE_VIDEO": "動画",
+  "VIEW": "表示",
+  "VIEW_DETAILS": "詳細リスト",
+  "VIEW_LARGE": "大きいアイコン",
+  "VIEW_SMALL": "小さいアイコン"
 }

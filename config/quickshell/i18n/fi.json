@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Sovellusta ei löytynyt.",
   "CHANNEL_APPS_ALL_ADDED": "Kaikki sovellukset ovat jo tässä kanavassa.",
   "CHANNEL_APPS_SUB_ONE": "1 sovellus käyttää tätä kanavaa",
-  "CHANNEL_APPS_SUB_X": "%1 sovellusta käyttää tätä kanavaa"
+  "CHANNEL_APPS_SUB_X": "%1 sovellusta käyttää tätä kanavaa",
+  "COLUMNS": "Sarakkeet",
+  "EMPTY_TRASH": "Tyhjennä roskakori",
+  "ERR_INVALID_PATH": "Virheellinen polku",
+  "TRASH_EMPTIED": "Roskakori tyhjennetty",
+  "TYPE_ARCHIVE": "Arkisto",
+  "TYPE_AUDIO": "Ääni",
+  "TYPE_CODE": "Lähdekoodi",
+  "TYPE_FOLDER": "Kansio",
+  "TYPE_IMAGE": "Kuva",
+  "TYPE_PDF": "PDF-dokumentti",
+  "TYPE_SCRIPT": "Skripti",
+  "TYPE_TEXT": "Tekstitiedosto",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Näkymä",
+  "VIEW_DETAILS": "Yksityiskohtainen luettelo",
+  "VIEW_LARGE": "Suuret kuvakkeet",
+  "VIEW_SMALL": "Pienet kuvakkeet"
 }

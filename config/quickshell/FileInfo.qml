@@ -36,6 +36,21 @@ Singleton {
         if (m.startsWith("text/")) return "󰈙";
         return "󰈔";
     }
+    // Kind of file, as shown in the detailed list.
+    function typeFor(e): string {
+        if (!e) return "";
+        if (e.isDir) return I18n.t("TYPE_FOLDER");
+        const m = e.mime ?? "", n = (e.name ?? "").toLowerCase();
+        if (m.startsWith("image/")) return I18n.t("TYPE_IMAGE");
+        if (m.startsWith("video/")) return I18n.t("TYPE_VIDEO");
+        if (m.startsWith("audio/")) return I18n.t("TYPE_AUDIO");
+        if (m === "application/pdf") return I18n.t("TYPE_PDF");
+        if (isArchive(e)) return I18n.t("TYPE_ARCHIVE");
+        if (/\.(sh|bash|zsh|run|exe|appimage)$/.test(n)) return I18n.t("TYPE_SCRIPT");
+        if (/\.(lua|js|ts|py|rs|c|cpp|h|hpp|java|kt|go|json|xml|yaml|yml|toml|conf|ini|css|html|qml)$/.test(n)) return I18n.t("TYPE_CODE");
+        if (m.startsWith("text/")) return I18n.t("TYPE_TEXT");
+        return I18n.t("FILE");
+    }
     function colorFor(e): color {
         if (!e) return Theme.fgDim;
         if (e.isDir) return Theme.accentOn(QsWindow.window?.screen?.name ?? "");

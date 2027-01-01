@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "No application found.",
   "CHANNEL_APPS_ALL_ADDED": "All applications are already in this channel.",
   "CHANNEL_APPS_SUB_ONE": "1 application uses this channel",
-  "CHANNEL_APPS_SUB_X": "%1 applications use this channel"
+  "CHANNEL_APPS_SUB_X": "%1 applications use this channel",
+  "COLUMNS": "Columns",
+  "EMPTY_TRASH": "Empty trash",
+  "ERR_INVALID_PATH": "Invalid path",
+  "TRASH_EMPTIED": "Trash emptied",
+  "TYPE_ARCHIVE": "Archive",
+  "TYPE_AUDIO": "Audio",
+  "TYPE_CODE": "Source code",
+  "TYPE_FOLDER": "Folder",
+  "TYPE_IMAGE": "Image",
+  "TYPE_PDF": "PDF document",
+  "TYPE_SCRIPT": "Script",
+  "TYPE_TEXT": "Text document",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "View",
+  "VIEW_DETAILS": "Detailed list",
+  "VIEW_LARGE": "Large icons",
+  "VIEW_SMALL": "Small icons"
 }

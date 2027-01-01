@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Uygulama bulunamadı.",
   "CHANNEL_APPS_ALL_ADDED": "Tüm uygulamalar zaten bu kanalda.",
   "CHANNEL_APPS_SUB_ONE": "1 uygulama bu kanalı kullanıyor",
-  "CHANNEL_APPS_SUB_X": "%1 uygulama bu kanalı kullanıyor"
+  "CHANNEL_APPS_SUB_X": "%1 uygulama bu kanalı kullanıyor",
+  "COLUMNS": "Sütunlar",
+  "EMPTY_TRASH": "Çöp kutusunu boşalt",
+  "ERR_INVALID_PATH": "Geçersiz yol",
+  "TRASH_EMPTIED": "Çöp kutusu boşaltıldı",
+  "TYPE_ARCHIVE": "Arşiv",
+  "TYPE_AUDIO": "Ses",
+  "TYPE_CODE": "Kaynak kodu",
+  "TYPE_FOLDER": "Klasör",
+  "TYPE_IMAGE": "Resim",
+  "TYPE_PDF": "PDF belgesi",
+  "TYPE_SCRIPT": "Betik",
+  "TYPE_TEXT": "Metin belgesi",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Görünüm",
+  "VIEW_DETAILS": "Ayrıntılı liste",
+  "VIEW_LARGE": "Büyük simgeler",
+  "VIEW_SMALL": "Küçük simgeler"
 }

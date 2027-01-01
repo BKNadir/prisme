@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Keine Anwendung gefunden.",
   "CHANNEL_APPS_ALL_ADDED": "Alle Anwendungen sind bereits in diesem Kanal.",
   "CHANNEL_APPS_SUB_ONE": "1 Anwendung nutzt diesen Kanal",
-  "CHANNEL_APPS_SUB_X": "%1 Anwendungen nutzen diesen Kanal"
+  "CHANNEL_APPS_SUB_X": "%1 Anwendungen nutzen diesen Kanal",
+  "COLUMNS": "Spalten",
+  "EMPTY_TRASH": "Papierkorb leeren",
+  "ERR_INVALID_PATH": "Ungültiger Pfad",
+  "TRASH_EMPTIED": "Papierkorb geleert",
+  "TYPE_ARCHIVE": "Archiv",
+  "TYPE_AUDIO": "Audio",
+  "TYPE_CODE": "Quellcode",
+  "TYPE_FOLDER": "Ordner",
+  "TYPE_IMAGE": "Bild",
+  "TYPE_PDF": "PDF-Dokument",
+  "TYPE_SCRIPT": "Skript",
+  "TYPE_TEXT": "Textdokument",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Ansicht",
+  "VIEW_DETAILS": "Detaillierte Liste",
+  "VIEW_LARGE": "Große Symbole",
+  "VIEW_SMALL": "Kleine Symbole"
 }

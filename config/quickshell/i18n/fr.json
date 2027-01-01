@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Aucune application trouvée.",
   "CHANNEL_APPS_ALL_ADDED": "Toutes les applications sont déjà dans ce canal.",
   "CHANNEL_APPS_SUB_ONE": "1 application utilise ce canal",
-  "CHANNEL_APPS_SUB_X": "%1 applications utilisent ce canal"
+  "CHANNEL_APPS_SUB_X": "%1 applications utilisent ce canal",
+  "COLUMNS": "Colonnes",
+  "EMPTY_TRASH": "Vider la corbeille",
+  "ERR_INVALID_PATH": "Chemin invalide",
+  "TRASH_EMPTIED": "Corbeille vidée",
+  "TYPE_ARCHIVE": "Archive",
+  "TYPE_AUDIO": "Audio",
+  "TYPE_CODE": "Code source",
+  "TYPE_FOLDER": "Dossier",
+  "TYPE_IMAGE": "Image",
+  "TYPE_PDF": "Document PDF",
+  "TYPE_SCRIPT": "Script",
+  "TYPE_TEXT": "Document texte",
+  "TYPE_VIDEO": "Vidéo",
+  "VIEW": "Affichage",
+  "VIEW_DETAILS": "Liste détaillée",
+  "VIEW_LARGE": "Grandes icônes",
+  "VIEW_SMALL": "Petites icônes"
 }

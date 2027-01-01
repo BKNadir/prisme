@@ -11,6 +11,9 @@ Item {
     property var items: []
     property var selected: []          // uris; may hold some that are not in `items`
     property int cursor: -1
+    property var store: null           // optional shared QtObject { selected, cursor } for several views
+    readonly property var currentSelected: store ? store.selected : selected
+    readonly property int currentCursor: store ? store.cursor : cursor
     property bool toggles: false
     property var selectable: () => true // called with an item; a plain click opens the others
     property bool touch: false         // a drag scrolls instead of selecting (always so for a finger)
@@ -33,32 +36,37 @@ Item {
 
     property int anchor: -1            // where a Shift selection starts
     property var base: []              // what was selected before it
-    readonly property var chosen: new Set(selected)
+    readonly property var chosen: new Set(currentSelected)
 
-    onItemsChanged: { anchor = -1; if (cursor >= items.length) cursor = items.length - 1; }
+    function setSelected(v): void { if (store) store.selected = v; else selected = v; }
+    function setCursor(v): void { if (store) store.cursor = v; else cursor = v; }
+    onItemsChanged: { anchor = -1; if (currentCursor >= items.length) setCursor(items.length - 1); }
 
     function range(a: int, b: int): var {
         return items.slice(Math.max(0, Math.min(a, b)), Math.max(a, b) + 1).filter(selectable).map(e => e.uri);
     }
     function union(a: var, b: var): var { return Array.from(new Set([...a, ...b])); }
-    function setAnchor(i: int): void { anchor = i; base = selected; }
-    function only(i: int): void { selected = [items[i].uri]; cursor = i; setAnchor(i); }
+    function setAnchor(i: int): void { anchor = i; base = currentSelected; }
+    function only(i: int): void { setSelected([items[i].uri]); setCursor(i); setAnchor(i); }
     function toggle(i: int): void {
         if (!selectable(items[i])) return;
-        const uri = items[i].uri;
-        selected = chosen.has(uri) ? selected.filter(u => u !== uri) : [...selected, uri];
-        cursor = i;
+        const uri = items[i].uri, cur = currentSelected;
+        setSelected(chosen.has(uri) ? cur.filter(u => u !== uri) : [...cur, uri]);
+        setCursor(i);
         setAnchor(i);
     }
     function extend(i: int, keep: bool): void {
-        if (anchor < 0) setAnchor(cursor >= 0 ? cursor : i);
-        selected = keep ? union(base, range(anchor, i)) : range(anchor, i);
-        cursor = i;
+        if (anchor < 0) setAnchor(currentCursor >= 0 ? currentCursor : i);
+        setSelected(keep ? union(base, range(anchor, i)) : range(anchor, i));
+        setCursor(i);
     }
-    function selectAll(): void { selected = union(toggles ? selected : [], items.filter(selectable).map(e => e.uri)); }
+    function selectAll(): void {
+        const cur = currentSelected;
+        setSelected(union(toggles ? cur : [], items.filter(selectable).map(e => e.uri)));
+    }
     function pick(i: int, mods: int): void {
         const ctrl = (mods & Qt.ControlModifier) !== 0;
-        if (!selectable(items[i])) { cursor = i; opened(items[i]); }
+        if (!selectable(items[i])) { setCursor(i); opened(items[i]); }
         else if (mods & Qt.ShiftModifier) extend(i, ctrl || toggles);
         else if (ctrl || toggles) toggle(i);
         else only(i);
@@ -67,17 +75,17 @@ Item {
         if (items.length === 0) return;
         const i = Math.max(0, Math.min(items.length - 1, target));
         if (mods & Qt.ShiftModifier) extend(i, toggles || (mods & Qt.ControlModifier) !== 0);
-        else if (toggles || (mods & Qt.ControlModifier)) { cursor = i; anchor = -1; }
+        else if (toggles || (mods & Qt.ControlModifier)) { setCursor(i); anchor = -1; }
         else only(i);
         list.positionViewAtIndex(i, ListView.Contain);
     }
     // Moves for the arrows and their like; false when the key is another one
     function key(k: int, mods: int): bool {
         const page = Math.max(1, Math.floor(list.height / (rowHeight + spacing)) - 1);
-        if (k === Qt.Key_Down) moveTo(cursor + 1, mods);
-        else if (k === Qt.Key_Up) moveTo(cursor - 1, mods);
-        else if (k === Qt.Key_PageDown) moveTo(cursor + page, mods);
-        else if (k === Qt.Key_PageUp) moveTo(cursor - page, mods);
+        if (k === Qt.Key_Down) moveTo(currentCursor + 1, mods);
+        else if (k === Qt.Key_Up) moveTo(currentCursor - 1, mods);
+        else if (k === Qt.Key_PageDown) moveTo(currentCursor + page, mods);
+        else if (k === Qt.Key_PageUp) moveTo(currentCursor - page, mods);
         else if (k === Qt.Key_Home) moveTo(0, mods);
         else if (k === Qt.Key_End) moveTo(items.length - 1, mods);
         else return false;
@@ -104,7 +112,7 @@ Item {
                 anchors.fill: parent
                 radius: 6
                 color: cell.chosen ? root.selectedColor : area.hovered === cell.index ? root.hoverColor : "transparent"
-                border.width: root.showCursor && cell.index === root.cursor ? 1 : 0
+                border.width: root.showCursor && cell.index === root.currentCursor ? 1 : 0
                 border.color: root.lineColor
             }
             Loader {
@@ -222,8 +230,8 @@ Item {
                 const y = Math.max(0, Math.min(height, mouseY)) + list.contentY;
                 const top = Math.min(start.y, y) - list.originY, bottom = Math.max(start.y, y) - list.originY;
                 const first = Math.max(0, Math.floor(top / step)), last = Math.min(root.items.length - 1, Math.floor(bottom / step));
-                root.selected = first <= last ? root.union(before, root.range(first, last)) : before;
-                if (first <= last) root.cursor = y < start.y ? first : last;
+                root.setSelected(first <= last ? root.union(before, root.range(first, last)) : before);
+                if (first <= last) root.setCursor(y < start.y ? first : last);
             }
 
             onPressed: mouse => {
@@ -248,12 +256,12 @@ Item {
                         return;
                     }
                     if (carrier.Drag.active || carrier.waiting) return;
-                    before = root.toggles || (mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) ? root.selected : [];
+                    before = root.toggles || (mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) ? root.currentSelected : [];
                     band = true;
                 }
                 sweep();
             }
-            onReleased: if (band) { root.setAnchor(root.cursor); endBand.start(); }
+            onReleased: if (band) { root.setAnchor(root.currentCursor); endBand.start(); }
             onCanceled: { band = false; held = -1; }
             Timer { id: endBand; interval: 0; onTriggered: area.band = false }   // after the click that follows a release
 
@@ -266,7 +274,7 @@ Item {
                     if (!root.chosen.has(root.items[i].uri)) root.only(i);
                     root.menuAsked(root.items[i], mouse.x, mouse.y);
                 } else if (i < 0) {
-                    if (!root.toggles && !mouse.modifiers) root.selected = [];
+                    if (!root.toggles && !mouse.modifiers) root.setSelected([]);
                 } else {
                     const x = root.mirrored ? width - mouse.x : mouse.x;
                     const onIcon = x < root.iconWidth && !(mouse.modifiers & Qt.ShiftModifier);

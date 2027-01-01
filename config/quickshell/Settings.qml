@@ -120,6 +120,8 @@ Singleton {
             if (!["islands", "unified", "island", "island_attached", "full", "side_islands"].includes(adapter.barMode)) adapter.barMode = "islands";
             if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(adapter.winOpenAnim)) adapter.winOpenAnim = "popin";
             if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(adapter.winCloseAnim)) adapter.winCloseAnim = "popin";
+            if (!["details", "small", "large"].includes(adapter.filesView)) adapter.filesView = "details";
+            if (typeof adapter.filesColumns !== "string") adapter.filesColumns = "size,type,modified";
             hyprExport.restart();
         }
         onAdapterUpdated: {
@@ -245,6 +247,8 @@ Singleton {
             // File manager
             property bool filesPeek: true          // preview of the selected file, beside the list
             property int filesPeekWidth: 360       // its width, dragged by its edge
+            property string filesView: "details"   // details | small | large
+            property string filesColumns: "size,type,modified"  // fields of the detailed list
 
             // My Phone
             property bool phoneCallPause: true     // pauses the music of this computer during a call
@@ -354,6 +358,12 @@ Singleton {
             if (key === "winOpenAnim" || key === "winCloseAnim") {
                 if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(v)) return;
             }
+            if (key === "filesView" && !["details", "small", "large"].includes(v)) return;
+            if (key === "filesColumns") {
+                const order = ["size", "type", "modified"];
+                v = String(v).split(",").filter(c => order.includes(c)).filter((c, i, a) => a.indexOf(c) === i)
+                    .sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(",");
+            }
             adapter[key] = v;
         }
         function toggle(key: string): void {
@@ -428,6 +438,8 @@ Singleton {
         adapter.uiFont = "Fira Sans";
         adapter.iconFont = "FiraCode Nerd Font";
         adapter.terminalFont = "JetBrainsMono Nerd Font";
+        adapter.filesView = "details";
+        adapter.filesColumns = "size,type,modified";
         // rotationCalib est conservé : l'étalonnage dépend du matériel, pas des goûts
     }
 }

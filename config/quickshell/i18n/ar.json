@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "لم يتم العثور على تطبيق.",
   "CHANNEL_APPS_ALL_ADDED": "جميع التطبيقات موجودة بالفعل في هذه القناة.",
   "CHANNEL_APPS_SUB_ONE": "تطبيق واحد يستخدم هذه القناة",
-  "CHANNEL_APPS_SUB_X": "%1 تطبيقات تستخدم هذه القناة"
+  "CHANNEL_APPS_SUB_X": "%1 تطبيقات تستخدم هذه القناة",
+  "COLUMNS": "الأعمدة",
+  "EMPTY_TRASH": "إفراغ المهملات",
+  "ERR_INVALID_PATH": "مسار غير صالح",
+  "TRASH_EMPTIED": "تم إفراغ المهملات",
+  "TYPE_ARCHIVE": "أرشيف",
+  "TYPE_AUDIO": "صوت",
+  "TYPE_CODE": "شيفرة المصدر",
+  "TYPE_FOLDER": "مجلد",
+  "TYPE_IMAGE": "صورة",
+  "TYPE_PDF": "مستند PDF",
+  "TYPE_SCRIPT": "نص برمجي",
+  "TYPE_TEXT": "مستند نصي",
+  "TYPE_VIDEO": "فيديو",
+  "VIEW": "العرض",
+  "VIEW_DETAILS": "قائمة مفصلة",
+  "VIEW_LARGE": "أيقونات كبيرة",
+  "VIEW_SMALL": "أيقونات صغيرة"
 }

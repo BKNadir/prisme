@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Geen applicatie gevonden.",
   "CHANNEL_APPS_ALL_ADDED": "Alle applicaties staan al in dit kanaal.",
   "CHANNEL_APPS_SUB_ONE": "1 applicatie gebruikt dit kanaal",
-  "CHANNEL_APPS_SUB_X": "%1 applicaties gebruiken dit kanaal"
+  "CHANNEL_APPS_SUB_X": "%1 applicaties gebruiken dit kanaal",
+  "COLUMNS": "Kolommen",
+  "EMPTY_TRASH": "Prullenbak legen",
+  "ERR_INVALID_PATH": "Ongeldig pad",
+  "TRASH_EMPTIED": "Prullenbak geleegd",
+  "TYPE_ARCHIVE": "Archief",
+  "TYPE_AUDIO": "Audio",
+  "TYPE_CODE": "Broncode",
+  "TYPE_FOLDER": "Map",
+  "TYPE_IMAGE": "Afbeelding",
+  "TYPE_PDF": "PDF-document",
+  "TYPE_SCRIPT": "Script",
+  "TYPE_TEXT": "Tekstdocument",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Weergave",
+  "VIEW_DETAILS": "Gedetailleerde lijst",
+  "VIEW_LARGE": "Grote pictogrammen",
+  "VIEW_SMALL": "Kleine pictogrammen"
 }

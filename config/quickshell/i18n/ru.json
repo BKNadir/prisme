@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Приложение не найдено.",
   "CHANNEL_APPS_ALL_ADDED": "Все приложения уже в этом канале.",
   "CHANNEL_APPS_SUB_ONE": "1 приложение использует этот канал",
-  "CHANNEL_APPS_SUB_X": "%1 приложений используют этот канал"
+  "CHANNEL_APPS_SUB_X": "%1 приложений используют этот канал",
+  "COLUMNS": "Столбцы",
+  "EMPTY_TRASH": "Очистить корзину",
+  "ERR_INVALID_PATH": "Недопустимый путь",
+  "TRASH_EMPTIED": "Корзина очищена",
+  "TYPE_ARCHIVE": "Архив",
+  "TYPE_AUDIO": "Аудио",
+  "TYPE_CODE": "Исходный код",
+  "TYPE_FOLDER": "Папка",
+  "TYPE_IMAGE": "Изображение",
+  "TYPE_PDF": "Документ PDF",
+  "TYPE_SCRIPT": "Сценарий",
+  "TYPE_TEXT": "Текстовый документ",
+  "TYPE_VIDEO": "Видео",
+  "VIEW": "Вид",
+  "VIEW_DETAILS": "Подробный список",
+  "VIEW_LARGE": "Крупные значки",
+  "VIEW_SMALL": "Мелкие значки"
 }

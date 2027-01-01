@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Nu s-a găsit nicio aplicație.",
   "CHANNEL_APPS_ALL_ADDED": "Toate aplicațiile sunt deja în acest canal.",
   "CHANNEL_APPS_SUB_ONE": "1 aplicație folosește acest canal",
-  "CHANNEL_APPS_SUB_X": "%1 aplicații folosesc acest canal"
+  "CHANNEL_APPS_SUB_X": "%1 aplicații folosesc acest canal",
+  "COLUMNS": "Coloane",
+  "EMPTY_TRASH": "Golește coșul",
+  "ERR_INVALID_PATH": "Cale nevalidă",
+  "TRASH_EMPTIED": "Coșul a fost golit",
+  "TYPE_ARCHIVE": "Arhivă",
+  "TYPE_AUDIO": "Audio",
+  "TYPE_CODE": "Cod sursă",
+  "TYPE_FOLDER": "Dosar",
+  "TYPE_IMAGE": "Imagine",
+  "TYPE_PDF": "Document PDF",
+  "TYPE_SCRIPT": "Script",
+  "TYPE_TEXT": "Document text",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Vizualizare",
+  "VIEW_DETAILS": "Listă detaliată",
+  "VIEW_LARGE": "Pictograme mari",
+  "VIEW_SMALL": "Pictograme mici"
 }

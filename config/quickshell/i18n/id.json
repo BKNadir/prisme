@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Tidak ada aplikasi yang ditemukan.",
   "CHANNEL_APPS_ALL_ADDED": "Semua aplikasi sudah ada di saluran ini.",
   "CHANNEL_APPS_SUB_ONE": "1 aplikasi menggunakan saluran ini",
-  "CHANNEL_APPS_SUB_X": "%1 aplikasi menggunakan saluran ini"
+  "CHANNEL_APPS_SUB_X": "%1 aplikasi menggunakan saluran ini",
+  "COLUMNS": "Kolom",
+  "EMPTY_TRASH": "Kosongkan tong sampah",
+  "ERR_INVALID_PATH": "Jalur tidak valid",
+  "TRASH_EMPTIED": "Tong sampah dikosongkan",
+  "TYPE_ARCHIVE": "Arsip",
+  "TYPE_AUDIO": "Audio",
+  "TYPE_CODE": "Kode sumber",
+  "TYPE_FOLDER": "Folder",
+  "TYPE_IMAGE": "Gambar",
+  "TYPE_PDF": "Dokumen PDF",
+  "TYPE_SCRIPT": "Skrip",
+  "TYPE_TEXT": "Dokumen teks",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Tampilan",
+  "VIEW_DETAILS": "Daftar terperinci",
+  "VIEW_LARGE": "Ikon besar",
+  "VIEW_SMALL": "Ikon kecil"
 }

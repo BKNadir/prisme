@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Nem található alkalmazás.",
   "CHANNEL_APPS_ALL_ADDED": "Minden alkalmazás már ebben a csatornában van.",
   "CHANNEL_APPS_SUB_ONE": "1 alkalmazás használja ezt a csatornát",
-  "CHANNEL_APPS_SUB_X": "%1 alkalmazás használja ezt a csatornát"
+  "CHANNEL_APPS_SUB_X": "%1 alkalmazás használja ezt a csatornát",
+  "COLUMNS": "Oszlopok",
+  "EMPTY_TRASH": "Kuka kiürítése",
+  "ERR_INVALID_PATH": "Érvénytelen útvonal",
+  "TRASH_EMPTIED": "Kuka kiürítve",
+  "TYPE_ARCHIVE": "Archívum",
+  "TYPE_AUDIO": "Hang",
+  "TYPE_CODE": "Forráskód",
+  "TYPE_FOLDER": "Mappa",
+  "TYPE_IMAGE": "Kép",
+  "TYPE_PDF": "PDF dokumentum",
+  "TYPE_SCRIPT": "Parancsfájl",
+  "TYPE_TEXT": "Szöveges dokumentum",
+  "TYPE_VIDEO": "Videó",
+  "VIEW": "Nézet",
+  "VIEW_DETAILS": "Részletes lista",
+  "VIEW_LARGE": "Nagy ikonok",
+  "VIEW_SMALL": "Kis ikonok"
 }

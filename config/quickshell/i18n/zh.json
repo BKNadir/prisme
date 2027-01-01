@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "未找到应用。",
   "CHANNEL_APPS_ALL_ADDED": "所有应用都已在此频道中。",
   "CHANNEL_APPS_SUB_ONE": "1 个应用正在使用此频道",
-  "CHANNEL_APPS_SUB_X": "%1 个应用正在使用此频道"
+  "CHANNEL_APPS_SUB_X": "%1 个应用正在使用此频道",
+  "COLUMNS": "列",
+  "EMPTY_TRASH": "清空回收站",
+  "ERR_INVALID_PATH": "无效路径",
+  "TRASH_EMPTIED": "回收站已清空",
+  "TYPE_ARCHIVE": "压缩包",
+  "TYPE_AUDIO": "音频",
+  "TYPE_CODE": "源代码",
+  "TYPE_FOLDER": "文件夹",
+  "TYPE_IMAGE": "图片",
+  "TYPE_PDF": "PDF 文档",
+  "TYPE_SCRIPT": "脚本",
+  "TYPE_TEXT": "文本文档",
+  "TYPE_VIDEO": "视频",
+  "VIEW": "视图",
+  "VIEW_DETAILS": "详细列表",
+  "VIEW_LARGE": "大图标",
+  "VIEW_SMALL": "小图标"
 }

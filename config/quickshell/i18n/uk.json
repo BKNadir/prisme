@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Застосунок не знайдено.",
   "CHANNEL_APPS_ALL_ADDED": "Усі застосунки вже в цьому каналі.",
   "CHANNEL_APPS_SUB_ONE": "1 застосунок використовує цей канал",
-  "CHANNEL_APPS_SUB_X": "%1 застосунків використовують цей канал"
+  "CHANNEL_APPS_SUB_X": "%1 застосунків використовують цей канал",
+  "COLUMNS": "Стовпці",
+  "EMPTY_TRASH": "Очистити кошик",
+  "ERR_INVALID_PATH": "Недійсний шлях",
+  "TRASH_EMPTIED": "Кошик очищено",
+  "TYPE_ARCHIVE": "Архів",
+  "TYPE_AUDIO": "Аудіо",
+  "TYPE_CODE": "Вихідний код",
+  "TYPE_FOLDER": "Папка",
+  "TYPE_IMAGE": "Зображення",
+  "TYPE_PDF": "Документ PDF",
+  "TYPE_SCRIPT": "Сценарій",
+  "TYPE_TEXT": "Текстовий документ",
+  "TYPE_VIDEO": "Відео",
+  "VIEW": "Вигляд",
+  "VIEW_DETAILS": "Докладний список",
+  "VIEW_LARGE": "Великі значки",
+  "VIEW_SMALL": "Малі значки"
 }

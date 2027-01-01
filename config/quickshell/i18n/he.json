@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "לא נמצא יישום.",
   "CHANNEL_APPS_ALL_ADDED": "כל היישומים כבר בערוץ הזה.",
   "CHANNEL_APPS_SUB_ONE": "יישום אחד משתמש בערוץ הזה",
-  "CHANNEL_APPS_SUB_X": "%1 יישומים משתמשים בערוץ הזה"
+  "CHANNEL_APPS_SUB_X": "%1 יישומים משתמשים בערוץ הזה",
+  "COLUMNS": "עמודות",
+  "EMPTY_TRASH": "ריקון האשפה",
+  "ERR_INVALID_PATH": "נתיב לא חוקי",
+  "TRASH_EMPTIED": "האשפה רוקנה",
+  "TYPE_ARCHIVE": "ארכיון",
+  "TYPE_AUDIO": "שמע",
+  "TYPE_CODE": "קוד מקור",
+  "TYPE_FOLDER": "תיקייה",
+  "TYPE_IMAGE": "תמונה",
+  "TYPE_PDF": "מסמך PDF",
+  "TYPE_SCRIPT": "סקריפט",
+  "TYPE_TEXT": "מסמך טקסט",
+  "TYPE_VIDEO": "וידאו",
+  "VIEW": "תצוגה",
+  "VIEW_DETAILS": "רשימה מפורטת",
+  "VIEW_LARGE": "סמלים גדולים",
+  "VIEW_SMALL": "סמלים קטנים"
 }

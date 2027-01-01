@@ -1353,5 +1353,22 @@
   "CHANNEL_APPS_EMPTY_AVAILABLE": "Không tìm thấy ứng dụng.",
   "CHANNEL_APPS_ALL_ADDED": "Tất cả ứng dụng đã có trong kênh này.",
   "CHANNEL_APPS_SUB_ONE": "1 ứng dụng đang dùng kênh này",
-  "CHANNEL_APPS_SUB_X": "%1 ứng dụng đang dùng kênh này"
+  "CHANNEL_APPS_SUB_X": "%1 ứng dụng đang dùng kênh này",
+  "COLUMNS": "Cột",
+  "EMPTY_TRASH": "Dọn thùng rác",
+  "ERR_INVALID_PATH": "Đường dẫn không hợp lệ",
+  "TRASH_EMPTIED": "Đã dọn thùng rác",
+  "TYPE_ARCHIVE": "Kho lưu trữ",
+  "TYPE_AUDIO": "Âm thanh",
+  "TYPE_CODE": "Mã nguồn",
+  "TYPE_FOLDER": "Thư mục",
+  "TYPE_IMAGE": "Hình ảnh",
+  "TYPE_PDF": "Tài liệu PDF",
+  "TYPE_SCRIPT": "Tập lệnh",
+  "TYPE_TEXT": "Tài liệu văn bản",
+  "TYPE_VIDEO": "Video",
+  "VIEW": "Chế độ xem",
+  "VIEW_DETAILS": "Danh sách chi tiết",
+  "VIEW_LARGE": "Biểu tượng lớn",
+  "VIEW_SMALL": "Biểu tượng nhỏ"
 }

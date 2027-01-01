@@ -6,7 +6,7 @@ Sortie JSON sur stdout. Commandes :
   unmount <uri>                      open <uri>
   mkdir <parent-uri> <name>          touch <parent-uri> <name>
   rename <uri> <new-name>            trash <uri...>    remove <uri...>
-  copy <dest-dir-uri> <src-uri...>   move <dest-dir-uri> <src-uri...>
+  empty-trash                        copy <dest-dir-uri> <src-uri...>   move <dest-dir-uri> <src-uri...>
 """
 import json
 import os
@@ -109,9 +109,15 @@ def out(obj):
 
 
 def to_file(s):
+    if s is None or not str(s).strip():
+        raise ValueError("ERR_INVALID_PATH")
     if "://" in s:
         return Gio.File.new_for_uri(s)
     return Gio.File.new_for_path(os.path.abspath(os.path.expanduser(s)))
+
+
+def is_trash(s):
+    return str(s).startswith("trash:")
 
 
 def fs_info(f):
@@ -486,6 +492,8 @@ def copy_tree(src, dst, overwrite, prog):
 
 def transfer(dest_dir, sources, move):
     label = "move" if move else "copy"
+    if dest_dir is None or not str(dest_dir).strip() or any(not str(s).strip() for s in sources):
+        return out({"ok": False, "error": "ERR_INVALID_PATH"})
     dest = to_file(dest_dir)
     try:
         if dest.query_info("standard::type", FLAGS, None).get_file_type() != Gio.FileType.DIRECTORY:
@@ -556,6 +564,44 @@ def transfer(dest_dir, sources, move):
     return out(res)
 
 
+def cmd_empty_trash():
+    trash = Gio.File.new_for_uri("trash:///")
+    children = []
+    try:
+        en = trash.enumerate_children("standard::name", FLAGS, None)
+        try:
+            while True:
+                ci = en.next_file(None)
+                if ci is None:
+                    break
+                children.append(trash.resolve_relative_path(ci.get_name()))
+        finally:
+            try:
+                en.close(None)
+            except Exception:
+                pass
+    except GLib.Error as e:
+        return out({"ok": False, "error": e.message})
+    prog = Progress(len(children), "items", "empty")
+    errors, done = [], 0
+    for child in children:
+        check_cancel()
+        try:
+            # The trash keeps its own index: only the whole top-level entry may be removed.
+            child.delete(None)
+            done += 1
+        except GLib.Error as e:
+            errors.append(e.message)
+        except Exception as e:
+            errors.append(str(e))
+        prog.add(1)
+    prog.finish()
+    res = {"ok": len(errors) == 0, "done": done}
+    if errors:
+        res["error"] = "; ".join(dict.fromkeys(errors))
+    return out(res)
+
+
 def main():
     if len(sys.argv) < 2:
         return out({"ok": False, "error": "missing command"})
@@ -594,14 +640,19 @@ def main():
             new = f.set_display_name(args[1], None)
             return out({"ok": True, "uri": new.get_uri() if new else ""})
         if cmd in ("trash", "remove"):
+            if not args or any(not s.strip() for s in args):
+                return out({"ok": False, "error": "ERR_INVALID_PATH"})
             errors = []
             done = 0
             total = 0
             if cmd == "remove":
                 for s in args:
                     try:
-                        _, count = scan_path(to_file(s))
-                        total += count
+                        if is_trash(s):
+                            total += 1
+                        else:
+                            _, count = scan_path(to_file(s))
+                            total += count
                     except Cancelled:
                         raise
                     except Exception:
@@ -614,11 +665,21 @@ def main():
                 try:
                     f = to_file(s)
                     try:
-                        # The phone puts what is deleted in a bin of its own.
-                        if cmd == "trash" and not on_phone(f):
-                            f.trash(None)
+                        if cmd == "trash":
+                            # The phone puts what is deleted in a bin of its own.
+                            if on_phone(f):
+                                delete_tree(f, None)
+                            else:
+                                f.trash(None)
+                        elif is_trash(s):
+                            if f.get_uri() in ("trash:///", "trash://"):
+                                raise GLib.Error("ERR_INVALID_PATH")
+                            # GIO refuses to touch children inside the trash; removing the
+                            # whole top-level entry deletes it and its .trashinfo together.
+                            f.delete(None)
+                            prog.add(1)
                         else:
-                            delete_tree(f, prog if cmd == "remove" else None)
+                            delete_tree(f, prog)
                         done += 1
                     except GLib.Error as e:
                         if cmd == "trash" and e.code == Gio.IOErrorEnum.NOT_SUPPORTED:
@@ -636,6 +697,8 @@ def main():
             if errors:
                 res["error"] = "; ".join(dict.fromkeys(errors))
             return out(res)
+        if cmd == "empty-trash":
+            return cmd_empty_trash()
         if cmd in ("copy", "move"):
             return transfer(args[0], args[1:], cmd == "move")
         return out({"ok": False, "error": f"unknown command: {cmd}"})
