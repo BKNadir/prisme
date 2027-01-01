@@ -151,10 +151,10 @@ Column {
                 Row {
                     spacing: 8
                     CcButton {
-                        visible: modelData.public !== ""
+                        visible: modelData["public"] !== ""
                         icon: "󰆏"
                         text: I18n.t("SSH_KEY_PUBLIC")
-                        onClicked: Quickshell.execDetached(["wl-copy", modelData.public])
+                        onClicked: Quickshell.execDetached(["wl-copy", modelData["public"]])
                     }
                     CcButton {
                         icon: "󰩺"

@@ -192,6 +192,8 @@ Elles arrivent sur l'écran que vous utilisez, à l'endroit choisi : un coin ou 
 
 Tout se règle dans une seule fenêtre : réseau et VPN, Bluetooth, imprimantes, écrans, son, énergie et limite de charge, clavier, souris, applications par défaut et au démarrage, comptes, stockage, accessibilité, raccourcis… Apparence regroupe les six styles de fenêtres, les palettes d’accentuation, les animations d’ouverture et de fermeture des fenêtres (Pop, Zoom, Fondu, Glissement, Dépliage, Aucune) avec un aperçu en direct, et les six styles de barre.
 
+Les captures viennent d’une machine virtuelle de test avec des données d’exemple : comptes, réseaux Wi-Fi, appareils Bluetooth, imprimantes, périphériques audio, applications et informations système sont fictifs.
+
 ![Réglages](docs/screenshots/settings-appearance.webp)
 
 <details>

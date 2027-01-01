@@ -190,6 +190,8 @@ They come on the screen you are using, at the place you choose: a corner, or the
 
 Everything is set in a single window: network and VPN, Bluetooth, printers, screens, sound, power and charge limit, keyboard, mouse, default and startup applications, accounts, storage, accessibility, shortcuts… Appearance includes the six window styles, accent palettes, window opening/closing animations (Pop, Zoom, Fade, Slide, Unfold, None) with a live preview, and the six bar styles.
 
+The screenshots come from a test virtual machine with sample data: accounts, Wi-Fi networks, Bluetooth devices, printers, audio devices, apps and system information are fictional.
+
 ![Settings](docs/screenshots/settings-appearance.webp)
 
 <details>
