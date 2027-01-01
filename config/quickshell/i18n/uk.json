@@ -1370,5 +1370,19 @@
   "VIEW": "Вигляд",
   "VIEW_DETAILS": "Докладний список",
   "VIEW_LARGE": "Великі значки",
-  "VIEW_SMALL": "Малі значки"
+  "VIEW_SMALL": "Малі значки",
+  "COL_EXTENSION": "Розширення",
+  "COL_MIME": "Тип MIME",
+  "COL_PERMISSIONS": "Права",
+  "COL_MODE": "Режим",
+  "COL_OWNER": "Власник",
+  "COL_GROUP": "Група",
+  "COL_UID": "ID користувача",
+  "COL_GID": "ID групи",
+  "COL_LINKS": "Посилання",
+  "COL_CREATED": "Створено",
+  "COL_ACCESSED": "Останній доступ",
+  "COL_CHANGED": "Змінено",
+  "COL_TARGET": "Ціль посилання",
+  "COL_INODE": "Inode"
 }

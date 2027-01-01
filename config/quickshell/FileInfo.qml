@@ -36,6 +36,17 @@ Singleton {
         if (m.startsWith("text/")) return "󰈙";
         return "󰈔";
     }
+    function extensionFor(e): string {
+        if (!e) return "";
+        if (e.extension !== undefined) return e.extension;
+        const n = e.name ?? "", i = n.lastIndexOf(".");
+        return i > 0 && i < n.length - 1 ? n.slice(i + 1) : "";
+    }
+    function targetFor(e): string {
+        const u = e?.linkTarget ?? "";
+        if (!u.startsWith("file://")) return u;
+        try { return decodeURIComponent(u.slice(7)); } catch (err) { return u; }
+    }
     // Kind of file, as shown in the detailed list.
     function typeFor(e): string {
         if (!e) return "";

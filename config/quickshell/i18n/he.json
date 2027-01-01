@@ -1370,5 +1370,19 @@
   "VIEW": "תצוגה",
   "VIEW_DETAILS": "רשימה מפורטת",
   "VIEW_LARGE": "סמלים גדולים",
-  "VIEW_SMALL": "סמלים קטנים"
+  "VIEW_SMALL": "סמלים קטנים",
+  "COL_EXTENSION": "סיומת",
+  "COL_MIME": "סוג MIME",
+  "COL_PERMISSIONS": "הרשאות",
+  "COL_MODE": "מצב",
+  "COL_OWNER": "בעלים",
+  "COL_GROUP": "קבוצה",
+  "COL_UID": "מזהה משתמש",
+  "COL_GID": "מזהה קבוצה",
+  "COL_LINKS": "קישורים",
+  "COL_CREATED": "נוצר",
+  "COL_ACCESSED": "גישה אחרונה",
+  "COL_CHANGED": "שונה",
+  "COL_TARGET": "יעד הקישור",
+  "COL_INODE": "Inode"
 }

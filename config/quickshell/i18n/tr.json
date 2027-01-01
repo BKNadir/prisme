@@ -1370,5 +1370,19 @@
   "VIEW": "Görünüm",
   "VIEW_DETAILS": "Ayrıntılı liste",
   "VIEW_LARGE": "Büyük simgeler",
-  "VIEW_SMALL": "Küçük simgeler"
+  "VIEW_SMALL": "Küçük simgeler",
+  "COL_EXTENSION": "Uzantı",
+  "COL_MIME": "MIME türü",
+  "COL_PERMISSIONS": "İzinler",
+  "COL_MODE": "Mod",
+  "COL_OWNER": "Sahip",
+  "COL_GROUP": "Grup",
+  "COL_UID": "Kullanıcı kimliği",
+  "COL_GID": "Grup kimliği",
+  "COL_LINKS": "Bağlantılar",
+  "COL_CREATED": "Oluşturulma",
+  "COL_ACCESSED": "Son erişim",
+  "COL_CHANGED": "Değiştirilme",
+  "COL_TARGET": "Bağlantı hedefi",
+  "COL_INODE": "Inode"
 }

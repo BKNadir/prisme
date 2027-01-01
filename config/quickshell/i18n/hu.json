@@ -1370,5 +1370,19 @@
   "VIEW": "Nézet",
   "VIEW_DETAILS": "Részletes lista",
   "VIEW_LARGE": "Nagy ikonok",
-  "VIEW_SMALL": "Kis ikonok"
+  "VIEW_SMALL": "Kis ikonok",
+  "COL_EXTENSION": "Kiterjesztés",
+  "COL_MIME": "MIME-típus",
+  "COL_PERMISSIONS": "Engedélyek",
+  "COL_MODE": "Mód",
+  "COL_OWNER": "Tulajdonos",
+  "COL_GROUP": "Csoport",
+  "COL_UID": "Felhasználó ID",
+  "COL_GID": "Csoport ID",
+  "COL_LINKS": "Hivatkozások",
+  "COL_CREATED": "Létrehozva",
+  "COL_ACCESSED": "Utolsó hozzáférés",
+  "COL_CHANGED": "Változott",
+  "COL_TARGET": "Link célpontja",
+  "COL_INODE": "Inode"
 }

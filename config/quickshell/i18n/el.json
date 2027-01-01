@@ -1370,5 +1370,19 @@
   "VIEW": "Προβολή",
   "VIEW_DETAILS": "Αναλυτική λίστα",
   "VIEW_LARGE": "Μεγάλα εικονίδια",
-  "VIEW_SMALL": "Μικρά εικονίδια"
+  "VIEW_SMALL": "Μικρά εικονίδια",
+  "COL_EXTENSION": "Επέκταση",
+  "COL_MIME": "Τύπος MIME",
+  "COL_PERMISSIONS": "Δικαιώματα",
+  "COL_MODE": "Λειτουργία",
+  "COL_OWNER": "Κάτοχος",
+  "COL_GROUP": "Ομάδα",
+  "COL_UID": "ID χρήστη",
+  "COL_GID": "ID ομάδας",
+  "COL_LINKS": "Σύνδεσμοι",
+  "COL_CREATED": "Δημιουργία",
+  "COL_ACCESSED": "Τελευταία πρόσβαση",
+  "COL_CHANGED": "Αλλαγή",
+  "COL_TARGET": "Στόχος συνδέσμου",
+  "COL_INODE": "Inode"
 }

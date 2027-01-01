@@ -1370,5 +1370,19 @@
   "VIEW": "Weergave",
   "VIEW_DETAILS": "Gedetailleerde lijst",
   "VIEW_LARGE": "Grote pictogrammen",
-  "VIEW_SMALL": "Kleine pictogrammen"
+  "VIEW_SMALL": "Kleine pictogrammen",
+  "COL_EXTENSION": "Extensie",
+  "COL_MIME": "MIME-type",
+  "COL_PERMISSIONS": "Machtigingen",
+  "COL_MODE": "Modus",
+  "COL_OWNER": "Eigenaar",
+  "COL_GROUP": "Groep",
+  "COL_UID": "Gebruikers-ID",
+  "COL_GID": "Groeps-ID",
+  "COL_LINKS": "Koppelingen",
+  "COL_CREATED": "Gemaakt",
+  "COL_ACCESSED": "Laatst geopend",
+  "COL_CHANGED": "Gewijzigd",
+  "COL_TARGET": "Doel van koppeling",
+  "COL_INODE": "Inode"
 }

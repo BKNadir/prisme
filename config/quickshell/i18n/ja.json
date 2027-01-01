@@ -1370,5 +1370,19 @@
   "VIEW": "表示",
   "VIEW_DETAILS": "詳細リスト",
   "VIEW_LARGE": "大きいアイコン",
-  "VIEW_SMALL": "小さいアイコン"
+  "VIEW_SMALL": "小さいアイコン",
+  "COL_EXTENSION": "拡張子",
+  "COL_MIME": "MIME タイプ",
+  "COL_PERMISSIONS": "権限",
+  "COL_MODE": "モード",
+  "COL_OWNER": "所有者",
+  "COL_GROUP": "グループ",
+  "COL_UID": "ユーザー ID",
+  "COL_GID": "グループ ID",
+  "COL_LINKS": "リンク",
+  "COL_CREATED": "作成日時",
+  "COL_ACCESSED": "最終アクセス",
+  "COL_CHANGED": "変更日時",
+  "COL_TARGET": "リンク先",
+  "COL_INODE": "Inode"
 }

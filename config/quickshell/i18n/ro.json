@@ -1370,5 +1370,19 @@
   "VIEW": "Vizualizare",
   "VIEW_DETAILS": "Listă detaliată",
   "VIEW_LARGE": "Pictograme mari",
-  "VIEW_SMALL": "Pictograme mici"
+  "VIEW_SMALL": "Pictograme mici",
+  "COL_EXTENSION": "Extensie",
+  "COL_MIME": "Tip MIME",
+  "COL_PERMISSIONS": "Permisiuni",
+  "COL_MODE": "Mod",
+  "COL_OWNER": "Proprietar",
+  "COL_GROUP": "Grup",
+  "COL_UID": "ID utilizator",
+  "COL_GID": "ID grup",
+  "COL_LINKS": "Legături",
+  "COL_CREATED": "Creat",
+  "COL_ACCESSED": "Ultimul acces",
+  "COL_CHANGED": "Schimbat",
+  "COL_TARGET": "Ținta legăturii",
+  "COL_INODE": "Inode"
 }

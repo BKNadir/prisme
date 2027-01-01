@@ -1370,5 +1370,19 @@
   "VIEW": "Affichage",
   "VIEW_DETAILS": "Liste détaillée",
   "VIEW_LARGE": "Grandes icônes",
-  "VIEW_SMALL": "Petites icônes"
+  "VIEW_SMALL": "Petites icônes",
+  "COL_EXTENSION": "Extension",
+  "COL_MIME": "Type MIME",
+  "COL_PERMISSIONS": "Permissions",
+  "COL_MODE": "Mode",
+  "COL_OWNER": "Propriétaire",
+  "COL_GROUP": "Groupe",
+  "COL_UID": "ID utilisateur",
+  "COL_GID": "ID groupe",
+  "COL_LINKS": "Liens",
+  "COL_CREATED": "Créé le",
+  "COL_ACCESSED": "Dernier accès",
+  "COL_CHANGED": "Métadonnées",
+  "COL_TARGET": "Cible du lien",
+  "COL_INODE": "Inode"
 }

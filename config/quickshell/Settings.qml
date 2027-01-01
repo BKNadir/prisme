@@ -31,6 +31,15 @@ Singleton {
         return ok ? [a, b] : null;
     }
 
+    readonly property var fileColumnOrder: [
+        "extension", "size", "type", "mime", "permissions", "mode",
+        "owner", "group", "uid", "gid", "links",
+        "modified", "created", "accessed", "changed", "target", "inode"
+    ]
+    function cleanColumns(value): string {
+        const parts = String(value ?? "").split(",");
+        return root.fileColumnOrder.filter(k => parts.includes(k)).join(",");
+    }
     readonly property alias data: adapter
 
     // The accent colors follow the wallpaper: computed from it when it changes, else the chosen palette.
@@ -122,6 +131,7 @@ Singleton {
             if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(adapter.winCloseAnim)) adapter.winCloseAnim = "popin";
             if (!["details", "small", "large"].includes(adapter.filesView)) adapter.filesView = "details";
             if (typeof adapter.filesColumns !== "string") adapter.filesColumns = "size,type,modified";
+            else adapter.filesColumns = root.cleanColumns(adapter.filesColumns);
             hyprExport.restart();
         }
         onAdapterUpdated: {
@@ -359,11 +369,7 @@ Singleton {
                 if (!["popin", "zoom", "fade", "slide", "gnome", "none"].includes(v)) return;
             }
             if (key === "filesView" && !["details", "small", "large"].includes(v)) return;
-            if (key === "filesColumns") {
-                const order = ["size", "type", "modified"];
-                v = String(v).split(",").filter(c => order.includes(c)).filter((c, i, a) => a.indexOf(c) === i)
-                    .sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(",");
-            }
+            if (key === "filesColumns") v = root.cleanColumns(v);
             adapter[key] = v;
         }
         function toggle(key: string): void {

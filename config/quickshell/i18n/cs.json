@@ -1370,5 +1370,19 @@
   "VIEW": "Zobrazení",
   "VIEW_DETAILS": "Podrobný seznam",
   "VIEW_LARGE": "Velké ikony",
-  "VIEW_SMALL": "Malé ikony"
+  "VIEW_SMALL": "Malé ikony",
+  "COL_EXTENSION": "Přípona",
+  "COL_MIME": "Typ MIME",
+  "COL_PERMISSIONS": "Oprávnění",
+  "COL_MODE": "Režim",
+  "COL_OWNER": "Vlastník",
+  "COL_GROUP": "Skupina",
+  "COL_UID": "ID uživatele",
+  "COL_GID": "ID skupiny",
+  "COL_LINKS": "Odkazy",
+  "COL_CREATED": "Vytvořeno",
+  "COL_ACCESSED": "Poslední přístup",
+  "COL_CHANGED": "Změněno",
+  "COL_TARGET": "Cíl odkazu",
+  "COL_INODE": "Inode"
 }

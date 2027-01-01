@@ -1370,5 +1370,19 @@
   "VIEW": "Tampilan",
   "VIEW_DETAILS": "Daftar terperinci",
   "VIEW_LARGE": "Ikon besar",
-  "VIEW_SMALL": "Ikon kecil"
+  "VIEW_SMALL": "Ikon kecil",
+  "COL_EXTENSION": "Ekstensi",
+  "COL_MIME": "Jenis MIME",
+  "COL_PERMISSIONS": "Izin",
+  "COL_MODE": "Mode",
+  "COL_OWNER": "Pemilik",
+  "COL_GROUP": "Grup",
+  "COL_UID": "ID pengguna",
+  "COL_GID": "ID grup",
+  "COL_LINKS": "Tautan",
+  "COL_CREATED": "Dibuat",
+  "COL_ACCESSED": "Terakhir diakses",
+  "COL_CHANGED": "Diubah",
+  "COL_TARGET": "Target tautan",
+  "COL_INODE": "Inode"
 }

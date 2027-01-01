@@ -1370,5 +1370,19 @@
   "VIEW": "Chế độ xem",
   "VIEW_DETAILS": "Danh sách chi tiết",
   "VIEW_LARGE": "Biểu tượng lớn",
-  "VIEW_SMALL": "Biểu tượng nhỏ"
+  "VIEW_SMALL": "Biểu tượng nhỏ",
+  "COL_EXTENSION": "Phần mở rộng",
+  "COL_MIME": "Loại MIME",
+  "COL_PERMISSIONS": "Quyền",
+  "COL_MODE": "Chế độ",
+  "COL_OWNER": "Chủ sở hữu",
+  "COL_GROUP": "Nhóm",
+  "COL_UID": "ID người dùng",
+  "COL_GID": "ID nhóm",
+  "COL_LINKS": "Liên kết",
+  "COL_CREATED": "Ngày tạo",
+  "COL_ACCESSED": "Truy cập gần nhất",
+  "COL_CHANGED": "Đã thay đổi",
+  "COL_TARGET": "Đích liên kết",
+  "COL_INODE": "Inode"
 }

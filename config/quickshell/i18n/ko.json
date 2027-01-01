@@ -1370,5 +1370,19 @@
   "VIEW": "보기",
   "VIEW_DETAILS": "자세히 보기",
   "VIEW_LARGE": "큰 아이콘",
-  "VIEW_SMALL": "작은 아이콘"
+  "VIEW_SMALL": "작은 아이콘",
+  "COL_EXTENSION": "확장자",
+  "COL_MIME": "MIME 유형",
+  "COL_PERMISSIONS": "권한",
+  "COL_MODE": "모드",
+  "COL_OWNER": "소유자",
+  "COL_GROUP": "그룹",
+  "COL_UID": "사용자 ID",
+  "COL_GID": "그룹 ID",
+  "COL_LINKS": "링크",
+  "COL_CREATED": "만든 날짜",
+  "COL_ACCESSED": "마지막 액세스",
+  "COL_CHANGED": "변경 날짜",
+  "COL_TARGET": "링크 대상",
+  "COL_INODE": "Inode"
 }

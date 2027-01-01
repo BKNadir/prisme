@@ -1370,5 +1370,19 @@
   "VIEW": "视图",
   "VIEW_DETAILS": "详细列表",
   "VIEW_LARGE": "大图标",
-  "VIEW_SMALL": "小图标"
+  "VIEW_SMALL": "小图标",
+  "COL_EXTENSION": "扩展名",
+  "COL_MIME": "MIME 类型",
+  "COL_PERMISSIONS": "权限",
+  "COL_MODE": "模式",
+  "COL_OWNER": "所有者",
+  "COL_GROUP": "群组",
+  "COL_UID": "用户 ID",
+  "COL_GID": "群组 ID",
+  "COL_LINKS": "链接数",
+  "COL_CREATED": "创建时间",
+  "COL_ACCESSED": "上次访问",
+  "COL_CHANGED": "变更时间",
+  "COL_TARGET": "链接目标",
+  "COL_INODE": "Inode"
 }

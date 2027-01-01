@@ -8,9 +8,12 @@ Sortie JSON sur stdout. Commandes :
   rename <uri> <new-name>            trash <uri...>    remove <uri...>
   empty-trash                        copy <dest-dir-uri> <src-uri...>   move <dest-dir-uri> <src-uri...>
 """
+import grp
 import json
 import os
+import pwd
 import signal
+import stat
 import sys
 
 import gi
@@ -22,8 +25,91 @@ FLAGS = Gio.FileQueryInfoFlags.NONE
 ATTRS = ",".join([
     "standard::name", "standard::display-name", "standard::type",
     "standard::size", "standard::is-hidden", "standard::is-symlink",
-    "standard::content-type", "standard::target-uri", "time::modified",
+    "standard::content-type", "standard::target-uri", "standard::symlink-target",
+    "time::modified", "time::created", "time::access", "time::changed",
+    "owner::user", "owner::group", "unix::uid", "unix::gid",
+    "unix::mode", "unix::inode", "unix::nlink",
 ])
+
+
+def attr_str(info, name):
+    try:
+        if not info.has_attribute(name):
+            return ""
+        if info.get_attribute_type(name) == Gio.FileAttributeType.BYTE_STRING:
+            return info.get_attribute_as_string(name) or ""
+        return info.get_attribute_string(name) or ""
+    except Exception:
+        return ""
+
+
+def attr_u32(info, name):
+    try:
+        return info.get_attribute_uint32(name)
+    except Exception:
+        return 0
+
+
+def attr_u64(info, name):
+    try:
+        return info.get_attribute_uint64(name)
+    except Exception:
+        return 0
+
+
+def extension_of(name):
+    if not name:
+        return ""
+    i = name.rfind(".")
+    return name[i + 1:] if 0 < i < len(name) - 1 else ""
+
+
+def permissions_of(mode, is_dir, is_symlink):
+    if not mode:
+        return ""
+    if is_symlink or stat.S_ISLNK(mode):
+        kind = "l"
+    elif is_dir or stat.S_ISDIR(mode):
+        kind = "d"
+    elif stat.S_ISFIFO(mode):
+        kind = "p"
+    elif stat.S_ISSOCK(mode):
+        kind = "s"
+    elif stat.S_ISCHR(mode):
+        kind = "c"
+    elif stat.S_ISBLK(mode):
+        kind = "b"
+    else:
+        kind = "-"
+    out = [kind]
+    for read, write, execute, special, special_char in (
+        (stat.S_IRUSR, stat.S_IWUSR, stat.S_IXUSR, stat.S_ISUID, "s"),
+        (stat.S_IRGRP, stat.S_IWGRP, stat.S_IXGRP, stat.S_ISGID, "s"),
+        (stat.S_IROTH, stat.S_IWOTH, stat.S_IXOTH, stat.S_ISVTX, "t"),
+    ):
+        out.append("r" if mode & read else "-")
+        out.append("w" if mode & write else "-")
+        x = bool(mode & execute)
+        if mode & special:
+            out.append(special_char if x else special_char.upper())
+        else:
+            out.append("x" if x else "-")
+    return "".join(out)
+
+
+def owner_group(info, uid, gid):
+    owner, group = attr_str(info, "owner::user"), attr_str(info, "owner::group")
+    if not owner and uid:
+        try:
+            owner = pwd.getpwuid(uid).pw_name
+        except Exception:
+            pass
+    if not group and gid:
+        try:
+            group = grp.getgrgid(gid).gr_name
+        except Exception:
+            pass
+    return owner, group
 
 
 # Where the my-phone daemon mounts the phone's storage.
@@ -158,17 +244,47 @@ def cmd_list(arg, hidden):
                 child_uri = child.get_uri()
             except Exception:
                 child_uri = ""
+            is_dir = ftype == Gio.FileType.DIRECTORY
+            is_link = bool(info.get_is_symlink()) or ftype == Gio.FileType.SYMBOLIC_LINK
+            meta = info
+            if is_link and not on_phone(f):
+                # A symlink shows its own rights, owner and inode, not those of its target.
+                try:
+                    meta = f.resolve_relative_path(name).query_info(
+                        "standard::symlink-target,unix::mode,unix::inode,unix::nlink,unix::uid,unix::gid,"
+                        "owner::user,owner::group,time::modified,time::created,time::access,time::changed",
+                        Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, None)
+                except Exception:
+                    meta = info
+            uid = attr_u32(meta, "unix::uid")
+            gid = attr_u32(meta, "unix::gid")
+            mode = attr_u32(meta, "unix::mode")
+            owner, group = owner_group(meta, uid, gid)
             entry = {
                 "name": name,
                 "displayName": info.get_display_name() or name,
                 "uri": child_uri,
-                "isDir": ftype == Gio.FileType.DIRECTORY,
-                "isSymlink": bool(info.get_is_symlink()),
+                "isDir": is_dir,
+                "isSymlink": is_link,
                 "isHidden": is_hidden,
                 "size": info.get_size(),
-                "mtime": info.get_attribute_uint64("time::modified"),
+                "mtime": attr_u64(meta, "time::modified") or info.get_attribute_uint64("time::modified"),
+                "created": attr_u64(meta, "time::created"),
+                "accessed": attr_u64(meta, "time::access"),
+                "changed": attr_u64(meta, "time::changed"),
                 "mime": (info.get_attribute_string("standard::fast-content-type") if on_phone(f) else info.get_content_type()) or "",
-                "target": info.get_attribute_string("standard::target-uri") or "",
+                "target": attr_str(info, "standard::target-uri"),
+                "linkTarget": attr_str(info, "standard::symlink-target") or attr_str(meta, "standard::symlink-target"),
+                "extension": extension_of(name),
+                "permissions": permissions_of(mode, is_dir, is_link),
+                "mode": mode,
+                "modeOctal": format(mode & 0o7777, "04o") if mode else "",
+                "owner": owner,
+                "group": group,
+                "uid": uid,
+                "gid": gid,
+                "inode": attr_u64(meta, "unix::inode"),
+                "links": attr_u32(meta, "unix::nlink"),
             }
             entries.append(entry)
     finally:

@@ -1370,5 +1370,19 @@
   "VIEW": "Вид",
   "VIEW_DETAILS": "Подробный список",
   "VIEW_LARGE": "Крупные значки",
-  "VIEW_SMALL": "Мелкие значки"
+  "VIEW_SMALL": "Мелкие значки",
+  "COL_EXTENSION": "Расширение",
+  "COL_MIME": "Тип MIME",
+  "COL_PERMISSIONS": "Права",
+  "COL_MODE": "Режим",
+  "COL_OWNER": "Владелец",
+  "COL_GROUP": "Группа",
+  "COL_UID": "ID пользователя",
+  "COL_GID": "ID группы",
+  "COL_LINKS": "Ссылки",
+  "COL_CREATED": "Создан",
+  "COL_ACCESSED": "Последний доступ",
+  "COL_CHANGED": "Изменён",
+  "COL_TARGET": "Цель ссылки",
+  "COL_INODE": "Inode"
 }

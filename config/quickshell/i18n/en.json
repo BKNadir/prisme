@@ -1370,5 +1370,19 @@
   "VIEW": "View",
   "VIEW_DETAILS": "Detailed list",
   "VIEW_LARGE": "Large icons",
-  "VIEW_SMALL": "Small icons"
+  "VIEW_SMALL": "Small icons",
+  "COL_EXTENSION": "Extension",
+  "COL_MIME": "MIME type",
+  "COL_PERMISSIONS": "Permissions",
+  "COL_MODE": "Mode",
+  "COL_OWNER": "Owner",
+  "COL_GROUP": "Group",
+  "COL_UID": "User ID",
+  "COL_GID": "Group ID",
+  "COL_LINKS": "Links",
+  "COL_CREATED": "Created",
+  "COL_ACCESSED": "Accessed",
+  "COL_CHANGED": "Changed",
+  "COL_TARGET": "Link target",
+  "COL_INODE": "Inode"
 }

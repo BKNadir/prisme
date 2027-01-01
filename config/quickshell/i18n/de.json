@@ -1370,5 +1370,19 @@
   "VIEW": "Ansicht",
   "VIEW_DETAILS": "Detaillierte Liste",
   "VIEW_LARGE": "Große Symbole",
-  "VIEW_SMALL": "Kleine Symbole"
+  "VIEW_SMALL": "Kleine Symbole",
+  "COL_EXTENSION": "Erweiterung",
+  "COL_MIME": "MIME-Typ",
+  "COL_PERMISSIONS": "Berechtigungen",
+  "COL_MODE": "Modus",
+  "COL_OWNER": "Eigentümer",
+  "COL_GROUP": "Gruppe",
+  "COL_UID": "Benutzer-ID",
+  "COL_GID": "Gruppen-ID",
+  "COL_LINKS": "Links",
+  "COL_CREATED": "Erstellt",
+  "COL_ACCESSED": "Letzter Zugriff",
+  "COL_CHANGED": "Geändert",
+  "COL_TARGET": "Linkziel",
+  "COL_INODE": "Inode"
 }

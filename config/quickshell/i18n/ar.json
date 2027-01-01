@@ -1370,5 +1370,19 @@
   "VIEW": "العرض",
   "VIEW_DETAILS": "قائمة مفصلة",
   "VIEW_LARGE": "أيقونات كبيرة",
-  "VIEW_SMALL": "أيقونات صغيرة"
+  "VIEW_SMALL": "أيقونات صغيرة",
+  "COL_EXTENSION": "الامتداد",
+  "COL_MIME": "نوع MIME",
+  "COL_PERMISSIONS": "الأذونات",
+  "COL_MODE": "الوضع",
+  "COL_OWNER": "المالك",
+  "COL_GROUP": "المجموعة",
+  "COL_UID": "معرّف المستخدم",
+  "COL_GID": "معرّف المجموعة",
+  "COL_LINKS": "الروابط",
+  "COL_CREATED": "تاريخ الإنشاء",
+  "COL_ACCESSED": "آخر وصول",
+  "COL_CHANGED": "تاريخ التغيير",
+  "COL_TARGET": "هدف الرابط",
+  "COL_INODE": "Inode"
 }

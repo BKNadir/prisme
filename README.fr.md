@@ -262,7 +262,7 @@ Une **réduction de bruit** du micro (menu Son, sous le micro) enlève le bruit 
 Leurs fenêtres ont des boutons pour réduire dans la barre (`Super + X`) et passer en plein écran (`Super + F`), à côté de la croix.
 
 - **Fichiers** : onglets, deux panneaux, glisser-déposer, partages réseau (SMB, NFS, SFTP, FTP, WebDAV) et mémoire du téléphone.
-  - **Affichage** : liste détaillée avec colonnes au choix (Taille, Type, Modifié), petites icônes et grandes icônes ; les images et les vidéos s'affichent en aperçu quand c'est possible.
+  - **Affichage** : un bouton unique pour choisir entre liste détaillée (colonnes au choix parmi taille, extension, type, type MIME, permissions, mode, propriétaire, groupe, ID utilisateur/groupe, liens, dates de modification, création, accès et métadonnées, cible du lien et inode), petites icônes et grandes icônes ; les images et les vidéos s'affichent en aperçu quand c'est possible.
   - **Corbeille** : supprimer définitivement un élément ou vider toute la corbeille depuis le gestionnaire de fichiers.
   - **Aperçu** : un clic sur un fichier montre ce qu'il contient à côté de la liste : images, vidéos, musique, PDF, texte et code, Word, Excel, PowerPoint, OpenDocument, livres numériques, polices, archives. Tire son bord pour changer sa largeur ; `F3` le cache ou l'affiche.
   - **Archives** : ouvre zip, 7z, rar, tar.* et d'autres, crée des zip, 7z et tar.gz, avec un mot de passe si tu veux.

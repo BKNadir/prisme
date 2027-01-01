@@ -50,7 +50,37 @@ FloatingWindow {
     property bool columnsOpen: false
     property real columnsX: 0
     property real columnsY: 0
+    property bool viewMenuOpen: false
+    property real viewMenuX: 0
+    property real viewMenuY: 0
     property var shareForm: ({ scheme: "smb", host: "", path: "", user: "", password: "", domain: "", anonymous: false })
+
+    // Fields of the detailed list, in the order they are shown.
+    readonly property var fileColumnDefs: [
+        { key: "extension", label: "COL_EXTENSION", width: 88, right: false },
+        { key: "size", label: "SIZE", width: 76, right: true },
+        { key: "type", label: "TYPE", width: 108, right: false },
+        { key: "mime", label: "COL_MIME", width: 150, right: false },
+        { key: "permissions", label: "COL_PERMISSIONS", width: 108, right: false },
+        { key: "mode", label: "COL_MODE", width: 64, right: false },
+        { key: "owner", label: "COL_OWNER", width: 106, right: false },
+        { key: "group", label: "COL_GROUP", width: 106, right: false },
+        { key: "uid", label: "COL_UID", width: 72, right: true },
+        { key: "gid", label: "COL_GID", width: 72, right: true },
+        { key: "links", label: "COL_LINKS", width: 64, right: true },
+        { key: "modified", label: "MODIFIED", width: 128, right: true },
+        { key: "created", label: "COL_CREATED", width: 128, right: true },
+        { key: "accessed", label: "COL_ACCESSED", width: 128, right: true },
+        { key: "changed", label: "COL_CHANGED", width: 128, right: true },
+        { key: "target", label: "COL_TARGET", width: 176, right: false },
+        { key: "inode", label: "COL_INODE", width: 100, right: true }
+    ]
+    function setView(key: string): void {
+        if (!["details", "small", "large"].includes(key)) return;
+        Settings.data.filesView = key;
+        win.viewMenuOpen = false;
+        win.columnsOpen = false;
+    }
 
     // ---- Fenêtre ------------------------------------------------------------
     visible: open || card.opacity > 0.01
@@ -61,6 +91,7 @@ FloatingWindow {
         win.contextMenu = null;
         win.shareOpen = false;
         win.columnsOpen = false;
+        win.viewMenuOpen = false;
         win.open = false;
     }
     function openPath(path: string): void {
@@ -70,7 +101,7 @@ FloatingWindow {
     }
 
     onClosed: if (win.open) {
-        win.dialog = null; win.confirmReq = null; win.contextMenu = null; win.shareOpen = false; win.columnsOpen = false;
+        win.dialog = null; win.confirmReq = null; win.contextMenu = null; win.shareOpen = false; win.columnsOpen = false; win.viewMenuOpen = false;
         win.open = false;
     }
     onOpenChanged: {
@@ -79,7 +110,7 @@ FloatingWindow {
             if (tabs.length === 0) newTab(homeUri);
             focusTimer.restart();
         } else {
-            dialog = null; confirmReq = null; contextMenu = null; shareOpen = false; columnsOpen = false;
+            dialog = null; confirmReq = null; contextMenu = null; shareOpen = false; columnsOpen = false; viewMenuOpen = false;
             if (paneA.uri !== "") snapshotTab();
         }
     }
@@ -413,12 +444,11 @@ FloatingWindow {
         return parts.includes(key);
     }
     function toggleColumn(key: string): void {
-        const order = ["size", "type", "modified"];
+        const order = win.fileColumnDefs.map(c => c.key);
         const parts = (Settings.data.filesColumns ?? "").split(",").filter(c => order.includes(c));
         const i = parts.indexOf(key);
         if (i >= 0) parts.splice(i, 1); else parts.push(key);
-        parts.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-        Settings.data.filesColumns = parts.join(",");
+        Settings.data.filesColumns = order.filter(k => parts.includes(k)).join(",");
     }
     function actionOpenSelected(): void {
         const sel = selectedUris();
@@ -435,6 +465,7 @@ FloatingWindow {
     // ---- Dialogues ----------------------------------------------------------
     function openDialog(d): void {
         columnsOpen = false;
+        viewMenuOpen = false;
         dialog = d;
         dialogField.text = d.value ?? "";
         dialogPwd.text = "";
@@ -523,6 +554,7 @@ FloatingWindow {
     // ---- Menu contextuel ----------------------------------------------------
     function openContext(pane, entry, x: real, y: real): void {
         columnsOpen = false;
+        viewMenuOpen = false;
         contextMenu = { pane: pane, entry: entry, x: Math.min(x, card.width - 220), y: y };
     }
 
@@ -548,6 +580,10 @@ FloatingWindow {
         }
         if (columnsOpen) {
             if (event.key === Qt.Key_Escape) { columnsOpen = false; event.accepted = true; }
+            return;
+        }
+        if (viewMenuOpen) {
+            if (event.key === Qt.Key_Escape) { viewMenuOpen = false; event.accepted = true; }
             return;
         }
         if (dialog) {
@@ -690,13 +726,18 @@ FloatingWindow {
         readonly property bool editing: locField.input.activeFocus || filterField.input.activeFocus
         readonly property bool gridMode: Settings.data.filesView !== "details"
         readonly property bool largeIcons: Settings.data.filesView === "large"
-        readonly property var columnList: {
-            const parts = (Settings.data.filesColumns ?? "").split(",");
-            return parts.filter(c => ["size", "type", "modified"].includes(c));
+        readonly property var columnDefs: manager ? manager.fileColumnDefs : []
+        readonly property var columnList: (Settings.data.filesColumns ?? "").split(",")
+        readonly property var visibleColumns: {
+            const shown = new Set(columnList);
+            return columnDefs.filter(c => shown.has(c.key));
         }
-        readonly property bool showSize: columnList.includes("size")
-        readonly property bool showType: columnList.includes("type")
-        readonly property bool showModified: columnList.includes("modified")
+        readonly property real nameMin: 160
+        readonly property real tableWidth: {
+            let w = 16 + 22 + nameMin + 8 * (1 + visibleColumns.length);
+            for (const c of visibleColumns) w += c.width;
+            return w;
+        }
         readonly property var view: viewLoader.item
         readonly property string title: manager ? manager.locationLabel(uri) : ""
         readonly property string locationText: manager ? manager.formatLocation(uri) : ""
@@ -786,6 +827,32 @@ FloatingWindow {
         function focusLocation(): void {
             locField.input.forceActiveFocus();
             locField.input.selectAll();
+        }
+        function nameWidth(total: real): real {
+            let rest = 22 + 8 * (1 + visibleColumns.length);
+            for (const c of visibleColumns) rest += c.width;
+            return Math.max(nameMin, total - rest);
+        }
+        function columnText(key: string, e): string {
+            if (!e) return "";
+            if (key === "size") return e.isDir ? "" : FileInfo.humanSize(e.size);
+            if (key === "extension") return FileInfo.extensionFor(e);
+            if (key === "type") return FileInfo.typeFor(e);
+            if (key === "mime") return e.mime || "";
+            if (key === "permissions") return e.permissions || "";
+            if (key === "mode") return e.modeOctal || "";
+            if (key === "owner") return e.owner || (e.uid ? String(e.uid) : "—");
+            if (key === "group") return e.group || (e.gid ? String(e.gid) : "—");
+            if (key === "uid") return e.uid !== undefined ? String(e.uid) : "";
+            if (key === "gid") return e.gid !== undefined ? String(e.gid) : "";
+            if (key === "links") return e.links !== undefined ? String(e.links) : "";
+            if (key === "modified") return FileInfo.formatDate(e.mtime);
+            if (key === "created") return FileInfo.formatDate(e.created);
+            if (key === "accessed") return FileInfo.formatDate(e.accessed);
+            if (key === "changed") return FileInfo.formatDate(e.changed);
+            if (key === "target") return FileInfo.targetFor(e);
+            if (key === "inode") return e.inode ? String(e.inode) : "";
+            return "";
         }
         function selectAll(): void { if (view) view.selectAll(); }
         function selectOnly(i: int): void { if (view) view.moveTo(i, 0); }
@@ -884,172 +951,166 @@ FloatingWindow {
             }
         }
 
-        // En-tête des colonnes (liste détaillée)
-        Rectangle {
-            id: columns
-            visible: !pane.gridMode
-            anchors.top: navBar.bottom
-            anchors.topMargin: 6
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.leftMargin: 6
-            anchors.rightMargin: 6
-            height: 24
-            radius: 6
-            color: Qt.rgba(1, 1, 1, 0.03)
-            Row {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.leftMargin: 8
-                anchors.rightMargin: 8
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 8
-                Item { width: 22; height: 1 }
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Math.max(40, parent.width - 22 - 8 - (pane.showSize ? 8 + 72 : 0) - (pane.showType ? 8 + 100 : 0) - (pane.showModified ? 8 + 116 : 0))
-                    text: I18n.t("NAME")
-                    elide: Text.ElideRight
-                    color: Theme.fgDim
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fontSize - 3
-                    font.weight: Font.DemiBold
-                }
-                Text {
-                    visible: pane.showSize
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 72
-                    horizontalAlignment: Text.AlignRight
-                    text: I18n.t("SIZE")
-                    color: Theme.fgDim
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fontSize - 3
-                    font.weight: Font.DemiBold
-                }
-                Text {
-                    visible: pane.showType
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 100
-                    text: I18n.t("TYPE")
-                    elide: Text.ElideRight
-                    color: Theme.fgDim
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fontSize - 3
-                    font.weight: Font.DemiBold
-                }
-                Text {
-                    visible: pane.showModified
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 116
-                    horizontalAlignment: Text.AlignRight
-                    text: I18n.t("MODIFIED")
-                    color: Theme.fgDim
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fontSize - 3
-                    font.weight: Font.DemiBold
-                }
-            }
-        }
-
         // Liste détaillée ou grille d'icônes
         Loader {
             id: viewLoader
-            anchors.top: pane.gridMode ? navBar.bottom : columns.bottom
-            anchors.topMargin: pane.gridMode ? 6 : 4
+            anchors.top: navBar.bottom
+            anchors.topMargin: 6
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: statusBar.top
             anchors.leftMargin: 6
             anchors.rightMargin: 6
-            sourceComponent: pane.gridMode ? gridComp : listComp
+            sourceComponent: pane.gridMode ? gridComp : detailsComp
         }
 
         Component {
-            id: listComp
-            SelectableList {
-                id: fileList
+            id: detailsComp
+            Flickable {
+                id: detailsFlick
                 anchors.fill: parent
-                items: pane.shown
-                store: selStore
-                iconWidth: 34
-                touch: Theme.touch
-                selectedColor: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
-                hoverColor: Theme.surfaceHi
-                lineColor: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
-                showCursor: pane.active
-                carries: true
-                dropOn: e => e.isDir
-                onDropped: (uris, item, x, y) => {
-                    const p = fileList.mapToItem(pane.overlay, x, y);
-                    pane.manager?.setActivePane(pane.side);
-                    pane.manager?.dropped(uris, item ? item.uri : pane.uri, p.x, p.y);
+                clip: true
+                contentWidth: Math.max(width, pane.tableWidth)
+                contentHeight: height
+                flickableDirection: Flickable.HorizontalFlick
+                boundsBehavior: Flickable.StopAtBounds
+                ScrollBar.horizontal: ScrollBar {
+                    z: 10
+                    policy: ScrollBar.AlwaysOn
+                    visible: detailsFlick.contentWidth > detailsFlick.width
                 }
-                onTouched: {
-                    if (!pane.manager) return;
-                    pane.manager.setActivePane(pane.side);
-                    pane.manager.focusRoot();
+                WheelHandler {
+                    acceptedModifiers: Qt.ShiftModifier
+                    onWheel: event => {
+                        const most = Math.max(0, detailsFlick.contentWidth - detailsFlick.width);
+                        const step = event.angleDelta.x !== 0 ? event.angleDelta.x : event.angleDelta.y;
+                        detailsFlick.contentX = Math.max(0, Math.min(most, detailsFlick.contentX - step / 2));
+                    }
                 }
-                onOpened: e => pane.manager?.openEntry(e, pane)
-                onMenuAsked: (e, x, y) => {
-                    const p = fileList.mapToItem(pane.overlay, x, y);
-                    pane.manager?.openContext(pane, e, p.x, p.y);
-                }
-                row: Item {
-                    Row {
+                Item {
+                    width: detailsFlick.contentWidth
+                    height: detailsFlick.height
+                    // En-tête des colonnes
+                    Rectangle {
+                        id: columns
+                        anchors.top: parent.top
                         anchors.left: parent.left
                         anchors.right: parent.right
-                        anchors.leftMargin: 8
-                        anchors.rightMargin: 8
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 8
-                        Item {
+                        height: 24
+                        radius: 6
+                        color: Qt.rgba(1, 1, 1, 0.03)
+                        Row {
+                            id: headerRow
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.leftMargin: 8
+                            anchors.rightMargin: 8
                             anchors.verticalCenter: parent.verticalCenter
-                            width: 22; height: 22
-                            FileThumb {
-                                anchors.fill: parent
-                                entry: modelData
-                                large: false
-                                glyphSize: 17
+                            spacing: 8
+                            Item { width: 22; height: 1 }
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: pane.nameWidth(headerRow.width)
+                                text: I18n.t("NAME")
+                                elide: Text.ElideRight
+                                color: Theme.fgDim
+                                font.family: Theme.font
+                                font.pixelSize: Theme.fontSize - 3
+                                font.weight: Font.DemiBold
+                            }
+                            Repeater {
+                                model: pane.visibleColumns
+                                delegate: Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: modelData.width
+                                    horizontalAlignment: modelData.right ? Text.AlignRight : Text.AlignLeft
+                                    text: I18n.t(modelData.label)
+                                    elide: Text.ElideRight
+                                    color: Theme.fgDim
+                                    font.family: Theme.font
+                                    font.pixelSize: Theme.fontSize - 3
+                                    font.weight: Font.DemiBold
+                                }
                             }
                         }
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: Math.max(40, parent.width - 22 - 8 - (pane.showSize ? 8 + 72 : 0) - (pane.showType ? 8 + 100 : 0) - (pane.showModified ? 8 + 116 : 0))
-                            text: modelData.displayName || modelData.name
-                            elide: Text.ElideMiddle
-                            color: Theme.fg
-                            font.family: Theme.font
-                            font.pixelSize: Theme.fontSize - 1
+                    }
+                    // Liste des fichiers
+                    SelectableList {
+                        id: fileList
+                        anchors.top: columns.bottom
+                        anchors.topMargin: 4
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.bottom: parent.bottom
+                        items: pane.shown
+                        store: selStore
+                        iconWidth: 34
+                        touch: Theme.touch
+                        selectedColor: Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "")
+                        hoverColor: Theme.surfaceHi
+                        lineColor: Theme.accentLineOn(QsWindow.window?.screen?.name ?? "")
+                        showCursor: pane.active
+                        carries: true
+                        dropOn: e => e.isDir
+                        onDropped: (uris, item, x, y) => {
+                            const p = fileList.mapToItem(pane.overlay, x, y);
+                            pane.manager?.setActivePane(pane.side);
+                            pane.manager?.dropped(uris, item ? item.uri : pane.uri, p.x, p.y);
                         }
-                        Text {
-                            visible: pane.showSize
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 72
-                            horizontalAlignment: Text.AlignRight
-                            text: modelData.isDir ? "" : FileInfo.humanSize(modelData.size)
-                            color: Theme.fgDim
-                            font.family: Theme.font
-                            font.pixelSize: Theme.fontSize - 2
+                        onTouched: {
+                            if (!pane.manager) return;
+                            pane.manager.setActivePane(pane.side);
+                            pane.manager.focusRoot();
                         }
-                        Text {
-                            visible: pane.showType
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 100
-                            text: FileInfo.typeFor(modelData)
-                            elide: Text.ElideRight
-                            color: Theme.fgDim
-                            font.family: Theme.font
-                            font.pixelSize: Theme.fontSize - 2
+                        onOpened: e => pane.manager?.openEntry(e, pane)
+                        onMenuAsked: (e, x, y) => {
+                            const p = fileList.mapToItem(pane.overlay, x, y);
+                            pane.manager?.openContext(pane, e, p.x, p.y);
                         }
-                        Text {
-                            visible: pane.showModified
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 116
-                            horizontalAlignment: Text.AlignRight
-                            text: FileInfo.formatDate(modelData.mtime)
-                            color: Theme.fgDim
-                            font.family: Theme.font
-                            font.pixelSize: Theme.fontSize - 3
+                        row: Item {
+                            id: detailRowRoot
+                            readonly property var entry: modelData
+                            Row {
+                                id: detailRow
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.leftMargin: 8
+                                anchors.rightMargin: 8
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 8
+                                Item {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: 22; height: 22
+                                    FileThumb {
+                                        anchors.fill: parent
+                                        entry: detailRowRoot.entry
+                                        large: false
+                                        glyphSize: 17
+                                    }
+                                }
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: pane.nameWidth(detailRow.width)
+                                    text: detailRowRoot.entry.displayName || detailRowRoot.entry.name
+                                    elide: Text.ElideMiddle
+                                    color: Theme.fg
+                                    font.family: Theme.font
+                                    font.pixelSize: Theme.fontSize - 1
+                                }
+                                Repeater {
+                                    model: pane.visibleColumns
+                                    delegate: Text {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: modelData.width
+                                        horizontalAlignment: modelData.right ? Text.AlignRight : Text.AlignLeft
+                                        text: pane.columnText(modelData.key, detailRowRoot.entry)
+                                        elide: Text.ElideRight
+                                        color: Theme.fgDim
+                                        font.family: Theme.font
+                                        font.pixelSize: modelData.key.indexOf("modified") >= 0 || modelData.key === "created" || modelData.key === "accessed" || modelData.key === "changed" ? Theme.fontSize - 3 : Theme.fontSize - 2
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -1422,9 +1483,19 @@ FloatingWindow {
                 ToolButton { icon: "󰖟"; label: I18n.t("SHARE_NET"); onClicked: win.openShareDialog() }
                 ToolButton { icon: "󰑓"; label: I18n.t("REFRESH"); onClicked: win.actionRefresh() }
                 ToolButton { icon: "󱂫"; label: I18n.t("PREVIEW"); active: Settings.data.filesPeek; onClicked: Settings.data.filesPeek = !Settings.data.filesPeek }
-                ToolButton { icon: "󰈛"; label: I18n.t("VIEW_DETAILS"); active: Settings.data.filesView === "details"; onClicked: { Settings.data.filesView = "details"; win.columnsOpen = false; } }
-                ToolButton { icon: "󰕚"; label: I18n.t("VIEW_SMALL"); active: Settings.data.filesView === "small"; onClicked: { Settings.data.filesView = "small"; win.columnsOpen = false; } }
-                ToolButton { icon: "󰕛"; label: I18n.t("VIEW_LARGE"); active: Settings.data.filesView === "large"; onClicked: { Settings.data.filesView = "large"; win.columnsOpen = false; } }
+                ToolButton {
+                    id: viewBtn
+                    icon: ({ details: "󰈛", small: "󰕚", large: "󰕛" })[Settings.data.filesView] ?? "󰈛"
+                    label: I18n.t("VIEW") + " · " + I18n.t(({ details: "VIEW_DETAILS", small: "VIEW_SMALL", large: "VIEW_LARGE" })[Settings.data.filesView] ?? "VIEW_DETAILS")
+                    active: win.viewMenuOpen
+                    onClicked: {
+                        const p = viewBtn.mapToItem(overlayLayer, 0, viewBtn.height + 4);
+                        win.viewMenuX = p.x;
+                        win.viewMenuY = p.y;
+                        win.viewMenuOpen = !win.viewMenuOpen;
+                        win.columnsOpen = false;
+                    }
+                }
                 ToolButton {
                     id: columnsBtn
                     visible: Settings.data.filesView === "details"
@@ -1436,6 +1507,7 @@ FloatingWindow {
                         win.columnsX = p.x;
                         win.columnsY = p.y;
                         win.columnsOpen = !win.columnsOpen;
+                        win.viewMenuOpen = false;
                     }
                 }
                 ToolButton {
@@ -1758,13 +1830,96 @@ FloatingWindow {
             anchors.fill: parent
             z: 50
 
+            // Choix de l'affichage
+            Item {
+                visible: win.viewMenuOpen
+                anchors.fill: parent
+                MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton; onClicked: win.viewMenuOpen = false }
+                Rectangle {
+                    width: 250
+                    height: viewMenuCol.implicitHeight + 16
+                    x: Math.max(10, Math.min(overlayLayer.width - width - 10, win.viewMenuX))
+                    y: Math.max(10, Math.min(overlayLayer.height - height - 10, win.viewMenuY))
+                    radius: 10
+                    color: Theme.oled ? "#16161c" : "#22232e"
+                    border.width: 1
+                    border.color: Theme.borderHi
+                    Column {
+                        id: viewMenuCol
+                        x: 8; y: 8
+                        width: parent.width - 16
+                        spacing: 2
+                        Repeater {
+                            model: [
+                                { key: "details", icon: "󰈛", label: "VIEW_DETAILS" },
+                                { key: "small", icon: "󰕚", label: "VIEW_SMALL" },
+                                { key: "large", icon: "󰕛", label: "VIEW_LARGE" }
+                            ]
+                            delegate: Rectangle {
+                                id: viewRow
+                                required property var modelData
+                                readonly property bool on: Settings.data.filesView === modelData.key
+                                width: viewMenuCol.width
+                                height: 34
+                                radius: 7
+                                color: viewMouse.containsMouse ? Theme.surfaceHi : (on ? Theme.accentSoftOn(QsWindow.window?.screen?.name ?? "") : "transparent")
+                                Row {
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.leftMargin: 8
+                                    anchors.rightMargin: 8
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    spacing: 8
+                                    Text {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: 18
+                                        horizontalAlignment: Text.AlignHCenter
+                                        text: viewRow.modelData.icon
+                                        color: viewRow.on ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.fgDim
+                                        font.family: Theme.iconFont
+                                        font.pixelSize: 15
+                                    }
+                                    Text {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: parent.width - 18 - 16 - 18
+                                        text: I18n.t(viewRow.modelData.label)
+                                        elide: Text.ElideRight
+                                        color: Theme.fg
+                                        font.family: Theme.font
+                                        font.pixelSize: Theme.fontSize - 1
+                                        font.weight: viewRow.on ? Font.DemiBold : Font.Normal
+                                    }
+                                    Text {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: 18
+                                        horizontalAlignment: Text.AlignHCenter
+                                        visible: viewRow.on
+                                        text: "󰄬"
+                                        color: Theme.accentOn(QsWindow.window?.screen?.name ?? "")
+                                        font.family: Theme.iconFont
+                                        font.pixelSize: 14
+                                    }
+                                }
+                                MouseArea {
+                                    id: viewMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: win.setView(viewRow.modelData.key)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             // Choix des colonnes de la liste détaillée
             Item {
                 visible: win.columnsOpen
                 anchors.fill: parent
                 MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton; onClicked: win.columnsOpen = false }
                 Rectangle {
-                    width: 220
+                    width: 460
                     height: colPicker.implicitHeight + 20
                     x: Math.max(10, Math.min(overlayLayer.width - width - 10, win.columnsX))
                     y: Math.max(10, Math.min(overlayLayer.height - height - 10, win.columnsY))
@@ -1776,59 +1931,69 @@ FloatingWindow {
                         id: colPicker
                         x: 12; y: 10
                         width: parent.width - 24
-                        spacing: 4
+                        spacing: 6
                         Text {
                             text: I18n.t("COLUMNS")
                             color: Theme.fgDim
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSize - 3
                             font.weight: Font.DemiBold
-                            bottomPadding: 4
                         }
-                        Repeater {
-                            model: ["size", "type", "modified"]
-                            delegate: Rectangle {
-                                id: colRow
-                                required property string modelData
-                                readonly property bool on: win.columnEnabled(modelData)
-                                width: colPicker.width
-                                height: 32
-                                radius: 7
-                                color: colMouse.containsMouse ? Theme.surfaceHi : "transparent"
-                                Row {
-                                    anchors.left: parent.left
-                                    anchors.leftMargin: 6
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    spacing: 8
-                                    Rectangle {
+                        Grid {
+                            id: colGrid
+                            width: parent.width
+                            columns: 2
+                            columnSpacing: 8
+                            rowSpacing: 2
+                            Repeater {
+                                model: win.fileColumnDefs
+                                delegate: Rectangle {
+                                    id: colRow
+                                    required property var modelData
+                                    readonly property bool on: win.columnEnabled(modelData.key)
+                                    width: (colGrid.width - colGrid.columnSpacing) / 2
+                                    height: 30
+                                    radius: 7
+                                    color: colMouse.containsMouse ? Theme.surfaceHi : "transparent"
+                                    Row {
+                                        anchors.left: parent.left
+                                        anchors.right: parent.right
+                                        anchors.leftMargin: 6
+                                        anchors.rightMargin: 6
                                         anchors.verticalCenter: parent.verticalCenter
-                                        width: 17; height: 17; radius: 4
-                                        color: colRow.on ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "transparent"
-                                        border.width: 1
-                                        border.color: colRow.on ? "transparent" : Theme.borderHi
+                                        spacing: 7
+                                        Rectangle {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            width: 17; height: 17; radius: 4
+                                            color: colRow.on ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : "transparent"
+                                            border.width: 1
+                                            border.color: colRow.on ? "transparent" : Theme.borderHi
+                                            Text {
+                                                anchors.centerIn: parent
+                                                visible: colRow.on
+                                                text: "󰄬"
+                                                color: Theme.accentInk
+                                                font.family: Theme.iconFont
+                                                font.pixelSize: 11
+                                            }
+                                        }
                                         Text {
-                                            anchors.centerIn: parent
-                                            visible: colRow.on
-                                            text: "󰄬"
-                                            color: Theme.accentInk
-                                            font.family: Theme.iconFont
-                                            font.pixelSize: 11
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            width: parent.width - 17 - 7
+                                            text: I18n.t(colRow.modelData.label)
+                                            elide: Text.ElideRight
+                                            color: Theme.fg
+                                            font.family: Theme.font
+                                            font.pixelSize: Theme.fontSize - 2
                                         }
                                     }
-                                    Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: I18n.t(colRow.modelData.toUpperCase())
-                                        color: Theme.fg
-                                        font.family: Theme.font
-                                        font.pixelSize: Theme.fontSize - 1
+                                    MouseArea {
+                                        id: colMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: win.toggleColumn(colRow.modelData.key)
                                     }
-                                }
-                                MouseArea {
-                                    id: colMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: win.toggleColumn(colRow.modelData)
                                 }
                             }
                         }

@@ -1370,5 +1370,19 @@
   "VIEW": "Visning",
   "VIEW_DETAILS": "Detaljert liste",
   "VIEW_LARGE": "Store ikoner",
-  "VIEW_SMALL": "Små ikoner"
+  "VIEW_SMALL": "Små ikoner",
+  "COL_EXTENSION": "Endelse",
+  "COL_MIME": "MIME-type",
+  "COL_PERMISSIONS": "Tillatelser",
+  "COL_MODE": "Modus",
+  "COL_OWNER": "Eier",
+  "COL_GROUP": "Gruppe",
+  "COL_UID": "Bruker-ID",
+  "COL_GID": "Gruppe-ID",
+  "COL_LINKS": "Lenker",
+  "COL_CREATED": "Opprettet",
+  "COL_ACCESSED": "Sist tilgang",
+  "COL_CHANGED": "Endret",
+  "COL_TARGET": "Lenkemål",
+  "COL_INODE": "Inode"
 }

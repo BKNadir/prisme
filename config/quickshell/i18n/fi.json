@@ -1370,5 +1370,19 @@
   "VIEW": "Näkymä",
   "VIEW_DETAILS": "Yksityiskohtainen luettelo",
   "VIEW_LARGE": "Suuret kuvakkeet",
-  "VIEW_SMALL": "Pienet kuvakkeet"
+  "VIEW_SMALL": "Pienet kuvakkeet",
+  "COL_EXTENSION": "Laajennus",
+  "COL_MIME": "MIME-tyyppi",
+  "COL_PERMISSIONS": "Käyttöoikeudet",
+  "COL_MODE": "Tila",
+  "COL_OWNER": "Omistaja",
+  "COL_GROUP": "Ryhmä",
+  "COL_UID": "Käyttäjän ID",
+  "COL_GID": "Ryhmän ID",
+  "COL_LINKS": "Linkit",
+  "COL_CREATED": "Luotu",
+  "COL_ACCESSED": "Viimeksi käytetty",
+  "COL_CHANGED": "Muutettu",
+  "COL_TARGET": "Linkin kohde",
+  "COL_INODE": "Inode"
 }

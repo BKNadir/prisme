@@ -1370,5 +1370,19 @@
   "VIEW": "दृश्य",
   "VIEW_DETAILS": "विस्तृत सूची",
   "VIEW_LARGE": "बड़े आइकन",
-  "VIEW_SMALL": "छोटे आइकन"
+  "VIEW_SMALL": "छोटे आइकन",
+  "COL_EXTENSION": "एक्सटेंशन",
+  "COL_MIME": "MIME प्रकार",
+  "COL_PERMISSIONS": "अनुमतियाँ",
+  "COL_MODE": "मोड",
+  "COL_OWNER": "मालिक",
+  "COL_GROUP": "समूह",
+  "COL_UID": "उपयोगकर्ता आईडी",
+  "COL_GID": "समूह आईडी",
+  "COL_LINKS": "लिंक",
+  "COL_CREATED": "बनाया गया",
+  "COL_ACCESSED": "अंतिम एक्सेस",
+  "COL_CHANGED": "बदला गया",
+  "COL_TARGET": "लिंक लक्ष्य",
+  "COL_INODE": "इनोड"
 }
