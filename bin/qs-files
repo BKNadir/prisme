@@ -391,9 +391,29 @@ def call_mount(f, op, cb):
     f.mount_enclosing_volume(Gio.MountMountFlags.NONE, op, None, cb)
 
 
+def mount_error(message):
+    m = (message or "").strip()
+    low = m.lower()
+    if low in ("err_pwd_wrong", "err_auth"):
+        return "ERR_PWD_WRONG"
+    if low in ("err_connection",):
+        return "ERR_CONNECTION"
+    if any(x in low for x in ("password", "credential", "pwd")):
+        return "ERR_PWD_WRONG"
+    if any(x in low for x in ("authentication", "permission denied", "access denied", "logon failure",
+                              "unauthorized", "not authorized", "auth failed", "login failed")):
+        return "ERR_AUTH"
+    if any(x in low for x in ("connection refused", "failed to connect", "timed out", "timeout",
+                              "network is unreachable", "no route to host", "host is down",
+                              "name or service not known", "could not resolve", "connection reset")):
+        return "ERR_CONNECTION"
+    return m or "ERR_CONNECTION"
+
+
 def cmd_mount(uri):
     try:
-        opts = json.loads(sys.stdin.read() or "{}")
+        # One line only: the caller may keep stdin open (Quickshell Process does).
+        opts = json.loads(sys.stdin.readline() or "{}")
     except Exception:
         opts = {}
     f = to_file(uri)
@@ -410,7 +430,16 @@ def cmd_mount(uri):
     if domain:
         op.set_domain(domain)
 
+    attempts = 0
+    aborted = False
+
     def ask(op_, message, default_user, default_domain, flags):
+        nonlocal attempts, aborted
+        attempts += 1
+        if attempts > 2:
+            aborted = True
+            op_.reply(Gio.MountOperationResult.ABORTED)
+            return
         if user:
             op_.set_username(user)
         if password is not None:
@@ -432,10 +461,30 @@ def cmd_mount(uri):
             result["error"] = e.message
         loop.quit()
 
-    call_mount(f, op, done)
-    loop.run()
+    def on_timeout():
+        if "ok" not in result:
+            result["ok"] = False
+            result["error"] = "ERR_CONNECTION"
+            loop.quit()
+        return False
+
+    timeout_id = GLib.timeout_add_seconds(20, on_timeout)
+    try:
+        call_mount(f, op, done)
+        loop.run()
+    except GLib.Error as e:
+        result = {"ok": False, "error": e.message}
+    except Exception as e:
+        result = {"ok": False, "error": str(e)}
+    finally:
+        try:
+            GLib.source_remove(timeout_id)
+        except Exception:
+            pass
     if result.get("ok"):
         result["uri"] = f.get_uri()
+    else:
+        result["error"] = "ERR_PWD_WRONG" if aborted else mount_error(result.get("error"))
     return out(result)
 
 

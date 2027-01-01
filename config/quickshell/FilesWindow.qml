@@ -47,6 +47,8 @@ FloatingWindow {
     property var confirmReq: null     // { title, text, button, action }
     property var contextMenu: null    // { pane, entry, x, y }
     property bool shareOpen: false
+    property bool shareBusy: false
+    property string shareError: ""
     property bool columnsOpen: false
     property real columnsX: 0
     property real columnsY: 0
@@ -90,6 +92,8 @@ FloatingWindow {
         win.confirmReq = null;
         win.contextMenu = null;
         win.shareOpen = false;
+        win.shareBusy = false;
+        win.shareError = "";
         win.columnsOpen = false;
         win.viewMenuOpen = false;
         win.open = false;
@@ -101,7 +105,7 @@ FloatingWindow {
     }
 
     onClosed: if (win.open) {
-        win.dialog = null; win.confirmReq = null; win.contextMenu = null; win.shareOpen = false; win.columnsOpen = false; win.viewMenuOpen = false;
+        win.dialog = null; win.confirmReq = null; win.contextMenu = null; win.shareOpen = false; win.shareBusy = false; win.shareError = ""; win.columnsOpen = false; win.viewMenuOpen = false;
         win.open = false;
     }
     onOpenChanged: {
@@ -110,7 +114,7 @@ FloatingWindow {
             if (tabs.length === 0) newTab(homeUri);
             focusTimer.restart();
         } else {
-            dialog = null; confirmReq = null; contextMenu = null; shareOpen = false; columnsOpen = false; viewMenuOpen = false;
+            dialog = null; confirmReq = null; contextMenu = null; shareOpen = false; shareBusy = false; shareError = ""; columnsOpen = false; viewMenuOpen = false;
             if (paneA.uri !== "") snapshotTab();
         }
     }
@@ -523,25 +527,49 @@ FloatingWindow {
         for (const k in shareForm) next[k] = shareForm[k];
         next[key] = value;
         shareForm = next;
+        win.shareError = "";
+    }
+    function shareErrorText(err): string {
+        const code = String(err ?? "").trim();
+        if (code === "ERR_PWD_WRONG") return I18n.t("ERR_PWD_WRONG");
+        if (code === "ERR_AUTH") return I18n.t("ERR_AUTH");
+        if (code === "ERR_CONNECTION" || code === "") return I18n.t("ERR_CONNECTION");
+        const e = code.toLowerCase();
+        if (e.includes("password") || e.includes("credential") || e.includes("pwd")) return I18n.t("ERR_PWD_WRONG");
+        if (e.includes("auth") || e.includes("permission") || e.includes("access denied") || e.includes("logon")) return I18n.t("ERR_AUTH");
+        if (e.includes("refused") || e.includes("timed out") || e.includes("timeout") || e.includes("unreachable")
+            || e.includes("route") || e.includes("resolve") || e.includes("host is down")) return I18n.t("ERR_CONNECTION");
+        return I18n.t(code);
     }
     function openShareDialog(): void {
         shareForm = { scheme: "smb", host: "", path: "", user: "", password: "", domain: "", anonymous: false };
+        shareBusy = false;
+        shareError = "";
         shareOpen = true;
+        sharePwd.pinnedReveal = false;
         Qt.callLater(() => shareHost.input.forceActiveFocus());
     }
     function submitMount(): void {
+        if (win.shareBusy) return;
         const uri = schemeUri();
-        if (uri === "") { win.showToast(I18n.t("ERR_SERVER_EMPTY"), true); return; }
+        if (uri === "") { win.shareError = I18n.t("ERR_SERVER_EMPTY"); return; }
+        win.shareError = "";
+        win.shareBusy = true;
         const opts = {
             user: (shareForm.user ?? "").trim(),
             password: shareForm.password ?? "",
             domain: (shareForm.domain ?? "").trim(),
             anonymous: !!shareForm.anonymous
         };
-        runOp([helper, "mount", uri], JSON.stringify(opts), I18n.t("SHARE_MOUNTED"), res => {
+        runOp([helper, "mount", uri], JSON.stringify(opts) + "\n", "", res => {
+            win.shareBusy = false;
             if (res.ok) {
-                shareOpen = false;
+                win.shareError = "";
+                win.shareOpen = false;
                 activePane.navigate(uri, true);
+                win.showToast(I18n.t("SHARE_MOUNTED"), false);
+            } else {
+                win.shareError = win.shareErrorText(res.error);
             }
         });
     }
@@ -596,7 +624,7 @@ FloatingWindow {
             return;
         }
         if (shareOpen) {
-            if (event.key === Qt.Key_Escape) { shareOpen = false; event.accepted = true; }
+            if (event.key === Qt.Key_Escape && !shareBusy) { shareOpen = false; event.accepted = true; }
             return;
         }
         if (paneA.editing || paneB.editing) return;
@@ -2234,7 +2262,7 @@ FloatingWindow {
                             width: parent.width
                             spacing: 8
                             CcField { width: parent.width * 0.31; placeholder: I18n.t("USER_NAME"); text: win.shareForm.user; onTextChanged: if (win.shareForm.user !== text) win.setShare("user", text) }
-                            CcField { width: parent.width * 0.38; placeholder: I18n.t("PWD"); password: true; text: win.shareForm.password; onTextChanged: if (win.shareForm.password !== text) win.setShare("password", text) }
+                            CcField { id: sharePwd; width: parent.width * 0.38; placeholder: I18n.t("PWD"); password: true; revealable: true; text: win.shareForm.password; onTextChanged: if (win.shareForm.password !== text) win.setShare("password", text) }
                             CcField { width: parent.width * 0.31 - 16; placeholder: I18n.t("DOMAIN"); text: win.shareForm.domain; onTextChanged: if (win.shareForm.domain !== text) win.setShare("domain", text) }
                         }
                         Row {
@@ -2244,11 +2272,20 @@ FloatingWindow {
                             Text { anchors.verticalCenter: parent.verticalCenter; text: I18n.t("ANONYMOUS_LOGIN"); color: Theme.fg; font.family: Theme.font; font.pixelSize: Theme.fontSize - 1 }
                             Text { anchors.verticalCenter: parent.verticalCenter; text: win.schemeUri(); color: Theme.fgDim; font.family: Theme.iconFont; font.pixelSize: Theme.fontSize - 3; elide: Text.ElideMiddle; width: Math.min(implicitWidth, parent.width * 0.5) }
                         }
+                        Text {
+                            width: parent.width
+                            visible: win.shareBusy || win.shareError !== ""
+                            text: win.shareBusy ? I18n.t("CONNECTING") : win.shareError
+                            color: !win.shareBusy && win.shareError !== "" ? Theme.bad : Theme.fgDim
+                            font.family: Theme.font
+                            font.pixelSize: Theme.fontSize - 2
+                            wrapMode: Text.WordWrap
+                        }
                         Row {
                             anchors.right: parent.right
                             spacing: 8
-                            CcButton { text: I18n.t("CANCEL"); onClicked: win.shareOpen = false }
-                            CcButton { text: I18n.t("MOUNT"); primary: true; busy: win.busy; onClicked: win.submitMount() }
+                            CcButton { text: I18n.t("CANCEL"); enabled: !win.shareBusy; onClicked: win.shareOpen = false }
+                            CcButton { text: I18n.t("MOUNT"); primary: true; busy: win.shareBusy; enabled: !win.shareBusy; onClicked: win.submitMount() }
                         }
                     }
                 }
