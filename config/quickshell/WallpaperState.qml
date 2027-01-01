@@ -40,7 +40,7 @@ Singleton {
         if (action === "random") pickRandom();
         // Never chosen yet: the one of the theme's own color
         else if (action === "first") {
-            const own = root.files.find(f => f.endsWith("/prisme-blue.jpg"));
+            const own = root.files.find(f => f.endsWith("/prisme-3d-blue.jpg"));
             if (own) root.set(own); else pickRandom();
         }
         else if (action === "next") step(1);
