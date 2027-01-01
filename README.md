@@ -143,8 +143,6 @@ The central island: calendar, player and weather. When the music comes from the 
 
 ![Central island](docs/screenshots/island.webp)
 
-![Weather icons](docs/screenshots/weather.webp)
-
 The launcher and the clipboard history:
 
 | ![Launcher](docs/screenshots/launcher.webp) | ![Clipboard history](docs/screenshots/clipboard.webp) |

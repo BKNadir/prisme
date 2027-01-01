@@ -145,8 +145,6 @@ L'îlot central : calendrier, lecteur et météo. Quand la musique vient du tél
 
 ![Îlot central](docs/screenshots/island.webp)
 
-![Icônes de la météo](docs/screenshots/weather.webp)
-
 Le lanceur et l'historique du presse-papiers :
 
 | ![Lanceur](docs/screenshots/launcher.webp) | ![Historique du presse-papiers](docs/screenshots/clipboard.webp) |
