@@ -119,7 +119,7 @@ The script was tested in a virtual machine on a plain Arch and on KDE, GNOME, Xf
 
 ### The desktop
 
-- A bar made of islands: workspaces, clock, current music with its cover art, network, sound, battery, application icons that you can drag to reorder or hide. The Wi-Fi icon shows a small 5, 6 or 7 badge for 5 GHz / Wi-Fi 5, Wi-Fi 6/6E or Wi-Fi 7. Six bar styles are available in *Settings → Bar*, floating or attached to the top or bottom edge: islands, full size island, centered island, attached islands, attached full size island and attached centered island.
+- A bar made of islands: workspaces, clock, current music with its cover art, network, sound, battery, application icons that you can drag to reorder or hide. The Wi-Fi icon shows a 5G/6G mark on high bands and a small 6 or 7 badge for Wi-Fi 6/6E or Wi-Fi 7. Six bar styles are available in *Settings → Bar*, floating or attached to the top or bottom edge: islands, full size island, centered island, attached islands, attached full size island and attached centered island.
 - **Window animations**: choose how windows open and close (Pop, Zoom, Fade, Slide, Unfold, None) with a live preview in *Settings → Appearance*.
 - Launcher: the applications used most, all the others, and a search that also finds open windows, settings and, if wanted, files. A right click uninstalls an application.
 - Clipboard history, screenshots, notifications, screen lock.

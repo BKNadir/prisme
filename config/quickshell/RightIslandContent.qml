@@ -156,6 +156,7 @@ Row {
                 : strength > 0.25 ? "󰤢" : "󰤟"
             iconColor: (wired || wifi) ? Theme.fg : Theme.fgDim
             badge: (!wired && wifi) ? WifiInfo.badge : ""
+            band: (!wired && wifi) ? WifiInfo.bandLabel : ""
             active: ShellState.panel === "wifi"
             onClicked: mouse => mouse.button === Qt.RightButton ? ShellState.openControl("reseau") : ShellState.togglePanel("wifi")
         }

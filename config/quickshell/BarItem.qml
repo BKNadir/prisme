@@ -9,10 +9,11 @@ MouseArea {
     property string icon: ""
     property string label: ""
     property string badge: ""
+    property string band: ""
     property color iconColor: Theme.fg
     property bool active: false
 
-    implicitWidth: row.implicitWidth + 16
+    implicitWidth: row.implicitWidth + 16 + (root.band !== "" ? bandText.implicitWidth + 3 : 0)
     implicitHeight: Theme.barHeight - 10
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
@@ -73,7 +74,23 @@ MouseArea {
         }
     }
 
-    // Small Wi-Fi generation/band number at the lower right of the icon, like a smartphone badge.
+    // High-band mark (5G / 6G) on the left of the Wi-Fi icon.
+    Text {
+        id: bandText
+        visible: root.band !== ""
+        text: root.band
+        anchors.right: row.left
+        anchors.rightMargin: 2
+        anchors.verticalCenter: row.verticalCenter
+        anchors.verticalCenterOffset: 4
+        color: root.active ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.accentOn(QsWindow.window?.screen?.name ?? "")
+        font.family: Theme.font
+        font.pixelSize: Math.max(7, Math.round(Theme.fontSize * 0.58))
+        font.weight: Font.Bold
+        Behavior on color { ColorAnimation { duration: Animations.med } }
+    }
+
+    // Small Wi-Fi generation number at the lower right of the icon, like a smartphone badge.
     Rectangle {
         id: badgeBg
         visible: root.badge !== ""

@@ -121,7 +121,7 @@ Le script a été testé en machine virtuelle sur un Arch vierge et sur des inst
 
 ### Le bureau
 
-- Barre en îlots : bureaux, heure, musique en cours avec sa pochette, réseau, son, batterie, icônes des applications, à glisser pour les ranger ou les cacher. L’icône Wi-Fi affiche une petite pastille 5, 6 ou 7 pour le 5 GHz / Wi-Fi 5, le Wi-Fi 6/6E ou le Wi-Fi 7. Six styles de barre sont disponibles dans *Réglages → Barre*, flottants ou rattachés au bord haut ou bas : îlots, îlot pleine taille, îlot centré, îlots rattachés, îlot pleine taille rattaché et îlot centré rattaché.
+- Barre en îlots : bureaux, heure, musique en cours avec sa pochette, réseau, son, batterie, icônes des applications, à glisser pour les ranger ou les cacher. L’icône Wi-Fi affiche une marque 5G/6G sur les hautes bandes et une petite pastille 6 ou 7 pour le Wi-Fi 6/6E ou le Wi-Fi 7. Six styles de barre sont disponibles dans *Réglages → Barre*, flottants ou rattachés au bord haut ou bas : îlots, îlot pleine taille, îlot centré, îlots rattachés, îlot pleine taille rattaché et îlot centré rattaché.
 - **Animations des fenêtres** : choisis comment les fenêtres s’ouvrent et se ferment (Pop, Zoom, Fondu, Glissement, Dépliage, Aucune), avec un aperçu en direct dans *Réglages → Apparence*.
 - Lanceur : les applications les plus utilisées, toutes les autres, et une recherche qui trouve aussi les fenêtres ouvertes, les réglages et, au choix, les fichiers. Un clic droit désinstalle une application.
 - Historique du presse-papiers, captures d'écran, notifications, verrouillage.

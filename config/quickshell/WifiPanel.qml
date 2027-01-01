@@ -141,17 +141,8 @@ Column {
     function wifiRank(g: string): int {
         return ({ "Wi-Fi 4": 1, "Wi-Fi 5": 2, "Wi-Fi 6": 3, "Wi-Fi 6E": 4, "Wi-Fi 7": 5 })[g] ?? 0;
     }
-    function wifiGeneration(freq: real, rate: real): string {
-        if (!freq) return "";
-        if (freq >= 5925) return rate >= 2800 ? "Wi-Fi 7" : "Wi-Fi 6E";
-        if (freq >= 4900) {
-            if (rate >= 2000) return "Wi-Fi 7";
-            if (rate >= 1000) return "Wi-Fi 6";
-            if (rate >= 700) return "Wi-Fi 5";
-            return "Wi-Fi 4";
-        }
-        if (freq >= 2400) return rate >= 600 ? "Wi-Fi 6" : "Wi-Fi 4";
-        return "";
+    function wifiGeneration(freq: real, rate: real, width: real, sae: bool): string {
+        return WifiInfo.generationFor(freq, rate, width ?? 0, sae ?? false);
     }
     function bandInfo(freq: real): var {
         if (freq >= 5925) return { key: "6", label: "6 GHz" };
@@ -163,7 +154,7 @@ Column {
     }
     function refreshWifiTypes(): void {
         if (!wifiListCmd.running)
-            wifiListCmd.run(["nmcli", "-m", "multiline", "-f", "IN-USE,SSID,BSSID,FREQ,RATE,SIGNAL",
+            wifiListCmd.run(["nmcli", "-m", "multiline", "-f", "IN-USE,SSID,BSSID,FREQ,RATE,BANDWIDTH,SECURITY,RSN-FLAGS,SIGNAL",
                              "device", "wifi", "list", "--rescan", "no"]);
     }
     Cmd {
@@ -182,7 +173,8 @@ Column {
                     if (key === "IN-USE") {
                         if (cur.SSID !== undefined) records.push(cur);
                         cur = { inUse: val === "*" };
-                    } else if (key === "SSID" || key === "BSSID" || key === "FREQ" || key === "RATE" || key === "SIGNAL") {
+                    } else if (key === "SSID" || key === "BSSID" || key === "FREQ" || key === "RATE" || key === "BANDWIDTH"
+                               || key === "SECURITY" || key === "RSN-FLAGS" || key === "SIGNAL") {
                         cur[key] = val;
                     }
                 }
@@ -193,7 +185,9 @@ Column {
                     const freq = parseFloat(r.FREQ) || 0;
                     const rate = parseFloat(r.RATE) || 0;
                     const sig = parseInt(r.SIGNAL) || 0;
-                    const gen = root.wifiGeneration(freq, rate);
+                    const width = parseFloat(r.BANDWIDTH) || 0;
+                    const secure = ((r.SECURITY ?? "") + " " + (r["RSN-FLAGS"] ?? "")).toLowerCase();
+                    const gen = root.wifiGeneration(freq, rate, width, /sae|wpa3/.test(secure));
                     if (gen !== "" && root.wifiRank(gen) > root.wifiRank(types[ssid] ?? ""))
                         types[ssid] = gen;
                     const bi = root.bandInfo(freq);
