@@ -7,6 +7,7 @@ Column {
     width: parent ? parent.width : 800
     spacing: 16
     readonly property real w: Math.min(width, 760)
+    readonly property string airplaneHelper: Quickshell.env("HOME") + "/.local/bin/qs-airplane"
 
     property var details: ({})      // propriétés de l'interface active (nmcli device show)
     property var ethernet: []       // [{ device, state, connection }]
@@ -16,7 +17,7 @@ Column {
     function refresh(): void {
         dev.run(["sh", "-c", "d=$(nmcli -t -f DEVICE,TYPE,STATE device | awk -F: '$3==\"connected\" && ($2==\"wifi\"||$2==\"ethernet\"){print $1; exit}'); [ -n \"$d\" ] && nmcli -t device show \"$d\""]);
         eth.run(["nmcli", "-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device"]);
-        radio.run(["nmcli", "-t", "radio", "all"]);
+        radio.run([root.airplaneHelper, "status"]);
         host.run(["hostnamectl", "hostname"]);
     }
     Component.onCompleted: refresh()
@@ -39,9 +40,26 @@ Column {
             const p = l.split(":"); return { device: p[0], state: p[2], connection: p[3] };
         })
     }
-    Cmd { id: radio; onDone: out => root.airplane = !out.includes("enabled") }
+    Cmd {
+        id: radio
+        onDone: (out, code) => {
+            try {
+                const r = JSON.parse(out.trim());
+                if (r.ok) root.airplane = !!r.airplane;
+            } catch (e) {}
+        }
+    }
     Cmd { id: host; onDone: out => root.hostname = out.trim() }
-    Cmd { id: action; onDone: root.refresh() }
+    Cmd {
+        id: action
+        onDone: (out, code) => {
+            try {
+                const r = JSON.parse(out.trim());
+                if (r.ok) root.airplane = !!r.airplane;
+            } catch (e) {}
+            root.refresh();
+        }
+    }
 
     // ---- Mode avion
     CcCard {
@@ -55,7 +73,7 @@ Column {
                 checked: root.airplane
                 onToggled: {
                     root.airplane = !root.airplane;
-                    action.run(["sh", "-c", root.airplane ? "nmcli radio all off; rfkill block all" : "rfkill unblock all; nmcli radio all on"]);
+                    action.run([root.airplaneHelper, root.airplane ? "on" : "off"]);
                 }
             }
         }

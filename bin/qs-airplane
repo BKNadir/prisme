@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Prisme airplane mode: turns Wi-Fi, Wi-Fi hotspots (WWAN) and Bluetooth off,
+# and restores Wi-Fi and Bluetooth when leaving it.
+#   qs-airplane status | on | off
+set -u
+
+nmcli_radios() {
+    command -v nmcli >/dev/null 2>&1 || return 0
+    nmcli -t -f WIFI-HW,WIFI,WWAN-HW,WWAN radio all 2>/dev/null | head -n 1
+}
+
+bluetooth_state() {
+    # Prints "on", "off" or "absent" from a single bluetoothctl call.
+    if command -v bluetoothctl >/dev/null 2>&1 && command -v pgrep >/dev/null 2>&1 && pgrep -x bluetoothd >/dev/null 2>&1; then
+        local out
+        out="$(timeout 1 bluetoothctl show 2>/dev/null || true)"
+        if printf '%s\n' "$out" | grep -q '^Controller '; then
+            if printf '%s\n' "$out" | grep -q '^[[:space:]]*Powered: yes'; then
+                printf on
+            else
+                printf off
+            fi
+            return
+        fi
+    fi
+    if command -v rfkill >/dev/null 2>&1 && rfkill list bluetooth 2>/dev/null | grep -q .; then
+        if rfkill list bluetooth 2>/dev/null | grep -q 'Soft blocked: no'; then printf on; else printf off; fi
+        return
+    fi
+    printf absent
+}
+
+bluetooth_on() { [ "$(bluetooth_state)" = "on" ]; }
+
+bool() { [ "$1" = 1 ] && printf true || printf false; }
+
+status() {
+    local line wifi_hw wifi_state wwan_hw wwan_state bt_present=0 bt_on=0
+    local wifi_on=0 wwan_on=0 present=0 airplane=0
+    line="$(nmcli_radios)"
+    IFS=':' read -r wifi_hw wifi_state wwan_hw wwan_state <<<"${line:-missing:disabled:missing:disabled}"
+    [ "$wifi_state" = "enabled" ] && [ "$wifi_hw" != "missing" ] && wifi_on=1
+    [ "$wwan_state" = "enabled" ] && [ "$wwan_hw" != "missing" ] && wwan_on=1
+    case "$(bluetooth_state)" in
+        on) bt_present=1; bt_on=1 ;;
+        off) bt_present=1 ;;
+    esac
+    if [ "$wifi_hw" = "enabled" ] || [ "$wwan_hw" = "enabled" ] || [ "$bt_present" = 1 ]; then
+        present=1
+    fi
+    if [ "$present" = 1 ] && [ "$wifi_on" = 0 ] && [ "$wwan_on" = 0 ] && [ "$bt_on" = 0 ]; then
+        airplane=1
+    fi
+    printf '{"ok":true,"available":%s,"airplane":%s,"wifi":%s,"bluetooth":%s,"wwan":%s}\n' \
+        "$(bool "$present")" "$(bool "$airplane")" "$(bool "$wifi_on")" "$(bool "$bt_on")" "$(bool "$wwan_on")"
+}
+
+airplane_on() {
+    command -v nmcli >/dev/null 2>&1 && nmcli radio all off >/dev/null 2>&1 || true
+    if command -v bluetoothctl >/dev/null 2>&1 && command -v pgrep >/dev/null 2>&1 && pgrep -x bluetoothd >/dev/null 2>&1; then
+        timeout 3 bluetoothctl power off >/dev/null 2>&1 || true
+    fi
+    command -v rfkill >/dev/null 2>&1 && rfkill block all >/dev/null 2>&1 || true
+}
+
+airplane_off() {
+    command -v rfkill >/dev/null 2>&1 && rfkill unblock all >/dev/null 2>&1 || true
+    if command -v nmcli >/dev/null 2>&1; then
+        nmcli radio wifi on >/dev/null 2>&1 || true
+        local line wifi_hw wifi_state wwan_hw wwan_state
+        line="$(nmcli_radios)"
+        IFS=':' read -r wifi_hw wifi_state wwan_hw wwan_state <<<"${line:-missing:disabled:missing:disabled}"
+        [ "$wwan_hw" = "enabled" ] && nmcli radio wwan on >/dev/null 2>&1 || true
+    fi
+    if command -v bluetoothctl >/dev/null 2>&1 && command -v pgrep >/dev/null 2>&1 && pgrep -x bluetoothd >/dev/null 2>&1; then
+        for _ in 1 2 3; do
+            bluetooth_on && break
+            timeout 3 bluetoothctl power on >/dev/null 2>&1 || true
+            sleep 0.4
+        done
+    fi
+}
+
+case "${1:-status}" in
+    status) status ;;
+    on) airplane_on; status ;;
+    off) airplane_off; status ;;
+    *)
+        printf '{"ok":false,"error":"usage: qs-airplane status|on|off"}\n'
+        exit 2
+        ;;
+esac
