@@ -153,7 +153,7 @@ The wallpaper picker:
 
 ![Wallpaper picker](docs/screenshots/wallpaper.webp)
 
-The terminal (option offered at installation): fastfetch banner and oh-my-posh bubble prompt in the theme colors, with the distribution logo (here Debian):
+The terminal (option offered at installation): fastfetch banner and oh-my-posh bubble prompt in the theme colors, with its detailed multicolour logo (here Debian):
 
 ![Terminal](docs/screenshots/terminal.webp)
 

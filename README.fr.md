@@ -155,7 +155,7 @@ Le sélecteur de fonds d'écran :
 
 ![Sélecteur de fonds d'écran](docs/screenshots/wallpaper.webp)
 
-Le terminal (choix proposé à l'installation) : bandeau fastfetch et invite à bulles oh-my-posh aux couleurs du thème, avec le logo de la distribution (ici Debian) :
+Le terminal (choix proposé à l'installation) : bandeau fastfetch et invite à bulles oh-my-posh aux couleurs du thème, avec son logo détaillé multicolore (ici Debian) :
 
 ![Terminal](docs/screenshots/terminal.webp)
 
