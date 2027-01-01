@@ -15,7 +15,7 @@ Scope {
     Connections {
         target: root.flow
         ignoreUnknownSignals: true
-        function onAuthenticationFailed() { input.text = ""; }
+        function onAuthenticationFailed() { polkitField.text = ""; }
     }
 
     PanelWindow {
@@ -28,7 +28,7 @@ Scope {
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
         WlrLayershell.namespace: "qs-polkit"
 
-        onVisibleChanged: if (visible) { input.text = ""; input.forceActiveFocus(); }
+        onVisibleChanged: if (visible) { polkitField.text = ""; polkitField.input.forceActiveFocus(); }
 
         Popout {
             open: agent.isActive
@@ -68,36 +68,16 @@ Scope {
                     font.pixelSize: Theme.fontSize - 1
                 }
 
-                Rectangle {
+                CcField {
+                    id: polkitField
                     width: parent.width
                     height: 40
-                    radius: Theme.radius
-                    color: Theme.surface
-                    border.width: 1
-                    border.color: input.activeFocus ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border
-
-                    TextInput {
-                        id: input
-                        anchors.fill: parent
-                        anchors.leftMargin: 12
-                        anchors.rightMargin: 12
-                        verticalAlignment: TextInput.AlignVCenter
-                        echoMode: root.flow?.responseVisible ? TextInput.Normal : TextInput.Password
-                        enabled: root.flow?.isResponseRequired ?? false
-                        color: Theme.fg
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fontSize + 1
-                        onAccepted: if (root.flow && text !== "") root.flow.submit(text)
-                        Keys.onEscapePressed: root.flow?.cancelAuthenticationRequest()
-
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            visible: input.text === ""
-                            text: root.flow?.inputPrompt || I18n.t("PWD")
-                            color: Theme.fgDim
-                            font: input.font
-                        }
-                    }
+                    password: !(root.flow?.responseVisible ?? false)
+                    revealable: true
+                    enabled: root.flow?.isResponseRequired ?? false
+                    placeholder: root.flow?.inputPrompt || I18n.t("PWD")
+                    onAccepted: (text) => { if (root.flow && text !== "") root.flow.submit(text); }
+                    Keys.onEscapePressed: root.flow?.cancelAuthenticationRequest()
                 }
 
                 Row {
@@ -120,7 +100,7 @@ Scope {
                             onClicked: {
                                 if (!root.flow) return;
                                 if (modelData.primary) {
-                                    if (input.text !== "") root.flow.submit(input.text);
+                                    if (polkitField.text !== "") root.flow.submit(polkitField.text);
                                 } else {
                                     root.flow.cancelAuthenticationRequest();
                                 }

@@ -291,18 +291,43 @@ Scope {
                             font.family: Theme.iconFont
                             font.pixelSize: 18
                         }
+                        Text {
+                            id: fieldMask
+                            x: field.x
+                            y: field.y
+                            width: field.width
+                            height: field.height
+                            visible: !root.showPassword && field.text !== ""
+                            text: !root.showPassword ? PasswordMask.mask(field.text) : ""
+                            verticalAlignment: Text.AlignVCenter
+                            color: Theme.fg
+                            font.family: Theme.iconFont
+                            font.pixelSize: Math.round(20 * Theme.ts)
+                            font.letterSpacing: Math.round(20 * Theme.ts * 0.32)
+                            clip: true
+                        }
                         TextInput {
                             id: field
                             anchors.fill: parent
                             anchors.leftMargin: 48
                             anchors.rightMargin: 48
                             verticalAlignment: TextInput.AlignVCenter
-                            echoMode: root.showPassword ? TextInput.Normal : TextInput.Password
-                            passwordCharacter: "●"
-                            color: Theme.fg
-                            font.family: Theme.font
-                            font.pixelSize: Math.round(17 * Theme.ts)
+                            echoMode: TextInput.Normal
+                            color: root.showPassword ? Theme.fg : "transparent"
                             selectionColor: Theme.accentLine
+                            selectedTextColor: root.showPassword ? Theme.fg : "transparent"
+                            inputMethodHints: root.showPassword ? Qt.ImhNone
+                                : (Qt.ImhHiddenText | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData)
+                            font.family: root.showPassword ? Theme.font : Theme.iconFont
+                            font.pixelSize: Math.round((root.showPassword ? 17 : 20) * Theme.ts)
+                            font.letterSpacing: root.showPassword ? 0 : Math.round(20 * Theme.ts * 0.32)
+                            clip: true
+                            cursorDelegate: Rectangle {
+                                width: 2
+                                height: Math.max(14, Math.round(field.font.pixelSize * 1.2))
+                                color: Theme.accent
+                                visible: field.activeFocus
+                            }
                             focus: true
                             enabled: !root.busy
                             text: root.password
@@ -329,7 +354,6 @@ Scope {
                             height: 36
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            visible: field.text !== ""
                             onClicked: { root.showPassword = !root.showPassword; field.forceActiveFocus(); }
                             Rectangle {
                                 anchors.fill: parent

@@ -30,7 +30,7 @@ Column {
         entKey.text = "";
         root.method = root.methods[0] ?? "";
     }
-    onPskOpenChanged: { if (root.pskOpen) psk.forceActiveFocus(); }
+    onPskOpenChanged: { if (root.pskOpen) psk.input.forceActiveFocus(); }
     onEntOpenChanged: { if (root.entOpen) entId.input.forceActiveFocus(); }
 
     function strength(n): real {
@@ -378,36 +378,17 @@ Column {
     }
 
     // Saisie du mot de passe (réseau WPA/WPA2 classique)
-    Rectangle {
+    CcField {
+        id: psk
         visible: root.pskOpen
         width: parent.width
         height: 40
-        radius: Theme.radius
-        color: Theme.surface
-        border.width: 1
-        border.color: root.error !== "" ? Theme.bad : (psk.activeFocus ? Theme.accentOn(QsWindow.window?.screen?.name ?? "") : Theme.border)
-
-        TextInput {
-            id: psk
-            anchors.fill: parent
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
-            verticalAlignment: TextInput.AlignVCenter
-            echoMode: TextInput.Password
-            color: Theme.fg
-            font.family: Theme.font
-            font.pixelSize: Theme.fontSize
-            onAccepted: if (text !== "") root.join(root.pending, root.kindOf(root.pending), { password: text })
-            Keys.onEscapePressed: root.pending = null
-
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: psk.text === ""
-                text: I18n.t("PWD_THEN_ENTER")
-                color: Theme.fgDim
-                font: psk.font
-            }
-        }
+        password: true
+        revealable: true
+        invalid: root.error !== ""
+        placeholder: I18n.t("PWD_THEN_ENTER")
+        onAccepted: (text) => { if (text !== "") root.join(root.pending, root.kindOf(root.pending), { password: text }); }
+        Keys.onEscapePressed: root.pending = null
     }
 
     // 802.1X and LEAP: a user name with a password or a certificate
