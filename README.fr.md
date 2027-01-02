@@ -145,11 +145,17 @@ L'îlot central : calendrier, lecteur et météo. Quand la musique vient du tél
 
 ![Îlot central](docs/screenshots/island.webp)
 
-Le lanceur et l'historique du presse-papiers :
+Le lanceur (launchpad ou menu Démarrer) et l'historique du presse-papiers :
 
 | ![Lanceur](docs/screenshots/launcher.webp) | ![Historique du presse-papiers](docs/screenshots/clipboard.webp) |
 |:---:|:---:|
-| *Lanceur* | *Historique du presse-papiers* |
+| *Lanceur (launchpad)* | *Historique du presse-papiers* |
+
+Le type menu Démarrer, qui se déroule depuis l'îlot gauche, et ses réglages (Réglages → Applications) :
+
+| ![Menu Démarrer](docs/screenshots/launcher-start.webp) | ![Réglages du lanceur](docs/screenshots/settings-launcher.webp) |
+|:---:|:---:|
+| *Menu Démarrer* | *Réglages du lanceur* |
 
 Le sélecteur de fonds d'écran :
 

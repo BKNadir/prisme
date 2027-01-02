@@ -143,11 +143,17 @@ The central island: calendar, player and weather. When the music comes from the 
 
 ![Central island](docs/screenshots/island.webp)
 
-The launcher and the clipboard history:
+The launcher (launchpad or start menu) and the clipboard history:
 
 | ![Launcher](docs/screenshots/launcher.webp) | ![Clipboard history](docs/screenshots/clipboard.webp) |
 |:---:|:---:|
-| *Launcher* | *Clipboard history* |
+| *Launcher (launchpad)* | *Clipboard history* |
+
+The start menu type, unrolling from the left island, and its settings (Settings → Applications):
+
+| ![Start menu](docs/screenshots/launcher-start.webp) | ![Launcher settings](docs/screenshots/settings-launcher.webp) |
+|:---:|:---:|
+| *Start menu* | *Launcher settings* |
 
 The wallpaper picker:
 
