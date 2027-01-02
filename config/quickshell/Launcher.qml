@@ -13,13 +13,22 @@ PanelWindow {
     readonly property bool clipMode: ShellState.launcherMode === "clip"
     property var clipLines: []
     property bool closing: false
+    readonly property bool start: !clipMode && Settings.data.launcherType === "start"
+    readonly property bool showSearch: clipMode || Settings.data.launcherSearch
+    readonly property real searchSpace: showSearch ? 60 : 0
+    readonly property string animKind: Settings.data.launcherAnim
+    readonly property bool animMotion: animKind === "zoom" || animKind === "fade" || animKind === "slide"
+    readonly property int revealOpenMs: Animations.animOn && animMotion ? Animations.med : 0
+    readonly property int revealCloseMs: Animations.animOn && animMotion ? Animations.fast : 0
+    readonly property int closeMs: !Animations.animOn || animKind === "none" ? 0
+        : card.unroll ? 450 : Animations.fast
 
     visible: open || closing
     onOpenChanged: {
         if (open) {
             closing = false;
             closingTimer.stop();
-            ShellState.leftIslandHidden = true;
+            ShellState.leftIslandHidden = card.unroll && !win.start;
             search.text = "";
             armed = "";
             remover.entry = null;
@@ -28,15 +37,18 @@ PanelWindow {
             clip.reset();
             search.forceActiveFocus();
             if (clipMode) clipProc.running = true;
+        } else if (closeMs === 0) {
+            closing = false;
+            ShellState.leftIslandHidden = false;
         } else {
             closing = true;
             closingTimer.restart();
         }
     }
-    Component.onCompleted: if (open) ShellState.leftIslandHidden = true
+    Component.onCompleted: if (open) ShellState.leftIslandHidden = card.unroll && !win.start
     Timer {
         id: closingTimer
-        interval: 450
+        interval: win.closeMs + 20
         onTriggered: {
             win.closing = false;
             ShellState.leftIslandHidden = false;
@@ -104,54 +116,78 @@ PanelWindow {
         onCleared: win.close()
     }
 
-    // La carte naît à la forme exacte de l'îlot gauche puis glisse au centre en s'agrandissant.
+    // La carte naît à la forme exacte de l'îlot gauche puis glisse au centre (ou se déroule sous l'îlot).
     Glass {
         id: card
         strong: true
         readonly property bool open: win.open
-        readonly property real finalW: win.clipMode ? (Theme.touch ? 720 : 640) : Math.min(win.width - 40, Theme.touch ? 800 : 740)
+        readonly property bool unroll: Animations.animOn && win.animKind === "unroll"
+        readonly property bool zoom: win.animKind === "zoom" && !unroll
+        readonly property bool slide: win.animKind === "slide" && !unroll
+        readonly property bool fade: win.animKind === "fade" && !unroll
+        readonly property real finalW: win.clipMode ? (Theme.touch ? 720 : 640)
+            : win.start ? Math.min(win.width - 2 * Theme.gap - 16, Theme.touch ? 520 : 460)
+            : Math.min(win.width - 40, Theme.touch ? 800 : 740)
+        readonly property real maxH: win.clipMode ? 500
+            : win.start ? Math.max(240, Math.min(win.height - Theme.barExtent - 2 * Theme.gap - 16, 620))
+            : Math.min(win.height - 160, 620)
         // As tall as what it shows, up to this
-        readonly property real fullH: ShellState.oskOpen ? 440 : win.clipMode ? 500 : Math.min(win.height - 160, 620)
-        readonly property real finalH: win.clipMode ? fullH
-            : Math.max(remover.entry ? 400 : 0, Math.min(fullH, 60 + 32 + (win.searching ? results.wanted : home.wanted + 28)))
-        readonly property real finalX: (win.width - finalW) / 2
+        readonly property real fullH: ShellState.oskOpen ? 440 : win.clipMode ? 500
+            : Math.min(maxH, 32 + win.searchSpace + (win.searching ? results.wanted : home.wanted + 28))
+        readonly property real finalH: win.clipMode ? fullH : Math.max(remover.entry ? 400 : 0, fullH)
+        readonly property real finalX: win.start
+            ? Math.max(Theme.gap, Math.min(win.width - finalW - Theme.gap, (Theme.barPill ? ShellState.barLeftX : Theme.gap)))
+            : (win.width - finalW) / 2
         // Clavier tactile ouvert : le lanceur se place de l'autre côté de la barre, au-dessus du clavier
-        readonly property real finalY: ShellState.oskOpen
-            ? (Theme.barBottom ? win.height - Theme.barExtent - Theme.gap - fullH : Theme.barExtent + Theme.gap)
-            : (win.height - fullH) / 2
+        readonly property real finalY: win.start
+            ? (Theme.barBottom ? win.height - Theme.barExtent - Theme.gap - finalH : Theme.barExtent + Theme.gap)
+            : ShellState.oskOpen
+                ? (Theme.barBottom ? win.height - Theme.barExtent - Theme.gap - fullH : Theme.barExtent + Theme.gap)
+                : (win.height - fullH) / 2
         readonly property real edgeY: Theme.barBottom
             ? (Theme.barFlush ? win.height - islandH : win.height - Theme.gap - islandH)
             : (Theme.barFlush ? 0 : Theme.gap)
         readonly property real edgeX: Theme.barPill ? ShellState.barLeftX : Theme.gap
         readonly property real islandW: ShellState.barLeftWidth > 1 ? ShellState.barLeftWidth : 130
         readonly property real islandH: Theme.barVisual
+        readonly property real slideOffset: slide ? (1 - reveal) * (Theme.barBottom ? 26 : -26) : 0
         property real cardProgress: open ? 1 : 0
+        property real reveal: open ? 1 : 0
         visible: open || win.closing
 
-        x: open ? finalX : edgeX
-        y: open ? finalY : edgeY
-        width: open ? finalW : islandW
-        height: open ? finalH : islandH
-        radius: open ? Theme.radiusLg : islandH / 2
+        x: open || !unroll ? finalX : edgeX
+        y: (open || !unroll ? finalY : win.start ? finalY : edgeY) + slideOffset
+        width: open || !unroll ? finalW : islandW
+        height: open || !unroll ? finalH : win.start ? 0 : islandH
+        radius: open || !unroll || win.start ? Theme.radiusLg : islandH / 2
+        opacity: zoom || slide || fade ? reveal : 1
+        scale: zoom ? 0.86 + 0.14 * reveal : 1
+        transformOrigin: win.start ? Item.TopLeft : Item.Center
         clip: true
 
         Behavior on x {
-            enabled: Animations.animOn
+            enabled: Animations.animOn && card.unroll
             SpringAnimation { spring: 3.5 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on y {
-            enabled: Animations.animOn
+            enabled: Animations.animOn && card.unroll
             SpringAnimation { spring: 3.5 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on width {
-            enabled: Animations.animOn
+            enabled: Animations.animOn && card.unroll
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on height {
-            enabled: Animations.animOn
+            enabled: Animations.animOn && card.unroll
             SpringAnimation { spring: 4 * Animations.sk; damping: Math.min(1, 0.34 * Animations.dk); epsilon: 0.5 }
         }
         Behavior on radius { NumberAnimation { duration: Animations.med; easing.type: Easing.OutCubic } }
+        Behavior on reveal {
+            NumberAnimation {
+                duration: card.open ? win.revealOpenMs : win.revealCloseMs
+                easing.type: card.open ? Easing.OutCubic : Easing.InCubic
+            }
+        }
         Behavior on cardProgress {
             NumberAnimation {
                 duration: card.open ? Math.round(Animations.slow * 0.85) : Animations.med
@@ -174,25 +210,27 @@ PanelWindow {
 
         Item {
             width: card.finalW - 32
-            height: (win.open ? card.height : card.finalH) - 32
+            height: Math.max(0, (win.open || !card.unroll ? card.height : card.finalH) - 32)
             x: (card.width - width) / 2
-            // Le contenu monte du bas à l'ouverture, et redescend pour revenir à l'îlot.
-            y: (card.height - height) / 2 + (1 - card.cardProgress) * height
-            opacity: 1
+            // Le contenu monte du bas à l'ouverture (centré), ou reste en haut quand le menu se déroule sous l'îlot.
+            y: card.unroll && !win.start ? (card.height - height) / 2 + (1 - card.cardProgress) * height : 16
+            opacity: card.unroll && win.start ? card.cardProgress : 1
             clip: true
 
         Column {
             anchors.fill: parent
-            spacing: 12
+            spacing: win.showSearch ? 12 : 0
             opacity: 1 - remover.opacity
 
-            // Champ de recherche
+            // Champ de recherche (masqué mais toujours focalisé : taper cherche quand même)
             Rectangle {
                 width: parent.width
-                height: 48
+                height: win.showSearch ? 48 : 0
+                opacity: win.showSearch ? 1 : 0
+                clip: true
                 radius: Theme.radius
                 color: Theme.surface
-                border.width: 1
+                border.width: win.showSearch ? 1 : 0
                 border.color: search.activeFocus ? Theme.accentLineOn(QsWindow.window?.screen?.name ?? "") : Theme.border
                 Behavior on border.color { ColorAnimation { duration: Animations.med } }
 
@@ -255,7 +293,7 @@ PanelWindow {
                     anchors.right: parent.right
                     anchors.rightMargin: 16
                     anchors.verticalCenter: parent.verticalCenter
-                    text: win.clipMode ? win.clips.length : win.searching ? finder.rows.length : finder.apps.length
+                    text: win.clipMode ? win.clips.length : win.searching ? finder.rows.length : home.shownApps.length
                     color: Theme.fgDim
                     font.family: Theme.font
                     font.pixelSize: Theme.fontSize - 2
@@ -264,7 +302,7 @@ PanelWindow {
 
             Item {
                 width: parent.width
-                height: parent.height - 60
+                height: parent.height - win.searchSpace
 
                 LauncherClip {
                     id: clip
@@ -279,6 +317,9 @@ PanelWindow {
                     anchors.bottomMargin: 24
                     apps: finder.apps
                     running: finder.running
+                    showCategories: Settings.data.launcherCategories
+                    categoryPos: Settings.data.launcherCatPos
+                    viewMode: Settings.data.launcherView
                     enabled: visible && !remover.entry
                     opacity: !win.clipMode && !win.searching ? 1 : 0
                     visible: opacity > 0.01 && !win.clipMode

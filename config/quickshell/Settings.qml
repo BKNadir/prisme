@@ -253,6 +253,12 @@ Singleton {
 
             // Launcher
             property bool launcherFiles: false     // its search finds the files of the home folder too
+            property string launcherType: "pad"    // pad (centered) | start (unrolls from the left island)
+            property bool launcherSearch: true     // show the search field
+            property bool launcherCategories: false // filter applications by category
+            property string launcherCatPos: "left" // left | top
+            property string launcherView: "icons"  // icons | list
+            property string launcherAnim: "unroll" // unroll | zoom | fade | slide | none
 
             // File manager
             property bool filesPeek: true          // preview of the selected file, beside the list

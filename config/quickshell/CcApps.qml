@@ -28,6 +28,25 @@ Column {
         defs.run([bin + "qs-defaults", "list"]);
         auto.run([bin + "qs-defaults", "startup"]);
     }
+    readonly property var animKinds: ["unroll", "zoom", "fade", "slide", "none"]
+    function animName(id: string): string { return I18n.t("LAUNCH_ANIM_" + String(id).toUpperCase()); }
+    function pickAnim(): void {
+        ShellState.askPick(I18n.t("LAUNCH_ANIM"),
+            root.animKinds.map(k => ({ value: k, label: root.animName(k), hint: k === Settings.data.launcherAnim ? I18n.t("ACTIVE") : "" })),
+            Settings.data.launcherAnim, v => Settings.data.launcherAnim = v);
+    }
+    // The type is a preset; every detailed option below can still be changed.
+    function setType(v: string): void {
+        Settings.data.launcherType = v;
+        if (v === "start") {
+            Settings.data.launcherCategories = true;
+            Settings.data.launcherCatPos = "left";
+            Settings.data.launcherView = "list";
+        } else {
+            Settings.data.launcherCategories = false;
+            Settings.data.launcherView = "icons";
+        }
+    }
     Cmd { id: defs; onDone: out => { try { root.defaults = JSON.parse(out); } catch (e) {} } }
     Cmd {
         id: auto
@@ -101,6 +120,64 @@ Column {
     CcCard {
         width: root.w
         title: I18n.t("LAUNCHER")
+        hint: I18n.t("LAUNCH_TYPE_HINT")
+        CcRow {
+            icon: "󰀻"
+            label: I18n.t("LAUNCH_TYPE")
+            Segmented {
+                width: 300
+                options: [{ icon: "", label: I18n.t("LAUNCH_PAD") }, { icon: "", label: I18n.t("LAUNCH_START") }]
+                currentIndex: Settings.data.launcherType === "start" ? 1 : 0
+                onSelected: i => root.setType(i === 1 ? "start" : "pad")
+            }
+        }
+        CcRow {
+            icon: "󰑓"
+            label: I18n.t("LAUNCH_ANIM")
+            value: root.animName(Settings.data.launcherAnim)
+            clickable: true
+            onClicked: root.pickAnim()
+        }
+        CcRow {
+            icon: "󰕧"
+            label: I18n.t("LAUNCH_VIEW")
+            Segmented {
+                width: 220
+                options: [{ icon: "", label: I18n.t("LAUNCH_VIEW_ICONS") }, { icon: "", label: I18n.t("LAUNCH_VIEW_LIST") }]
+                currentIndex: Settings.data.launcherView === "list" ? 1 : 0
+                onSelected: i => Settings.data.launcherView = i === 1 ? "list" : "icons"
+            }
+        }
+        CcRow {
+            icon: "󰍉"
+            label: I18n.t("LAUNCH_SEARCH_FIELD")
+            hint: I18n.t("LAUNCH_SEARCH_FIELD_HINT")
+            Toggle {
+                checked: Settings.data.launcherSearch
+                onToggled: Settings.data.launcherSearch = !Settings.data.launcherSearch
+            }
+        }
+        CcRow {
+            icon: "󰓫"
+            label: I18n.t("LAUNCH_CATEGORIES")
+            hint: I18n.t("LAUNCH_CATEGORIES_HINT")
+            Toggle {
+                checked: Settings.data.launcherCategories
+                onToggled: Settings.data.launcherCategories = !Settings.data.launcherCategories
+            }
+        }
+        CcRow {
+            icon: "󰉋"
+            label: I18n.t("LAUNCH_CAT_POS")
+            opacity: Settings.data.launcherCategories ? 1 : 0.45
+            Segmented {
+                width: 220
+                enabled: Settings.data.launcherCategories
+                options: [{ icon: "", label: I18n.t("LAUNCH_CAT_LEFT") }, { icon: "", label: I18n.t("LAUNCH_CAT_TOP") }]
+                currentIndex: Settings.data.launcherCatPos === "top" ? 1 : 0
+                onSelected: i => Settings.data.launcherCatPos = i === 1 ? "top" : "left"
+            }
+        }
         CcRow {
             icon: "󰱼"
             label: I18n.t("LAUNCH_FILES")
